@@ -221,8 +221,12 @@ export default function StartupExperience({ children }) {
   // distance to 100 over 1.4 seconds; never hold the app for the full sequence.
   useEffect(() => {
     sequenceStartedAtRef.current = Date.now();
-    readinessStartedAtRef.current = null;
-    readinessProgressRef.current = progressRef.current;
+    // The child readiness effect can run before this parent effect. Preserve
+    // its timestamp if the app has already committed during the first mount.
+    if (!appReadyRef.current) {
+      readinessStartedAtRef.current = null;
+      readinessProgressRef.current = progressRef.current;
+    }
 
     const timer = window.setInterval(() => {
       if (errorRef.current) return;
