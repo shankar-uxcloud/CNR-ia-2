@@ -224,7 +224,7 @@ test('structural visualization renders a deterministic 120-node connected networ
   assert.match(css, /ci-network-signal-travel/);
   assert.match(css, /ci-network-node-activate/);
   assert.match(css, /ci-network-node-pulse/);
-  assert.match(css, /data-reduced-motion="true" \.ci-network-link/);
+  assert.match(css, /\.ci-structure-stage\[data-reduced-motion="true"\] \.ci-network-link/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ci-network-node/);
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
   assert.match(source, /const \[skipRequested, setSkipRequested\] = useState\(false\)/);
