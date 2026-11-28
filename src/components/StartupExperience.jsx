@@ -210,7 +210,7 @@ function StartupReadinessSignal({ onReady, ready }) {
   return null;
 }
 
-function StructuralFramework({ progress, reducedMotion }) {
+function StructuralFramework({ progress, reducedMotion, showcaseData }) {
   const nodes = [
     [112, 148], [250, 148], [390, 148], [528, 148],
     [112, 286], [250, 286], [390, 286], [528, 286],
@@ -563,7 +563,7 @@ export default function StartupExperience({ children }) {
             </div>
 
             <div className="ci-visual-column">
-              <StructuralFramework progress={progress} reducedMotion={reducedMotion} />
+              <StructuralFramework progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} />
               <div className="ci-telemetry-row">
                 <div><span>CORE</span><strong>{completed ? 'ONLINE' : error ? 'RECOVERY' : 'STARTING'}</strong></div>
                 <div><span>DATABASE</span><strong>{completed ? 'AVAILABLE' : error ? 'RETRY' : 'CONNECTING'}</strong></div>
