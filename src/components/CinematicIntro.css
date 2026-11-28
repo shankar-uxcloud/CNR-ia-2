@@ -114,7 +114,7 @@
 .cinematic-percentage { color: var(--ci-ink); font-size: clamp(36px, 4vw, 49px); line-height: 1; font-weight: 850; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .cinematic-percentage span { margin-left: 2px; color: var(--ci-accent); font-size: .5em; }
 .cinematic-progress-track { height: 7px; margin-top: 13px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--ci-muted) 18%, transparent); box-shadow: inset 0 1px 3px color-mix(in srgb, var(--bg-primary, #071321) 30%, transparent); }
-.cinematic-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ci-accent), var(--ci-secondary)); box-shadow: 0 0 18px color-mix(in srgb, var(--ci-accent) 55%, transparent); transition: width .56s cubic-bezier(.2,.75,.2,1); }
+.cinematic-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ci-accent), var(--ci-secondary)); box-shadow: 0 0 18px color-mix(in srgb, var(--ci-accent) 55%, transparent); transition: width 80ms ease-out; }
 .ci-progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--ci-muted); font-size: 8px; font-weight: 850; letter-spacing: .13em; }
 .ci-module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .ci-module-chip { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 9px 10px; border: 1px solid var(--border-color, #ffffff20); border-radius: 11px; background: color-mix(in srgb, var(--surface-primary, #fff) 12%, transparent); color: var(--ci-muted); font-size: 9px; font-weight: 700; }
