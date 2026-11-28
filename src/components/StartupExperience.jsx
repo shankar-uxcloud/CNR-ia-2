@@ -3,7 +3,7 @@ import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck } from 'lucide
 import './CinematicIntro.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
-export const STARTUP_TICK_MS = 200;
+export const STARTUP_TICK_MS = STARTUP_SEQUENCE_DURATION_MS / 100;
 export const STARTUP_EARLY_FINISH_STEP = 10;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
