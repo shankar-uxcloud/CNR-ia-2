@@ -151,7 +151,9 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
 test('pending initialization retains an animated live indicator at the 99 percent cap', () => {
   const source = read('src/components/StartupExperience.jsx');
   const css = read('src/components/CinematicIntro.css');
-  assert.match(source, /Math\.min\(99, Math\.max\(current, timelineProgress\)\)/);
+  assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
+  assert.match(source, /nextProgressAtRef\.current = now \+/);
+  assert.match(source, /if \(next === 100 && appReadyRef\.current\)/);
   assert.match(source, /aria-busy=\{!completed && !error\}/);
   assert.match(css, /\.cinematic-intro:not\(\.is-complete\) \.ci-live-dot/);
   assert.match(css, /@keyframes ci-loader-pulse/);
