@@ -7,7 +7,7 @@ const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), '
 test('loader choreographs a 20-second pending sequence and accelerates after real readiness', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
-  assert.match(source, /STARTUP_TICK_MS = 200/);
+  assert.match(source, /STARTUP_TICK_MS = STARTUP_SEQUENCE_DURATION_MS \/ 100/);
   assert.match(source, /STARTUP_EARLY_FINISH_STEP = 10/);
   assert.match(source, /Math\.min\(99, current \+ 1\)/);
   assert.match(source, /Math\.min\(100, current \+ STARTUP_EARLY_FINISH_STEP\)/);
@@ -25,6 +25,17 @@ test('100 percent is gated by the real application readiness signal without a fo
   assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} \/>/);
   assert.match(source, /<StartupErrorBoundary key=\{attempt\}/);
   assert.doesNotMatch(source, /setProgress\(100\);\s*\}\s*,\s*\[\]\s*\)/);
+});
+
+test('five construction phases map to four-second windows across the 20-second target', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  assert.match(source, /Math\.min\(4, Math\.floor\(Math\.max\(0, progress - 1\) \/ 20\)\)/);
+  for (const phase of ['BLUEPRINT INITIALIZATION', 'FOUNDATION CONSTRUCTION', 'STRUCTURAL FRAME ASSEMBLY', 'NETWORK INTEGRATION', 'STRUCTURE FINALIZATION']) {
+    assert.ok(source.includes(phase), 'missing construction phase: ' + phase);
+  }
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /data-phase=\{phase\}/);
+  assert.match(source, /data-progress=\{progress\}/);
 });
 
 test('all progress stages show the exact requested live status copy', () => {
