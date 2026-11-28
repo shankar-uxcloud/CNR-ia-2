@@ -7,9 +7,9 @@ const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), '
 test('loader follows the 20-second target and advances one integer at a time', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
-  assert.match(source, /STARTUP_TICK_MS = 10/);
+  assert.match(source, /STARTUP_TICK_MS = 16/);
   assert.match(source, /STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS \/ 98/);
-  assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 40/);
+  assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 16/);
   assert.match(source, /if \(now < nextProgressAtRef\.current\) return/);
   assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
   assert.match(source, /appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
