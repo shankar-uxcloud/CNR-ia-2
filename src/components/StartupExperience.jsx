@@ -3,9 +3,9 @@ import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } fr
 import './CinematicIntro.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
-export const STARTUP_TICK_MS = 10;
+export const STARTUP_TICK_MS = 16;
 export const STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS / 98;
-export const STARTUP_READY_STEP_INTERVAL_MS = 40;
+export const STARTUP_READY_STEP_INTERVAL_MS = 16;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
 
@@ -395,7 +395,7 @@ export default function StartupExperience({ children }) {
     errorRef.current = error;
   }, [error]);
 
-  // A single 10ms clock advances exactly one integer at a time. While the app
+  // A single frame-paced 16ms clock advances exactly one integer at a time. While the app
   // is initializing, each step follows the 20-second target; after the real
   // readiness signal, the same 1%-by-1% sequence accelerates to avoid blocking
   // access for the remainder of the cinematic timeline.
