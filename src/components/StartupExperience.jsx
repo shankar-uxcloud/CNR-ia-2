@@ -1,8 +1,5 @@
 import { Component, useCallback, useEffect, useRef, useState } from 'react';
 import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
-import { DIAGRAMS } from '../diagrams';
-import { DgCtx } from '../diagrams/kit';
-import { STARTUP_SHOWCASE_MODULES, STARTUP_SHOWCASE_TIMELINE } from '../data/startupShowcase.js';
 import './CinematicIntro.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
@@ -28,13 +25,13 @@ const MODULE_CUBE_ROTATIONS = [
   { x: -90, y: 0 },
 ];
 
-function getActiveShowcaseIndex(progress) {
-  const stage = STARTUP_SHOWCASE_TIMELINE.find((item) => progress >= item.start && progress <= item.end);
+function getActiveShowcaseIndex(progress, timeline) {
+  const stage = timeline.find((item) => progress >= item.start && progress <= item.end);
   return stage?.moduleNumbers.length === 1 ? stage.moduleNumbers[0] - 1 : 4;
 }
 
-function ModuleCubeFace({ module, face, active, flipped, reducedMotion }) {
-  const diagram = module.diagramPreview ? DIAGRAMS[module.diagramPreview.id] : null;
+function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
+  const diagram = module.diagramPreview ? diagrams[module.diagramPreview.id] : null;
   const DiagramComponent = diagram?.Component;
   const question = module.representativeQuestion;
   const questionCounts = module.questionCounts;
@@ -113,11 +110,12 @@ function ModuleCubeFace({ module, face, active, flipped, reducedMotion }) {
   );
 }
 
-function ModuleShowcase({ progress, reducedMotion }) {
-  const activeIndex = getActiveShowcaseIndex(progress);
+function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
+  const { modules, timeline, diagrams, DgCtx } = showcaseData;
+  const activeIndex = getActiveShowcaseIndex(progress, timeline);
   const finalComposition = progress >= 81;
-  const activeModule = STARTUP_SHOWCASE_MODULES[activeIndex];
-  const activeStage = STARTUP_SHOWCASE_TIMELINE[activeIndex];
+  const activeModule = modules[activeIndex];
+  const activeStage = timeline[activeIndex];
   const flipAt = activeStage.start + (activeStage.end - activeStage.start) * 0.52;
   const flipped = !finalComposition && progress >= flipAt;
   const rotation = MODULE_CUBE_ROTATIONS[activeIndex];
@@ -142,14 +140,15 @@ function ModuleShowcase({ progress, reducedMotion }) {
             '--cube-rotate-y': (finalComposition ? 26 : rotation.y) + 'deg',
           }}
         >
-          {STARTUP_SHOWCASE_MODULES.map((module, index) => (
+          {modules.map((module, index) => (
             <ModuleCubeFace
               key={module.number}
               module={module}
               face={MODULE_FACE_NAMES[index]}
               active={!finalComposition && index === activeIndex}
               flipped={index === activeIndex && flipped}
-              reducedMotion={reducedMotion}
+              diagrams={diagrams}
+              DgCtx={DgCtx}
             />
           ))}
           <div className="ci-cube-face ci-cube-face--bottom" aria-hidden="true">
@@ -158,7 +157,7 @@ function ModuleShowcase({ progress, reducedMotion }) {
         </div>
       </div>
       <div className="ci-module-constellation" aria-label="All five modules assembled">
-        {STARTUP_SHOWCASE_MODULES.map((module) => (
+        {modules.map((module) => (
           <div className="ci-module-constellation-card" key={module.number}>
             <span>MODULE {String(module.number).padStart(2, '0')}</span>
             <strong>{module.title}</strong>
@@ -204,10 +203,10 @@ class StartupErrorBoundary extends Component {
   }
 }
 
-function StartupReadinessSignal({ onReady }) {
+function StartupReadinessSignal({ onReady, ready }) {
   useEffect(() => {
-    onReady();
-  }, [onReady]);
+    if (ready) onReady();
+  }, [onReady, ready]);
   return null;
 }
 
@@ -330,7 +329,7 @@ function StructuralFramework({ progress, reducedMotion }) {
           <text x="264" y="48">LOAD 01 / CORE</text>
         </g>
       </svg>
-      <ModuleShowcase progress={progress} reducedMotion={reducedMotion} />
+      {showcaseData ? <ModuleShowcase progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} /> : null}
       <div className="ci-structure-callout ci-structure-callout--left"><span>LOAD PATH</span><strong>CONNECTED</strong></div>
       <div className="ci-structure-callout ci-structure-callout--right"><span>FRAME NODES</span><strong>12 ACTIVE</strong></div>
       <div className="ci-structure-caption">
@@ -349,6 +348,8 @@ export default function StartupExperience({ children }) {
   const [progress, setProgress] = useState(1);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [showcaseData, setShowcaseData] = useState(null);
+  const [showcaseReady, setShowcaseReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   );
@@ -357,6 +358,30 @@ export default function StartupExperience({ children }) {
   const progressRef = useRef(1);
   const sequenceStartedAtRef = useRef(0);
   const nextProgressAtRef = useRef(0);
+
+  // Load the curriculum catalogue and SVG diagrams as separate chunks so the
+  // app's initial JavaScript bundle does not absorb every answer/diagram file.
+  // The readiness signal waits for these real preview assets before completion.
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      import('../data/startupShowcase.js'),
+      import('../diagrams/index.js'),
+      import('../diagrams/kit.jsx'),
+    ]).then(([data, registry, diagramKit]) => {
+      if (cancelled) return;
+      setShowcaseData({
+        modules: data.STARTUP_SHOWCASE_MODULES,
+        timeline: data.STARTUP_SHOWCASE_TIMELINE,
+        diagrams: registry.DIAGRAMS,
+        DgCtx: diagramKit.DgCtx,
+      });
+      setShowcaseReady(true);
+    }).catch(() => {
+      if (!cancelled) setShowcaseReady(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -463,7 +488,7 @@ export default function StartupExperience({ children }) {
     <>
       <StartupErrorBoundary key={attempt} onError={handleInitializationError}>
         {children}
-        <StartupReadinessSignal onReady={markAppReady} />
+        <StartupReadinessSignal onReady={markAppReady} ready={showcaseReady} />
       </StartupErrorBoundary>
 
       {visible && (
