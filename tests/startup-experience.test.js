@@ -4,9 +4,9 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('loader follows the 20-second target and advances one integer at a time', () => {
+test('loader follows the seven-second target and advances one integer at a time', () => {
   const source = read('src/components/StartupExperience.jsx');
-  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 7000/);
   assert.match(source, /STARTUP_TICK_MS = 16/);
   assert.match(source, /STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS \/ 98/);
   assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 16/);
@@ -33,13 +33,13 @@ test('100 percent is gated by actual app readiness and uses a sequential complet
   assert.doesNotMatch(source, /setProgress\(100\);\s*\}\s*,\s*\[\]\s*\)/);
 });
 
-test('five construction phases map to four-second windows across the 20-second target', () => {
+test('five construction phases map evenly across the seven-second target', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /Math\.min\(4, Math\.floor\(Math\.max\(0, progress - 1\) \/ 20\)\)/);
   for (const phase of ['BLUEPRINT INITIALIZATION', 'FOUNDATION CONSTRUCTION', 'STRUCTURAL FRAME ASSEMBLY', 'NETWORK INTEGRATION', 'STRUCTURE FINALIZATION']) {
     assert.ok(source.includes(phase), 'missing construction phase: ' + phase);
   }
-  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 7000/);
   assert.match(source, /data-phase=\{phase\}/);
   assert.match(source, /data-progress=\{progress\}/);
 });
