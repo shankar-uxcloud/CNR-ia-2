@@ -205,3 +205,28 @@ test('Skip Intro freezes the existing intro and never reveals the app before rea
   assert.match(css, /\.cinematic-intro\.is-skip-pending[\s\S]*animation-play-state: paused !important/);
   assert.match(source, /if \(!skipRequestedRef\.current\) setVisible\(true\)/);
 });
+
+
+test('structural visualization renders a deterministic 120-node connected network', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  const css = read('src/components/CinematicIntro.css');
+  assert.match(source, /const NETWORK_COLUMNS = 12/);
+  assert.match(source, /const NETWORK_ROWS = 10/);
+  assert.match(source, /length: NETWORK_COLUMNS \* NETWORK_ROWS/);
+  assert.match(source, /const NETWORK_CONNECTIONS = NETWORK_NODES\.flatMap/);
+  assert.match(source, /NETWORK_CONNECTIONS\.map\(\(\[from, to\], index\)/);
+  assert.match(source, /className="ci-network-mesh"/);
+  assert.match(source, /className="ci-network-link"/);
+  assert.match(source, /className="ci-network-signal"/);
+  assert.match(source, /className=\{'ci-network-node ci-network-node--' \+ node\.tier\}/);
+  assert.match(css, /\.ci-network-mesh/);
+  assert.match(css, /ci-network-link-draw/);
+  assert.match(css, /ci-network-signal-travel/);
+  assert.match(css, /ci-network-node-activate/);
+  assert.match(css, /ci-network-node-pulse/);
+  assert.match(css, /\.ci-structure-stage\[data-reduced-motion="true"\] \.ci-network-link/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ci-network-node/);
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /const \[skipRequested, setSkipRequested\] = useState\(false\)/);
+  assert.match(source, /const skipIntro = useCallback\(\(\) =>/);
+});

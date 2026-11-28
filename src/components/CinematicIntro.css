@@ -1092,3 +1092,112 @@
   .ci-module-panel-back { position: relative; display: flex !important; transform: none !important; }
   .ci-module-constellation { transition: none !important; }
 }
+
+
+/* Premium connected-dot mesh: deterministic architectural lattice, no runtime timers. */
+.ci-network-mesh {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms cubic-bezier(.2,.7,.2,1);
+}
+.ci-network-link,
+.ci-network-signal,
+.ci-network-node { animation-play-state: paused; }
+.ci-structure-stage[data-phase="2"] .ci-network-mesh { opacity: .72; }
+.ci-structure-stage[data-phase="3"] .ci-network-mesh,
+.ci-structure-stage[data-phase="4"] .ci-network-mesh { opacity: 1; }
+.ci-structure-stage[data-phase="2"] .ci-network-link,
+.ci-structure-stage[data-phase="2"] .ci-network-signal,
+.ci-structure-stage[data-phase="2"] .ci-network-node,
+.ci-structure-stage[data-phase="3"] .ci-network-link,
+.ci-structure-stage[data-phase="3"] .ci-network-signal,
+.ci-structure-stage[data-phase="3"] .ci-network-node,
+.ci-structure-stage[data-phase="4"] .ci-network-link,
+.ci-structure-stage[data-phase="4"] .ci-network-signal,
+.ci-structure-stage[data-phase="4"] .ci-network-node { animation-play-state: running; }
+.ci-network-link {
+  fill: none;
+  stroke: var(--cyber-accent);
+  stroke-width: .9;
+  stroke-linecap: round;
+  opacity: .32;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ci-network-link-draw 1.25s cubic-bezier(.2,.7,.2,1) var(--link-delay) forwards;
+}
+.ci-network-signal {
+  fill: none;
+  stroke: var(--cyber-secondary);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  opacity: 0;
+  stroke-dasharray: .075 .925;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--cyber-secondary) 62%, transparent));
+  animation: ci-network-signal-travel 3.6s linear var(--signal-start-delay) infinite;
+}
+.ci-network-node {
+  fill: var(--cyber-accent);
+  stroke: color-mix(in srgb, var(--cyber-accent) 70%, var(--text-primary));
+  stroke-width: .65;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    ci-network-node-activate .58s cubic-bezier(.2,.7,.2,1) var(--node-delay) forwards,
+    ci-network-node-pulse 3.8s ease-in-out calc(var(--node-delay) + .58s) infinite;
+}
+.ci-network-node--major {
+  fill: var(--cyber-secondary);
+  stroke-width: .8;
+}
+.ci-network-node--core {
+  fill: var(--cyber-tertiary);
+  stroke: var(--cyber-accent);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--cyber-accent) 70%, transparent));
+}
+.ci-structure-stage[data-reduced-motion="true"] .ci-network-link {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+  opacity: .38;
+}
+.ci-structure-stage[data-reduced-motion="true"] .ci-network-signal {
+  animation: none;
+  opacity: .28;
+  stroke-dasharray: .075 .925;
+  stroke-dashoffset: 0;
+}
+.ci-structure-stage[data-reduced-motion="true"] .ci-network-node {
+  animation: none;
+  opacity: .86;
+}
+@keyframes ci-network-link-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ci-network-signal-travel {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  12% { opacity: .88; }
+  88% { opacity: .72; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
+}
+@keyframes ci-network-node-activate {
+  0% { opacity: 0; transform: scale(.28); }
+  72% { opacity: 1; transform: scale(1.22); }
+  100% { opacity: .78; transform: scale(1); }
+}
+@keyframes ci-network-node-pulse {
+  0%, 100% { opacity: .62; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-network-link,
+  .ci-network-signal,
+  .ci-network-node {
+    animation: none !important;
+  }
+  .ci-network-link { stroke-dasharray: none; stroke-dashoffset: 0; opacity: .38; }
+  .ci-network-signal { opacity: .28; stroke-dashoffset: 0; }
+  .ci-network-node { opacity: .86; transform: none; }
+}
