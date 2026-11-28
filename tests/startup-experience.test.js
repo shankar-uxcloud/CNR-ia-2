@@ -7,9 +7,9 @@ const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), '
 test('loader follows the 20-second target and advances one integer at a time', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
-  assert.match(source, /STARTUP_TICK_MS = 16/);
+  assert.match(source, /STARTUP_TICK_MS = 10/);
   assert.match(source, /STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS \/ 98/);
-  assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 32/);
+  assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 40/);
   assert.match(source, /if \(now < nextProgressAtRef\.current\) return/);
   assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
   assert.match(source, /appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
@@ -20,7 +20,7 @@ test('loader follows the 20-second target and advances one integer at a time', (
   assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
 });
 
-test('100 percent is gated by actual app readiness and uses a single eased completion window', () => {
+test('100 percent is gated by actual app readiness and uses a sequential completion window', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /next === 100 && appReadyRef\.current/);
   assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
@@ -88,6 +88,7 @@ test('real module content is mounted on the existing structural stage as a five-
   const showcase = read('src/data/startupShowcase.js');
   const css = read('src/components/CinematicIntro.css');
   assert.match(source, /STARTUP_SHOWCASE_MODULES/);
+  assert.match(source, /STARTUP_SHOWCASE_TIMELINE/);
   assert.match(source, /function ModuleShowcase/);
   assert.match(source, /function ModuleCubeFace/);
   assert.match(source, /<ModuleShowcase progress=\{progress\}/);
