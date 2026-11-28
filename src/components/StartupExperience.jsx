@@ -208,10 +208,6 @@ export default function StartupExperience({ children }) {
   }, []);
 
   useEffect(() => {
-    appReadyRef.current = appReady;
-  }, [appReady]);
-
-  useEffect(() => {
     errorRef.current = error;
   }, [error]);
 
