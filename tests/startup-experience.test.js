@@ -92,6 +92,10 @@ test('real module content is mounted on the existing structural stage as a five-
   assert.match(source, /function ModuleShowcase/);
   assert.match(source, /function ModuleCubeFace/);
   assert.match(source, /<ModuleShowcase progress=\{progress\}/);
+  assert.match(source, /import\('\.\.\/data\/startupShowcase\.js'\)/);
+  assert.match(source, /import\('\.\.\/diagrams\/index\.js'\)/);
+  assert.match(source, /ready=\{showcaseReady\}/);
+  assert.match(source, /Promise\.all\(\[/);
   assert.match(source, /DIAGRAMS\[module\.diagramPreview\.id\]/);
   assert.match(source, /<DiagramComponent \/>/);
   assert.match(showcase, /CNR_MODULES\.map/);
