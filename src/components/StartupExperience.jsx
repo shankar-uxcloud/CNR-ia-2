@@ -25,6 +25,35 @@ const MODULE_CUBE_ROTATIONS = [
   { x: -90, y: 0 },
 ];
 
+const NETWORK_COLUMNS = 12;
+const NETWORK_ROWS = 10;
+const NETWORK_NODES = Array.from({ length: NETWORK_COLUMNS * NETWORK_ROWS }, (_, index) => {
+  const column = index % NETWORK_COLUMNS;
+  const row = Math.floor(index / NETWORK_COLUMNS);
+  const tier = (row * 3 + column * 5) % 11 === 0
+    ? 'core'
+    : (row + column) % 4 === 0 ? 'major' : 'minor';
+  return {
+    x: 72 + column * 45,
+    y: 86 + row * 42,
+    tier,
+    radius: tier === 'core' ? 2.8 : tier === 'major' ? 2.1 : 1.35,
+  };
+});
+const NETWORK_CONNECTIONS = NETWORK_NODES.flatMap((node, index) => {
+  const column = index % NETWORK_COLUMNS;
+  const row = Math.floor(index / NETWORK_COLUMNS);
+  const links = [];
+  if (column < NETWORK_COLUMNS - 1) links.push([index, index + 1]);
+  if (row < NETWORK_ROWS - 1) links.push([index, index + NETWORK_COLUMNS]);
+  if (row < NETWORK_ROWS - 1 && column < NETWORK_COLUMNS - 1 && (row + column) % 2 === 0) {
+    links.push([index, index + NETWORK_COLUMNS + 1]);
+  } else if (row < NETWORK_ROWS - 1 && column > 0 && (row + column) % 2 === 1) {
+    links.push([index, index + NETWORK_COLUMNS - 1]);
+  }
+  return links;
+});
+
 function getActiveShowcaseIndex(progress, timeline) {
   const stage = timeline.find((item) => progress >= item.start && progress <= item.end);
   return stage?.moduleNumbers.length === 1 ? stage.moduleNumbers[0] - 1 : 4;
@@ -308,6 +337,56 @@ function StructuralFramework({ progress, reducedMotion, showcaseData }) {
             const [x2, y2] = nodes[to];
             return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} style={{ '--signal-delay': (index % 9) * -0.31 + 's' }} />;
           })}
+        </g>
+        <g className="ci-network-mesh" aria-hidden="true">
+          <g className="ci-network-mesh-links">
+            {NETWORK_CONNECTIONS.map(([from, to], index) => {
+              const start = NETWORK_NODES[from];
+              const end = NETWORK_NODES[to];
+              return (
+                <line
+                  key={'link-' + index}
+                  className="ci-network-link"
+                  x1={start.x}
+                  y1={start.y}
+                  x2={end.x}
+                  y2={end.y}
+                  pathLength="1"
+                  style={{ '--link-delay': (index * 0.012) + 's' }}
+                />
+              );
+            })}
+          </g>
+          <g className="ci-network-mesh-signals">
+            {NETWORK_CONNECTIONS.map(([from, to], index) => {
+              const start = NETWORK_NODES[from];
+              const end = NETWORK_NODES[to];
+              return (
+                <line
+                  key={'signal-' + index}
+                  className="ci-network-signal"
+                  x1={start.x}
+                  y1={start.y}
+                  x2={end.x}
+                  y2={end.y}
+                  pathLength="1"
+                  style={{ '--signal-start-delay': (index * 0.012 + 1.15) + 's' }}
+                />
+              );
+            })}
+          </g>
+          <g className="ci-network-mesh-nodes">
+            {NETWORK_NODES.map((node, index) => (
+              <circle
+                key={'node-' + index}
+                className={'ci-network-node ci-network-node--' + node.tier}
+                cx={node.x}
+                cy={node.y}
+                r={node.radius}
+                style={{ '--node-delay': (index * 0.018) + 's' }}
+              />
+            ))}
+          </g>
         </g>
         <g className="ci-structure-joints">
           {nodes.map(([x, y], index) => <circle key={index} cx={x} cy={y} r={index % 3 === 0 ? 6 : 4.5} />)}
