@@ -9,7 +9,7 @@ test('loader follows a 20-second elapsed-time timeline with smooth 50ms progress
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
   assert.match(source, /STARTUP_TICK_MS = 50/);
   assert.match(source, /STARTUP_EARLY_FINISH_DURATION_MS = 1400/);
-  assert.match(source, /Date\.now\(\) - sequenceStartedAtRef\.current/);
+  assert.match(source, /now - sequenceStartedAtRef\.current/);
   assert.match(source, /Math\.floor\(\(elapsed \/ STARTUP_SEQUENCE_DURATION_MS\) \* 98\)/);
   assert.match(source, /1 - Math\.pow\(1 - linearProgress, 3\)/);
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
