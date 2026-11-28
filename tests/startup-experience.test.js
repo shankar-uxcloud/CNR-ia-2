@@ -15,7 +15,7 @@ test('loader follows the 20-second target and advances one integer at a time', (
   assert.match(source, /nextProgressAtRef\.current = sequenceStartedAtRef\.current \+ STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
   assert.match(source, /if \(progressRef\.current >= 99 && !appReadyRef\.current\) return/);
   assert.match(source, /next === 99 && appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
-  assert.doesNotMatch(source, /appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
+  assert.doesNotMatch(source, /^\\s*appReadyRef\\.current \\? STARTUP_READY_STEP_INTERVAL_MS/m);
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
