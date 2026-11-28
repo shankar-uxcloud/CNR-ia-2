@@ -133,6 +133,7 @@ test('pending initialization retains an animated live indicator at the 99 percen
 test('progress bar eases smoothly between high-frequency timeline samples', () => {
   const css = read('src/components/CinematicIntro.css');
   assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 80ms ease-out/);
+  assert.doesNotMatch(css, /transition: width 200ms linear/);
   assert.match(css, /ci-energy-sweep/);
   assert.match(css, /ci-counter-value/);
   assert.match(css, /ci-number-step/);
