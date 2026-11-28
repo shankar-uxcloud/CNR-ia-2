@@ -92,11 +92,15 @@ test('cinematic intro uses an isolated accessible palette and reduced-motion fal
   assert.ok(startup.includes('safe-area-inset-top'));
   assert.ok(component.includes('StructuralFramework'));
   assert.ok(component.includes('ci-structure-art'));
+  assert.ok(component.includes('ModuleShowcase'));
+  assert.ok(component.includes('STARTUP_SHOWCASE_MODULES'));
   assert.ok(!component.includes('cinematic-intro-skip'), 'the loader has no forced wait bypass control');
   assert.ok(component.includes('STARTUP_SEQUENCE_DURATION_MS'));
-  assert.ok(component.includes('STARTUP_EARLY_FINISH_DURATION_MS'));
-  assert.ok(component.includes('easedProgress'));
-  assert.ok(!component.includes('STARTUP_EARLY_FINISH_STEP'));
+  assert.ok(component.includes('STARTUP_SEQUENCE_STEP_INTERVAL_MS'));
+  assert.ok(component.includes('STARTUP_READY_STEP_INTERVAL_MS'));
+  assert.ok(component.includes('progressRef.current + 1'));
+  assert.ok(!component.includes('STARTUP_EARLY_FINISH_DURATION_MS'));
+  assert.ok(!component.includes('easedProgress'));
   assert.ok(component.includes('next === 100 && appReadyRef.current'));
 });
 

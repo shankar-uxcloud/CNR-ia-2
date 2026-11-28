@@ -4,29 +4,31 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('loader follows a 20-second elapsed-time timeline with smooth 50ms progress sampling', () => {
+test('loader follows the 20-second target and advances one integer at a time', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
-  assert.match(source, /STARTUP_TICK_MS = 50/);
-  assert.match(source, /STARTUP_EARLY_FINISH_DURATION_MS = 1400/);
-  assert.match(source, /now - sequenceStartedAtRef\.current/);
-  assert.match(source, /Math\.floor\(\(elapsed \/ STARTUP_SEQUENCE_DURATION_MS\) \* 98\)/);
-  assert.match(source, /1 - Math\.pow\(1 - linearProgress, 3\)/);
+  assert.match(source, /STARTUP_TICK_MS = 16/);
+  assert.match(source, /STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS \/ 98/);
+  assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 16/);
+  assert.match(source, /if \(now < nextProgressAtRef\.current\) return/);
+  assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
+  assert.match(source, /appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
   assert.match(source, /progressRef\.current = next/);
+  assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
 });
 
-test('100 percent is gated by actual app readiness and uses a single eased completion window', () => {
+test('100 percent is gated by actual app readiness and uses a sequential completion window', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /next === 100 && appReadyRef\.current/);
-  assert.match(source, /readinessProgressRef\.current = progressRef\.current/);
-  assert.match(source, /readinessStartedAtRef\.current = Date\.now\(\)/);
+  assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
+  assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
   assert.match(source, /appReadyRef\.current = true/);
   assert.match(source, /progressRef\.current = next/);
   assert.match(source, /StartupReadinessSignal/);
-  assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} \/>/);
+  assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} ready=\{showcaseReady\} \/>/);
   assert.match(source, /<StartupErrorBoundary key=\{attempt\}/);
   assert.doesNotMatch(source, /setProgress\(100\);\s*\}\s*,\s*\[\]\s*\)/);
 });
@@ -81,6 +83,34 @@ test('initialization errors show a recovery action and retry restarts the counte
   assert.match(source, /setAttempt\(\(current\) => current \+ 1\)/);
 });
 
+test('real module content is mounted on the existing structural stage as a five-face 3D cube', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  const showcase = read('src/data/startupShowcase.js');
+  const css = read('src/components/CinematicIntro.css');
+  assert.match(source, /STARTUP_SHOWCASE_MODULES/);
+  assert.match(source, /STARTUP_SHOWCASE_TIMELINE/);
+  assert.match(source, /function ModuleShowcase/);
+  assert.match(source, /function ModuleCubeFace/);
+  assert.match(source, /<ModuleShowcase progress=\{progress\}/);
+  assert.match(source, /import\('\.\.\/data\/startupShowcase\.js'\)/);
+  assert.match(source, /import\('\.\.\/diagrams\/index\.js'\)/);
+  assert.match(source, /ready=\{showcaseReady\}/);
+  assert.match(source, /Promise\.all\(\[/);
+  assert.match(source, /diagrams\[module\.diagramPreview\.id\]/);
+  assert.match(source, /<DiagramComponent \/>/);
+  assert.match(showcase, /CNR_MODULES\.map/);
+  assert.match(showcase, /getModuleQuestions/);
+  assert.match(showcase, /getFiveMarkPaperQuestionsByModule/);
+  assert.match(showcase, /findAnswerPreview/);
+  assert.match(showcase, /findDiagramPreview/);
+  assert.match(css, /perspective: 1500px/);
+  assert.match(css, /transform-style: preserve-3d/);
+  assert.match(css, /backface-visibility: hidden/);
+  assert.match(css, /rotateY\(90deg\)/);
+  assert.match(css, /rotateX\(90deg\)/);
+  assert.match(css, /ci-module-constellation/);
+});
+
 test('premium structural framework loader and existing application tree remain intact', () => {
   const source = read('src/components/StartupExperience.jsx');
   const app = read('src/App.jsx');
@@ -109,6 +139,8 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
   assert.match(css, /data-ui-mode='nebula'/);
   assert.match(css, /var\(--cyber-accent/);
   assert.match(css, /var\(--bg-primary/);
+  assert.match(css, /var\(--surface-primary/);
+  assert.match(css, /var\(--cyber-secondary/);
   assert.match(css, /data-phase="0"/);
   assert.match(css, /data-phase="4"/);
   assert.match(css, /ci-network-signal/);
@@ -123,7 +155,9 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
 test('pending initialization retains an animated live indicator at the 99 percent cap', () => {
   const source = read('src/components/StartupExperience.jsx');
   const css = read('src/components/CinematicIntro.css');
-  assert.match(source, /Math\.min\(99, Math\.max\(current, timelineProgress\)\)/);
+  assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
+  assert.match(source, /nextProgressAtRef\.current = now \+/);
+  assert.match(source, /if \(next === 100 && appReadyRef\.current\)/);
   assert.match(source, /aria-busy=\{!completed && !error\}/);
   assert.match(css, /\.cinematic-intro:not\(\.is-complete\) \.ci-live-dot/);
   assert.match(css, /@keyframes ci-loader-pulse/);

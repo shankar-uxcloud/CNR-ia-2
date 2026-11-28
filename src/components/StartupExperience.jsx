@@ -1,10 +1,11 @@
 import { Component, useCallback, useEffect, useRef, useState } from 'react';
-import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck } from 'lucide-react';
+import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import './CinematicIntro.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
-export const STARTUP_TICK_MS = 50;
-export const STARTUP_EARLY_FINISH_DURATION_MS = 1400;
+export const STARTUP_TICK_MS = 16;
+export const STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS / 98;
+export const STARTUP_READY_STEP_INTERVAL_MS = 16;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
 
@@ -14,6 +15,163 @@ const SYSTEM_MODULES = [
   { label: 'Answer systems', Icon: Layers3 },
   { label: 'Study environment', Icon: ShieldCheck },
 ];
+
+const MODULE_FACE_NAMES = ['front', 'right', 'back', 'left', 'top'];
+const MODULE_CUBE_ROTATIONS = [
+  { x: 0, y: 0 },
+  { x: 0, y: -90 },
+  { x: 0, y: -180 },
+  { x: 0, y: 90 },
+  { x: -90, y: 0 },
+];
+
+function getActiveShowcaseIndex(progress, timeline) {
+  const stage = timeline.find((item) => progress >= item.start && progress <= item.end);
+  return stage?.moduleNumbers.length === 1 ? stage.moduleNumbers[0] - 1 : 4;
+}
+
+function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
+  const diagram = module.diagramPreview ? diagrams[module.diagramPreview.id] : null;
+  const DiagramComponent = diagram?.Component;
+  const question = module.representativeQuestion;
+  const questionCounts = module.questionCounts;
+
+  return (
+    <article
+      className={'ci-cube-face ci-cube-face--' + face}
+      data-active={active ? 'true' : 'false'}
+      aria-hidden={!active}
+      aria-label={'Module ' + String(module.number).padStart(2, '0') + ': ' + module.title}
+    >
+      <div className="ci-module-panel-inner" data-flipped={flipped ? 'true' : 'false'}>
+        <div className="ci-module-panel-side ci-module-panel-front" aria-hidden={flipped}>
+          <div className="ci-module-panel-meta">
+            <span>MODULE {String(module.number).padStart(2, '0')}</span>
+            <span>{module.contentStatus}</span>
+          </div>
+          <div className="ci-module-panel-heading">
+            <span>{module.eyebrow}</span>
+            <h3>{module.title}{module.secondaryHeading ? <small> / {module.secondaryHeading}</small> : null}</h3>
+            <p>{module.description}</p>
+          </div>
+          <div className="ci-module-topic-block">
+            <span className="ci-module-section-label">SYLLABUS TOPICS</span>
+            <div className="ci-module-topic-list">
+              {module.topics.slice(0, 3).map((topic) => <span key={topic}>{topic}</span>)}
+            </div>
+          </div>
+          <div className="ci-module-count-row">
+            <span><b>{module.topicCount}</b> TOPICS</span>
+            <span><b>{questionCounts.fiveMark}</b> 5M SOURCES</span>
+            <span><b>{questionCounts.tenMark}</b> 10M ANSWERS</span>
+          </div>
+          <div className="ci-module-panel-hint"><Sparkles size={12} /> ROTATE TO EXPLORE QUESTION PREVIEW</div>
+        </div>
+
+        <div className="ci-module-panel-side ci-module-panel-back" aria-hidden={!flipped}>
+          <div className="ci-module-panel-meta">
+            <span>CONTENT PREVIEW / {question?.code || 'SYLLABUS'}</span>
+            <span>{question?.marks ? question.marks + '-MARK' : 'MODULE'}</span>
+          </div>
+          {question ? (
+            <>
+              <div className="ci-module-question">
+                <span className="ci-module-section-label">REPRESENTATIVE QUESTION</span>
+                <h4>{question.title}</h4>
+                <p>{question.text}</p>
+              </div>
+              {question.answerPreview ? (
+                <blockquote className="ci-module-answer-preview">
+                  <span>ANSWER PREVIEW{question.reviewStatus.includes('draft') ? ' · DRAFT SOURCE' : ''}</span>
+                  <p>{question.answerPreview}</p>
+                </blockquote>
+              ) : null}
+            </>
+          ) : (
+            <div className="ci-module-question">
+              <span className="ci-module-section-label">SYLLABUS PREVIEW</span>
+              <h4>{module.title}</h4>
+              <p>{module.topics.slice(0, 4).join(' · ')}</p>
+            </div>
+          )}
+          {DiagramComponent ? (
+            <div className="ci-module-diagram-preview">
+              <div className="ci-module-diagram-heading"><span>EXISTING STUDY DIAGRAM</span><b>{diagram.title}</b></div>
+              <DgCtx.Provider value={'startup-module-' + module.number}>
+                <div className="ci-module-diagram-art"><DiagramComponent /></div>
+              </DgCtx.Provider>
+              <small>{module.diagramPreview.caption}</small>
+            </div>
+          ) : null}
+          <div className="ci-module-panel-hint"><Layers3 size={12} /> VERIFIED PROJECT CONTENT · NO PLACEHOLDERS</div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
+  const { modules, timeline, diagrams, DgCtx } = showcaseData;
+  const activeIndex = getActiveShowcaseIndex(progress, timeline);
+  const finalComposition = progress >= 81;
+  const activeModule = modules[activeIndex];
+  const activeStage = timeline[activeIndex];
+  const flipAt = activeStage.start + (activeStage.end - activeStage.start) * 0.52;
+  const flipped = !finalComposition && progress >= flipAt;
+  const rotation = MODULE_CUBE_ROTATIONS[activeIndex];
+
+  return (
+    <div
+      className="ci-module-showcase"
+      data-active-module={activeModule.number}
+      data-final={finalComposition ? 'true' : 'false'}
+      data-reduced-motion={reducedMotion ? 'true' : 'false'}
+      aria-label="Five-module CNR learning content showcase"
+    >
+      <div className="ci-module-showcase-heading">
+        <span><i /> LIVE CURRICULUM PREVIEW</span>
+        <b>{finalComposition ? '05 / 05 MODULES' : 'MODULE ' + String(activeModule.number).padStart(2, '0') + ' / 05'}</b>
+      </div>
+      <div className="ci-module-cube-viewport">
+        <div
+          className="ci-module-cube"
+          style={{
+            '--cube-rotate-x': (finalComposition ? -18 : rotation.x) + 'deg',
+            '--cube-rotate-y': (finalComposition ? 26 : rotation.y) + 'deg',
+          }}
+        >
+          {modules.map((module, index) => (
+            <ModuleCubeFace
+              key={module.number}
+              module={module}
+              face={MODULE_FACE_NAMES[index]}
+              active={!finalComposition && index === activeIndex}
+              flipped={index === activeIndex && flipped}
+              diagrams={diagrams}
+              DgCtx={DgCtx}
+            />
+          ))}
+          <div className="ci-cube-face ci-cube-face--bottom" aria-hidden="true">
+            <strong>CNR-IA-2</strong><span>CONSERVATION & NATURAL RESOURCES</span><b>21CV654 / LEARNING CORE</b>
+          </div>
+        </div>
+      </div>
+      <div className="ci-module-constellation" aria-label="All five modules assembled">
+        {modules.map((module) => (
+          <div className="ci-module-constellation-card" key={module.number}>
+            <span>MODULE {String(module.number).padStart(2, '0')}</span>
+            <strong>{module.title}</strong>
+            <small>{module.topicCount} TOPICS · {module.questionCounts.total} QUESTIONS</small>
+          </div>
+        ))}
+      </div>
+      <div className="ci-module-showcase-footer">
+        <span>{finalComposition ? 'FIVE MODULES SYNCHRONIZED' : activeModule.eyebrow}</span>
+        <b>{finalComposition ? 'CONTENT SYSTEM ONLINE' : activeModule.questionCounts.total + ' QUESTION RECORDS INDEXED'}</b>
+      </div>
+    </div>
+  );
+}
 
 export function getStartupStatus(progress) {
   if (progress >= 100) return 'System Ready – Welcome to CNR-IA-2';
@@ -45,10 +203,10 @@ class StartupErrorBoundary extends Component {
   }
 }
 
-function StartupReadinessSignal({ onReady }) {
+function StartupReadinessSignal({ onReady, ready }) {
   useEffect(() => {
-    onReady();
-  }, [onReady]);
+    if (ready) onReady();
+  }, [onReady, ready]);
   return null;
 }
 
@@ -75,13 +233,13 @@ function StructuralFramework({ progress, reducedMotion }) {
   ];
 
   return (
-    <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} style={{ '--camera-scale': 1.06 - progress / 100 * 0.06 }} aria-hidden="true">
+    <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} style={{ '--camera-scale': 1.06 - progress / 100 * 0.06 }}>
       <div className="ci-blueprint-grid" />
       <div className="ci-blueprint-glow" />
       <div className="ci-structure-topline"><span>STRUCTURAL ANALYSIS / 01</span><span>FRAME MODEL · LIVE</span></div>
       <div className="ci-phase-readout"><i />{phases[phase]}<b>{String(phase + 1).padStart(2, '0')} / 05</b></div>
 
-      <svg className="ci-structure-art" viewBox="0 0 640 540" role="presentation" focusable="false">
+      <svg className="ci-structure-art" viewBox="0 0 640 540" role="presentation" focusable="false" aria-hidden="true">
         <defs>
           <linearGradient id="ci-frame-metal" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="var(--cyber-accent)" />
@@ -171,6 +329,7 @@ function StructuralFramework({ progress, reducedMotion }) {
           <text x="264" y="48">LOAD 01 / CORE</text>
         </g>
       </svg>
+      {showcaseData ? <ModuleShowcase progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} /> : null}
       <div className="ci-structure-callout ci-structure-callout--left"><span>LOAD PATH</span><strong>CONNECTED</strong></div>
       <div className="ci-structure-callout ci-structure-callout--right"><span>FRAME NODES</span><strong>12 ACTIVE</strong></div>
       <div className="ci-structure-caption">
@@ -189,6 +348,8 @@ export default function StartupExperience({ children }) {
   const [progress, setProgress] = useState(1);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [showcaseData, setShowcaseData] = useState(null);
+  const [showcaseReady, setShowcaseReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   );
@@ -196,8 +357,31 @@ export default function StartupExperience({ children }) {
   const errorRef = useRef(false);
   const progressRef = useRef(1);
   const sequenceStartedAtRef = useRef(0);
-  const readinessStartedAtRef = useRef(null);
-  const readinessProgressRef = useRef(1);
+  const nextProgressAtRef = useRef(0);
+
+  // Load the curriculum catalogue and SVG diagrams as separate chunks so the
+  // app's initial JavaScript bundle does not absorb every answer/diagram file.
+  // The readiness signal waits for these real preview assets before completion.
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      import('../data/startupShowcase.js'),
+      import('../diagrams/index.js'),
+      import('../diagrams/kit.jsx'),
+    ]).then(([data, registry, diagramKit]) => {
+      if (cancelled) return;
+      setShowcaseData({
+        modules: data.STARTUP_SHOWCASE_MODULES,
+        timeline: data.STARTUP_SHOWCASE_TIMELINE,
+        diagrams: registry.DIAGRAMS,
+        DgCtx: diagramKit.DgCtx,
+      });
+      setShowcaseReady(true);
+    }).catch(() => {
+      if (!cancelled) setShowcaseReady(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -211,43 +395,28 @@ export default function StartupExperience({ children }) {
     errorRef.current = error;
   }, [error]);
 
-  // Drive progress from elapsed time rather than counting timer callbacks. This
-  // keeps the 20-second construction timeline stable under tab throttling and
-  // React re-renders. Once the real app subtree commits, ease the remaining
-  // distance to 100 over 1.4 seconds; never hold the app for the full sequence.
+  // A single frame-paced 16ms clock advances exactly one integer at a time. While the app
+  // is initializing, each step follows the 20-second target; after the real
+  // readiness signal, the same 1%-by-1% sequence accelerates to avoid blocking
+  // access for the remainder of the cinematic timeline.
   useEffect(() => {
     sequenceStartedAtRef.current = Date.now();
-    // The child readiness effect can run before this parent effect. Preserve
-    // its timestamp if the app has already committed during the first mount.
-    if (!appReadyRef.current) {
-      readinessStartedAtRef.current = null;
-      readinessProgressRef.current = progressRef.current;
-    }
+    nextProgressAtRef.current = sequenceStartedAtRef.current + (
+      appReadyRef.current ? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS
+    );
 
     const timer = window.setInterval(() => {
       if (errorRef.current) return;
-
       const now = Date.now();
-      const current = progressRef.current;
-      let next;
+      if (now < nextProgressAtRef.current) return;
 
-      if (appReadyRef.current) {
-        const readyAt = readinessStartedAtRef.current ?? now;
-        const elapsedSinceReady = Math.max(0, now - readyAt);
-        const linearProgress = Math.min(1, elapsedSinceReady / STARTUP_EARLY_FINISH_DURATION_MS);
-        const easedProgress = 1 - Math.pow(1 - linearProgress, 3);
-        next = Math.min(
-          100,
-          Math.round(readinessProgressRef.current + (100 - readinessProgressRef.current) * easedProgress),
-        );
-      } else {
-        const elapsed = Math.max(0, now - sequenceStartedAtRef.current);
-        const timelineProgress = 1 + Math.floor((elapsed / STARTUP_SEQUENCE_DURATION_MS) * 98);
-        next = Math.min(99, Math.max(current, timelineProgress));
-      }
-
+      const next = Math.min(100, progressRef.current + 1);
       progressRef.current = next;
       setProgress(next);
+      nextProgressAtRef.current = now + (
+        appReadyRef.current ? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS
+      );
+
       if (next === 100 && appReadyRef.current) {
         setCompleted(true);
         window.clearInterval(timer);
@@ -271,9 +440,8 @@ export default function StartupExperience({ children }) {
 
   const markAppReady = useCallback(() => {
     if (errorRef.current || appReadyRef.current) return;
-    readinessProgressRef.current = progressRef.current;
-    readinessStartedAtRef.current = Date.now();
     appReadyRef.current = true;
+    nextProgressAtRef.current = Date.now() + STARTUP_READY_STEP_INTERVAL_MS;
     setAppReady(true);
   }, []);
 
@@ -294,9 +462,8 @@ export default function StartupExperience({ children }) {
     errorRef.current = false;
     appReadyRef.current = false;
     progressRef.current = 1;
-    readinessProgressRef.current = 1;
-    readinessStartedAtRef.current = null;
     sequenceStartedAtRef.current = Date.now();
+    nextProgressAtRef.current = sequenceStartedAtRef.current + STARTUP_SEQUENCE_STEP_INTERVAL_MS;
     setError(false);
     setAppReady(false);
     setCompleted(false);
@@ -321,7 +488,7 @@ export default function StartupExperience({ children }) {
     <>
       <StartupErrorBoundary key={attempt} onError={handleInitializationError}>
         {children}
-        <StartupReadinessSignal onReady={markAppReady} />
+        <StartupReadinessSignal onReady={markAppReady} ready={showcaseReady} />
       </StartupErrorBoundary>
 
       {visible && (
