@@ -84,6 +84,10 @@
   color: var(--ci-ink); font-size: 11px; font-weight: 750; cursor: pointer; backdrop-filter: blur(14px);
 }
 .cinematic-intro-skip:hover, .cinematic-intro-skip:focus-visible { border-color: var(--ci-accent); outline: 2px solid color-mix(in srgb, var(--ci-accent) 35%, transparent); outline-offset: 3px; }
+.cinematic-intro.is-skip-pending *, .cinematic-intro.is-skip-pending *::before, .cinematic-intro.is-skip-pending *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
 .cinematic-intro-main {
   position: relative; z-index: 1; display: grid;
   grid-template-columns: minmax(300px, .82fr) minmax(400px, 1.18fr);

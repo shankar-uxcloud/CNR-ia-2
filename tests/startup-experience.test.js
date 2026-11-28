@@ -12,7 +12,10 @@ test('loader follows the 20-second target and advances one integer at a time', (
   assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS = 16/);
   assert.match(source, /if \(now < nextProgressAtRef\.current\) return/);
   assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
-  assert.match(source, /appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
+  assert.match(source, /nextProgressAtRef\.current = sequenceStartedAtRef\.current \+ STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
+  assert.match(source, /if \(progressRef\.current >= 99 && !appReadyRef\.current\) return/);
+  assert.match(source, /next === 99 && appReadyRef\.current \? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
+  assert.doesNotMatch(source, /^\\s*appReadyRef\\.current \\? STARTUP_READY_STEP_INTERVAL_MS/m);
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
@@ -66,7 +69,7 @@ test('one elapsed-time interval is cleaned up and completion is held for 400ms',
   const source = read('src/components/StartupExperience.jsx');
   assert.equal((source.match(/window\.setInterval/g) || []).length, 1);
   assert.match(source, /return \(\) => window\.clearInterval\(timer\)/);
-  assert.match(source, /\}, \[attempt\]\)/);
+  assert.match(source, /\}, \[attempt, skipRequested\]\)/);
   assert.match(source, /COMPLETION_HOLD_MS = 400/);
   assert.match(source, /window\.setTimeout\(\(\) => setLeaving\(true\), COMPLETION_HOLD_MS\)/);
   assert.match(source, /EXIT_TRANSITION_MS = 480/);
@@ -79,7 +82,9 @@ test('initialization errors show a recovery action and retry restarts the counte
   assert.match(source, /role="alert"/);
   assert.match(source, /Retry initialization/);
   assert.match(source, /retryInitialization/);
-  assert.match(source, /progressRef\.current = 1/);
+  assert.match(source, /const restartProgress = skipRequestedRef\.current \? 99 : 1/);
+  assert.match(source, /progressRef\.current = restartProgress/);
+  assert.match(source, /setProgress\(restartProgress\)/);
   assert.match(source, /setAttempt\(\(current\) => current \+ 1\)/);
 });
 
@@ -174,4 +179,29 @@ test('progress bar eases smoothly between high-frequency timeline samples', () =
   assert.match(css, /ci-error-panel/);
   assert.match(css, /ci-retry-button/);
   assert.match(css, /animation: none !important/);
+});
+
+test('early readiness does not shorten the full 20-second intro target', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS \/ 98/);
+  assert.match(source, /progressRef\.current >= 99 && !appReadyRef\.current/);
+  assert.match(source, /if \(progressRef\.current >= 99\) \{/);
+  assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
+});
+
+test('Skip Intro freezes the existing intro and never reveals the app before readiness', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  const css = read('src/components/CinematicIntro.css');
+  assert.match(source, /const \[skipRequested, setSkipRequested\] = useState\(false\)/);
+  assert.match(source, /const skipRequestedRef = useRef\(false\)/);
+  assert.match(source, /const skipIntro = useCallback\(\(\) =>/);
+  assert.match(source, /if \(appReadyRef\.current\) setVisible\(false\)/);
+  assert.match(source, /if \(skipRequestedRef\.current\) \{\s*setVisible\(false\);\s*return;/);
+  assert.match(source, /disabled=\{skipRequested\}/);
+  assert.match(source, /Skip Intro/);
+  assert.match(source, /is-skip-pending/);
+  assert.match(source, /if \(skipRequested\) return undefined/);
+  assert.match(css, /\.cinematic-intro\.is-skip-pending[\s\S]*animation-play-state: paused !important/);
+  assert.match(source, /if \(!skipRequestedRef\.current\) setVisible\(true\)/);
 });

@@ -49,7 +49,11 @@ test('premium system intro mounts the app underneath one overlay and uses real r
   assert.match(source, /progressRef\.current = next/);
   assert.match(source, /next === 100 && appReadyRef\.current/);
   assert.match(source, /prefers-reduced-motion: reduce/);
-  assert.doesNotMatch(source, /cinematic-intro-skip|SkipForward/);
+  assert.match(source, /className="cinematic-intro-skip"/);
+  assert.match(source, /Skip Intro/);
+  assert.match(source, /const skipIntro = useCallback/);
+  assert.match(source, /skipRequestedRef\.current/);
+  assert.match(css, /cinematic-intro\.is-skip-pending/);
   assert.match(source, /ci-structure-art/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(css, /prefers-reduced-motion/);

@@ -350,6 +350,7 @@ export default function StartupExperience({ children }) {
   const [attempt, setAttempt] = useState(0);
   const [showcaseData, setShowcaseData] = useState(null);
   const [showcaseReady, setShowcaseReady] = useState(false);
+  const [skipRequested, setSkipRequested] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   );
@@ -358,6 +359,7 @@ export default function StartupExperience({ children }) {
   const progressRef = useRef(1);
   const sequenceStartedAtRef = useRef(0);
   const nextProgressAtRef = useRef(0);
+  const skipRequestedRef = useRef(false);
 
   // Load the curriculum catalogue and SVG diagrams as separate chunks so the
   // app's initial JavaScript bundle does not absorb every answer/diagram file.
@@ -395,26 +397,25 @@ export default function StartupExperience({ children }) {
     errorRef.current = error;
   }, [error]);
 
-  // A single frame-paced 16ms clock advances exactly one integer at a time. While the app
-  // is initializing, each step follows the 20-second target; after the real
-  // readiness signal, the same 1%-by-1% sequence accelerates to avoid blocking
-  // access for the remainder of the cinematic timeline.
+  // A single frame-paced clock advances one integer at a time over the full
+  // 20-second intro. Early app readiness never shortens the presentation; if
+  // initialization is still pending at 99%, the loader waits there until ready.
   useEffect(() => {
     sequenceStartedAtRef.current = Date.now();
-    nextProgressAtRef.current = sequenceStartedAtRef.current + (
-      appReadyRef.current ? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS
-    );
+    nextProgressAtRef.current = sequenceStartedAtRef.current + STARTUP_SEQUENCE_STEP_INTERVAL_MS;
+    if (skipRequested) return undefined;
 
     const timer = window.setInterval(() => {
       if (errorRef.current) return;
       const now = Date.now();
       if (now < nextProgressAtRef.current) return;
+      if (progressRef.current >= 99 && !appReadyRef.current) return;
 
       const next = Math.min(100, progressRef.current + 1);
       progressRef.current = next;
       setProgress(next);
       nextProgressAtRef.current = now + (
-        appReadyRef.current ? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS
+        next === 99 && appReadyRef.current ? STARTUP_READY_STEP_INTERVAL_MS : STARTUP_SEQUENCE_STEP_INTERVAL_MS
       );
 
       if (next === 100 && appReadyRef.current) {
@@ -424,7 +425,7 @@ export default function StartupExperience({ children }) {
     }, STARTUP_TICK_MS);
 
     return () => window.clearInterval(timer);
-  }, [attempt]);
+  }, [attempt, skipRequested]);
 
   useEffect(() => {
     if (!completed || !visible) return undefined;
@@ -441,8 +442,21 @@ export default function StartupExperience({ children }) {
   const markAppReady = useCallback(() => {
     if (errorRef.current || appReadyRef.current) return;
     appReadyRef.current = true;
-    nextProgressAtRef.current = Date.now() + STARTUP_READY_STEP_INTERVAL_MS;
     setAppReady(true);
+    if (skipRequestedRef.current) {
+      setVisible(false);
+      return;
+    }
+    if (progressRef.current >= 99) {
+      nextProgressAtRef.current = Date.now() + STARTUP_READY_STEP_INTERVAL_MS;
+    }
+  }, []);
+
+  const skipIntro = useCallback(() => {
+    if (errorRef.current || skipRequestedRef.current) return;
+    skipRequestedRef.current = true;
+    setSkipRequested(true);
+    if (appReadyRef.current) setVisible(false);
   }, []);
 
   const handleInitializationError = useCallback(() => {
@@ -451,7 +465,7 @@ export default function StartupExperience({ children }) {
     setError(true);
     setAppReady(false);
     setCompleted(false);
-    setVisible(true);
+    if (!skipRequestedRef.current) setVisible(true);
     setLeaving(false);
     const safeProgress = Math.min(progressRef.current, 99);
     progressRef.current = safeProgress;
@@ -461,15 +475,16 @@ export default function StartupExperience({ children }) {
   const retryInitialization = () => {
     errorRef.current = false;
     appReadyRef.current = false;
-    progressRef.current = 1;
+    const restartProgress = skipRequestedRef.current ? 99 : 1;
+    progressRef.current = restartProgress;
     sequenceStartedAtRef.current = Date.now();
     nextProgressAtRef.current = sequenceStartedAtRef.current + STARTUP_SEQUENCE_STEP_INTERVAL_MS;
     setError(false);
     setAppReady(false);
     setCompleted(false);
     setLeaving(false);
-    setVisible(true);
-    setProgress(1);
+    if (!skipRequestedRef.current) setVisible(true);
+    setProgress(restartProgress);
     setAttempt((current) => current + 1);
   };
 
@@ -493,7 +508,7 @@ export default function StartupExperience({ children }) {
 
       {visible && (
         <section
-          className={'cinematic-intro' + (leaving ? ' is-leaving' : '') + (reducedMotion ? ' is-reduced-motion' : '') + (completed ? ' is-complete' : '')}
+          className={'cinematic-intro' + (leaving ? ' is-leaving' : '') + (reducedMotion ? ' is-reduced-motion' : '') + (completed ? ' is-complete' : '') + (skipRequested ? ' is-skip-pending' : '')}
           role="region"
           aria-label="CNR-IA-2 system initialization"
           aria-busy={!completed && !error}
@@ -505,6 +520,17 @@ export default function StartupExperience({ children }) {
               <span><strong>CNR-IA-2</strong><small>CONSERVATION & NATURAL RESOURCES</small></span>
             </a>
             <div className="cinematic-intro-course"><span className="ci-live-dot" /> VTU EXAMPREP ENGINE <i /> 21CV654</div>
+            {!error ? (
+              <button
+                type="button"
+                className="cinematic-intro-skip"
+                onClick={skipIntro}
+                disabled={skipRequested}
+                aria-label={skipRequested ? 'Intro skipped; waiting for application initialization' : 'Skip Intro'}
+              >
+                Skip Intro
+              </button>
+            ) : null}
           </header>
 
           <main className="cinematic-intro-main">
