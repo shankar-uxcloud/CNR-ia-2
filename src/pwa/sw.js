@@ -13,8 +13,22 @@ self.addEventListener('install', (event) => {
     } catch {
       // A core shell is still useful if the generated asset manifest is unavailable.
     }
-    const urls = [...new Set([...CORE_FILES, ...builtFiles].map((file) => new URL(file, self.registration.scope).href))];
-    await cache.addAll(urls);
+
+    // GitHub Pages deployments are not atomic: an updated manifest can briefly
+    // reference a chunk that has not propagated to every edge yet. Cache each
+    // successful response independently so one transient 404 cannot reject the
+    // entire worker installation (Cache.addAll rejects the whole batch).
+    const urls = [...new Set([...CORE_FILES, ...builtFiles]
+      .map((file) => new URL(file, self.registration.scope).href))];
+    await Promise.allSettled(urls.map(async (url) => {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok || (response.type !== 'basic' && response.type !== 'default')) return;
+        await cache.put(url, response);
+      } catch {
+        // A missing optional asset must not prevent the worker from installing.
+      }
+    }));
     await self.skipWaiting();
   })());
 });
