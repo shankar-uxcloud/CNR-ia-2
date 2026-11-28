@@ -46,7 +46,7 @@ test('premium system intro mounts the app underneath one overlay and uses real r
   assert.match(source, /\{children\}/);
   assert.doesNotMatch(source, /localStorage|SEEN_KEY|PRESENTATION_TICK_MS/);
   assert.match(source, /setAppReady\(true\)/);
-  assert.match(source, /progressRef\.current = 100/);
+  assert.match(source, /progressRef\.current = next/);
   assert.match(source, /next === 100 && appReadyRef\.current/);
   assert.match(source, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(source, /cinematic-intro-skip|SkipForward/);
