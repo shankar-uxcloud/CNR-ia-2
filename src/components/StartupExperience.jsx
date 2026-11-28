@@ -75,7 +75,7 @@ function StructuralFramework({ progress, reducedMotion }) {
   ];
 
   return (
-    <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} aria-hidden="true">
+    <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} style={{ '--camera-scale': 1.06 - progress / 100 * 0.06 }} aria-hidden="true">
       <div className="ci-blueprint-grid" />
       <div className="ci-blueprint-glow" />
       <div className="ci-structure-topline"><span>STRUCTURAL ANALYSIS / 01</span><span>FRAME MODEL · LIVE</span></div>
