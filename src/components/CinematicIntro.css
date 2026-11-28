@@ -71,6 +71,12 @@
 }
 .cinematic-intro-course i { width: 3px; height: 3px; border-radius: 50%; background: var(--ci-muted); }
 .ci-live-dot, .ci-state-indicator { width: 7px; height: 7px; border-radius: 50%; background: var(--ci-accent); box-shadow: 0 0 12px var(--ci-accent); }
+/* Keep a visible heartbeat while initialization is still genuinely pending at 99%. */
+.cinematic-intro:not(.is-complete) .ci-live-dot { animation: ci-loader-pulse 1.2s ease-in-out infinite; }
+@keyframes ci-loader-pulse {
+  0%, 100% { opacity: .55; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
 .cinematic-intro-skip {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px;
   border: 1px solid var(--border-color, #ffffff35); border-radius: 12px; padding: 0 13px;
