@@ -27,7 +27,9 @@ test('production build emits a precache manifest and build-versioned service wor
 
 test('service worker precaches the built app, serves navigation offline and removes old caches', () => {
   const worker = read('src/pwa/sw.js');
-  assert.match(worker, /Promise\.allSettled\(urls\.map\(async \(url\)/);\n  assert.match(worker, /if \(!response\.ok/);\n  assert.doesNotMatch(worker, /cache\.addAll\(/);
+  assert.match(worker, /Promise\.allSettled\(urls\.map\(async \(url\)/);
+  assert.match(worker, /if \(!response\.ok/);
+  assert.doesNotMatch(worker, /cache\.addAll\(/);
   assert.match(worker, /request\.mode === 'navigate'/);
   assert.match(worker, /cache\.match\(new URL\('index\.html'/);
   assert.match(worker, /caches\.delete\(name\)/);
