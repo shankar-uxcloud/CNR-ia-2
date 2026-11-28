@@ -1100,9 +1100,21 @@
   pointer-events: none;
   transition: opacity 900ms cubic-bezier(.2,.7,.2,1);
 }
+.ci-network-link,
+.ci-network-signal,
+.ci-network-node { animation-play-state: paused; }
 .ci-structure-stage[data-phase="2"] .ci-network-mesh { opacity: .72; }
 .ci-structure-stage[data-phase="3"] .ci-network-mesh,
 .ci-structure-stage[data-phase="4"] .ci-network-mesh { opacity: 1; }
+.ci-structure-stage[data-phase="2"] .ci-network-link,
+.ci-structure-stage[data-phase="2"] .ci-network-signal,
+.ci-structure-stage[data-phase="2"] .ci-network-node,
+.ci-structure-stage[data-phase="3"] .ci-network-link,
+.ci-structure-stage[data-phase="3"] .ci-network-signal,
+.ci-structure-stage[data-phase="3"] .ci-network-node,
+.ci-structure-stage[data-phase="4"] .ci-network-link,
+.ci-structure-stage[data-phase="4"] .ci-network-signal,
+.ci-structure-stage[data-phase="4"] .ci-network-node { animation-play-state: running; }
 .ci-network-link {
   fill: none;
   stroke: var(--cyber-accent);
