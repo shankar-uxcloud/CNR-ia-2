@@ -120,6 +120,16 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
   assert.match(css, /safe-area-inset-top/);
 });
 
+test('pending initialization retains an animated live indicator at the 99 percent cap', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  const css = read('src/components/CinematicIntro.css');
+  assert.match(source, /Math\.min\(99, Math\.max\(current, timelineProgress\)\)/);
+  assert.match(source, /aria-busy=\{!completed && !error\}/);
+  assert.match(css, /\.cinematic-intro:not\(\.is-complete\) \.ci-live-dot/);
+  assert.match(css, /@keyframes ci-loader-pulse/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
 test('progress bar eases smoothly between high-frequency timeline samples', () => {
   const css = read('src/components/CinematicIntro.css');
   assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 80ms ease-out/);
