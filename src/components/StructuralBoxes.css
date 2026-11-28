@@ -24,14 +24,15 @@
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: ci-box-assemble .9s cubic-bezier(.2,.72,.24,1) forwards;
+  animation: ci-box-assemble .9s cubic-bezier(.2,.72,.24,1) forwards,
+    ci-box-release .55s ease-in forwards;
 }
-.ci-box-unit--a { animation-delay: 1.05s; }
-.ci-box-unit--b { animation-delay: 1.22s; }
-.ci-box-unit--c { animation-delay: 1.39s; }
-.ci-box-unit--d { animation-delay: 1.56s; }
-.ci-box-unit--e { animation-delay: 1.73s; }
-.ci-box-unit--f { animation-delay: 1.9s; }
+.ci-box-unit--a { animation-delay: 1.05s, 18.2s; }
+.ci-box-unit--b { animation-delay: 1.22s, 18.35s; }
+.ci-box-unit--c { animation-delay: 1.39s, 18.5s; }
+.ci-box-unit--d { animation-delay: 1.56s, 18.65s; }
+.ci-box-unit--e { animation-delay: 1.73s, 18.8s; }
+.ci-box-unit--f { animation-delay: 1.9s, 18.95s; }
 .ci-box-glass {
   fill: url(#ci-slab-glass);
   stroke: var(--cyber-accent);
@@ -84,6 +85,9 @@
 }
 @keyframes ci-box-edge-draw {
   to { stroke-dashoffset: 0; }
+}
+@keyframes ci-box-release {
+  to { opacity: 0; transform: translateY(-5px) scale(.97); }
 }
 @keyframes ci-box-node-activate {
   from { opacity: 0; r: 1; }
