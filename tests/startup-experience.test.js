@@ -28,7 +28,7 @@ test('100 percent is gated by actual app readiness and uses a sequential complet
   assert.match(source, /appReadyRef\.current = true/);
   assert.match(source, /progressRef\.current = next/);
   assert.match(source, /StartupReadinessSignal/);
-  assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} \/>/);
+  assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} ready=\{showcaseReady\} \/>/);
   assert.match(source, /<StartupErrorBoundary key=\{attempt\}/);
   assert.doesNotMatch(source, /setProgress\(100\);\s*\}\s*,\s*\[\]\s*\)/);
 });
