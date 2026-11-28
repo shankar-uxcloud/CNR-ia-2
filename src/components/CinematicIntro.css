@@ -690,3 +690,39 @@
   .ci-structure-art { transform: none !important; }
   .ci-structure-stage[data-reduced-motion="true"] .ci-final-light-sweep { opacity: .22; }
 }
+
+
+/* Construction order: footings first, then the primary frame, then bracing. */
+.ci-foundation path:nth-child(1) { transition-delay: 0ms; }
+.ci-foundation path:nth-child(2) { transition-delay: 220ms; }
+.ci-foundation path:nth-child(3) { transition-delay: 440ms; }
+.ci-foundation path:nth-child(4) { transition-delay: 660ms; }
+.ci-frame-beams path:nth-child(1) { transition-delay: 0ms; }
+.ci-frame-beams path:nth-child(2) { transition-delay: 180ms; }
+.ci-frame-beams path:nth-child(3) { transition-delay: 360ms; }
+.ci-frame-beams path:nth-child(4) { transition-delay: 540ms; }
+.ci-frame-beams path:nth-child(5) { transition-delay: 720ms; }
+.ci-frame-beams path:nth-child(6) { transition-delay: 900ms; }
+.ci-bracing path:nth-child(1) { transition-delay: 160ms; }
+.ci-bracing path:nth-child(2) { transition-delay: 460ms; }
+.ci-bracing path:nth-child(3) { transition-delay: 760ms; }
+.ci-floor-plates path {
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(.2,.7,.2,1);
+}
+.ci-structure-stage[data-phase="2"] .ci-floor-plates path:nth-child(1),
+.ci-structure-stage[data-phase="3"] .ci-floor-plates path:nth-child(1),
+.ci-structure-stage[data-phase="4"] .ci-floor-plates path:nth-child(1) { opacity: 1; transition-delay: 0ms; }
+.ci-structure-stage[data-phase="2"] .ci-floor-plates path:nth-child(2),
+.ci-structure-stage[data-phase="3"] .ci-floor-plates path:nth-child(2),
+.ci-structure-stage[data-phase="4"] .ci-floor-plates path:nth-child(2) { opacity: 1; transition-delay: 220ms; }
+.ci-structure-stage[data-phase="2"] .ci-floor-plates path:nth-child(3),
+.ci-structure-stage[data-phase="3"] .ci-floor-plates path:nth-child(3),
+.ci-structure-stage[data-phase="4"] .ci-floor-plates path:nth-child(3) { opacity: .5; transition-delay: 440ms; }
+.ci-structure-stage[data-phase="2"] .ci-floor-plates path:nth-child(4),
+.ci-structure-stage[data-phase="3"] .ci-floor-plates path:nth-child(4),
+.ci-structure-stage[data-phase="4"] .ci-floor-plates path:nth-child(4),
+.ci-structure-stage[data-phase="2"] .ci-floor-plates path:nth-child(5),
+.ci-structure-stage[data-phase="3"] .ci-floor-plates path:nth-child(5),
+.ci-structure-stage[data-phase="4"] .ci-floor-plates path:nth-child(5) { opacity: .34; transition-delay: 660ms; }
+.ci-structure-stage[data-reduced-motion="true"] .ci-floor-plates path { opacity: 1; }
