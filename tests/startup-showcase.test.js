@@ -32,7 +32,7 @@ test('each module uses real question records and the correct 5-mark / 10-mark co
 
 test('representative answers and diagrams are extracted from actual answer blocks', () => {
   const showcase = read('src/data/startupShowcase.js');
-  assert.match(showcase, /question\.answer\?\.sections \|\| question\?\.answer/);
+  assert.match(showcase, /question\?\.answer\?\.sections \|\| question\?\.answer/);
   assert.match(showcase, /block\?\.type === 'p'/);
   assert.match(showcase, /block\?\.type === 'diagram'/);
   assert.match(showcase, /diagramPreview/);
