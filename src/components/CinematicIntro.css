@@ -1038,7 +1038,7 @@
 @media (max-width: 760px) {
   .ci-module-showcase { --ci-cube-depth: 132px; }
   .ci-module-showcase-heading { top: 59px; left: 6%; right: 6%; font-size: 6px; }
-  .ci-module-cube-viewport { top: 53%; width: 82%; height: 68%; min-width: 0; min-height: 0; max-height: 290px; }
+  .ci-module-cube-viewport { top: 57%; width: 82%; height: clamp(220px, 68%, 290px); min-width: 0; min-height: 0; max-height: 290px; }
   .ci-module-panel-side { padding: 12px 13px 10px; gap: 7px; }
   .ci-module-panel-heading h3 { font-size: clamp(16px, 4vw, 21px); }
   .ci-module-panel-heading p { font-size: 8px; -webkit-line-clamp: 2; }
@@ -1059,7 +1059,7 @@
 }
 @media (max-width: 390px) {
   .ci-module-showcase { --ci-cube-depth: 118px; }
-  .ci-module-cube-viewport { width: 86%; height: 70%; top: 54%; }
+  .ci-module-cube-viewport { width: 86%; height: clamp(220px, 78%, 270px); top: 57%; }
   .ci-module-panel-side { padding: 10px 11px 9px; gap: 6px; }
   .ci-module-panel-meta { font-size: 6px; }
   .ci-module-panel-heading h3 { font-size: 15px; }
