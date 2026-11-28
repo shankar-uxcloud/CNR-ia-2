@@ -3,8 +3,8 @@ import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck } from 'lucide
 import './CinematicIntro.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
-export const STARTUP_TICK_MS = STARTUP_SEQUENCE_DURATION_MS / 100;
-export const STARTUP_EARLY_FINISH_STEP = 10;
+export const STARTUP_TICK_MS = 50;
+export const STARTUP_EARLY_FINISH_DURATION_MS = 1400;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
 
@@ -195,6 +195,9 @@ export default function StartupExperience({ children }) {
   const appReadyRef = useRef(false);
   const errorRef = useRef(false);
   const progressRef = useRef(1);
+  const sequenceStartedAtRef = useRef(0);
+  const readinessStartedAtRef = useRef(null);
+  const readinessProgressRef = useRef(1);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -205,24 +208,44 @@ export default function StartupExperience({ children }) {
   }, []);
 
   useEffect(() => {
-    appReadyRef.current = appReady;
-  }, [appReady]);
-
-  useEffect(() => {
     errorRef.current = error;
   }, [error]);
 
-  // Pending initialization advances one percent every 200ms (about 20 seconds).
-  // Once the real application subtree commits, the remaining sequence accelerates
-  // smoothly to completion instead of holding the user for the full cinematic.
-  // The loader never reports 100 until the readiness signal has actually fired.
+  // Drive progress from elapsed time rather than counting timer callbacks. This
+  // keeps the 20-second construction timeline stable under tab throttling and
+  // React re-renders. Once the real app subtree commits, ease the remaining
+  // distance to 100 over 1.4 seconds; never hold the app for the full sequence.
   useEffect(() => {
+    sequenceStartedAtRef.current = Date.now();
+    // The child readiness effect can run before this parent effect. Preserve
+    // its timestamp if the app has already committed during the first mount.
+    if (!appReadyRef.current) {
+      readinessStartedAtRef.current = null;
+      readinessProgressRef.current = progressRef.current;
+    }
+
     const timer = window.setInterval(() => {
       if (errorRef.current) return;
+
+      const now = Date.now();
       const current = progressRef.current;
-      const next = appReadyRef.current
-        ? Math.min(100, current + STARTUP_EARLY_FINISH_STEP)
-        : Math.min(99, current + 1);
+      let next;
+
+      if (appReadyRef.current) {
+        const readyAt = readinessStartedAtRef.current ?? now;
+        const elapsedSinceReady = Math.max(0, now - readyAt);
+        const linearProgress = Math.min(1, elapsedSinceReady / STARTUP_EARLY_FINISH_DURATION_MS);
+        const easedProgress = 1 - Math.pow(1 - linearProgress, 3);
+        next = Math.min(
+          100,
+          Math.round(readinessProgressRef.current + (100 - readinessProgressRef.current) * easedProgress),
+        );
+      } else {
+        const elapsed = Math.max(0, now - sequenceStartedAtRef.current);
+        const timelineProgress = 1 + Math.floor((elapsed / STARTUP_SEQUENCE_DURATION_MS) * 98);
+        next = Math.min(99, Math.max(current, timelineProgress));
+      }
+
       progressRef.current = next;
       setProgress(next);
       if (next === 100 && appReadyRef.current) {
@@ -247,7 +270,11 @@ export default function StartupExperience({ children }) {
   }, [leaving, reducedMotion]);
 
   const markAppReady = useCallback(() => {
-    if (!errorRef.current) setAppReady(true);
+    if (errorRef.current || appReadyRef.current) return;
+    readinessProgressRef.current = progressRef.current;
+    readinessStartedAtRef.current = Date.now();
+    appReadyRef.current = true;
+    setAppReady(true);
   }, []);
 
   const handleInitializationError = useCallback(() => {
@@ -267,6 +294,9 @@ export default function StartupExperience({ children }) {
     errorRef.current = false;
     appReadyRef.current = false;
     progressRef.current = 1;
+    readinessProgressRef.current = 1;
+    readinessStartedAtRef.current = null;
+    sequenceStartedAtRef.current = Date.now();
     setError(false);
     setAppReady(false);
     setCompleted(false);

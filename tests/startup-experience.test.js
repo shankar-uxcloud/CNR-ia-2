@@ -4,22 +4,26 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('loader choreographs a 20-second pending sequence and accelerates after real readiness', () => {
+test('loader follows a 20-second elapsed-time timeline with smooth 50ms progress sampling', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
-  assert.match(source, /STARTUP_TICK_MS = STARTUP_SEQUENCE_DURATION_MS \/ 100/);
-  assert.match(source, /STARTUP_EARLY_FINISH_STEP = 10/);
-  assert.match(source, /Math\.min\(99, current \+ 1\)/);
-  assert.match(source, /Math\.min\(100, current \+ STARTUP_EARLY_FINISH_STEP\)/);
+  assert.match(source, /STARTUP_TICK_MS = 50/);
+  assert.match(source, /STARTUP_EARLY_FINISH_DURATION_MS = 1400/);
+  assert.match(source, /now - sequenceStartedAtRef\.current/);
+  assert.match(source, /Math\.floor\(\(elapsed \/ STARTUP_SEQUENCE_DURATION_MS\) \* 98\)/);
+  assert.match(source, /1 - Math\.pow\(1 - linearProgress, 3\)/);
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
   assert.match(source, /progressRef\.current = next/);
 });
 
-test('100 percent is gated by the real application readiness signal without a forced 20-second wait', () => {
+test('100 percent is gated by actual app readiness and uses a single eased completion window', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /next === 100 && appReadyRef\.current/);
+  assert.match(source, /readinessProgressRef\.current = progressRef\.current/);
+  assert.match(source, /readinessStartedAtRef\.current = Date\.now\(\)/);
+  assert.match(source, /appReadyRef\.current = true/);
   assert.match(source, /progressRef\.current = next/);
   assert.match(source, /StartupReadinessSignal/);
   assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} \/>/);
@@ -56,10 +60,11 @@ test('all progress stages show the exact requested live status copy', () => {
   assert.match(source, /progress >= 16/);
 });
 
-test('one startup interval is cleaned up and completion is held for 400ms', () => {
+test('one elapsed-time interval is cleaned up and completion is held for 400ms', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.equal((source.match(/window\.setInterval/g) || []).length, 1);
   assert.match(source, /return \(\) => window\.clearInterval\(timer\)/);
+  assert.match(source, /\}, \[attempt\]\)/);
   assert.match(source, /COMPLETION_HOLD_MS = 400/);
   assert.match(source, /window\.setTimeout\(\(\) => setLeaving\(true\), COMPLETION_HOLD_MS\)/);
   assert.match(source, /EXIT_TRANSITION_MS = 480/);
@@ -115,9 +120,20 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
   assert.match(css, /safe-area-inset-top/);
 });
 
-test('progress bar follows the percentage with a near-tick-duration transition', () => {
+test('pending initialization retains an animated live indicator at the 99 percent cap', () => {
+  const source = read('src/components/StartupExperience.jsx');
   const css = read('src/components/CinematicIntro.css');
-  assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 200ms linear/);
+  assert.match(source, /Math\.min\(99, Math\.max\(current, timelineProgress\)\)/);
+  assert.match(source, /aria-busy=\{!completed && !error\}/);
+  assert.match(css, /\.cinematic-intro:not\(\.is-complete\) \.ci-live-dot/);
+  assert.match(css, /@keyframes ci-loader-pulse/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+test('progress bar eases smoothly between high-frequency timeline samples', () => {
+  const css = read('src/components/CinematicIntro.css');
+  assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 80ms ease-out/);
+  assert.doesNotMatch(css, /transition: width 200ms linear/);
   assert.match(css, /ci-energy-sweep/);
   assert.match(css, /ci-counter-value/);
   assert.match(css, /ci-number-step/);
