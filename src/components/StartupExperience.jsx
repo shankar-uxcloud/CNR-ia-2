@@ -2,8 +2,9 @@ import { Component, useCallback, useEffect, useRef, useState } from 'react';
 import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck } from 'lucide-react';
 import './CinematicIntro.css';
 
-export const STARTUP_MIN_DURATION_MS = 9500;
-export const STARTUP_TICK_MS = 95;
+export const STARTUP_SEQUENCE_DURATION_MS = 20000;
+export const STARTUP_TICK_MS = STARTUP_SEQUENCE_DURATION_MS / 100;
+export const STARTUP_EARLY_FINISH_STEP = 10;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
 
@@ -51,84 +52,131 @@ function StartupReadinessSignal({ onReady }) {
   return null;
 }
 
-function StructuralFramework() {
-  const gridLines = Array.from({ length: 9 }, (_, index) => index * 90);
+function StructuralFramework({ progress, reducedMotion }) {
   const nodes = [
-    [108, 132], [250, 132], [392, 132], [534, 132],
-    [108, 278], [250, 278], [392, 278], [534, 278],
-    [108, 424], [250, 424], [392, 424], [534, 424],
+    [112, 148], [250, 148], [390, 148], [528, 148],
+    [112, 286], [250, 286], [390, 286], [528, 286],
+    [112, 424], [250, 424], [390, 424], [528, 424],
   ];
   const connections = [
     [0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7],
     [8, 9], [9, 10], [10, 11], [0, 4], [1, 5], [2, 6],
-    [3, 7], [4, 8], [5, 9], [6, 10], [7, 11], [0, 5],
-    [1, 4], [2, 7], [3, 6], [4, 9], [5, 8], [6, 11], [7, 10],
+    [3, 7], [4, 8], [5, 9], [6, 10], [7, 11],
+    [0, 5], [1, 4], [1, 6], [2, 5], [2, 7], [3, 6],
+    [4, 9], [5, 8], [5, 10], [6, 9], [6, 11], [7, 10],
   ];
+  const phase = Math.min(4, Math.floor(Math.max(0, progress - 1) / 20));
+  const phases = [
+    'BLUEPRINT INITIALIZATION',
+    'FOUNDATION CONSTRUCTION',
+    'STRUCTURAL FRAME ASSEMBLY',
+    'NETWORK INTEGRATION',
+    'STRUCTURE FINALIZATION',
+  ];
+
   return (
-    <div className="ci-structure-stage" aria-hidden="true">
+    <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} style={{ '--camera-scale': 1.06 - progress / 100 * 0.06 }} aria-hidden="true">
       <div className="ci-blueprint-grid" />
       <div className="ci-blueprint-glow" />
       <div className="ci-structure-topline"><span>STRUCTURAL ANALYSIS / 01</span><span>FRAME MODEL · LIVE</span></div>
+      <div className="ci-phase-readout"><i />{phases[phase]}<b>{String(phase + 1).padStart(2, '0')} / 05</b></div>
+
       <svg className="ci-structure-art" viewBox="0 0 640 540" role="presentation" focusable="false">
         <defs>
           <linearGradient id="ci-frame-metal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--cyber-accent)" stopOpacity=".98" />
-            <stop offset="1" stopColor="var(--cyber-secondary)" stopOpacity=".7" />
+            <stop offset="0" stopColor="var(--cyber-accent)" />
+            <stop offset=".52" stopColor="var(--cyber-tertiary)" />
+            <stop offset="1" stopColor="var(--cyber-secondary)" />
           </linearGradient>
-          <linearGradient id="ci-slab-glass" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--cyber-accent)" stopOpacity=".18" />
-            <stop offset="1" stopColor="var(--cyber-secondary)" stopOpacity=".04" />
+          <linearGradient id="ci-slab-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="var(--cyber-accent)" stopOpacity=".24" />
+            <stop offset="1" stopColor="var(--cyber-secondary)" stopOpacity=".06" />
+          </linearGradient>
+          <linearGradient id="ci-sweep-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="var(--cyber-accent)" stopOpacity="0" />
+            <stop offset=".48" stopColor="var(--text-primary)" stopOpacity=".95" />
+            <stop offset="1" stopColor="var(--cyber-secondary)" stopOpacity="0" />
           </linearGradient>
           <filter id="ci-frame-glow"><feGaussianBlur stdDeviation="5" /></filter>
         </defs>
+
         <g className="ci-structure-guides" fill="none" stroke="var(--cyber-accent)" strokeWidth="1">
-          {gridLines.map((x) => <path key={'v' + x} d={`M${x - 40} 58 V482`} />)}
-          {[110, 210, 310, 410].map((y) => <path key={'h' + y} d={`M40 ${y} H600`} />)}
+          {Array.from({ length: 9 }, (_, index) => <path key={'v' + index} d={`M${54 + index * 66} 54 V484`} />)}
+          {[92, 178, 264, 350, 436].map((y) => <path key={y} d={`M42 ${y} H598`} />)}
+          <path d="M320 34V508M78 270H562" strokeDasharray="3 9" />
         </g>
-        <g className="ci-structure-shadow" fill="none" stroke="var(--cyber-accent)" strokeWidth="12" opacity=".12" filter="url(#ci-frame-glow)">
-          <path d="M112 430V154L320 72 528 154V430M112 154H528M112 292H528M112 430H528M250 99V430M390 99V430M112 154L250 292 390 154 528 292M112 292L250 430 390 292 528 430" />
+        <g className="ci-blueprint-measurements" fill="none" stroke="var(--cyber-secondary)" strokeWidth="1.1" strokeDasharray="4 6">
+          <path d="M78 148V424M562 148V424M112 468H528M320 56V500" />
+          <path d="M70 148H86M70 424H86M554 148H570M554 424H570M112 460V476M528 460V476" />
+          <path d="M112 122H528M112 116V130M528 116V130" />
         </g>
-        <g className="ci-structure-frame" fill="none" stroke="url(#ci-frame-metal)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M112 430V154L320 72 528 154V430" />
-          <path d="M112 154H528M112 292H528M112 430H528" />
-          <path d="M250 99V430M390 99V430" />
-          <path d="M112 154L250 292 390 154 528 292" />
-          <path d="M112 292L250 430 390 292 528 430" />
-          <path d="M250 99L320 72 390 99" />
-          <path d="M112 154L250 99 390 99 528 154" strokeWidth="2" opacity=".72" />
+        <g className="ci-foundation">
+          <path d="M82 424L320 510 558 424 320 338Z" fill="url(#ci-slab-glass)" stroke="url(#ci-frame-metal)" strokeWidth="3" />
+          <path d="M112 424L320 468 528 424M112 424V444L320 526 528 444V424" fill="none" stroke="var(--cyber-accent)" strokeWidth="2" />
+          <path d="M112 424L112 454M250 472V496M390 472V496M528 424V454" stroke="var(--cyber-secondary)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M96 438L112 444 128 438M234 482L250 488 266 482M374 482L390 488 406 482M512 438L528 444 544 438" fill="none" stroke="var(--cyber-accent)" strokeWidth="2" />
         </g>
-        <g className="ci-structure-slabs" fill="url(#ci-slab-glass)" stroke="var(--cyber-accent)" strokeOpacity=".55" strokeWidth="1.5">
-          <path d="M112 154L320 72 528 154 320 236Z" />
-          <path d="M112 292L320 374 528 292 320 210Z" opacity=".42" />
-          <path d="M112 430L320 512 528 430 320 348Z" opacity=".58" />
+        <g className="ci-floor-plates" fill="url(#ci-slab-glass)" stroke="var(--cyber-accent)" strokeOpacity=".66" strokeWidth="1.6">
+          <path d="M112 148L320 66 528 148 320 230Z" />
+          <path d="M112 286L320 204 528 286 320 368Z" />
+          <path d="M112 424L320 342 528 424 320 506Z" opacity=".5" />
+          <path d="M112 148L112 286L320 368L320 230Z" opacity=".2" />
+          <path d="M528 148L528 286L320 368L320 230Z" opacity=".28" />
         </g>
-        <g className="ci-structure-dimensions" fill="none" stroke="var(--cyber-secondary)" strokeWidth="1.2" strokeDasharray="4 6" opacity=".8">
-          <path d="M74 154V430M566 154V430M112 462H528M320 48V512" />
-          <path d="M67 154H84M67 430H84M558 154H575M558 430H575M112 455V469M528 455V469" />
+        <g className="ci-frame-beams" fill="none" stroke="url(#ci-frame-metal)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M112 424V148L320 66 528 148V424" />
+          <path d="M112 286H528M112 148H528M112 424H528" />
+          <path d="M250 94V472M390 94V472" />
+          <path d="M112 148L250 286 390 148 528 286" />
+          <path d="M112 286L250 424 390 286 528 424" />
+          <path d="M250 94L320 66 390 94" strokeWidth="3" />
         </g>
-        <g className="ci-structure-nodes">
-          {nodes.map(([x, y], index) => <circle key={index} cx={x} cy={y} r="5" />)}
+        <g className="ci-bracing" fill="none" stroke="var(--cyber-secondary)" strokeWidth="2.6" strokeLinecap="round">
+          <path d="M112 148L250 148 112 286M250 148L390 286 528 148M390 148L528 286 390 286" />
+          <path d="M112 286L250 286 112 424M250 286L390 424 528 286M390 286L528 424 390 424" />
+          <path d="M250 148L390 286M390 148L250 286M250 286L390 424M390 286L250 424" strokeWidth="2" opacity=".72" />
         </g>
-        <g className="ci-structure-pulses">
-          <circle cx="250" cy="292" r="12" />
-          <circle cx="390" cy="292" r="12" />
-          <circle cx="320" cy="72" r="9" />
+        <g className="ci-structure-shadow" fill="none" stroke="var(--cyber-accent)" strokeWidth="13" opacity=".16" filter="url(#ci-frame-glow)">
+          <path d="M112 424V148L320 66 528 148V424M112 286H528M112 148H528M250 94V472M390 94V472" />
         </g>
+        <g className="ci-technical-orbits" fill="none" stroke="var(--cyber-secondary)" strokeWidth="1.2" strokeDasharray="3 8">
+          <ellipse cx="320" cy="284" rx="276" ry="92" transform="rotate(-18 320 284)" />
+          <ellipse cx="320" cy="284" rx="258" ry="112" transform="rotate(24 320 284)" />
+          <path d="M44 284Q320 18 596 284Q320 522 44 284Z" opacity=".4" />
+        </g>
+        <g className="ci-network-layer">
+          {connections.map(([from, to], index) => {
+            const [x1, y1] = nodes[from];
+            const [x2, y2] = nodes[to];
+            return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} style={{ '--signal-delay': (index % 9) * -0.31 + 's' }} />;
+          })}
+        </g>
+        <g className="ci-structure-joints">
+          {nodes.map(([x, y], index) => <circle key={index} cx={x} cy={y} r={index % 3 === 0 ? 6 : 4.5} />)}
+          <circle cx="320" cy="66" r="7" /><circle cx="320" cy="510" r="6" />
+        </g>
+        <g className="ci-joint-rings">
+          <circle cx="250" cy="286" r="12" /><circle cx="390" cy="286" r="12" />
+          <circle cx="320" cy="66" r="10" /><circle cx="320" cy="510" r="10" />
+        </g>
+        <g className="ci-technical-particles" fill="var(--cyber-accent)">
+          {[[72,190],[566,206],[164,78],[474,82],[78,370],[558,370],[320,38],[320,486],[206,518],[434,518]].map(([x,y], index) => (
+            <circle key={index} cx={x} cy={y} r={index % 3 === 0 ? 2.6 : 1.7} style={{ '--particle-delay': (index * -0.47) + 's' }} />
+          ))}
+        </g>
+        <path className="ci-final-light-sweep" d="M38 404L320 294 602 184" fill="none" stroke="url(#ci-sweep-gradient)" strokeWidth="12" strokeLinecap="round" />
         <g className="ci-structure-labels" fill="var(--text-secondary)" fontSize="10" fontFamily="monospace" letterSpacing="1.5">
-          <text x="38" y="145">GRID A</text><text x="535" y="145">GRID B</text>
-          <text x="38" y="444">BASE / 00</text><text x="456" y="492">ELEVATION +03</text>
+          <text x="38" y="140">GRID A</text><text x="538" y="140">GRID B</text>
+          <text x="38" y="446">BASE / 00</text><text x="454" y="488">ELEVATION +03</text>
+          <text x="264" y="48">LOAD 01 / CORE</text>
         </g>
-      </svg>
-      <svg className="ci-network-links" viewBox="0 0 640 540" preserveAspectRatio="none" focusable="false">
-        {connections.map(([from, to], index) => {
-          const [x1, y1] = nodes[from];
-          const [x2, y2] = nodes[to];
-          return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} style={{ '--link-delay': (index % 7) * -0.42 + 's' }} />;
-        })}
       </svg>
       <div className="ci-structure-callout ci-structure-callout--left"><span>LOAD PATH</span><strong>CONNECTED</strong></div>
       <div className="ci-structure-callout ci-structure-callout--right"><span>FRAME NODES</span><strong>12 ACTIVE</strong></div>
-      <div className="ci-structure-caption"><span>ENGINEERING BLUEPRINT / CNR-IA-2</span><strong>Building the learning framework.</strong></div>
+      <div className="ci-structure-caption">
+        <span>ENGINEERING BLUEPRINT / CNR-IA-2</span>
+        <strong>{phase === 4 ? 'Infrastructure synchronized.' : 'Building the learning framework.'}</strong>
+      </div>
     </div>
   );
 }
@@ -164,23 +212,20 @@ export default function StartupExperience({ children }) {
     errorRef.current = error;
   }, [error]);
 
-  // One interval advances exactly one integer per tick. It deliberately stops at
-  // 99 until both the real React subtree commit and the 9.5s presentation minimum
-  // have completed. A delayed browser tick can slow the sequence, never skip it.
+  // Pending initialization advances one percent every 200ms (about 20 seconds).
+  // Once the real application subtree commits, the remaining sequence accelerates
+  // smoothly to completion instead of holding the user for the full cinematic.
+  // The loader never reports 100 until the readiness signal has actually fired.
   useEffect(() => {
-    const startedAt = performance.now();
     const timer = window.setInterval(() => {
       if (errorRef.current) return;
       const current = progressRef.current;
-      if (current < 99) {
-        const next = current + 1;
-        progressRef.current = next;
-        setProgress(next);
-        return;
-      }
-      if (appReadyRef.current && performance.now() - startedAt >= STARTUP_MIN_DURATION_MS) {
-        progressRef.current = 100;
-        setProgress(100);
+      const next = appReadyRef.current
+        ? Math.min(100, current + STARTUP_EARLY_FINISH_STEP)
+        : Math.min(99, current + 1);
+      progressRef.current = next;
+      setProgress(next);
+      if (next === 100 && appReadyRef.current) {
         setCompleted(true);
         window.clearInterval(timer);
       }
@@ -321,7 +366,7 @@ export default function StartupExperience({ children }) {
             </div>
 
             <div className="ci-visual-column">
-              <StructuralFramework />
+              <StructuralFramework progress={progress} reducedMotion={reducedMotion} />
               <div className="ci-telemetry-row">
                 <div><span>CORE</span><strong>{completed ? 'ONLINE' : error ? 'RECOVERY' : 'STARTING'}</strong></div>
                 <div><span>DATABASE</span><strong>{completed ? 'AVAILABLE' : error ? 'RETRY' : 'CONNECTING'}</strong></div>
