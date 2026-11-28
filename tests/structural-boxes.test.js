@@ -17,6 +17,7 @@ test('loading structural boxes are integrated into the existing SVG framework', 
   assert.match(css, /ci-box-assemble/);
   assert.match(css, /ci-box-connect/);
   assert.match(css, /ci-box-edge-draw/);
+  assert.match(css, /ci-box-release/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /data-reduced-motion="true"/);
 });
