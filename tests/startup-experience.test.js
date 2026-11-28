@@ -69,7 +69,7 @@ test('one elapsed-time interval is cleaned up and completion is held for 400ms',
   const source = read('src/components/StartupExperience.jsx');
   assert.equal((source.match(/window\.setInterval/g) || []).length, 1);
   assert.match(source, /return \(\) => window\.clearInterval\(timer\)/);
-  assert.match(source, /\}, \[attempt\]\)/);
+  assert.match(source, /\}, \[attempt, skipRequested\]\)/);
   assert.match(source, /COMPLETION_HOLD_MS = 400/);
   assert.match(source, /window\.setTimeout\(\(\) => setLeaving\(true\), COMPLETION_HOLD_MS\)/);
   assert.match(source, /EXIT_TRANSITION_MS = 480/);
@@ -82,7 +82,9 @@ test('initialization errors show a recovery action and retry restarts the counte
   assert.match(source, /role="alert"/);
   assert.match(source, /Retry initialization/);
   assert.match(source, /retryInitialization/);
-  assert.match(source, /progressRef\.current = 1/);
+  assert.match(source, /const restartProgress = skipRequestedRef\.current \? 99 : 1/);
+  assert.match(source, /progressRef\.current = restartProgress/);
+  assert.match(source, /setProgress\(restartProgress\)/);
   assert.match(source, /setAttempt\(\(current\) => current \+ 1\)/);
 });
 
