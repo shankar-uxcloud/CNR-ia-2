@@ -2,13 +2,13 @@ import { Component, useCallback, useEffect, useRef, useState } from 'react';
 import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import { DIAGRAMS } from '../diagrams';
 import { DgCtx } from '../diagrams/kit';
-import { STARTUP_SHOWCASE_MODULES } from '../data/startupShowcase.js';
+import { STARTUP_SHOWCASE_MODULES, STARTUP_SHOWCASE_TIMELINE } from '../data/startupShowcase.js';
 import './CinematicIntro.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
-export const STARTUP_TICK_MS = 16;
+export const STARTUP_TICK_MS = 10;
 export const STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS / 98;
-export const STARTUP_READY_STEP_INTERVAL_MS = 32;
+export const STARTUP_READY_STEP_INTERVAL_MS = 40;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
 
@@ -29,11 +29,8 @@ const MODULE_CUBE_ROTATIONS = [
 ];
 
 function getActiveShowcaseIndex(progress) {
-  if (progress <= 20) return 0;
-  if (progress <= 40) return 1;
-  if (progress <= 60) return 2;
-  if (progress <= 70) return 3;
-  return 4;
+  const stage = STARTUP_SHOWCASE_TIMELINE.find((item) => progress >= item.start && progress <= item.end);
+  return stage?.moduleNumbers.length === 1 ? stage.moduleNumbers[0] - 1 : 4;
 }
 
 function ModuleCubeFace({ module, face, active, flipped, reducedMotion }) {
@@ -120,9 +117,8 @@ function ModuleShowcase({ progress, reducedMotion }) {
   const activeIndex = getActiveShowcaseIndex(progress);
   const finalComposition = progress >= 81;
   const activeModule = STARTUP_SHOWCASE_MODULES[activeIndex];
-  const phaseStarts = [1, 21, 41, 61, 71];
-  const phaseEnds = [20, 40, 60, 70, 80];
-  const flipAt = phaseStarts[activeIndex] + (phaseEnds[activeIndex] - phaseStarts[activeIndex]) * 0.52;
+  const activeStage = STARTUP_SHOWCASE_TIMELINE[activeIndex];
+  const flipAt = activeStage.start + (activeStage.end - activeStage.start) * 0.52;
   const flipped = !finalComposition && progress >= flipAt;
   const rotation = MODULE_CUBE_ROTATIONS[activeIndex];
 
@@ -374,7 +370,7 @@ export default function StartupExperience({ children }) {
     errorRef.current = error;
   }, [error]);
 
-  // A single 20ms clock advances exactly one integer at a time. While the app
+  // A single 10ms clock advances exactly one integer at a time. While the app
   // is initializing, each step follows the 20-second target; after the real
   // readiness signal, the same 1%-by-1% sequence accelerates to avoid blocking
   // access for the remainder of the cinematic timeline.
