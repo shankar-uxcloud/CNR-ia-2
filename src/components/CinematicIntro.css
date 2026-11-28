@@ -214,7 +214,7 @@
 .cinematic-progress-fill {
   position: relative;
   overflow: hidden;
-  transition: width 200ms linear;
+  transition: width 80ms ease-out;
   will-change: width;
 }
 .cinematic-progress-fill::after {
