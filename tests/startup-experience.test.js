@@ -4,25 +4,38 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('loader uses a 9.5 second minimum and advances one visible integer per 95ms tick', () => {
+test('loader choreographs a 20-second pending sequence and accelerates after real readiness', () => {
   const source = read('src/components/StartupExperience.jsx');
-  assert.match(source, /STARTUP_MIN_DURATION_MS = 9500/);
-  assert.match(source, /STARTUP_TICK_MS = 95/);
-  assert.match(source, /const next = current \+ 1/);
-  assert.match(source, /current < 99/);
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /STARTUP_TICK_MS = STARTUP_SEQUENCE_DURATION_MS \/ 100/);
+  assert.match(source, /STARTUP_EARLY_FINISH_STEP = 10/);
+  assert.match(source, /Math\.min\(99, current \+ 1\)/);
+  assert.match(source, /Math\.min\(100, current \+ STARTUP_EARLY_FINISH_STEP\)/);
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
-  assert.match(source, /progressRef\.current = 100/);
+  assert.match(source, /progressRef\.current = next/);
 });
 
-test('100 percent requires both the real application commit and minimum duration', () => {
+test('100 percent is gated by the real application readiness signal without a forced 20-second wait', () => {
   const source = read('src/components/StartupExperience.jsx');
-  assert.match(source, /appReadyRef\.current && performance\.now\(\) - startedAt >= STARTUP_MIN_DURATION_MS/);
+  assert.match(source, /next === 100 && appReadyRef\.current/);
+  assert.match(source, /progressRef\.current = next/);
   assert.match(source, /StartupReadinessSignal/);
   assert.match(source, /<StartupReadinessSignal onReady=\{markAppReady\} \/>/);
   assert.match(source, /<StartupErrorBoundary key=\{attempt\}/);
   assert.doesNotMatch(source, /setProgress\(100\);\s*\}\s*,\s*\[\]\s*\)/);
+});
+
+test('five construction phases map to four-second windows across the 20-second target', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  assert.match(source, /Math\.min\(4, Math\.floor\(Math\.max\(0, progress - 1\) \/ 20\)\)/);
+  for (const phase of ['BLUEPRINT INITIALIZATION', 'FOUNDATION CONSTRUCTION', 'STRUCTURAL FRAME ASSEMBLY', 'NETWORK INTEGRATION', 'STRUCTURE FINALIZATION']) {
+    assert.ok(source.includes(phase), 'missing construction phase: ' + phase);
+  }
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /data-phase=\{phase\}/);
+  assert.match(source, /data-progress=\{progress\}/);
 });
 
 test('all progress stages show the exact requested live status copy', () => {
@@ -68,9 +81,11 @@ test('premium structural framework loader and existing application tree remain i
   const app = read('src/App.jsx');
   assert.match(source, /function StructuralFramework/);
   assert.match(source, /ci-structure-art/);
-  assert.match(source, /ci-structure-frame/);
-  assert.match(source, /ci-structure-slabs/);
-  assert.match(source, /ci-network-links/);
+  assert.match(source, /ci-frame-beams/);
+  assert.match(source, /ci-floor-plates/);
+  assert.match(source, /ci-network-layer/);
+  assert.match(source, /ci-technical-orbits/);
+  assert.match(source, /ci-final-light-sweep/);
   assert.match(app, /<StartupExperience><StudyProvider>/);
   assert.match(source, /\{children\}/);
   assert.equal((source.match(/<section/g) || []).length, 1);
@@ -89,12 +104,16 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
   assert.match(css, /data-ui-mode='nebula'/);
   assert.match(css, /var\(--cyber-accent/);
   assert.match(css, /var\(--bg-primary/);
+  assert.match(css, /data-phase="0"/);
+  assert.match(css, /data-phase="4"/);
+  assert.match(css, /ci-network-signal/);
+  assert.match(css, /ci-final-structure-sweep/);
   assert.match(css, /safe-area-inset-top/);
 });
 
 test('progress bar follows the percentage with a near-tick-duration transition', () => {
   const css = read('src/components/CinematicIntro.css');
-  assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 95ms linear/);
+  assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 200ms linear/);
   assert.match(css, /ci-energy-sweep/);
   assert.match(css, /ci-counter-value/);
   assert.match(css, /ci-number-step/);
