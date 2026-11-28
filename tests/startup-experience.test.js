@@ -14,7 +14,7 @@ test('loader choreographs a 20-second pending sequence and accelerates after rea
   assert.match(source, /String\(progress\)\.padStart\(2, '0'\)/);
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
-  assert.match(source, /progressRef\.current = 100/);
+  assert.match(source, /progressRef\.current = next/);
 });
 
 test('100 percent is gated by the real application readiness signal without a forced 20-second wait', () => {
