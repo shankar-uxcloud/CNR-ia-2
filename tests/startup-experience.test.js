@@ -17,14 +17,14 @@ test('loader follows the 20-second target and advances one integer at a time', (
   assert.match(source, /aria-valuenow=\{progress\}/);
   assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
   assert.match(source, /progressRef\.current = next/);
-  assert.doesNotMatch(source, /Math\.round\(readinessProgressRef/);
+  assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
 });
 
 test('100 percent is gated by actual app readiness and uses a single eased completion window', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /next === 100 && appReadyRef\.current/);
-  assert.match(source, /readinessProgressRef\.current = progressRef\.current/);
-  assert.match(source, /readinessStartedAtRef\.current = Date\.now\(\)/);
+  assert.match(source, /nextProgressAtRef\.current = Date\.now\(\) \+ STARTUP_READY_STEP_INTERVAL_MS/);
+  assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
   assert.match(source, /appReadyRef\.current = true/);
   assert.match(source, /progressRef\.current = next/);
   assert.match(source, /StartupReadinessSignal/);
