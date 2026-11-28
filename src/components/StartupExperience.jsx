@@ -1,6 +1,7 @@
 import { Component, useCallback, useEffect, useRef, useState } from 'react';
 import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import './CinematicIntro.css';
+import './StructuralBoxes.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
 export const STARTUP_TICK_MS = 16;
@@ -330,6 +331,47 @@ function StructuralFramework({ progress, reducedMotion, showcaseData }) {
           <ellipse cx="320" cy="284" rx="276" ry="92" transform="rotate(-18 320 284)" />
           <ellipse cx="320" cy="284" rx="258" ry="112" transform="rotate(24 320 284)" />
           <path d="M44 284Q320 18 596 284Q320 522 44 284Z" opacity=".4" />
+        </g>
+        <g className="ci-box-system" aria-hidden="true">
+          <g className="ci-box-connectors">
+            <path className="ci-box-connector" d="M184 218H320M320 218H456M184 356H320M320 356H456M184 218V356M320 218V356M456 218V356" />
+            <path className="ci-box-connector ci-box-connector--diagonal" d="M184 218L320 356M456 218L320 356M184 356L320 218M456 356L320 218" />
+          </g>
+          <g className="ci-box-unit ci-box-unit--a" transform="translate(184 218)">
+            <path className="ci-box-glass" d="M-38 -22H22L38 -12V28H-22L-38 18Z" />
+            <path className="ci-box-edge" d="M-38 -22L-22 -32H38L22 -22M22 -22L38 -12M-22 -32V8L-38 18M-22 8H38V-12M-22 8L-22 28M38 -12V28" />
+            <path className="ci-box-detail" d="M-10 -18V-2H12V-18M-10 -2L0 4L12 -2" />
+          </g>
+          <g className="ci-box-unit ci-box-unit--b" transform="translate(320 218)">
+            <path className="ci-box-glass" d="M-30 -18H30L42 -8V26H-18L-30 16Z" />
+            <path className="ci-box-edge" d="M-30 -18L-18 -28H42L30 -18M30 -18L42 -8M-18 -28V6L-30 16M-18 6H42V-8M-18 6V26M42 -8V26" />
+            <path className="ci-box-detail" d="M-6 -14V-1H18V-14" />
+          </g>
+          <g className="ci-box-unit ci-box-unit--c" transform="translate(456 218)">
+            <path className="ci-box-glass" d="M-38 -22H22L38 -12V28H-22L-38 18Z" />
+            <path className="ci-box-edge" d="M-38 -22L-22 -32H38L22 -22M22 -22L38 -12M-22 -32V8L-38 18M-22 8H38V-12M-22 8V28M38 -12V28" />
+            <path className="ci-box-detail" d="M-10 -18V-2H12V-18" />
+          </g>
+          <g className="ci-box-unit ci-box-unit--d" transform="translate(184 356)">
+            <path className="ci-box-glass" d="M-30 -18H30L42 -8V26H-18L-30 16Z" />
+            <path className="ci-box-edge" d="M-30 -18L-18 -28H42L30 -18M30 -18L42 -8M-18 -28V6L-30 16M-18 6H42V-8M-18 6V26M42 -8V26" />
+            <path className="ci-box-detail" d="M-6 -14V-1H18V-14" />
+          </g>
+          <g className="ci-box-unit ci-box-unit--e" transform="translate(320 356)">
+            <path className="ci-box-glass" d="M-38 -22H22L38 -12V28H-22L-38 18Z" />
+            <path className="ci-box-edge" d="M-38 -22L-22 -32H38L22 -22M22 -22L38 -12M-22 -32V8L-38 18M-22 8H38V-12M-22 8V28M38 -12V28" />
+            <path className="ci-box-detail" d="M-10 -18V-2H12V-18" />
+          </g>
+          <g className="ci-box-unit ci-box-unit--f" transform="translate(456 356)">
+            <path className="ci-box-glass" d="M-30 -18H30L42 -8V26H-18L-30 16Z" />
+            <path className="ci-box-edge" d="M-30 -18L-18 -28H42L30 -18M30 -18L42 -8M-18 -28V6L-30 16M-18 6H42V-8M-18 6V26M42 -8V26" />
+            <path className="ci-box-detail" d="M-6 -14V-1H18V-14" />
+          </g>
+          <g className="ci-box-junctions">
+            {[[184,218],[320,218],[456,218],[184,356],[320,356],[456,356],[320,287]].map(([x,y], index) => (
+              <circle key={index} cx={x} cy={y} r={index === 6 ? 4 : 3} />
+            ))}
+          </g>
         </g>
         <g className="ci-network-layer">
           {connections.map(([from, to], index) => {
