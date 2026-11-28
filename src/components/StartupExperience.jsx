@@ -2,7 +2,7 @@ import { Component, useCallback, useEffect, useRef, useState } from 'react';
 import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import './CinematicIntro.css';
 
-export const STARTUP_SEQUENCE_DURATION_MS = 20000;
+export const STARTUP_SEQUENCE_DURATION_MS = 7000;
 export const STARTUP_TICK_MS = 16;
 export const STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS / 98;
 export const STARTUP_READY_STEP_INTERVAL_MS = 16;
