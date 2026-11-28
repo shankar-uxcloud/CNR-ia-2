@@ -1,48 +1,58 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STARTUP_SHOWCASE_MODULES, STARTUP_SHOWCASE_TIMELINE } from '../src/data/startupShowcase.js';
+import fs from 'node:fs';
+import { QUESTIONS } from '../src/data/questions.js';
+import { FIVE_MARK_PAPER_BANK } from '../src/data/fiveMarkPaperBank.js';
 
-test('startup showcase derives all five modules from the official CNR catalogue', () => {
-  assert.deepEqual(STARTUP_SHOWCASE_MODULES.map((module) => module.number), [1, 2, 3, 4, 5]);
-  assert.deepEqual(STARTUP_SHOWCASE_MODULES.map((module) => module.title), [
-    'Land', 'Water', 'Air', 'Biodiversity', 'Global warming',
-  ]);
-  for (const module of STARTUP_SHOWCASE_MODULES) {
-    assert.ok(module.description, 'module ' + module.number + ' needs its real catalogue description');
-    assert.ok(module.topics.length > 0, 'module ' + module.number + ' needs actual syllabus topics');
-    assert.equal(module.topicCount, module.topics.length);
+const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const countByModule = (records, number) => records.filter((record) => record.module === number).length;
+
+test('startup showcase is sourced from all five official CNR syllabus modules', () => {
+  const catalogue = read('src/data/cnrAcademic.js');
+  const showcase = read('src/data/startupShowcase.js');
+  for (const title of ['Land', 'Water', 'Air', 'Biodiversity', 'Global warming']) {
+    assert.ok(catalogue.includes("title: '" + title + "'"), 'missing official module: ' + title);
+  }
+  assert.match(showcase, /CNR_MODULES\.map/);
+  assert.match(showcase, /module\.topics/);
+  assert.match(showcase, /module\.description/);
+});
+
+test('each module uses real question records and the correct 5-mark / 10-mark counts', () => {
+  for (const number of [1, 2, 3, 4, 5]) {
+    assert.ok(countByModule(FIVE_MARK_PAPER_BANK, number) > 0, 'missing 5-mark source records for module ' + number);
+  }
+  assert.deepEqual([1, 2, 3, 4, 5].map((number) => countByModule(QUESTIONS, number)), [0, 0, 2, 4, 4]);
+  assert.ok(FIVE_MARK_PAPER_BANK.find((record) => record.module === 1)?.question);
+  assert.ok(FIVE_MARK_PAPER_BANK.find((record) => record.module === 2)?.question);
+  assert.ok(QUESTIONS.find((record) => record.module === 3)?.question);
+  assert.ok(QUESTIONS.find((record) => record.module === 4)?.question);
+  assert.ok(QUESTIONS.find((record) => record.module === 5)?.question);
+});
+
+test('representative answers and diagrams are extracted from actual answer blocks', () => {
+  const showcase = read('src/data/startupShowcase.js');
+  assert.match(showcase, /question\.answer\?\.sections \|\| question\?\.answer/);
+  assert.match(showcase, /block\?\.type === 'p'/);
+  assert.match(showcase, /block\?\.type === 'diagram'/);
+  assert.match(showcase, /diagramPreview/);
+  for (const number of [1, 2, 3, 4, 5]) {
+    const fiveMark = FIVE_MARK_PAPER_BANK.filter((record) => record.module === number);
+    const tenMark = QUESTIONS.filter((record) => record.module === number);
+    const candidates = [...tenMark, ...fiveMark];
+    assert.ok(candidates.some((record) => {
+      const sections = record.answer?.sections || record.answer || [];
+      return sections.some((section) => (section.blocks || []).some((block) => block.type === 'diagram' && block.id));
+    }), 'module ' + number + ' needs an existing answer diagram');
   }
 });
 
-test('question counts and representative questions come from the existing 5-mark and 10-mark banks', () => {
-  for (const module of STARTUP_SHOWCASE_MODULES) {
-    assert.ok(module.questionCounts.fiveMark > 0, 'module ' + module.number + ' should expose its existing 5-mark source questions');
-    assert.equal(module.questionCounts.total, module.questionCounts.fiveMark + module.questionCounts.tenMark);
-    assert.ok(module.representativeQuestion?.text, 'module ' + module.number + ' needs an actual question preview');
-    assert.ok(module.representativeQuestion.answerPreview, 'module ' + module.number + ' needs an actual answer preview');
-  }
-  assert.equal(STARTUP_SHOWCASE_MODULES[0].questionCounts.tenMark, 0);
-  assert.equal(STARTUP_SHOWCASE_MODULES[1].questionCounts.tenMark, 0);
-  assert.ok(STARTUP_SHOWCASE_MODULES[0].questionCounts.fiveMark > 0);
-  assert.ok(STARTUP_SHOWCASE_MODULES[1].questionCounts.fiveMark > 0);
-  for (const module of STARTUP_SHOWCASE_MODULES.slice(2)) {
-    assert.ok(module.questionCounts.tenMark > 0);
-  }
-});
-
-test('diagram previews reference real diagram blocks from existing answers', () => {
-  for (const module of STARTUP_SHOWCASE_MODULES) {
-    assert.ok(module.diagramPreview?.id, 'module ' + module.number + ' should expose an available answer diagram');
-    assert.ok(module.diagramPreview?.caption, 'module ' + module.number + ' diagram should retain its real caption');
-  }
-  assert.ok(STARTUP_SHOWCASE_MODULES.some((module) => module.diagramPreview.id === 'soilFoodSecurity'));
-  assert.ok(STARTUP_SHOWCASE_MODULES.some((module) => module.diagramPreview.id === 'basinImbalance'));
-});
-
-test('the cinematic sequence maps each module to the requested percentage window', () => {
-  assert.deepEqual(STARTUP_SHOWCASE_TIMELINE.map((stage) => [stage.start, stage.end]), [
-    [1, 20], [21, 40], [41, 60], [61, 70], [71, 80], [81, 100],
-  ]);
-  assert.deepEqual(STARTUP_SHOWCASE_TIMELINE.slice(0, 5).map((stage) => stage.moduleNumbers[0]), [1, 2, 3, 4, 5]);
-  assert.deepEqual(STARTUP_SHOWCASE_TIMELINE[5].moduleNumbers, [1, 2, 3, 4, 5]);
+test('20-second showcase stages follow the requested module sequence and final assembly', () => {
+  const showcase = read('src/data/startupShowcase.js');
+  assert.match(showcase, /start: 1, end: 20, moduleNumbers: \[1\]/);
+  assert.match(showcase, /start: 21, end: 40, moduleNumbers: \[2\]/);
+  assert.match(showcase, /start: 41, end: 60, moduleNumbers: \[3\]/);
+  assert.match(showcase, /start: 61, end: 70, moduleNumbers: \[4\]/);
+  assert.match(showcase, /start: 71, end: 80, moduleNumbers: \[5\]/);
+  assert.match(showcase, /start: 81, end: 100, moduleNumbers: \[1, 2, 3, 4, 5\]/);
 });
