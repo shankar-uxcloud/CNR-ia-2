@@ -108,6 +108,10 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
   assert.match(css, /data-phase="4"/);
   assert.match(css, /ci-network-signal/);
   assert.match(css, /ci-final-structure-sweep/);
+  assert.match(css, /ci-foundation path:nth-child\(1\)/);
+  assert.match(css, /ci-frame-beams path:nth-child\(6\)/);
+  assert.match(css, /ci-floor-plates path:nth-child\(5\)/);
+  assert.match(css, /data-reduced-motion=\"true\"/);
   assert.match(css, /safe-area-inset-top/);
 });
 
