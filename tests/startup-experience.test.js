@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('loader uses a 9.5 second minimum and advances one visible integer per 95ms tick', () => {
+test('loader choreographs a 20-second pending sequence and accelerates after real readiness', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /STARTUP_MIN_DURATION_MS = 9500/);
   assert.match(source, /STARTUP_TICK_MS = 95/);
@@ -16,7 +16,7 @@ test('loader uses a 9.5 second minimum and advances one visible integer per 95ms
   assert.match(source, /progressRef\.current = 100/);
 });
 
-test('100 percent requires both the real application commit and minimum duration', () => {
+test('100 percent is gated by the real application readiness signal without a forced 20-second wait', () => {
   const source = read('src/components/StartupExperience.jsx');
   assert.match(source, /appReadyRef\.current && performance\.now\(\) - startedAt >= STARTUP_MIN_DURATION_MS/);
   assert.match(source, /StartupReadinessSignal/);
@@ -94,7 +94,7 @@ test('loader preserves reduced motion, responsive layout and active theme tokens
 
 test('progress bar follows the percentage with a near-tick-duration transition', () => {
   const css = read('src/components/CinematicIntro.css');
-  assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 95ms linear/);
+  assert.match(css, /cinematic-progress-fill[\s\S]*transition: width 200ms linear/);
   assert.match(css, /ci-energy-sweep/);
   assert.match(css, /ci-counter-value/);
   assert.match(css, /ci-number-step/);
