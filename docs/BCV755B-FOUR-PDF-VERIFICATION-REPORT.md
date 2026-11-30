@@ -78,8 +78,10 @@ No equation, figure number or source page has been invented. Where an app diagra
 
 ## Repository implementation in this branch
 
+Long-form answer locations retained: the six Dec/Jan core answers remain in `src/pages/DecJan2026.jsx`; the other 14 Dec/Jan long-form answers remain in `src/data/decJan2026Additional.js`; the 20 June/July long-form answers remain in `src/data/juneJuly2026.js`; and all 30 model-paper long-form answers remain in `src/data/modelQuestionPaper21cv654.js`.
+
 - Preserved all three collections as separate datasets and retained all 70 question IDs, question order, marks and module mappings.
-- Updated the five module answer datasets: 54 answer records are marked source-verified; partial and gap items retain non-complete review states.
+- Updated the five-module parallel 5-mark answer bank: 54 of its 70 records are marked source-verified; the 13 partial and 3 gap records retain non-complete review states. The existing long-form 10-mark answers remain in their established paper-specific files/pages.
 - Added explicit supplementary source-coverage notes to the conjunctive-groundwater answer and the two thermal-power EIA answers.
 - Corrected the 21CV654 Q3(b) page field: it now points to the contents-only mention on PDF p. 14 and states that no explanatory section/diagram is supplied.
 - Removed obsolete source-gap warnings for 21CV654 Q6(a) (human-health effects are directly present on notes pp. 30–31) and Q7(c) (natural and anthropogenic climate factors are directly present on notes pp. 48–49).
@@ -89,5 +91,8 @@ No equation, figure number or source page has been invented. Where an app diagra
 
 - Source transcription: 70 original subquestions retained; original marks checked against the scans.
 - Dataset QA: existing tests require 20 June/July records, 14 additional Dec/Jan records, 30 model-paper records, unique IDs, complete structured sections and at least 150 words per expanded model-paper answer.
-- **Automated tests and production build:** pending GitHub Actions on this PR branch. Do not treat this report as complete until the CI run is green.
+- **Automated tests:** 350 passed, 0 failed (GitHub Actions run #618, `npm test`).
+- **Production build:** passed (same run; Vite build completed successfully in 5.35 seconds).
+- The first CI attempt exposed two stale test expectations caused by the new verification metadata and the corrected model-paper source reference. Both expectations were updated; the rerun passed all tests and the build.
+- `npm ci` reported 2 dependency audit advisories (1 moderate, 1 high); no dependency versions were changed in this PR.
 - **Manual visual regression:** no UI files were changed; existing UI/theme/navigation behavior was not modified. Full interactive browser regression is not claimed here.
