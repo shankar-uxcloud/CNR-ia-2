@@ -17,7 +17,7 @@ test('Knowledge Universe covers the five official BCV755B module domains and syl
 test('interactive learning includes concept search, experiments, flashcards, quiz and cross-module map',()=>{
  const page=read('src/pages/KnowledgeUniverse.jsx');
  for(const term of ['setQuery','soilCover','setRain','setHabitat','flashcards','Check answers','EarthSystemsDiagram','aria-label']) assert.ok(page.includes(term),'missing '+term);
- assert.match(page,/not calibrated field predictions/); assert.match(page,/Supplementary explainer/);
+ assert.match(page,/not calibrated field predictions/); assert.match(page,/Supplementary explainer/);\n assert.match(page,/COMPARISONS/); assert.match(page,/view==='scenarios'/); assert.match(page,/CROSS_INSIGHTS/);
 });
 test('Knowledge Universe styles respect theme tokens, mobile layouts and reduced motion',()=>{
  const css=read('src/pages/KnowledgeUniverse.css');
