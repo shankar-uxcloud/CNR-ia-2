@@ -14,7 +14,7 @@ const answer = (id, reviewStatus, sections, topicTags, reviewReason = null) => (
 });
 
 export const FIVE_MARK_MODULE_5_ANSWERS = [
-  answer('june-july-2026-q9a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q9a', 'source-verified', [
     section('definition', 'Meaning of global warming', [
       p('Global warming is the long-term rise in Earth’s average surface temperature, mainly caused by the enhanced greenhouse effect due to increasing concentrations of greenhouse gases.'),
     ]),
@@ -49,7 +49,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('Reducing greenhouse-gas emissions and adapting to unavoidable impacts are both necessary to limit global warming and protect people and ecosystems.'),
     ]),
   ], ['Global warming', 'Greenhouse gases', 'Climate change', 'Mitigation']),
-  answer('june-july-2026-q9b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q9b', 'source-verified', [
     section('introduction', 'Climate change and biodiversity', [
       p('Climate change alters temperature, rainfall, ocean conditions and the frequency of extreme events. These changes affect species, habitats and ecological interactions.'),
     ]),
@@ -76,7 +76,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('Climate change is an additional pressure on biodiversity. Habitat protection, restoration and climate-aware conservation improve ecosystem resilience.'),
     ]),
   ], ['Climate change', 'Biodiversity', 'Habitat shifts', 'Coral bleaching']),
-  answer('june-july-2026-q10a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q10a', 'source-verified', [
     section('definition', 'Meaning and importance of EIA', [
       p('Environmental Impact Assessment (EIA) is a systematic process to identify, predict and evaluate likely environmental and social impacts of a proposed project before approval. It helps decision-makers avoid or reduce adverse impacts.'),
     ]),
@@ -105,7 +105,10 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('EIA supports informed and responsible project decisions by integrating environmental and social safeguards into planning and implementation.'),
     ]),
   ], ['Environmental Impact Assessment', 'EIA stages', 'Environmental clearance']),
-  answer('june-july-2026-q10b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q10b', 'needs-source-review', [
+    section('source-coverage', 'Source coverage — supplementary application', [
+      note('The uploaded notes provide the EIA framework and a hydropower case study (PDF viewer pp. 54–57), but no thermal-power-plant-specific assessment. The thermal-plant impacts and mitigation below are supplementary applications of that EIA framework, not direct content from the notes.', 'added'),
+    ]),
     section('introduction', 'Why EIA is important for thermal power plants', [
       p('Thermal power plants can affect air, water, land, ecosystems and nearby communities. EIA identifies these impacts before construction and helps plan mitigation and monitoring.'),
     ]),
@@ -132,7 +135,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('EIA helps thermal power projects reduce pollution, protect water and land, address community concerns and comply with environmental-clearance conditions.'),
     ]),
   ], ['Thermal power plant', 'EIA', 'Air emissions', 'Fly ash', 'Environmental Management Plan']),
-  answer('dec-jan-2026-9a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-9a', 'source-verified', [
     section('definition', 'Definition of global warming', [
       p('Global warming is the long-term increase in Earth’s average surface temperature, mainly due to the enhanced greenhouse effect caused by rising greenhouse-gas concentrations.'),
     ]),
@@ -167,7 +170,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('Human activities increase greenhouse-gas concentrations and warm the climate. Emission reduction and adaptation are required to reduce risks.'),
     ]),
   ], ['Global warming', 'Causes', 'Effects', 'Climate mitigation']),
-  answer('dec-jan-2026-9b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-9b', 'source-verified', [
     section('definition', 'Environmental clearance under EIA', [
       p('Environmental clearance is a prior regulatory approval for specified development projects under the EIA Notification, 2006, issued under the Environment (Protection) Act, 1986. It is intended to assess environmental and social impacts before a project proceeds.'),
     ]),
@@ -196,7 +199,10 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('Environmental clearance ensures that scheduled projects are examined before implementation. Exact applicability depends on project type, capacity, location and the current notification.'),
     ]),
   ], ['Environmental clearance', 'EIA Notification', 'Project categories']),
-  answer('dec-jan-2026-10a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-10a', 'needs-source-review', [
+    section('source-coverage', 'Source coverage — supplementary application', [
+      note('The uploaded notes provide the EIA framework and a hydropower case study (PDF viewer pp. 54–57), but no thermal-power-plant-specific assessment. The thermal-plant impacts and mitigation below are supplementary applications of that EIA framework, not direct content from the notes.', 'added'),
+    ]),
     section('definition', 'Meaning of EIA', [
       p('Environmental Impact Assessment is a systematic process to identify, predict and evaluate environmental and social effects of a proposed project before approval.'),
     ]),
@@ -223,7 +229,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('EIA helps thermal power plants identify risks early, select safer alternatives and implement mitigation and monitoring before and during operation.'),
     ]),
   ], ['EIA', 'Thermal power plant', 'Environmental management']),
-  answer('dec-jan-2026-10b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-10b', 'source-verified', [
     section('introduction', 'Global biodiversity conservation', [
       p('Biodiversity conservation is a global responsibility because species, ecosystems and environmental pressures cross national boundaries. International agreements and organisations support cooperation among countries.'),
     ]),
@@ -291,7 +297,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       note('The supplied notes include an EIA framework and hydropower case material, but current category thresholds and every procedural requirement must be checked against the applicable EIA Notification and amendments.', 'gap'),
     ]),
   ], ['Hydropower EIA', 'Environmental clearance', 'Environmental Management Plan'], 'The source map classifies the hydropower EIA question as partially supported. Verify the applicable legal category and project-specific procedure before marking complete.'),
-  answer('21cv654-9-b-', 'draft-needs-academic-review', [
+  answer('21cv654-9-b-', 'source-verified', [
     section('definition', 'Meaning of climate-change indicators', [
       p('Climate-change indicators are measurable physical, chemical or biological changes used to detect and track long-term changes in the climate system.'),
     ]),
@@ -337,7 +343,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
       p('Zoological gardens are useful for ex-situ conservation, education and research when animal welfare and genetic management are maintained.'),
     ]),
   ], ['Zoological gardens', 'Ex-situ conservation', 'Biodiversity'], 'This is the separately retained Q9(c) record, repeated from Q8(c) in the supplementary model paper. The answer remains separately mapped to its own source-question ID and is pending academic review.'),
-  answer('21cv654-10-a-', 'draft-needs-academic-review', [
+  answer('21cv654-10-a-', 'source-verified', [
     section('introduction', 'Global warming and human health', [
       p('Global warming changes temperature, rainfall, air quality and the frequency of extreme events. These changes affect health directly and indirectly.'),
     ]),
