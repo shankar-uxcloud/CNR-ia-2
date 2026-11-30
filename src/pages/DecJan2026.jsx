@@ -5,7 +5,6 @@ import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
 import ModuleTabs from '../components/ModuleTabs';
 import './AnswerPresentation.css';
-import './ModuleTabs.css';
 import './DecJan2026.modules.css';
 import { ArrowLeft, BookOpen, CalendarDays, CheckCircle2, FileText, GraduationCap, Minus, Plus, RotateCcw, Type } from 'lucide-react';
 const coreQuestionNavItems = [
@@ -80,6 +79,7 @@ export default function DecJan2026() {
     const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\d+)/)?.[1]) === Number(module));
     if (firstQuestion) {
       setActiveQuestion(firstQuestion.id);
+      requestAnimationFrame(() => document.getElementById(firstQuestion.id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
       if (window.location.hash !== '#' + firstQuestion.id) window.history.replaceState(null, '', '#' + firstQuestion.id);
     }
   };
@@ -112,7 +112,7 @@ export default function DecJan2026() {
     if (window.location.hash) requestAnimationFrame(syncHash);
     return () => { observer.disconnect(); window.removeEventListener('popstate', syncHash); window.removeEventListener('hashchange', syncHash); };
   }, [activeModule]);
-  return <main id={`cnr-module-panel-${activeModule}`} className="study-page decjan-module-page mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-10" data-active-module={activeModule} data-answer-presentation="original" style={{ '--study-font-scale': fontScale }}>
+  return <main id={`cnr-module-panel-${activeModule}`} className="study-page decjan-module-page mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-10" data-active-module={activeModule} aria-labelledby={`cnr-module-tab-${activeModule}`} data-answer-presentation="original" style={{ '--study-font-scale': fontScale }}>
     <a href="#/mqps" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><ArrowLeft size={16}/> Question papers</a>
     <div className="flex flex-wrap items-center gap-2">
       <span className="chip"><CalendarDays size={14}/> December 2025 / January 2026</span>
