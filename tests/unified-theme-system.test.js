@@ -45,10 +45,11 @@ test('theme persistence remains in the existing study settings without resetting
   assert.match(html, /localStorage\.getItem\('vtu-examprep-v1'\)/);
 });
 
-test('startup environment and progress surfaces consume active theme tokens', () => {
-  assert.match(startup, /\.startup-screen\s*\{[\s\S]*?var\(--bg-primary\)/);
-  assert.match(startup, /\.startup-scene\s*\{[\s\S]*?var\(--cyber-accent\)/);
-  assert.match(startup, /\.startup-progress-panel\s*\{[\s\S]*?var\(--surface-elevated\)/);
+test('startup introduction surfaces consume the active semantic theme tokens', () => {
+  assert.match(startup, /\.startup-intro\s*\{[\s\S]*?var\(--bg-primary/);
+  assert.match(startup, /\.si-stage-heading\s*\{[\s\S]*?var\(--si-accent\)/);
+  assert.match(startup, /\.si-progress-panel\s*\{[\s\S]*?var\(--surface-primary/);
+  assert.match(startup, /:root\[data-ui-mode='glass'\]/);
   assert.match(startup, /prefers-reduced-motion:\s*reduce/);
 });
 
