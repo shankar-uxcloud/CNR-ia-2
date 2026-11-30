@@ -148,3 +148,31 @@ test('new loader does not import or mount the previous decorative animation fram
   assert.match(source, /PaperCards/);
   assert.match(source, /AnswerCoverage/);
 });
+
+
+test('startup animation polish is CSS-only and preserves the existing loader implementation', () => {
+  const source = read('src/components/StartupExperience.jsx');
+  const css = read('src/components/StartupExperience.css');
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS = 20000/);
+  assert.match(source, /COMPLETION_HOLD_MS = 400/);
+  assert.match(source, /EXIT_TRANSITION_MS = 480/);
+  assert.match(source, /const next = Math\.min\(100, progressRef\.current \+ 1\)/);
+  assert.match(source, /style=\{\{ width: progress \+ '%' \}\}/);
+  assert.match(css, /@keyframes si-surface-enter/);
+  assert.match(css, /@keyframes si-content-enter/);
+  assert.match(css, /@keyframes si-mark-enter/);
+  assert.match(css, /@keyframes si-item-enter/);
+  assert.match(css, /@keyframes si-progress-ready/);
+  assert.match(css, /transition: width 160ms cubic-bezier/);
+  assert.match(css, /prefers-reduced-motion: no-preference/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /\.startup-intro\.is-complete \.si-progress-fill/);
+  assert.match(css, /\.startup-intro:not\(\.is-skip-pending\)/);
+});
+
+test('animation polish uses transform and opacity without changing loader layout declarations', () => {
+  const css = read('src/components/StartupExperience.css');
+  assert.match(css, /from \{ opacity: 0; transform: translateY\(8px\); \}/);
+  assert.match(css, /to \{ opacity: 1; transform: translateY\(0\); \}/);
+  assert.doesNotMatch(css.slice(css.indexOf('/* Animation-only polish')), /#[0-9a-fA-F]{3,8}\b|width:\s*[^;]+;|height:\s*[^;]+;/);
+});
