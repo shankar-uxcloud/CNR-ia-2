@@ -141,10 +141,6 @@ function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
       aria-label="Five-module CNR learning content showcase"
     >
-      <div className="ci-module-showcase-heading">
-        <span><i /> LIVE CURRICULUM PREVIEW</span>
-        <b>{finalComposition ? '05 / 05 MODULES' : 'MODULE ' + String(activeModule.number).padStart(2, '0') + ' / 05'}</b>
-      </div>
       <div className="ci-module-cube-viewport">
         <div
           className="ci-module-cube"
