@@ -220,7 +220,7 @@ export default function IA2() {
             <button type="button" onClick={showAllFilters} className="ia2-clear-btn">Clear filters</button>
           </div>
           <div className="ia2-results-count" aria-live="polite">Showing {filteredQuestions.length} of {IA2_QUESTIONS.length} subquestions · {format}-mark answer format</div>
-          <HorizontalQuestionNavigator groups={IA2_QUESTION_GROUPS} title="IA-2 question navigator" description="Jump to any original subquestion. All parts remain available even while filters are active." navigatorId="ia2-question-navigator" hashRoute="/internals/ia-2" onNavigate={handleNavigator} onActiveChange={(item) => setSelectedQuestion(item.id)} observationKey={format + '-' + filteredQuestions.length + '-' + moduleFilter + '-' + questionFilter + '-' + partFilter + '-' + coverageFilter}/>
+          <HorizontalQuestionNavigator groups={IA2_QUESTION_GROUPS} title="IA-2 question navigator" description="Jump to any original subquestion. All parts remain available even while filters are active." navigatorId="ia2-question-navigator" hashRoute="/internals/ia-2" onNavigate={handleNavigator} observationKey={format + '-' + filteredQuestions.length + '-' + moduleFilter + '-' + questionFilter + '-' + partFilter + '-' + coverageFilter}/>
           <div className="ia2-answer-list">
             {filteredQuestions.map((question) => {
               const answer = IA2_ANSWER_BANKS[format][question.id];
