@@ -264,21 +264,11 @@ export default function FiveMarkAnswers() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-8 sm:py-10">
-      <p className="eyebrow">VTU examination preparation · BCV755B</p>
-      <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">5-Mark Answers</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mute">
-            Source-linked question bank across all five modules, with core syllabus questions kept separate from paper-derived questions.
-          </p>
-          <p className="mt-1 text-xs text-mute">2-Mark and 10-Mark answers remain in the existing Answers section; this page is dedicated to five-mark preparation.</p>
-          <p className="mt-2 text-sm font-medium text-ink">Question numbers are shown on every card, and complete 5-mark answers are expanded by default for direct study.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <span className="chip">80 questions</span>
-          <span className="chip">{answeredCount} answer drafts</span>
-          <span className="chip">{reviewOnlyCount} review-only</span>
-        </div>
+      <div className="mt-1">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">5-Mark Answers</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mute">
+          Source-linked question bank across all five modules, with core syllabus questions kept separate from paper-derived questions.
+        </p>
       </div>
 
       <nav className="five-mark-question-navigator mt-5" aria-label="Jump to a five-mark question">
