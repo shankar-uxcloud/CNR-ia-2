@@ -65,6 +65,11 @@ export default function Dashboard() {
 
       <PlanetPulse />
 
+      <a href="#/knowledge-universe" className="group mt-5 flex flex-col gap-3 overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 p-5 text-white shadow-lift transition hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <span className="flex items-start gap-3"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200"><Zap size={21}/></span><span><span className="block text-xs font-extrabold tracking-[.16em] text-cyan-200">NEW · INTERACTIVE LEARNING SPACE</span><strong className="mt-1 block text-xl font-extrabold">Explore the CNR Knowledge Universe</strong><span className="mt-1 block max-w-2xl text-sm leading-6 text-white/70">Discover all five modules through visual concept guides, environmental experiments, flashcards and quick quizzes.</span></span></span>
+        <span className="inline-flex items-center gap-2 text-sm font-bold text-emerald-200">Explore universe <ArrowRight size={16} className="transition group-hover:translate-x-1"/></span>
+      </a>
+
       <section className="card mt-5 overflow-hidden" aria-labelledby="daily-focus-title">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
