@@ -249,7 +249,7 @@ Three major aquifer-system categories commonly included in this topic are:
 
 Important source limitation: the supplied Module 2 text does not explain the detailed characteristics, occurrence, storage behaviour or groundwater potential of these three aquifer systems. The brief descriptions above identify the categories only; they should be verified with the prescribed aquifer-system section before adding detailed comparisons or numerical claims.
 
-Groundwater recharge can be improved through rooftop rainwater harvesting, percolation ponds, recharge wells or shafts and check dams. Sustainable groundwater management combines recharge with controlled extraction and regular monitoring. This protects water availability for households, agriculture and industry.`,
+Groundwater recharge can be improved through rooftop rainwater harvesting, percolation ponds, recharge wells or shafts and check dams. Sustainable groundwater management combines recharge with controlled extraction and regular monitoring. This protects water availability for households, agriculture and industry. Regular monitoring helps identify falling water levels early.`,
         },
       },
     ],
@@ -271,7 +271,7 @@ Groundwater recharge can be improved through rooftop rainwater harvesting, perco
 2. Domestic sector: It uses about 5–7% of water for drinking, cooking, washing and sanitation. Population growth and urbanization increase demand. The main challenge is ensuring reliable access to safe drinking water.
 3. Industrial sector: It accounts for around 8–10% and includes manufacturing, power generation and other processes. Industrial growth increases demand, while untreated effluents can contaminate surface water and groundwater.
 
-Thus, water management must address both quantity and quality. Efficient irrigation, conservation in households, recycling and treatment of industrial wastewater are important measures for sustainable use.`,
+Thus, water management must address both quantity and quality. Efficient irrigation, conservation in households, recycling and treatment of industrial wastewater are important measures for sustainable use. These steps also reduce pressure on rivers and aquifers.`,
           10: `Water is essential for human survival, food production and economic development. In India, water use is generally grouped into three major sectors: agriculture, domestic activities and industry. The supplied notes show that agricultural use is much larger than the other two sectors.
 
 1. Agricultural sector:
@@ -420,7 +420,7 @@ AQI categories and corresponding health effects:
 - Very Poor (301–400): Prolonged exposure may lead to respiratory illness.
 - Severe (401–500): The air-quality level presents a serious risk of respiratory illness.
 
-The AQI is therefore an important public-information tool. It translates scientific measurements into practical guidance and helps people understand when air quality may affect their health. It also supports environmental monitoring, public-health planning and the need for emission-control measures.`,
+The AQI is therefore an important public-information tool. It translates scientific measurements into practical guidance and helps people understand when air quality may affect their health. It also supports environmental monitoring, public-health planning and the need for emission-control measures. Public warnings can guide safer outdoor activity during polluted periods.`,
         },
       },
     ],
