@@ -232,6 +232,7 @@ export default function Answer({ id }) {
           )}
 
           {showAnswer && (
+            <>
             <UniversalAnswerNavigation contentId={`core-answer-${id}`} />
             <div id={`core-answer-${id}`} className="reading mt-8">
               {presentationMode === 'original'
@@ -246,6 +247,7 @@ export default function Answer({ id }) {
                 <p className="mt-2 text-mute">The 2-mark and 5-mark versions are concise study formats based on the corresponding topic notes; the detailed source references shown here belong to the full answer for this question. Diagrams in the full answer are drawn from the notes’ descriptions. This is exam preparation material and does not guarantee marks.</p>
               </aside>
             </div>
+            </>
           )}
 
           {/* Pager */}
