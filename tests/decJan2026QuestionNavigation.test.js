@@ -35,7 +35,7 @@ test('shared horizontal navigator is semantic, labelled, keyboard accessible and
   const component = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
   assert.match(page, /<HorizontalQuestionNavigator groups=\{questionNavigatorGroups\}/);
   assert.match(component, /aria-label="Question paper navigation"/);
-  assert.match(component, /aria-current=\\{activeId === item\\.id \\? 'location' : undefined\\}/);
+  assert.ok(component.includes("aria-current={activeId === item.id ? 'location' : undefined}"));
   assert.match(styles, /\.horizontal-question-track[\s\S]*?overflow-x:auto/);
   assert.match(styles, /\.horizontal-question-chip:focus-visible/);
   assert.match(styles, /@media\(max-width:640px\)/);

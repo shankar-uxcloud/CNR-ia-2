@@ -10,6 +10,10 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
   const [activeId, setActiveId] = useState(() => items[0]?.id || '');
   const activeIndex = items.findIndex((item) => item.id === activeId);
 
+  useEffect(() => {
+    if (!items.some((item) => item.id === activeId)) setActiveId(items[0]?.id || '');
+  }, [items, activeId]);
+
   const revealActiveChip = useCallback((id, behavior = 'smooth') => {
     const track = trackRef.current;
     const chip = chipRefs.current.get(id);
