@@ -88,6 +88,7 @@ const REVIEW_LABELS = {
 
 function AnswerSections({ item, presentationMode }) {
   return (
+    <>
     <UniversalAnswerNavigation contentId={`five-mark-reading-${item.id}`} />
     <div id={`five-mark-reading-${item.id}`} className="five-mark-answer mt-4 border-t border-line pt-2">
       <FiveMarkStructure item={item} />
@@ -114,6 +115,7 @@ function AnswerSections({ item, presentationMode }) {
         </section>
       ))}
     </div>
+    </>
   );
 }
 
