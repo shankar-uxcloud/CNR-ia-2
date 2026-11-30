@@ -243,7 +243,7 @@ export default function IA2() {
       <section className="ia2-source-availability mt-7">
         <div className="flex items-center gap-2"><ShieldCheck size={17}/><strong>Academic source availability</strong></div>
         <p className="mt-2 text-sm leading-6">Module-specific PDFs and presentations are linked from the existing Resource Vault catalogue. Page ranges shown above are viewer-page references recorded in the repository’s source audit, not independently re-extracted from the module-specific PDFs in this implementation.</p>
-        <p className="mt-2 text-xs leading-5 text-mute"><strong>{IA2_FULL_NOTES_AVAILABILITY.title}:</strong> {IA2_FULL_NOTES_AVAILABILITY.note}</p>
+        <p className="mt-2 text-xs leading-5 text-mute"><strong>{IA2_FULL_NOTES_AVAILABILITY.title}:</strong> {IA2_FULL_NOTES_AVAILABILITY.note}</p>\n        {getIA2ResourceHref(IA2_SOURCE_CATALOG.syllabus) && <a className="ia2-resource-link mt-3" href={getIA2ResourceHref(IA2_SOURCE_CATALOG.syllabus)} target="_blank" rel="noreferrer">Open 2026–27 syllabus <ExternalLink size={12}/></a>}
       </section>
     </main>
   );
