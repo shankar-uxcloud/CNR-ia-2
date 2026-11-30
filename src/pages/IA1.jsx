@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpenText, Bookmark, Check, ChevronDown, Clipboard, FileText, Printer, Search, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpenText, Bookmark, Check, ChevronDown, Clipboard, Clock3, FileText, Printer, Search, ShieldAlert } from 'lucide-react';
 import { useStudy } from '../lib/study';
 import { IA1_GROUPS, IA1_META, IA1_QUESTIONS, IA1_SOURCE_GAPS } from '../data/internals/ia1';
 
