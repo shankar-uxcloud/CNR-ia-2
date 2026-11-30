@@ -3,7 +3,7 @@ import { IA1_META } from '../data/internals/ia1';
 
 const assessments = [
   { id: 'ia-1', title: 'Internal Assessment 1', status: 'Available', description: 'Land, soil, water resources and air pollution.', route: '/internals/ia-1', topics: 'Modules 1, 2 and 3', active: true },
-  { id: 'ia-2', title: 'Internal Assessment 2', status: 'Coming soon', description: 'The assessment paper and verified answers will be added when the source material is available.', route: null, topics: 'To be announced', active: false },
+  { id: 'ia-2', title: 'Internal Assessment 2', status: 'Available', description: 'Original IA-2 question paper with 2-, 5- and 10-mark answers, diagrams, source coverage and module resources.', route: '/internals/ia-2', topics: 'Modules 3, 4 and 5', active: true },
   { id: 'ia-3', title: 'Internal Assessment 3', status: 'Coming soon', description: 'The assessment paper and verified answers will be added when the source material is available.', route: null, topics: 'To be announced', active: false },
 ];
 
@@ -39,7 +39,7 @@ export default function Internals() {
       <section className="mt-9" aria-labelledby="assessment-list-heading">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div><p className="eyebrow">ASSESSMENT PAPERS</p><h2 id="assessment-list-heading" className="mt-1 text-2xl font-bold">Choose your assessment</h2></div>
-          <span className="text-xs text-mute">IA-1 content is available</span>
+          <span className="text-xs text-mute">IA-1 and IA-2 content is available</span>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {assessments.map((item, index) => (
@@ -53,7 +53,7 @@ export default function Internals() {
               <p className="mt-2 min-h-12 text-sm leading-6 text-mute">{item.description}</p>
               <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-mute">{item.topics}</p>
               <div className="mt-auto pt-5">
-                {item.active ? <a href={`#${item.route}`} className="btn-primary inline-flex w-full items-center justify-center gap-2">Open IA-1 <ArrowRight size={16} /></a> : <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-mute"><Clock3 size={15} /> Not published yet</span>}
+                {item.active ? <a href={`#${item.route}`} className="btn-primary inline-flex w-full items-center justify-center gap-2">Open {item.id.toUpperCase()} <ArrowRight size={16} /></a> : <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-mute"><Clock3 size={15} /> Not published yet</span>}
               </div>
             </article>
           ))}
