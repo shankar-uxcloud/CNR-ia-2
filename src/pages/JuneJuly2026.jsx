@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, 
 import { EXAM_ANSWERS, EXAM_META, EXAM_MODULES, EXAM_QUESTION_PAPER } from '../data/juneJuly2026';
 import './JuneJuly2026.css';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
+import AnswerStudyTools from '../components/AnswerStudyTools';
 
 const BOOKMARK_KEY = 'cnr-june-july-2026-bookmarks-v1';
 const COMPLETE_KEY = 'cnr-june-july-2026-completed-v1';
@@ -53,6 +54,7 @@ function AnswerCard({ item, index, total, bookmarked, completed, expanded, print
     {item.diagram && <AcademicDiagram type={item.diagram}/>}
     {expanded && <>
       <AnswerPresentationSwitch value={presentationMode} onChange={setPresentationMode} className="my-3" />
+      <AnswerStudyTools answerId={`june-july-2026-${item.id}`} title={item.title} marksLabel={`${item.marks} marks · expanded study answer`} checklist={item.sections.map(section => section.heading).concat(['Introduction', 'Conclusion', 'Source reference'])} />
       {presentationMode === 'original' ? <div className="jj-answer-body">
         {item.sections.map((group) => <section key={group.heading} className="jj-answer-section"><h4>{group.heading}</h4><ol>{group.points.map((point, i) => <li key={i}>{point}</li>)}</ol></section>)}
         <p className="jj-conclusion"><strong>Conclusion:</strong> {item.conclusion}</p>
