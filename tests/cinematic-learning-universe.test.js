@@ -27,6 +27,7 @@ test('module preview data derives syllabus, mark counts, resources and diagrams 
   assert.match(source, /getModuleResources/);
   assert.match(source, /getModuleCatalogStats/);
   assert.match(source, /diagramIds/);
+  assert.match(source, /collectDiagramPreviews/);
   assert.match(source, /questionCounts:[\s\S]*?twoMark:[\s\S]*?fiveMark:[\s\S]*?tenMark:/);
   assert.match(source, /resourcePreview/);
   assert.match(source, /representativeQuestion: makeQuestionPreview/);
@@ -63,6 +64,7 @@ test('scene transitions are theme-token based, responsive and reduced-motion awa
   assert.match(css, /ci-water-spatial-arrive/);
   assert.match(css, /ci-biodiversity-organic-arrive/);
   assert.match(css, /ci-climate-depth-arrive/);
+  assert.match(css, /ci-earth-surface-rotation/);
   assert.match(css, /@media \(max-width: 760px\)/);
   assert.match(css, /@media \(max-width: 390px\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
