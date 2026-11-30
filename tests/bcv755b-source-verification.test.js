@@ -7,8 +7,11 @@ import { FIVE_MARK_MODULE_4_ANSWERS } from '../src/data/answers5/module4.js';
 import { FIVE_MARK_MODULE_5_ANSWERS } from '../src/data/answers5/module5.js';
 import { MODEL_21CV654 } from '../src/data/modelQuestionPaper21cv654.js';
 import { additionalDecJanAnswers } from '../src/data/decJan2026Additional.js';
+import { EXAM_ANSWERS } from '../src/data/juneJuly2026.js';
 
 const byId = (items, id) => items.find((item) => item.id === id);
+const collectStrings = (value) => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(collectStrings) : value && typeof value === 'object' ? Object.values(value).flatMap(collectStrings) : [];
+const wordCount = (value) => (collectStrings(value).join(' ').match(/[\\p{L}\\p{N}]+(?:[’'’-][\\p{L}\\p{N}]+)*/gu) || []).length;
 const all = [
   ...FIVE_MARK_MODULE_1_ANSWERS,
   ...FIVE_MARK_MODULE_2_ANSWERS,
@@ -25,6 +28,18 @@ test('the three paper collections retain 70 distinct module-mapped answer record
     assert.equal(moduleAnswers.filter((item) => item.id.startsWith('june-july-2026-')).length, 4);
     assert.equal(moduleAnswers.filter((item) => item.id.startsWith('dec-jan-2026-')).length, 4);
     assert.equal(moduleAnswers.filter((item) => item.id.startsWith('21cv654-')).length, 6);
+  }
+});
+
+test('all 20 June/July and 14 additional Dec/Jan long-form answers retain exam-ready depth', () => {
+  assert.equal(EXAM_ANSWERS.length, 20);
+  assert.equal(additionalDecJanAnswers.length, 14);
+  for (const answer of EXAM_ANSWERS) {
+    assert.ok(wordCount([answer.intro, answer.sections, answer.conclusion]) >= 150, `${answer.id} is below the 150-word study-answer floor`);
+    assert.equal(answer.marks, 10);
+  }
+  for (const answer of additionalDecJanAnswers) {
+    assert.ok(wordCount([answer.intro, answer.sections, answer.diagram, answer.conclusion]) >= 150, `${answer.id} is below the 150-word study-answer floor`);
   }
 });
 
