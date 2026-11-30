@@ -40,7 +40,7 @@ test('study feature cards and walkthrough describe existing study tools', () => 
   for (const feature of ['Bookmarks','Reading progress','Personal appearance','Resource reader','STUDY_STEPS','A SIMPLE STUDY FLOW']) assert.ok(source.includes(feature));
   assert.match(source, /Study state stays in this browser/);
   assert.match(source, /progress analytics/);
-  assert.match(source, /searchable academic resource vault/i);
+  assert.match(source, /Search the academic vault/);
 });
 
 test('startup presentation uses theme tokens, responsive breakpoints and reduced-motion fallbacks', () => {
