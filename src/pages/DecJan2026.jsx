@@ -91,7 +91,7 @@ export default function DecJan2026() {
   }).filter((group) => group.items.length), []);
   const handleModuleChange = (module) => {
     setActiveModule(Number(module));
-    const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\\d+)/)?.[1]) === Number(module));
+    const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\d+)/)?.[1]) === Number(module));
     if (firstQuestion) {
       requestAnimationFrame(() => document.getElementById(firstQuestion.id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
       const hash = '#' + firstQuestion.id;
@@ -99,7 +99,7 @@ export default function DecJan2026() {
     }
   };
   const handleNavigatorActiveChange = useCallback((item) => {
-    const module = Number(item.module.match(/^Module (\\d+)/)?.[1]);
+    const module = Number(item.module.match(/^Module (\d+)/)?.[1]);
     if (module) setActiveModule(module);
   }, []);
   return <main id={`cnr-module-panel-${activeModule}`} className="study-page decjan-module-page mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-10" data-active-module={activeModule} aria-labelledby={`cnr-module-tab-${activeModule}`} data-answer-presentation="original" style={{ '--study-font-scale': fontScale }}>
