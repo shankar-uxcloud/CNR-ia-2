@@ -106,13 +106,13 @@ export default function VisualStructuralAnswers() {
             <option value="auto">Adaptive structure</option><option value="flow">Flowchart</option><option value="tree">Hierarchical tree</option><option value="block">Block diagram</option><option value="timeline">Step timeline</option><option value="comparison">Comparison chart</option><option value="classification">Classification</option><option value="cycle">Cycle / lifecycle</option><option value="concept">Concept map</option><option value="formula">Formula / calculation layout</option>
           </select>
         </div>
+        <UniversalAnswerNavigation contentId={`visual-reading-${current.id}`} />
+        <div id={`visual-reading-${current.id}`}>
         <div className="visual-answer-canvas mt-3">
           <div className="visual-answer-canvas-inner" style={{ transform: `scale(${zoom})`, width: zoom > 1 ? `${100 / zoom}%` : '100%' }}>
             <VisualStructureRenderer item={current} type={visualType}/>
           </div>
         </div>
-        <UniversalAnswerNavigation contentId={`visual-reading-${current.id}`} />
-        <div id={`visual-reading-${current.id}`}>
         <section className="mt-5">
           <h3 className="flex items-center gap-2 text-sm font-bold"><BookOpenText size={16}/> Short explanations</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">{current.visualSections.map((section) => <div key={section.id} className="rounded-xl border border-line bg-sunk/60 p-3">
