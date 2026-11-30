@@ -105,7 +105,7 @@ export default function JuneJuly2026() {
     const groupItems = visible.filter((item) => item.question.startsWith('Q' + number + '(')).map((item) => ({
       id: item.id,
       label: number + ')' + (item.question.match(/\(([a-z])\)/)?.[1] || '') + ')',
-      question: item.title,
+      question: EXAM_QUESTION_PAPER.flatMap((paperGroup) => [...paperGroup.parts, ...paperGroup.alternative]).find((part) => part.id === item.id)?.text || item.title,
       module: 'Module ' + item.module,
     }));
     return { id: 'question-' + number, label: 'Q' + number, items: groupItems };
