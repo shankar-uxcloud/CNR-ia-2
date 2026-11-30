@@ -24,6 +24,7 @@ const ExamSimulator = lazy(() => import('./pages/ExamSimulator'));
 const Analytics = lazy(() => import('./pages/Analytics'));
 const VisualStudio = lazy(() => import('./pages/VisualStudio'));
 const EnvironmentalScienceLab = lazy(() => import('./components/EnvironmentalScienceLab'));
+const KnowledgeUniverse = lazy(() => import('./pages/KnowledgeUniverse'));
 const SmartRevision = lazy(() => import('./pages/SmartRevision'));
 const AdditionalNotes = lazy(() => import('./pages/AdditionalNotes'));
 const StudyCoach = lazy(() => import('./pages/StudyCoach'));
@@ -43,6 +44,7 @@ function Router({ path }) {
   if (path === '/internals/ia-2') return <IA2 />;
   if (path === '/welcome') return <NexusWelcome revisit />;
   if (path === '/learning-hub') return <LearningHub />;
+  if (path === '/knowledge-universe') return <KnowledgeUniverse />;
   if (path === '/cnr-notes/all') return <ResourceVault initialCategory="notes" />;
   if (path === '/cnr-notes') return <CNRNotes />;
   const cnrNotesModule = path.match(/^\/cnr-notes\/module\/([1-5])$/);
