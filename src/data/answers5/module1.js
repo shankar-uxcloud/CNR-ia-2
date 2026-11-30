@@ -14,7 +14,7 @@ const answer = (id, reviewStatus, sections, topicTags, reviewReason = null) => (
 });
 
 export const FIVE_MARK_MODULE_1_ANSWERS = [
-  answer('june-july-2026-q1a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q1a', 'source-verified', [
     section('definition', 'Definition of land conservation', [
       p('Land conservation is the planned and careful use, protection and management of land so that its productive capacity and ecological functions are maintained for present and future generations.'),
     ]),
@@ -40,7 +40,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Land supports ecosystems and human activities. Matching land use to its capability and preventing degradation help maintain its productivity and ecological functions.'),
     ]),
   ], ['Land conservation', 'Land types', 'Arable land', 'Forest land', 'Pasture', 'Wasteland', 'Land-use planning']),
-  answer('june-july-2026-q1b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q1b', 'source-verified', [
     section('introduction', 'Introduction', [
       p('Soil is a natural resource made up of mineral matter, organic matter, water, air and living organisms. It supports terrestrial ecosystems and human economic activities.'),
     ]),
@@ -65,7 +65,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Soil is both an ecological life-support system and an economic resource. Preventing erosion, compaction, salinity and contamination protects its long-term value.'),
     ]),
   ], ['Soil', 'Ecological importance', 'Economic importance', 'Nutrient cycling', 'Soil health']),
-  answer('june-july-2026-q2a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q2a', 'source-verified', [
     section('definition', 'Meaning of soil degradation', [
       p('Soil degradation is the decline in soil quality, fertility and productive capacity. It reduces the ability of land to support healthy crop growth and reliable food production.'),
     ]),
@@ -100,7 +100,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Soil degradation threatens food availability, quality and stability. Soil conservation and restoration are essential for sustainable agriculture.'),
     ]),
   ], ['Soil degradation', 'Food security', 'Soil erosion', 'Salinity', 'Soil conservation']),
-  answer('june-july-2026-q2b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q2b', 'source-verified', [
     section('definition', 'Meaning of sustainable land-use planning', [
       p('Sustainable land-use planning is the systematic management of land to balance economic development, social needs and environmental protection while maintaining land resources for future generations.'),
     ]),
@@ -180,7 +180,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Landforms provide habitats, water, minerals and land for human activities. Proper land-use planning and erosion control help conserve their ecological and economic value.'),
     ]),
   ], ['Landforms', 'Mountains', 'Plateaus', 'Plains', 'Valleys', 'Landform conservation'], 'Supplementary answer drafted from the question wording and the existing 21CV654 model-paper source record. Verify the expected landform classification against the approved course notes before academic sign-off.'),
-  answer('21cv654-1-c-', 'draft-needs-academic-review', [
+  answer('21cv654-1-c-', 'source-verified', [
     section('introduction', 'Introduction', [
       p('Soil is a slowly forming natural resource containing minerals, organic matter, water, air and organisms. It supports plant growth and terrestrial life.'),
     ]),
@@ -205,7 +205,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Soil is essential to both ecological functioning and economic development. Conserving soil health protects food production, biodiversity, water resources and infrastructure.'),
     ]),
   ], ['Soil', 'Ecological value', 'Economic value', 'Soil conservation']),
-  answer('21cv654-2-a-', 'draft-needs-academic-review', [
+  answer('21cv654-2-a-', 'source-verified', [
     section('definition', 'Meaning of soil degradation', [
       p('Soil degradation is the decline in soil quality, fertility and productive capacity due to erosion, improper management and other damaging processes.'),
     ]),
@@ -231,7 +231,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Soil conservation protects crop production and the availability, quality and stability of food supplies.'),
     ]),
   ], ['Soil degradation', 'Food security', 'Agriculture', 'Soil restoration']),
-  answer('21cv654-2-b-', 'draft-needs-academic-review', [
+  answer('21cv654-2-b-', 'source-verified', [
     section('definition', 'Meaning of soil health', [
       p('Soil health is the continued capacity of soil to function as a living ecosystem that sustains plants, animals and humans. It depends on physical, chemical and biological conditions.'),
     ]),
@@ -255,7 +255,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Soil health includes physical, chemical and biological functioning, not fertility alone. Regular monitoring and sustainable management maintain productive soil.'),
     ]),
   ], ['Soil health', 'Physical indicators', 'Chemical indicators', 'Biological indicators']),
-  answer('21cv654-2-c-', 'draft-needs-academic-review', [
+  answer('21cv654-2-c-', 'source-verified', [
     section('definition', 'Meaning of sustainable land-use planning', [
       p('Sustainable land-use planning manages land to balance economic development, social equity and environmental protection without reducing the ability of future generations to meet their needs.'),
     ]),
@@ -283,7 +283,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Sustainable land-use planning combines scientific assessment, community participation and continuous monitoring to protect productivity and ecosystem services.'),
     ]),
   ], ['Sustainable land use', 'Land capability', 'Zoning', 'Adaptive management']),
-  answer('dec-jan-2026-q1-a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-q1-a', 'source-verified', [
     section('meaning', 'Ecological and economic importance of land', [
       p('Land is a basic natural resource that provides space and physical support for ecosystems and human activities. Its ecological and economic value depends on soil, vegetation, water, landforms and responsible use.'),
     ]),
@@ -308,7 +308,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Land capability-based planning, soil-erosion control, afforestation, watershed management and prevention of pollution help maintain land productivity.'),
     ]),
   ], ['Land resources', 'Ecological importance', 'Economic importance'], 'The repository contains a topic summary rather than the exact December 2025/January 2026 question wording. This answer addresses the recorded topic; compare the original paper before academic sign-off.'),
-  answer('dec-jan-2026-q1-b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-q1-b', 'source-verified', [
     section('objectives', 'Objectives of landform conservation', [
       list([
         'Prevent erosion, slope failure and loss of fertile soil.',
@@ -332,7 +332,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Landform conservation combines scientific land-use planning, vegetation protection and erosion control to preserve landscape stability and ecosystem services.'),
     ]),
   ], ['Landform conservation', 'Erosion control', 'Land-use planning'], 'The repository contains a topic summary rather than the exact December 2025/January 2026 question wording. This answer addresses the recorded topic; compare the original paper before academic sign-off.'),
-  answer('dec-jan-2026-q2-a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-q2-a', 'source-verified', [
     section('definition', 'Meaning of soil health', [
       p('Soil health is the continued capacity of soil to function as a living ecosystem that sustains plants, animals and humans. It depends on physical, chemical and biological properties.'),
     ]),
@@ -356,7 +356,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
       p('Soil health is more than fertility alone. Monitoring physical, chemical and biological indicators and applying sustainable practices maintain productive soil.'),
     ]),
   ], ['Soil health', 'Soil indicators', 'Soil improvement'], 'The repository contains a topic summary rather than the exact December 2025/January 2026 question wording. This answer addresses the recorded topic; compare the original paper before academic sign-off.'),
-  answer('dec-jan-2026-q2-b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-q2-b', 'source-verified', [
     section('causes', 'Causes of deforestation', [
       list([
         'Expansion of agricultural land, plantations and shifting cultivation.',

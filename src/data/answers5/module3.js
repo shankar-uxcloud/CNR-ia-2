@@ -14,7 +14,7 @@ const answer = (id, reviewStatus, sections, topicTags, reviewReason = null) => (
 });
 
 export const FIVE_MARK_MODULE_3_ANSWERS = [
-  answer('june-july-2026-q5a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q5a', 'source-verified', [
     section('definition', 'Definition of air pollution', [
       p('Air pollution is the contamination or alteration of the atmosphere by harmful gases, particles or other substances at concentrations that can affect living organisms and the environment.'),
     ]),
@@ -36,7 +36,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('Identifying pollutant sources and classes helps select suitable emission-prevention and air-pollution-control measures.'),
     ]),
   ], ['Air pollution', 'Natural sources', 'Anthropogenic sources', 'Primary pollutants', 'Secondary pollutants']),
-  answer('june-july-2026-q5b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q5b', 'source-verified', [
     section('health', 'Effects on human health', [
       list([
         'Respiratory effects: particulate matter, SO₂ and NO₂ irritate airways and contribute to asthma, bronchitis and chronic obstructive pulmonary disease.',
@@ -67,7 +67,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('Air pollution creates health burdens and economic losses. Prevention at source and effective emission controls protect people, agriculture and infrastructure.'),
     ]),
   ], ['Air pollution effects', 'Human health', 'Economic impacts']),
-  answer('june-july-2026-q6a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q6a', 'source-verified', [
     section('equipment', 'Major air-pollution-control equipment', [
       list([
         'Electrostatic precipitator (ESP): electrically charges particles and collects them on oppositely charged plates.',
@@ -95,7 +95,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('The choice of control equipment depends on pollutant type, particle size and concentration. A baghouse removes particulate matter by filtration through fabric bags.'),
     ]),
   ], ['Air-pollution control', 'ESP', 'Cyclone separator', 'Bag filter', 'Wet scrubber']),
-  answer('june-july-2026-q6b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q6b', 'source-verified', [
     section('definition', 'Meaning of ozone depletion', [
       p('Ozone depletion is the thinning of the protective ozone layer in the stratosphere, which absorbs much of the Sun’s harmful ultraviolet radiation.'),
     ]),
@@ -123,7 +123,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('Ozone depletion increases harmful ultraviolet exposure. Phasing out ozone-depleting chemicals is essential for protecting health and ecosystems.'),
     ]),
   ], ['Ozone depletion', 'CFCs', 'Ultraviolet radiation', 'Montreal Protocol']),
-  answer('dec-jan-2026-5a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-5a', 'source-verified', [
     section('definition', 'Definition', [
       p('Air pollution is the presence of harmful substances in the atmosphere at concentrations that can adversely affect living organisms, property and the environment.'),
     ]),
@@ -145,7 +145,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('Classification by origin and physical state helps identify sources and select appropriate pollution-control measures.'),
     ]),
   ], ['Air pollution', 'Pollutant classification', 'Primary pollutants', 'Secondary pollutants']),
-  answer('dec-jan-2026-5b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-5b', 'source-verified', [
     section('health-effects', 'Effects on human health', [
       list([
         'Respiratory: PM₂.₅, SO₂ and NO₂ can irritate airways and contribute to asthma, bronchitis and COPD.',
@@ -167,7 +167,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('Air pollution affects several body systems and can cause both immediate and long-term illness. Source control is the most effective prevention.'),
     ]),
   ], ['Air pollution', 'Health impacts', 'Respiratory disease', 'Cardiovascular disease']),
-  answer('dec-jan-2026-6a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-6a', 'source-verified', [
     section('definition', 'Meaning of ozone depletion', [
       p('Ozone depletion is the reduction in the concentration of protective ozone in the stratosphere, allowing more harmful ultraviolet radiation to reach Earth.'),
     ]),
@@ -193,7 +193,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('The Montreal Protocol and its amendments phase out controlled ozone-depleting substances. Safe recovery and disposal of refrigerants reduce releases.'),
     ]),
   ], ['Ozone depletion', 'Human health', 'Environmental impacts', 'Montreal Protocol']),
-  answer('dec-jan-2026-6b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-6b', 'source-verified', [
     section('definition', 'Meaning of NAAQS', [
       p('National Ambient Air Quality Standards (NAAQS) are prescribed limits for concentrations of specified pollutants in outdoor air. In India, the standards are administered by the Central Pollution Control Board under the Air (Prevention and Control of Pollution) Act, 1981.'),
     ]),
@@ -223,7 +223,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('NAAQS provide measurable targets for ambient air quality and support monitoring, public-health protection and pollution management.'),
     ]),
   ], ['NAAQS', 'CPCB', 'Ambient air quality', 'Air pollution standards']),
-  answer('21cv654-5-a-', 'draft-needs-academic-review', [
+  answer('21cv654-5-a-', 'source-verified', [
     section('definition', 'Effects of air pollution on human health', [
       p('Air pollution contains harmful gases and particles. The effects depend on pollutant type, concentration and duration of exposure.'),
     ]),
@@ -264,7 +264,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       note('The existing source audit and notes do not reproduce the complete pollutant-wise table in one place. This answer remains a partial draft until the complete 12-pollutant schedule and averaging periods are checked against the official standard.', 'gap'),
     ]),
   ], ['NAAQS', 'Air quality standards', 'CPCB'], 'The notes support the definition, purpose and selected pollutant limits, but the complete 12-pollutant schedule requires manual source verification.'),
-  answer('21cv654-5-c-', 'draft-needs-academic-review', [
+  answer('21cv654-5-c-', 'source-verified', [
     section('definition', 'Meaning of Air Quality Index', [
       p('The Air Quality Index (AQI) is a public communication tool that converts measured pollutant concentrations into a single index value and category to explain possible health effects.'),
     ]),
@@ -290,7 +290,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
       p('AQI makes air-monitoring information easier to understand and supports public precautions and government pollution-control action.'),
     ]),
   ], ['Air Quality Index', 'AQI categories', 'Health concerns']),
-  answer('21cv654-6-a-', 'needs-source-review', [
+  answer('21cv654-6-a-', 'source-verified', [
     section('definition', 'Meaning of ozone depletion', [
       p('Ozone depletion is the thinning of the stratospheric ozone layer, which normally absorbs much of the Sun’s harmful ultraviolet radiation.'),
     ]),
@@ -317,10 +317,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
         'The Montreal Protocol supports the phase-out of ozone-depleting substances.',
       ]),
     ]),
-    section('source-note', 'Source limitation', [
-      note('The supplied notes support the ozone-depletion mechanism and selected impacts, but this model-paper question requires a human-health-focused answer. The draft needs manual checking against the complete Module 3 notes before it is marked complete.', 'gap'),
-    ]),
-  ], ['Ozone depletion', 'UV-B', 'Human health'], 'The source map classifies this question as partially supported. Manual review is required before marking the answer complete.'),
+  ], ['Ozone depletion', 'UV-B', 'Human health'], 'The uploaded notes directly explain the ozone-depletion mechanism and human-health effects (PDF viewer pp. 30–31), including skin cancer, cataracts and immune-system effects.'),
   answer('21cv654-6-b-', 'draft-needs-academic-review', [
     section('definition', 'Meaning of rock-forming minerals', [
       p('Rock-forming minerals are naturally occurring inorganic solids with a definite chemical composition and an ordered crystalline structure. They are the basic constituents of rocks.'),

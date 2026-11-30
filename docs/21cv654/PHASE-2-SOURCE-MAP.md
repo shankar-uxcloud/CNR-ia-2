@@ -1,10 +1,10 @@
 # 21CV654 Answer Upgrade — Phase 2 Source Verification
 
-**Repository baseline:** `main` at `ea995dbab5057627daa02900bbd45ac7e7865258`  
-**Primary source inspected:** `BCV755B Full Notes.pdf` (57 PDF viewer pages)  
-**Question source inspected:** `21CV654 Model Question Paper - Conservation of Natural Resources.pdf` (3 PDF viewer pages; the two question pages are scanned images)  
+**Repository baseline:** `main` at `2e9edcfd7f44e6011232584292fb40886ca18a25` (before this verification branch)  
+**Primary source inspected:** uploaded `BCV755B Full Notes.pdf` (57 PDF viewer pages; all pages text-extracted and relevant visual pages checked)  
+**Question source inspected:** uploaded `21CV654 Model Question Paper - Conservation of Natural Resources.pdf` (3 PDF viewer pages; cover and both scanned question pages inspected)  
 **Scope:** 30 model-paper subquestions and 10 existing core long-form CNR answers.  
-**Change type:** Documentation only. No answer data, diagrams or application code changed.
+**Change type:** Full four-PDF source verification, answer-source metadata updates, supplementary-source labels and documentation. Existing app architecture and presentation are unchanged.
 
 ## Page-number convention
 
@@ -36,7 +36,7 @@ Status meanings:
 | 2(b) Write a short note on Soil health. | M1 / 6 | 9–10 | Supported | Soil-health definition and physical, chemical and biological indicators are present. |
 | 2(c) List and explain the principles for sustainable land use planning | M1 / 7 | 12–13 | Supported | Integration, stakeholder participation, long-term perspective, adaptive management and planning tools are present. |
 | 3(a) Discuss briefly about water deficit and water surplus basins of India. | M2 / 7 | 16–19 | Supported | Notes identify Mahanadi and Godavari as surplus and Krishna, Pennar, Cauvery and Vaigai as deficit, with transfer context. |
-| 3(b) Illustrate on conjunctive use of ground water. | M2 / 7 | 20–22 | Gap | Groundwater, recharge and seawater ingress are covered, but a direct explanation of conjunctive use and a matching source diagram were not found. Do not relabel a recharge diagram as conjunctive use. |
+| 3(b) Illustrate on conjunctive use of ground water. | M2 / 7 | Module 2 contents only: p. 14 | Gap | The topic appears in the Module 2 contents list only. The detailed Module 2 pages (14–22) do not explain conjunctive use or provide a matching source diagram. The answer is explicitly labelled supplementary. |
 | 3(c) Explain briefly about inter basin water transfers. | M2 / 6 | 18–20 | Supported | NWDA, National Perspective Plan, proposed links and interlinking issues are described. |
 | 4(a) Illustrate on global water resource. | M2 / 6 | 14–16 | Supported | Saline/freshwater proportions and freshwater distribution are provided; a source figure should be checked before using any diagram. |
 | 4(b) Describe briefly about water resource system planning | M2 / 6 | 16–17 | Supported | Resource-system planning definition and sectoral allocation are described. |
@@ -44,12 +44,12 @@ Status meanings:
 | 5(a) Explain the effect of air pollution on human health. | M3 / 6 | 25–26 | Supported | Respiratory, cardiovascular, nervous-system and cancer-related effects are discussed. |
 | 5(b) List and explain the national ambient air quality standards. | M3 / 6 | 25 | Partial | Notes identify NAAQS and list selected pollutant limits, but the complete 12-pollutant standards table and averaging periods need source verification before presenting as complete. |
 | 5(c) Discuss on air quality index and its levels for health concerns. | M3 / 8 | 25–26 | Supported | AQI purpose, six categories and associated health concerns are present. |
-| 6(a) What is ozone depletion and its impact on human health. | M3 / 7 | 30–31 | Partial | Definition, CFC mechanism and effects on marine life, plants and materials are present; the extracted pages do not give a developed human-health impact section. |
+| 6(a) What is ozone depletion and its impact on human health. | M3 / 7 | 30–31 | Supported | Page 30 directly explains the ozone layer, CFC breakdown and catalytic reactions, then lists human-health effects including skin cancer, cataracts and immune-system effects; page 31 continues ecological impacts. |
 | 6(b) Explain briefly about rock forming minerals such as quartz, mica, Feldspar and amphibole. | M3 / 7 | — | Gap | No direct discussion of these four rock-forming minerals was found in the supplied 57-page full notes. |
 | 6(c) Explain briefly about weathering due to physical and biogeochemical processes. | M3 / 6 | — | Gap | No direct treatment of physical and biogeochemical weathering was found in the supplied full notes. |
 | 7(a) Explain the importance of bio-diversity. | M4 / 6 | 32–34, 38–39 | Supported | Ecological balance, nutrient cycling, pollination, pest control, medicines and fisheries are discussed. |
 | 7(b) Discuss about ecological restoration for conservation of bio-diversity. | M4 / 6 | 39–40 | Supported | Ecological restoration is defined and examples such as forest/wetland restoration are mentioned. |
-| 7(c) Figure out the various natural and anthropogenic agents which causes disturbance on climate. | M4 / 8 | 34–37; 48–49 | Partial | Module 4 details natural and human-caused biodiversity disturbances; Module 5 separately identifies natural and human factors affecting global warming. The final answer must keep the question's climate framing precise and not conflate biodiversity disturbance with climate drivers. |
+| 7(c) Figure out the various natural and anthropogenic agents which causes disturbance on climate. | M4 / 8 | 48–49 | Supported | Module 5 explicitly lists natural factors (volcanic eruptions, solar variations and natural climate cycles) and anthropogenic factors (fossil fuels, deforestation, industry, agriculture and waste). The answer uses these climate drivers, not biodiversity disturbances. |
 | 8(a) List and explain the various wild life sanctuaries in India. | M4 / 8 | 39 | Partial | Wildlife sanctuaries are defined as a conservation category, but the notes do not supply a verified India-wide list with descriptions. |
 | 8(b) Illustrate the various drugs derived from biodiversity plants. | M4 / 6 | 34, 39 | Partial | Taxol from Pacific yew is the only clearly named drug example in the inspected notes. More examples require an additional supplied source. |
 | 8(c) Describe the zoological garden with respect to biodiversity. | M4 / 6 | 40 | Partial | Zoos are described as ex-situ conservation facilities supporting education and captive breeding; the treatment is brief. |
@@ -79,33 +79,27 @@ Status meanings:
 
 The supplied full notes do not fully support the following requested detail. These must remain explicit gaps until the user supplies a suitable course source:
 
-1. **Model Q3(b):** conjunctive use of groundwater and a directly relevant diagram.
+1. **Model Q3(b):** conjunctive use of groundwater and a directly relevant source diagram. The notes mention the topic only in the Module 2 contents (PDF p. 14).
 2. **Model Q6(b):** quartz, mica, feldspar and amphibole.
 3. **Model Q6(c):** physical and biogeochemical weathering.
-4. **Model Q8(a):** a verified list and descriptions of wildlife sanctuaries in India.
-5. **Model Q8(b):** multiple named plant-derived drugs beyond the Taxol example present in the notes.
-6. **Core Q08:** detailed carbon, nitrogen, oxygen, phosphorus and water cycles with source-supported diagrams.
+
+The other items previously listed here (wildlife-sanctuary examples and additional plant-derived drugs) are **partial coverage**, not complete source gaps: the notes provide a sanctuary/conservation framework and the Taxol example, but not the full requested lists. Core Q08 is outside the three-paper 70-question inventory and remains a separate gap.
 
 Partial-source questions that need careful scope control:
-- Model Q1(a), Q1(b), Q4(c), Q5(b), Q6(a), Q7(c), Q8(c)/Q9(c), Q9(a), Q10(b), Q10(c).
+- Model Q1(a), Q1(b), Q4(c), Q5(b), Q8(a), Q8(b), Q8(c)/Q9(c), Q9(a), Q10(b), Q10(c).
+- The two BCV755B thermal-power-plant EIA answers (December/January Q10(a), June/July Q10(b)) use clearly labelled supplementary applications because the notes' detailed case study is hydropower.
 - Core Q02, Q03, Q04, Q05 and Q07.
 
 ## D. Figure and diagram policy
 
-The source PDF pages were text-inspected in this phase. No figure number is assigned unless it is visibly present and legible in the source. The model-paper scan contains the questions but does not supply answer figures. Therefore:
+All 57 notes pages were text-inspected. Relevant page visuals were also reviewed, including the global-water distribution graphics (PDF pp. 14–15), air-composition graphic (p. 23), air-quality material (pp. 25–26), EIA project illustration (p. 55) and EIA mitigation/process graphic (p. 57). No figure number is assigned unless it is visibly present and legible in the source. The model-paper scan contains the questions but does not supply answer figures. Therefore:
 - Do not describe a newly authored SVG as a copied PDF figure.
 - Any new explanatory diagram must be labelled as an original study schematic, not a source figure.
-- Q3(b) and Q9(a) remain blocked for a source-verified, question-specific diagram/flowchart until a suitable course source is available.
+- Q3(b) remains a source gap for a conjunctive-use diagram. Q9(a) has a general EIA process visual in the notes, but the hydropower-specific clearance sequence remains only partially supported; the answer labels the process as a general study flow and does not claim it is a verbatim source figure.
 - Page references in answer source cards must use the PDF viewer page convention stated above.
 
 ## E. Gate before Phase 3
 
-The following source gaps need the user's approval or additional supplied course material before full answer drafting:
-- Rock-forming minerals (Q6(b)).
-- Physical/biogeochemical weathering (Q6(c)).
-- India wildlife-sanctuary list (Q8(a)).
-- Expanded plant-derived drug examples (Q8(b)).
-- Conjunctive groundwater use diagram (Q3(b)).
-- Five detailed biogeochemical cycles and diagrams (core Q08).
+The three source gaps within the 21CV654 model paper are Q3(b), Q6(b) and Q6(c). Each answer remains explicitly labelled supplementary and is not attributed to the supplied notes. Q8(a) and Q8(b) are partial-coverage questions, with missing examples disclosed. Core Q08 (five detailed biogeochemical cycles) is a separate legacy answer outside the 70-question paper inventory.
 
-Until those sources are supplied, subsequent answer changes must either preserve a clearly marked content-gap note or limit the answer strictly to supported material. No external web research or unsourced model-knowledge expansion is used in this phase.
+No external web research is used in this verification pass. No unsupported material is described as originating from the uploaded notes.

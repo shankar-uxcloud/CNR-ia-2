@@ -58,7 +58,7 @@ test('six December/January core questions retain answer drafts after exact PDF w
   assert.ok(core.every((item) => item.questionTextStatus === 'verified-against-uploaded-pdf'));
   assert.ok(core.every((item) => item.sourceVerificationStatus === 'verified-against-uploaded-pdf'));
   assert.ok(core.every((item) => item.answer.length > 0));
-  assert.ok(core.every((item) => item.reviewStatus === 'draft-needs-pdf-review'));
+  assert.ok(core.every((item) => item.reviewStatus === 'source-verified'));
   assert.ok(core.every((item) => item.reviewReason && item.sourceQuestionId.startsWith('Q')));
 });
 

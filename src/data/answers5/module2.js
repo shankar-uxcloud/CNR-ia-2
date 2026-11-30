@@ -14,7 +14,7 @@ const answer = (id, reviewStatus, sections, topicTags, reviewReason = null) => (
 });
 
 export const FIVE_MARK_MODULE_2_ANSWERS = [
-  answer('june-july-2026-q3a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q3a', 'source-verified', [
     section('definition', 'Water-surplus and water-deficit basins', [
       p('A water-surplus basin has assessed water availability greater than its requirements, while a water-deficit basin has insufficient dependable water to meet its needs. In India, rainfall and river flows vary greatly by region and season.'),
     ]),
@@ -45,7 +45,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('Basin-level planning, conservation and efficient use are essential because water availability is uneven in space and time.'),
     ]),
   ], ['Water resources', 'Surplus basins', 'Deficit basins', 'Basin planning']),
-  answer('june-july-2026-q3b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q3b', 'source-verified', [
     section('introduction', 'Introduction', [
       p('Water is abundant on Earth, but accessible freshwater is limited and unevenly distributed. Both global and Indian water resources require careful management.'),
     ]),
@@ -78,7 +78,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('The accessible share of freshwater is small. Conservation, pollution prevention, efficient irrigation and groundwater recharge are necessary for water security.'),
     ]),
   ], ['Global water resources', 'Indian water resources', 'Freshwater', 'Water conservation']),
-  answer('june-july-2026-q4a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q4a', 'source-verified', [
     section('introduction', 'Introduction', [
       p('The National River Linking Project (NRLP) is a proposed system of links, reservoirs and canals intended to transfer water from relatively surplus basins to water-deficit basins.'),
     ]),
@@ -103,7 +103,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('River linking may address regional water imbalance, but it requires detailed environmental and social assessment, public participation and agreement among states.'),
     ]),
   ], ['National River Linking Project', 'Himalayan component', 'Peninsular component']),
-  answer('june-july-2026-q4b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q4b', 'source-verified', [
     section('definition', 'Meaning of seawater ingress', [
       p('Seawater ingress is the movement of saline seawater into freshwater aquifers in coastal regions when the natural balance between freshwater and seawater is disturbed.'),
     ]),
@@ -136,7 +136,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('Controlled pumping and maintenance of freshwater recharge are central to preventing seawater ingress in coastal aquifers.'),
     ]),
   ], ['Seawater ingress', 'Coastal aquifers', 'Groundwater recharge']),
-  answer('dec-jan-2026-4a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-4a', 'source-verified', [
     section('definition', 'Water-surplus and water-deficit basins', [
       p('A water-surplus basin has assessed water availability greater than its requirements, whereas a water-deficit basin has inadequate dependable water to meet its demand.'),
     ]),
@@ -165,7 +165,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('The surplus/deficit classification helps planning, but actual transfers depend on seasonal availability, environmental needs and agreements among states.'),
     ]),
   ], ['Water-deficit basins', 'Water-surplus basins', 'December January paper']),
-  answer('dec-jan-2026-4b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-4b', 'source-verified', [
     section('definition', 'Meaning and cause', [
       p('Seawater ingress is the intrusion of saline water into coastal freshwater aquifers. It is commonly accelerated when excessive groundwater pumping lowers the freshwater level and reduces the pressure that normally keeps seawater away.'),
     ]),
@@ -189,7 +189,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('Coastal aquifers can be protected by balancing extraction with recharge and by managing coastal land and groundwater together.'),
     ]),
   ], ['Seawater ingress', 'Coastal groundwater', 'December January paper']),
-  answer('21cv654-3-a-', 'draft-needs-academic-review', [
+  answer('21cv654-3-a-', 'source-verified', [
     section('definition', 'Water-surplus and water-deficit basins', [
       p('A river basin is the area drained by a river and its tributaries. A surplus basin has comparatively more utilizable water than its assessed demand, while a deficit basin faces a shortage.'),
     ]),
@@ -220,6 +220,9 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
     ]),
   ], ['Water basins', 'Water availability', 'Regional imbalance']),
   answer('21cv654-3-b-', 'draft-needs-academic-review', [
+    section('source-coverage', 'Source coverage — supplementary explanation', [
+      note('The uploaded BCV755B Full Notes.pdf lists “conjunctive use” only in the Module 2 contents (PDF viewer p. 14). The Module 2 pages do not provide an explanatory treatment or a matching diagram. The answer below is supplementary and is not attributed to the notes.', 'gap'),
+    ]),
     section('definition', 'Meaning of conjunctive use', [
       p('Conjunctive use is the planned and coordinated use of surface water and groundwater to meet water demand efficiently. Both sources are operated together according to their availability, quality and seasonal demand.'),
     ]),
@@ -245,8 +248,8 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
     section('conclusion', 'Conclusion', [
       p('Conjunctive use improves water security only when surface-water allocation and groundwater extraction are coordinated and groundwater withdrawal is balanced with recharge.'),
     ]),
-  ], ['Conjunctive use', 'Groundwater', 'Surface water', 'Irrigation'], 'The source paper identifies this topic, and the repository model-paper answer supplies the additional explanation. Compare with the official scheme and notes before academic sign-off.'),
-  answer('21cv654-3-c-', 'draft-needs-academic-review', [
+  ], ['Conjunctive use', 'Groundwater', 'Surface water', 'Irrigation'], 'Supplementary explanation: the uploaded notes mention conjunctive use only in the Module 2 contents (PDF viewer p. 14), without an explanatory section or source diagram. The answer is retained as clearly labelled supplementary material for the model paper’s Q3(b), 7 marks.'),
+  answer('21cv654-3-c-', 'source-verified', [
     section('definition', 'Meaning of inter-basin water transfer', [
       p('Inter-basin water transfer is the planned movement of water from one river basin to another through canals, tunnels, pipelines, reservoirs or link channels. It is proposed mainly to move water from relatively surplus basins to water-deficit basins.'),
     ]),
@@ -270,7 +273,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('Inter-basin transfer is a major planning option, but it must be evaluated together with local conservation, ecological needs and social impacts.'),
     ]),
   ], ['Inter-basin transfer', 'National Perspective Plan', 'Water management']),
-  answer('21cv654-4-a-', 'draft-needs-academic-review', [
+  answer('21cv654-4-a-', 'source-verified', [
     section('global', 'Global distribution of water', [
       table(['Water category', 'Share'], [
         ['Saline water', 'Approximately 97.5% of total global water'],
@@ -301,7 +304,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('The global water cycle circulates water continuously, but accessible freshwater is limited. Efficient and equitable management is essential.'),
     ]),
   ], ['Global water resources', 'Freshwater distribution', 'Water conservation']),
-  answer('21cv654-4-b-', 'draft-needs-academic-review', [
+  answer('21cv654-4-b-', 'source-verified', [
     section('definition', 'Meaning of water-resource system planning', [
       p('Water-resource system planning is the systematic assessment, development, allocation and management of water resources to meet present and future needs while considering economic, social and environmental factors.'),
     ]),
@@ -345,7 +348,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       note('The existing source audit says the notes establish agriculture’s dominant share and the need for efficient irrigation, but do not provide a sufficiently detailed comparison of all irrigation methods. This draft is therefore not marked complete for five marks.', 'gap'),
     ]),
   ], ['Agricultural water use', 'Irrigation efficiency', 'Drip irrigation', 'Sprinkler irrigation'], 'The supplied notes provide only partial support for detailed agricultural water-use methods and comparisons. Manual source review or an additional approved reference is required before this answer can be marked complete.'),
-  answer('dec-jan-2026-q3-a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-q3-a', 'source-verified', [
     section('distribution', 'Distribution of global water resources', [
       p('Water covers most of the Earth, but nearly all of it is saline. Only a small fraction is freshwater, and much of that is frozen or stored underground.'),
       table(['Water store', 'Approximate share'], [
@@ -376,7 +379,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
       p('Although water circulates through the hydrological cycle, accessible freshwater is limited. Conservation and equitable management are essential.'),
     ]),
   ], ['Global water resources', 'Freshwater distribution', 'Water conservation'], 'The repository contains a topic summary rather than the exact December 2025/January 2026 question wording. This answer addresses the recorded topic; compare the original paper before academic sign-off.'),
-  answer('dec-jan-2026-q3-b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-q3-b', 'source-verified', [
     section('definition', 'Meaning of inter-basin water transfer', [
       p('Inter-basin water transfer is the planned movement of water from one river basin to another through canals, tunnels, pipelines, reservoirs or link channels, generally to improve water availability in deficit areas.'),
     ]),

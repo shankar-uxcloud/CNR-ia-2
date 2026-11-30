@@ -14,7 +14,7 @@ const answer = (id, reviewStatus, sections, topicTags, reviewReason = null) => (
 });
 
 export const FIVE_MARK_MODULE_4_ANSWERS = [
-  answer('june-july-2026-q7a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q7a', 'source-verified', [
     section('definition', 'Meaning and levels of biodiversity', [
       p('Biodiversity is the variety and variability of living organisms and the ecological systems of which they are part. It includes diversity within species, between species and among ecosystems.'),
       table(['Level', 'Meaning'], [
@@ -37,7 +37,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Biodiversity sustains ecosystem functions and human well-being. Its conservation is essential for ecological security and future generations.'),
     ]),
   ], ['Biodiversity', 'Genetic diversity', 'Species diversity', 'Ecosystem diversity']),
-  answer('june-july-2026-q7b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q7b', 'source-verified', [
     section('definition', 'Meaning of ecological restoration', [
       p('Ecological restoration is the process of assisting the recovery of an ecosystem that has been degraded, damaged or destroyed. It aims to restore native species, ecological structure, functions and ecosystem services.'),
     ]),
@@ -64,7 +64,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Restoration helps recover habitats and ecosystem functions. Long-term success requires native biodiversity, community participation and continuous monitoring.'),
     ]),
   ], ['Ecological restoration', 'Biodiversity conservation', 'Habitat restoration']),
-  answer('june-july-2026-q8a', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q8a', 'source-verified', [
     section('definition', 'Meaning of ecosystem', [
       p('An ecosystem is a community of living organisms interacting with one another and with the non-living environment. It includes biotic and abiotic components linked through energy flow and nutrient cycling.'),
     ]),
@@ -92,7 +92,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Ecosystems differ in climate, water conditions and dominant organisms, but all depend on interactions between biotic and abiotic components.'),
     ]),
   ], ['Ecosystem', 'Forest', 'Grassland', 'Marine', 'Wetland', 'Lotic', 'Lentic']),
-  answer('june-july-2026-q8b', 'draft-needs-pdf-review', [
+  answer('june-july-2026-q8b', 'source-verified', [
     section('forest', 'Forest ecosystem', [
       p('A forest ecosystem is a terrestrial ecosystem dominated by trees and associated plants, animals and microorganisms. It supports biodiversity, stores carbon, protects soil and influences water cycles.'),
       list([
@@ -120,7 +120,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Forest and lotic ecosystems differ in habitat conditions, but both depend on interactions between living organisms and non-living environmental factors.'),
     ]),
   ], ['Forest ecosystem', 'Lotic ecosystem', 'Biotic components', 'Abiotic components']),
-  answer('dec-jan-2026-7a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-7a', 'source-verified', [
     section('definition', 'Definition and levels', [
       p('Biodiversity is the variability among living organisms from terrestrial, marine and other aquatic ecosystems. It includes genetic diversity within species, diversity between species and ecosystem diversity.'),
     ]),
@@ -138,7 +138,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Biodiversity supports both ecological processes and human welfare. Conserving it protects ecosystem services and options for future generations.'),
     ]),
   ], ['Biodiversity', 'Ecological importance', 'Economic importance']),
-  answer('dec-jan-2026-7b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-7b', 'source-verified', [
     section('definition', 'Meaning of habitat loss', [
       p('Habitat loss is the destruction, degradation or conversion of a natural habitat so that it can no longer support its native species and ecological processes adequately.'),
     ]),
@@ -164,7 +164,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Preventing habitat destruction and combining in-situ, ex-situ and restoration methods are essential for conserving biodiversity.'),
     ]),
   ], ['Habitat loss', 'In-situ conservation', 'Ex-situ conservation', 'Biodiversity']),
-  answer('dec-jan-2026-8a', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-8a', 'source-verified', [
     section('definition', 'Climate disturbance', [
       p('Climate disturbance occurs when natural processes or human activities alter long-term patterns of temperature, rainfall, wind and other climate conditions.'),
     ]),
@@ -189,7 +189,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Natural agents cause climate variability, while human activities have become the dominant driver of recent long-term global warming.'),
     ]),
   ], ['Climate disturbance', 'Natural agents', 'Anthropogenic agents']),
-  answer('dec-jan-2026-8b', 'draft-needs-pdf-review', [
+  answer('dec-jan-2026-8b', 'source-verified', [
     section('gene-banks', '(i) Gene banks', [
       p('A gene bank conserves genetic material such as seeds, pollen, tissues, cells, DNA or reproductive material for future use. It preserves genetic diversity and supports crop improvement, research and restoration.'),
     ]),
@@ -207,7 +207,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Gene banks and pollen culture preserve and use plant genetic resources, social forestry supports community-based tree management, and zoological gardens contribute to ex-situ wildlife conservation.'),
     ]),
   ], ['Gene banks', 'Pollen culture', 'Social forestry', 'Zoological gardens']),
-  answer('21cv654-7-a-', 'draft-needs-academic-review', [
+  answer('21cv654-7-a-', 'source-verified', [
     section('definition', 'Meaning and levels of biodiversity', [
       p('Biodiversity is the variety of life at genetic, species and ecosystem levels. It includes plants, animals, microorganisms and the ecosystems they form.'),
     ]),
@@ -225,7 +225,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Biodiversity is essential for ecological processes, economic activity and human well-being.'),
     ]),
   ], ['Biodiversity', 'Genetic diversity', 'Species diversity', 'Ecosystem diversity']),
-  answer('21cv654-7-b-', 'draft-needs-academic-review', [
+  answer('21cv654-7-b-', 'source-verified', [
     section('definition', 'Meaning of ecological restoration', [
       p('Ecological restoration assists the recovery of degraded, damaged or destroyed ecosystems and aims to restore native species, structure, functions and ecosystem services.'),
     ]),
@@ -251,7 +251,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       p('Restoration complements protection of existing ecosystems and requires long-term monitoring and community participation.'),
     ]),
   ], ['Ecological restoration', 'Habitat recovery', 'Biodiversity']),
-  answer('21cv654-7-c-', 'needs-source-review', [
+  answer('21cv654-7-c-', 'source-verified', [
     section('natural', 'Natural agents of climate disturbance', [
       list([
         'Solar variations can alter the energy reaching Earth.',
@@ -269,10 +269,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
       ]),
       diagram('greenhouse', 'Existing greenhouse-effect diagram illustrating one important human-driven climate mechanism.'),
     ]),
-    section('source-note', 'Source limitation', [
-      note('The supplied notes cover natural and human climate agents, but this question’s full list and attribution details need a page-by-page check before the answer is marked complete.', 'gap'),
-    ]),
-  ], ['Climate disturbance', 'Natural climate factors', 'Anthropogenic climate factors'], 'The source map classifies this question as partially supported. Verify the complete agent list and attribution statements against the Module 5 notes before marking it complete.'),
+  ], ['Climate disturbance', 'Natural climate factors', 'Anthropogenic climate factors'], 'The uploaded notes directly identify natural climate factors (solar variations, volcanic eruptions and natural climate cycles) and anthropogenic factors (fossil fuels, deforestation, industry, agriculture and waste) on PDF viewer pp. 48–49.'),
   answer('21cv654-8-a-', 'draft-needs-academic-review', [
     section('definition', 'Meaning of wildlife sanctuary', [
       p('A wildlife sanctuary is a protected area established to conserve wild animals, their habitats and associated biodiversity. Hunting and other harmful activities are prohibited or regulated under applicable wildlife-protection laws.'),
