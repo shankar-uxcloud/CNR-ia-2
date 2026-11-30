@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FIVE_MARK_MODULE_1_ANSWERS } from '../src/data/answers5/module1.js';
+import { FIVE_MARK_MODULE_2_ANSWERS } from '../src/data/answers5/module2.js';
+import { FIVE_MARK_MODULE_3_ANSWERS } from '../src/data/answers5/module3.js';
+import { FIVE_MARK_MODULE_4_ANSWERS } from '../src/data/answers5/module4.js';
+import { FIVE_MARK_MODULE_5_ANSWERS } from '../src/data/answers5/module5.js';
+import { MODEL_21CV654 } from '../src/data/modelQuestionPaper21cv654.js';
+
+const byId = (items, id) => items.find((item) => item.id === id);
+const all = [
+  ...FIVE_MARK_MODULE_1_ANSWERS,
+  ...FIVE_MARK_MODULE_2_ANSWERS,
+  ...FIVE_MARK_MODULE_3_ANSWERS,
+  ...FIVE_MARK_MODULE_4_ANSWERS,
+  ...FIVE_MARK_MODULE_5_ANSWERS,
+];
+
+test('the three paper collections retain 70 distinct module-mapped answer records', () => {
+  assert.equal(all.length, 70);
+  assert.equal(new Set(all.map((item) => item.id)).size, 70);
+  assert.deepEqual(
+    [1, 2, 3, 4, 5].map((module) => all.filter((item) => item.id.includes('module-' + module)).length),
+    [0, 0, 0, 0, 0],
+  );
+});
+
+test('source verification is recorded without promoting partial or gap answers to complete', () => {
+  assert.equal(all.filter((item) => item.reviewStatus === 'source-verified').length, 54);
+  assert.equal(all.filter((item) => item.reviewStatus !== 'source-verified').length, 16);
+
+  const conjunctive = byId(FIVE_MARK_MODULE_2_ANSWERS, '21cv654-3-b-');
+  assert.notEqual(conjunctive.reviewStatus, 'source-verified');
+  assert.match(conjunctive.reviewReason, /only in the Module 2 contents/);
+  assert.match(JSON.stringify(conjunctive.answer), /supplementary/i);
+
+  for (const id of ['21cv654-6-b-', '21cv654-6-c-']) {
+    const answer = byId(FIVE_MARK_MODULE_3_ANSWERS, id);
+    assert.notEqual(answer.reviewStatus, 'source-verified');
+    assert.match(answer.reviewReason, /supplied notes do not develop/i);
+  }
+});
+
+test('corrected source coverage recognises ozone health effects and climate-driver sections', () => {
+  assert.equal(byId(FIVE_MARK_MODULE_3_ANSWERS, '21cv654-6-a-').reviewStatus, 'source-verified');
+  assert.equal(byId(FIVE_MARK_MODULE_4_ANSWERS, '21cv654-7-c-').reviewStatus, 'source-verified');
+  assert.match(byId(FIVE_MARK_MODULE_3_ANSWERS, '21cv654-6-a-').reviewReason, /pp\. 30–31/);
+  assert.match(byId(FIVE_MARK_MODULE_4_ANSWERS, '21cv654-7-c-').reviewReason, /pp\. 48–49/);
+});
+
+test('thermal-power EIA explanations are explicitly supplementary to the hydropower-focused notes', () => {
+  for (const [moduleAnswers, id] of [
+    [FIVE_MARK_MODULE_5_ANSWERS, 'june-july-2026-q10b'],
+    [FIVE_MARK_MODULE_5_ANSWERS, 'dec-jan-2026-10a'],
+  ]) {
+    const answer = byId(moduleAnswers, id);
+    assert.equal(answer.reviewStatus, 'needs-source-review');
+    assert.match(JSON.stringify(answer.answer), /thermal-power-plant-specific assessment/i);
+    assert.match(JSON.stringify(answer.answer), /supplementary applications/i);
+  }
+});
+
+test('21CV654 conjunctive-use source-page metadata no longer cites unrelated notes pages', () => {
+  const part = MODEL_21CV654.flatMap((group) => group.parts).find((item) => item.code === '3(b)');
+  assert.match(part.pages, /^Supplementary/);
+  assert.match(part.pages, /PDF viewer p\. 14/);
+  assert.match(part.answer, /Source coverage/i);
+});
