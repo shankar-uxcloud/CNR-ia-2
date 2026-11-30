@@ -153,6 +153,7 @@ const NAV_GROUPS = [
   { id: 'overview', title: 'Overview', icon: LayoutDashboard, defaultOpen: true, items: [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/learning-hub', label: 'Learning Hub', icon: BookOpenText },
+    { to: '/knowledge-universe', label: 'Knowledge Universe', icon: Orbit },
     { to: '/analytics', label: 'Progress & Analytics', icon: ChartNoAxesCombined },
   ]},
   { id: 'study', title: 'Study Material', icon: BookOpenText, defaultOpen: true, items: [
