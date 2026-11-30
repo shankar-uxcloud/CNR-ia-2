@@ -256,7 +256,6 @@ export default function Practice() {
   if (!question) return null;
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-10">
-      <p className="eyebrow">VTU written practice · Smart Answer Evaluation 2.0</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">Practice Centre</h1>
       <p className="mt-2 max-w-3xl text-mute">Evaluate 5-mark and 10-mark answers against the matching reference notes. The local rubric reviews concept cues, structure, depth, examples and diagram acknowledgement. It is not AI grading or an official VTU marks prediction.</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
