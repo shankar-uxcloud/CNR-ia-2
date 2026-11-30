@@ -27,6 +27,7 @@ function QuestionPaper() {
           <p><strong>Duration:</strong> {IA1_META.duration}</p><p><strong>Max. marks:</strong> {IA1_META.maximumMarks}</p><p className="col-span-2 sm:col-span-1"><strong>Assessment:</strong> IA-1</p>
         </div>
         <p className="mt-4 rounded-xl bg-sunk p-3 text-sm font-semibold leading-6">{IA1_META.instruction}</p>
+        <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs leading-5 text-mute"><strong className="text-ink">Marks clarification:</strong> The supplied brief says maximum 25 marks and answer any three full questions. Since each full question has two 5-mark parts, three full questions would total 30 marks. Please verify the official paper for this discrepancy.</p>
       </article>
       {IA1_GROUPS.map((group, index) => (
         <div key={group.id} className="space-y-3">
