@@ -80,3 +80,11 @@
   .answer-study-actions { width: 100%; }
   .answer-study-actions button { flex: 1 1 auto; }
 }
+
+@media print {
+  body[data-print-answer] * { visibility: hidden !important; }
+  body[data-print-answer] [data-print-target="true"],
+  body[data-print-answer] [data-print-target="true"] * { visibility: visible !important; }
+  body[data-print-answer] [data-print-target="true"] { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; max-width: none !important; }
+  body[data-print-answer] .no-print { display: none !important; }
+}
