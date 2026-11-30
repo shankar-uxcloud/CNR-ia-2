@@ -4,57 +4,46 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('shared answer navigation discovers rendered headings instead of maintaining per-answer heading lists', () => {
+test('shared reader discovers semantic headings and refreshes when answer content changes', () => {
   const component = read('src/components/UniversalAnswerNavigation.jsx');
-  assert.match(component, /querySelectorAll/);
-  assert.match(component, /MutationObserver/);
-  assert.match(component, /IntersectionObserver/);
-  assert.match(component, /slugify/);
-  assert.match(component, /used\\.has\\(id\\)/);
-  assert.match(component, /items\\.length > 0/);
-  assert.match(component, /aria-label=\\{label\\}/);
+  for (const token of ['querySelectorAll', 'h2, h3, h4, h5', 'data-answer-heading', 'MutationObserver', 'IntersectionObserver', 'slugify', 'used.has(id)']) {
+    assert.ok(component.includes(token), 'Missing heading discovery behaviour: ' + token);
+  }
+  assert.ok(component.includes("items.length > 0"), 'The TOC should only render when real headings exist');
 });
 
-test('reading progress is measured against the answer root and updated without scroll-driven React state', () => {
+test('reading progress is scoped to the answer root and updates without scroll-driven React state', () => {
   const component = read('src/components/UniversalAnswerNavigation.jsx');
-  assert.match(component, /getBoundingClientRect\\(\\)/);
-  assert.match(component, /rect\\.height - window\\.innerHeight/);
-  assert.match(component, /requestAnimationFrame/);
-  assert.match(component, /aria-valuenow/);
-  assert.match(component, /progressRef\\.current\\.style\\.width/);
-  assert.match(component, /percentRef\\.current\\.textContent/);
-  assert.match(component, /removeEventListener\\('scroll'/);
-  assert.match(component, /cancelAnimationFrame/);
+  for (const token of ['getBoundingClientRect()', 'rect.height - window.innerHeight', 'requestAnimationFrame', 'aria-valuenow', 'progressRef.current.style.width', 'percentRef.current.textContent', "removeEventListener('scroll'", 'cancelAnimationFrame']) {
+    assert.ok(component.includes(token), 'Missing reading-progress behaviour: ' + token);
+  }
 });
 
-test('section navigation supports keyboard buttons, reduced motion, sticky offsets and browser history', () => {
+test('section navigation supports keyboard access, reduced motion, sticky offsets and browser history', () => {
   const component = read('src/components/UniversalAnswerNavigation.jsx');
   const css = read('src/components/UniversalAnswerNavigation.css');
-  assert.match(component, /navigate\\(item\\)/);
-  assert.match(component, /prefers-reduced-motion: reduce/);
-  assert.match(component, /pushState/);
-  assert.match(component, /popstate/);
-  assert.match(css, /scroll-margin-top/);
-  assert.match(css, /focus/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
+  for (const token of ['<button type="button"', 'prefers-reduced-motion: reduce', 'pushState', 'popstate', 'scrollIntoView', 'target.focus']) {
+    assert.ok(component.includes(token), 'Missing navigation behaviour: ' + token);
+  }
+  for (const token of ['scroll-margin-top', ':focus', 'prefers-reduced-motion:reduce']) {
+    assert.ok(css.includes(token), 'Missing navigation styling: ' + token);
+  }
 });
 
-test('core answer page uses the shared navigation for every selected 2, 5 and 10 mark format', () => {
+test('core answer page uses shared navigation for 2, 5 and 10 mark answer formats', () => {
   const page = read('src/pages/Answer.jsx');
-  assert.match(page, /UniversalAnswerNavigation/);
-  assert.match(page, /core-answer-/);
-  assert.match(page, /answerMode === 'two'/);
-  assert.match(page, /answerMode === 'five'/);
-  assert.match(page, /structuredSections\\.map/);
+  for (const token of ['UniversalAnswerNavigation', 'core-answer-', "answerMode === 'two'", "answerMode === 'five'", 'structuredSections.map']) {
+    assert.ok(page.includes(token), 'Missing core answer integration: ' + token);
+  }
 });
 
-test('all existing answer collections attach navigation to their answer content roots', () => {
+test('all existing answer collections attach the shared reader to their answer content roots', () => {
   const pages = [
     ['src/pages/FiveMarkAnswers.jsx', 'five-mark-reading-'],
     ['src/pages/IA1.jsx', 'ia1-reading-'],
     ['src/pages/IA2.jsx', 'ia2-reading-'],
     ['src/pages/JuneJuly2026.jsx', 'contentId={item.id}'],
-    ['src/pages/DecJan2026.jsx', 'UniversalAnswerNavigation'],
+    ['src/pages/DecJan2026.jsx', "contentId={'q' + answer.id.slice"],
     ['src/pages/ModelQuestionPaper21CV654.jsx', 'model-reading-'],
     ['src/pages/VisualStructuralAnswers.jsx', 'visual-reading-'],
   ];
@@ -65,18 +54,16 @@ test('all existing answer collections attach navigation to their answer content 
   }
 });
 
-test('answer navigation excludes page chrome and hides the TOC when no real headings exist', () => {
+test('page chrome is excluded and answers without headings retain progress but no misleading TOC', () => {
   const component = read('src/components/UniversalAnswerNavigation.jsx');
-  assert.match(component, /\\.no-print,\\[hidden\\],\\[aria-hidden=/);
-  assert.match(component, /data-answer-nav-ignore/);
-  assert.match(component, /items\\.length > 0/);
-  assert.match(component, /aria-label="Answer reading progress"/);
+  for (const token of ['.no-print,[hidden],[aria-hidden="true"]', 'data-answer-nav-ignore', 'items.length > 0', 'Answer reading progress']) {
+    assert.ok(component.includes(token), 'Missing answer-root filtering: ' + token);
+  }
 });
 
-test('universal navigation styling is theme-token based and responsive', () => {
+test('universal navigation styling uses theme tokens and supports responsive and print layouts', () => {
   const css = read('src/components/UniversalAnswerNavigation.css');
-  assert.match(css, /var\\(--c-brand\\)/);
-  assert.match(css, /var\\(--c-panel\\)/);
-  assert.match(css, /@media \\(max-width:640px\\)/);
-  assert.match(css, /@media print/);
+  for (const token of ['var(--c-brand)', 'var(--c-panel)', '@media (max-width:640px)', '@media print']) {
+    assert.ok(css.includes(token), 'Missing theme or responsive styling: ' + token);
+  }
 });
