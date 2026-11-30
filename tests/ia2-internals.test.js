@@ -75,9 +75,16 @@ test('route, sidebar, source links, navigation, filters, bookmarks and copy are 
     readFile(new URL('../src/components/Shell.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/IA2.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/IA2.css', import.meta.url), 'utf8'),
-    readFile(new URL('../src/diagrams/index.js', import.meta.url), 'utf8'),\n    readFile(new URL('../src/pages/IA1.jsx', import.meta.url), 'utf8'),\n    readFile(new URL('../src/data/internals/ia1.js', import.meta.url), 'utf8'),\n    readFile(new URL('./internals.test.js', import.meta.url), 'utf8'),
+    readFile(new URL('../src/diagrams/index.js', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/IA1.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/data/internals/ia1.js', import.meta.url), 'utf8'),
+    readFile(new URL('./internals.test.js', import.meta.url), 'utf8'),
   ]);
   assert.match(app, /path === '\/internals\/ia-2'/);
+  assert.match(app, /path === '\/internals\/ia-1'/);
+  assert.match(ia1Page, /IA1_QUESTIONS/);
+  assert.match(ia1Data, /IA1_GROUPS/);
+  assert.match(ia1Tests, /IA-1 metadata/);
   assert.match(app, /path === '\/internals'/);
   assert.match(shell, /to: '\/internals\/ia-2', label: 'IA-2 · BCV755B'/);
   assert.match(page, /HorizontalQuestionNavigator/);
