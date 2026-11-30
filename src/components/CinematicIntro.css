@@ -1419,3 +1419,9 @@
     width: min(62%, 270px);
   }
 }
+
+
+/* Remove the separate architectural box network behind the rotating module cube. */
+.ci-structure-stage .ci-box-system {
+  display: none !important;
+}
