@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, ListFilter, Printer, Search, Type, X } from 'lucide-react';
+import HorizontalQuestionNavigator from '../components/HorizontalQuestionNavigator';
 import { EXAM_ANSWERS, EXAM_META, EXAM_MODULES, EXAM_QUESTION_PAPER } from '../data/juneJuly2026';
 import './JuneJuly2026.css';
 import './AnswerPresentation.css';
@@ -99,6 +100,16 @@ export default function JuneJuly2026() {
     const matches = !q || [item.question, item.title, item.intro, item.conclusion, item.source, ...item.sections.flatMap((s) => [s.heading, ...s.points])].join(' ').toLowerCase().includes(q);
     return matches && (moduleFilter === 'all' || item.module === Number(moduleFilter));
   }), [search, moduleFilter]);
+  const questionNavigatorGroups = useMemo(() => Array.from({ length: 10 }, (_, index) => {
+    const number = index + 1;
+    const groupItems = visible.filter((item) => item.question.startsWith('Q' + number + '(')).map((item) => ({
+      id: item.id,
+      label: number + ')' + (item.question.match(/\(([a-z])\)/)?.[1] || '') + ')',
+      question: item.title,
+      module: 'Module ' + item.module,
+    }));
+    return { id: 'question-' + number, label: 'Q' + number, items: groupItems };
+  }).filter((group) => group.items.length), [visible]);
   const percent = Math.round((completed.length / EXAM_ANSWERS.length) * 100);
   const toggle = (list, setter, id) => setter((old) => old.includes(id) ? old.filter((value) => value !== id) : [...old, id]);
   const navigateTo = (index) => { const item = visible[index]; if (!item) return; document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -134,6 +145,7 @@ export default function JuneJuly2026() {
       <div className="jj-tool-row"><label><ListFilter size={15}/> Module <select value={moduleFilter} onChange={(e) => setModuleFilter(e.target.value)}><option value="all">All modules</option>{EXAM_MODULES.map((m) => <option key={m.id} value={m.id}>Module {m.id}</option>)}</select></label><label><Type size={15}/> Text size <button type="button" onClick={() => setFontSize((n) => Math.max(15, n - 1))} disabled={fontSize <= 15} aria-label="Decrease text size">−</button><span>{fontSize}px</span><button type="button" onClick={() => setFontSize((n) => Math.min(22, n + 1))} disabled={fontSize >= 22} aria-label="Increase text size">+</button></label><button type="button" onClick={expandAll} className="jj-plain-tool">{visible.every((item) => collapsed.includes(item.id)) ? 'Expand all' : 'Collapse all'}</button><button type="button" className="jj-plain-tool" onClick={() => { setPrintId('all'); }}><Printer size={15}/> Print paper + answers</button></div>
     </section>
 
+    <HorizontalQuestionNavigator groups={questionNavigatorGroups} title="June / July 2026 question navigator" />
     <nav className="jj-module-nav" aria-label="Jump to module">{EXAM_MODULES.map((mod) => <a key={mod.id} href={'#jj-module-' + mod.id}>M{mod.id} · {mod.title}</a>)}</nav>
 
     {EXAM_MODULES.map((mod) => {

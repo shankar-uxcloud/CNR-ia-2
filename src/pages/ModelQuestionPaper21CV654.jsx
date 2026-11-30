@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, FileText, Printer, Search } from 'lucide-react';
+import HorizontalQuestionNavigator from '../components/HorizontalQuestionNavigator';
 import { MODEL_21CV654 } from '../data/modelQuestionPaper21cv654';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
@@ -65,6 +66,7 @@ export default function ModelQuestionPaper21CV654() {
   const [open,setOpen]=useState({});
   const groups=useMemo(()=>MODEL_21CV654.filter(g=>moduleFilter==='all'||g.module===Number(moduleFilter)).map(g=>({...g,parts:g.parts.filter(p=>(p.code+' '+p.question+' '+p.answer).toLowerCase().includes(query.toLowerCase()))})).filter(g=>g.parts.length),[moduleFilter,query]);
   const total=MODEL_21CV654.reduce((n,g)=>n+g.parts.length,0);
+  const questionNavigatorGroups=useMemo(()=>groups.map(g=>({id:'question-'+g.number,label:'Q'+g.number,items:g.parts.map(p=>({id:'answer-'+g.number+'-'+p.code,label:g.number+')'+(p.code.match(/\(([a-z])\)/)?.[1] || '')+')',question:p.question,module:'Module '+g.module}))})),[groups]);
   return <main className="mx-auto max-w-6xl px-4 py-7 sm:px-8 sm:py-10">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><p className="eyebrow">21CV654 · CONSERVATION OF NATURAL RESOURCES</p><h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Complete Model Paper Answers</h1><p className="mt-3 max-w-3xl leading-7 text-mute">All five modules · every sub-question · expanded study answers, based on the supplied BCV755B module notes.</p></div>
@@ -85,6 +87,7 @@ export default function ModelQuestionPaper21CV654() {
       <div className="relative min-w-0 flex-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-mute"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search questions or answers..." className="w-full rounded-xl border border-line bg-sunk py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand"/></div>
       <div className="flex flex-wrap gap-2"><button onClick={()=>setModuleFilter('all')} className={'rounded-xl px-3 py-2 text-sm '+(moduleFilter==='all'?'bg-brand text-white':'bg-sunk')}>All modules</button>{MODULES.map(m=><button key={m} onClick={()=>setModuleFilter(String(m))} className={'rounded-xl px-3 py-2 text-sm '+(moduleFilter===String(m)?'bg-brand text-white':'bg-sunk')}>M{m}</button>)}</div>
     </div>
+    <HorizontalQuestionNavigator groups={questionNavigatorGroups} title="21CV654 supplementary model-paper navigator" />
     <div className="mt-7 space-y-7">
       {groups.map(g=><section key={g.module+'-'+g.number}>
         <div className="mb-3 flex items-center justify-between"><div><p className="eyebrow">MODULE {g.module}</p><h2 className="text-xl font-bold">Question {g.number} {g.number%2===0?'(OR option)':''}</h2></div><span className="text-xs text-mute">{g.parts.length} answers</span></div>
