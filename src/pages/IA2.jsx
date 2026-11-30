@@ -11,7 +11,7 @@ import {
 import { getIA2ResourceHref } from '../data/internals/ia2/sources.js';
 import './IA2.css';
 
-const coverageDescription = {
+const QUESTION_VIEWER_PAGES = {\n  'ia2-q1a': '27–28', 'ia2-q2a': '30–31', 'ia2-q3a': '32–34', 'ia2-q3b': '35–38',\n  'ia2-q4a': '39–40', 'ia2-q4b': null, 'ia2-q5a': '47–53', 'ia2-q5b': '47–53',\n  'ia2-q6a': '52–54', 'ia2-q6b': '54–57',\n};\n\nconst coverageDescription = {
   SUPPORTED: 'The repository source audit identifies direct coverage for the core topic.',
   PARTIAL: 'The notes cover the main topic, but some requested detail needs supplementary verification.',
   SUPPLEMENTARY: 'The supplied notes do not sufficiently develop this requested topic; the explanation is supplementary.',
@@ -50,14 +50,14 @@ function CoverageBadge({ status }) {
 function SourceReferences({ question }) {
   const source = IA2_SOURCE_CATALOG['module' + question.module];
   const pdfHref = getIA2ResourceHref(source?.pdf);
-  const slideHref = getIA2ResourceHref(source?.presentation);
+  const slideHref = getIA2ResourceHref(source?.presentation);\n  const topicPages = QUESTION_VIEWER_PAGES[question.id];
   return (
     <section className="ia2-source-panel" aria-label="Academic source references">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <strong className="inline-flex items-center gap-2 text-sm"><FileText size={15}/> {source?.label}</strong>
         <CoverageBadge status={question.sourceCoverage}/>
       </div>
-      <p className="mt-2 text-xs leading-5 text-mute">Full-notes viewer pages recorded by the repository audit: {source?.fullNotesViewerPages || 'Not mapped'}. Module-specific reference pages: {source?.viewerPages || 'Not mapped'}.</p>
+      <p className="mt-2 text-xs leading-5 text-mute">Full-notes PDF viewer pages recorded by the repository audit: {source?.fullNotesViewerPages || 'Not mapped'}. Topic-specific viewer pages: {topicPages || 'No direct coverage mapped'}.</p>
       <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
         {pdfHref && <a className="ia2-resource-link" href={pdfHref} target="_blank" rel="noreferrer">Open Module {question.module} PDF <ExternalLink size={12}/></a>}
         {slideHref && <a className="ia2-resource-link" href={slideHref} target="_blank" rel="noreferrer">Open module presentation <ExternalLink size={12}/></a>}
@@ -242,7 +242,7 @@ export default function IA2() {
 
       <section className="ia2-source-availability mt-7">
         <div className="flex items-center gap-2"><ShieldCheck size={17}/><strong>Academic source availability</strong></div>
-        <p className="mt-2 text-sm leading-6">Module-specific PDFs and presentations are linked from the existing Resource Vault catalogue. Page ranges shown above are viewer-page references recorded in the repository’s source audit.</p>
+        <p className="mt-2 text-sm leading-6">Module-specific PDFs and presentations are linked from the existing Resource Vault catalogue. Page ranges shown above are viewer-page references recorded in the repository’s source audit, not independently re-extracted from the module-specific PDFs in this implementation.</p>
         <p className="mt-2 text-xs leading-5 text-mute"><strong>{IA2_FULL_NOTES_AVAILABILITY.title}:</strong> {IA2_FULL_NOTES_AVAILABILITY.note}</p>
       </section>
     </main>
