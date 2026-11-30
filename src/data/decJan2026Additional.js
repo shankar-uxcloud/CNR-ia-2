@@ -442,7 +442,7 @@ export const additionalDecJanAnswers = [
 },
 {
  id:'10a',module:5,question:'Explain the importance of EIA in implementing projects like a thermal power plant.',
- intro:'Environmental Impact Assessment (EIA) is a systematic study carried out before project approval to identify, predict and evaluate environmental and social impacts and to plan measures to avoid, minimise, mitigate or compensate for adverse effects. A thermal power plant can affect air, water, land, ecosystems and nearby communities, making EIA an important planning and decision-making tool.',
+ intro:'Environmental Impact Assessment (EIA) is a systematic study carried out before project approval to identify, predict and evaluate environmental and social impacts and to plan measures to avoid, minimise, mitigate or compensate for adverse effects. Source coverage: the supplied BCV755B notes explain the EIA framework and a hydropower case study (PDF viewer pp. 54–57), but do not provide a thermal-power-plant-specific case. The thermal-plant impacts and mitigation below are clearly supplementary applications of the EIA framework, not direct content from the notes. A thermal power plant can affect air, water, land, ecosystems and nearby communities, making EIA an important planning and decision-making tool.',
  sections:[
  {title:'1. Identifies major impacts of a thermal power plant',points:[
  ['Air emissions','Assesses emissions of particulate matter, sulphur dioxide, nitrogen oxides, carbon dioxide and other pollutants from boilers, fuel handling and auxiliary operations.'],
