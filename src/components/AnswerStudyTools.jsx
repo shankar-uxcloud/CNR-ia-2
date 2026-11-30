@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Bookmark, CheckSquare, Copy, RotateCcw } from 'lucide-react';
+import { Bookmark, CheckSquare, RotateCcw } from 'lucide-react';
 
 const STORAGE_KEY = 'cnr-answer-study-tools-v1';
 function readState() {
@@ -18,7 +18,7 @@ export default function AnswerStudyTools({ answerId, title, checklist = [], mark
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* local storage may be unavailable */ }
   }, [saved]);
-  const checked = new Set(item.checked || []);
+  const checked = new Set(Array.isArray(item.checked) ? item.checked : []);
   const toggleBookmark = () => setSaved(current => {
     const previous = current[answerId] || { checked: [] };
     return { ...current, [answerId]: { ...previous, bookmarked: !previous.bookmarked } };
