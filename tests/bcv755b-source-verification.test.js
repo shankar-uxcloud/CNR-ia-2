@@ -6,6 +6,7 @@ import { FIVE_MARK_MODULE_3_ANSWERS } from '../src/data/answers5/module3.js';
 import { FIVE_MARK_MODULE_4_ANSWERS } from '../src/data/answers5/module4.js';
 import { FIVE_MARK_MODULE_5_ANSWERS } from '../src/data/answers5/module5.js';
 import { MODEL_21CV654 } from '../src/data/modelQuestionPaper21cv654.js';
+import { additionalDecJanAnswers } from '../src/data/decJan2026Additional.js';
 
 const byId = (items, id) => items.find((item) => item.id === id);
 const all = [
@@ -60,6 +61,12 @@ test('thermal-power EIA explanations are explicitly supplementary to the hydropo
     assert.match(JSON.stringify(answer.answer), /thermal-power-plant-specific assessment/i);
     assert.match(JSON.stringify(answer.answer), /supplementary applications/i);
   }
+});
+
+test('December/January thermal EIA answer labels its supplementary project-specific detail', () => {
+  const answer = additionalDecJanAnswers.find((item) => item.id === '10a');
+  assert.match(answer.intro, /hydropower case study/);
+  assert.match(answer.intro, /clearly supplementary applications/);
 });
 
 test('21CV654 conjunctive-use source-page metadata no longer cites unrelated notes pages', () => {
