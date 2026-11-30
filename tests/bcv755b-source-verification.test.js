@@ -11,7 +11,7 @@ import { EXAM_ANSWERS } from '../src/data/juneJuly2026.js';
 
 const byId = (items, id) => items.find((item) => item.id === id);
 const collectStrings = (value) => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(collectStrings) : value && typeof value === 'object' ? Object.values(value).flatMap(collectStrings) : [];
-const wordCount = (value) => (collectStrings(value).join(' ').match(/[\\p{L}\\p{N}]+(?:[’'’-][\\p{L}\\p{N}]+)*/gu) || []).length;
+const wordCount = (value) => (collectStrings(value).join(' ').match(/[\p{L}\p{N}]+(?:[’'’-][\p{L}\p{N}]+)*/gu) || []).length;
 const all = [
   ...FIVE_MARK_MODULE_1_ANSWERS,
   ...FIVE_MARK_MODULE_2_ANSWERS,
