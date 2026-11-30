@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search, ZoomIn, ZoomOut, Maximize2, Network, BookOpenText } from 'lucide-react';
 import { VISUAL_STRUCTURAL_ANSWERS, VISUAL_PAPER_OPTIONS, VISUAL_COVERAGE_REPORT } from '../data/visualStructuralAnswers';
 import { VisualStructureRenderer } from '../components/VisualStructures';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import './VisualStructuralAnswers.css';
 
 const paperFor = (item) => item.id.startsWith('dec-jan-2026-') ? 'dec-jan'
