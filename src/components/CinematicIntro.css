@@ -1637,3 +1637,17 @@
     backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-primary);
   }
 }
+
+
+/* The Earth surface rotates independently of its orbital rings; no JS animation loop is used. */
+.ci-earth-backdrop-art {
+  transform-origin: 50% 50%;
+  animation: ci-earth-surface-rotation 84s linear infinite;
+}
+@keyframes ci-earth-surface-rotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-earth-backdrop-art { animation: none !important; transform: none; }
+}

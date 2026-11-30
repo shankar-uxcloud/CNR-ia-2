@@ -45,6 +45,19 @@ function findDiagramPreview(sections = []) {
   return null;
 }
 
+function collectDiagramPreviews(sections = [], output = []) {
+  for (const section of sections) {
+    for (const block of section?.blocks || []) {
+      if (block?.type === 'diagram' && block.id) {
+        output.push({ id: block.id, caption: cleanPreview(block.caption || block.id) });
+      }
+      collectDiagramPreviews(block?.subsections || [], output);
+    }
+    collectDiagramPreviews(section?.subsections || [], output);
+  }
+  return output;
+}
+
 // Highlight selections are exact entries from the verified BCV755B module topic lists.
 const MODULE_HIGHLIGHT_INDEXES = {
   1: [5, 3, 8, 9],
@@ -76,10 +89,9 @@ export const STARTUP_SHOWCASE_MODULES = CNR_MODULES.map((module) => {
   const diagramPreview = diagramSource
     ? findDiagramPreview(getAnswerSections(diagramSource))
     : null;
-  const diagramIds = [...new Set(combinedQuestions.flatMap((question) => {
-    const preview = findDiagramPreview(getAnswerSections(question));
-    return preview ? [preview.id] : [];
-  }))];
+  const diagramIds = [...new Set(combinedQuestions.flatMap((question) => (
+    collectDiagramPreviews(getAnswerSections(question)).map((preview) => preview.id)
+  )))];
   const resources = getModuleResources(module.number);
   const catalogStats = getModuleCatalogStats(module.number);
   const twoMarkCount = tenMarkQuestions.filter((question) => Boolean(TWO_MARK_ANSWERS[question.id])).length;
