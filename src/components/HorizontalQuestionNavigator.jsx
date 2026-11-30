@@ -38,13 +38,14 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
   const navigateTo = useCallback((id, pushHistory = true) => {
     const item = items.find((entry) => entry.id === id);
     const target = document.getElementById(id);
+    const targetVisible = !!target && target.getClientRects().length > 0;
     if (pushHistory && window.location.hash !== hashForQuestion(id)) window.history.pushState({ questionNavigator: true }, '', hashForQuestion(id));
-    if (item) onNavigate?.(item, { targetAvailable: !!target });
+    if (item) onNavigate?.(item, { targetAvailable: targetVisible });
     setActiveId(id);
     if (item) onActiveChange?.(item);
     revealActiveChip(id);
-    if (target) target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
-    else if (item && onNavigate) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }));
+    if (targetVisible) target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    else if (item && (onNavigate || onActiveChange)) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }));
   }, [hashForQuestion, items, onActiveChange, onNavigate, revealActiveChip]);
 
   useEffect(() => {
@@ -54,12 +55,13 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
       if (!validIds.has(id)) return;
       const item = items.find((entry) => entry.id === id);
       const target = document.getElementById(id);
-      if (item && !target) onNavigate?.(item, { targetAvailable: false });
+      const targetVisible = !!target && target.getClientRects().length > 0;
+      if (item && !targetVisible) onNavigate?.(item, { targetAvailable: false });
       setActiveId(id);
       if (item) onActiveChange?.(item);
       revealActiveChip(id, 'auto');
-      if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
-      else if (item && onNavigate) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' }));
+      if (targetVisible) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      else if (item && (onNavigate || onActiveChange)) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' }));
     };
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
