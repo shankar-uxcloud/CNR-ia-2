@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, ListFilter, Printer, Search, Type, X } from 'lucide-react';
 import { EXAM_ANSWERS, EXAM_META, EXAM_MODULES, EXAM_QUESTION_PAPER } from '../data/juneJuly2026';
 import './JuneJuly2026.css';
+import './AnswerPresentation.css';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
 
@@ -54,7 +55,7 @@ function AnswerCard({ item, index, total, bookmarked, completed, expanded, print
     {item.diagram && <AcademicDiagram type={item.diagram}/>}
     {expanded && <>
       <AnswerPresentationSwitch value={presentationMode} onChange={setPresentationMode} className="my-3" />
-      <AnswerStudyTools answerId={`june-july-2026-${item.id}`} title={item.title} marksLabel={`${item.marks} marks · expanded study answer`} checklist={item.sections.map(section => section.heading).concat(['Introduction', 'Conclusion', 'Source reference'])} />
+      <AnswerStudyTools answerId={`june-july-2026-${item.id}`} title={item.title} topic={`Module ${item.module} · ${EXAM_MODULES.find(module => module.id === item.module)?.title || 'Course topic'}`} marksLabel={`${item.marks} marks · expanded study answer`} readingText={[item.intro, ...item.sections.flatMap(section => [section.heading, ...section.points]), item.conclusion, item.source].join(' ')} printElementId={item.id} copyText={[item.question, item.title, item.intro, ...item.sections.flatMap(section => [section.heading, ...section.points]), 'Conclusion: ' + item.conclusion, 'Source: ' + item.source].join('\n\n')} checklist={item.sections.map(section => section.heading).concat(['Introduction'], item.diagram ? ['Practise the labelled diagram'] : [], ['Conclusion', 'Source reference'])} />
       {presentationMode === 'original' ? <div className="jj-answer-body">
         {item.sections.map((group) => <section key={group.heading} className="jj-answer-section"><h4>{group.heading}</h4><ol>{group.points.map((point, i) => <li key={i}>{point}</li>)}</ol></section>)}
         <p className="jj-conclusion"><strong>Conclusion:</strong> {item.conclusion}</p>

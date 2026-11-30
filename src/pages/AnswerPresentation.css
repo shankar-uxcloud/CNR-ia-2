@@ -72,3 +72,19 @@
 .answer-study-reset { margin-top: .8rem; padding: .35rem .55rem; font-size: .7rem; }
 @media (prefers-reduced-motion: reduce) { .answer-study-track span { transition: none; } }
 @media print { .answer-study-tools { display: none !important; } }
+
+.answer-study-meta { display: block; margin-top: .2rem; color: var(--text-muted, #888); font-size: .7rem; font-weight: 600; line-height: 1.45; }
+.answer-study-actions button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 520px) {
+  .answer-study-tools-head { align-items: flex-start; }
+  .answer-study-actions { width: 100%; }
+  .answer-study-actions button { flex: 1 1 auto; }
+}
+
+@media print {
+  body[data-print-answer] * { visibility: hidden !important; }
+  body[data-print-answer] [data-print-target="true"],
+  body[data-print-answer] [data-print-target="true"] * { visibility: visible !important; }
+  body[data-print-answer] [data-print-target="true"] { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; max-width: none !important; }
+  body[data-print-answer] .no-print { display: none !important; }
+}
