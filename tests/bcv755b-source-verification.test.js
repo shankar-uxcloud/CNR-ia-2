@@ -34,13 +34,12 @@ test('the three paper collections retain 70 distinct module-mapped answer record
 test('all 20 June/July and 14 additional Dec/Jan long-form answers retain exam-ready depth', () => {
   assert.equal(EXAM_ANSWERS.length, 20);
   assert.equal(additionalDecJanAnswers.length, 14);
-  for (const answer of EXAM_ANSWERS) {
-    assert.ok(wordCount([answer.intro, answer.sections, answer.conclusion]) >= 150, `${answer.id} is below the 150-word study-answer floor`);
-    assert.equal(answer.marks, 10);
-  }
-  for (const answer of additionalDecJanAnswers) {
-    assert.ok(wordCount([answer.intro, answer.sections, answer.diagram, answer.conclusion]) >= 150, `${answer.id} is below the 150-word study-answer floor`);
-  }
+  const shortAnswers = [
+    ...EXAM_ANSWERS.map((answer) => ({ id: 'June ' + answer.id, words: wordCount([answer.intro, answer.sections, answer.conclusion]), marks: answer.marks })),
+    ...additionalDecJanAnswers.map((answer) => ({ id: 'Dec/Jan ' + answer.id, words: wordCount([answer.intro, answer.sections, answer.diagram, answer.conclusion]), marks: 10 })),
+  ].filter((answer) => answer.words < 150);
+  assert.deepEqual(shortAnswers, [], 'Expand these long-form answers to 150+ words: ' + JSON.stringify(shortAnswers));
+  assert.ok(EXAM_ANSWERS.every((answer) => answer.marks === 10));
 });
 
 test('source verification is recorded without promoting partial or gap answers to complete', () => {
