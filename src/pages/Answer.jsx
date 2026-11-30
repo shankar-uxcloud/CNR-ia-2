@@ -11,6 +11,7 @@ import { useStudy, FONT_SIZES, WIDTHS } from '../lib/study';
 import { iconFor } from '../lib/icons';
 import { Blocks } from '../components/Blocks';
 import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import { createStructuredSections } from '../lib/answerPresentation';
 import ModulePhoto from '../components/ModulePhoto';
 import { IconBtn, ModuleBadge, StatusChip, Empty, modColor } from '../components/ui';
@@ -107,41 +108,12 @@ export default function Answer({ id }) {
   const [practice, setPractice] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [checks, setChecks] = useState({});
-  const [active, setActive] = useState(sections[0]?.id);
-  const [prog, setProg] = useState(0);
   const [panel, setPanel] = useState(false);
-  const articleRef = useRef(null);
 
   useEffect(() => { setOpen(Object.fromEntries(sections.map((s) => [s.id, true]))); setActive(sections[0]?.id); }, [answerMode, id]); // eslint-disable-line
 
   useEffect(() => { if (q) { visit(q.id); document.title = `${q.code} ${q.title} – CNR-IA-2 · BCV755B`; } return () => { document.title = 'CNR-IA-2 — Conservation of Natural Resources · BCV755B'; }; }, [id]); // eslint-disable-line
 
-  // Reading progress
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = articleRef.current; if (!el) return;
-        const r = el.getBoundingClientRect(), total = r.height - window.innerHeight * 0.6;
-        setProg(Math.min(1, Math.max(0, -r.top / Math.max(total, 1))));
-      });
-    };
-    on(); window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
-  }, [practice, revealed]);
-
-  // Active section for TOC
-  useEffect(() => {
-    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
-    if (!els.length || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((es) => {
-      const vis = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (vis) setActive(vis.target.id);
-    }, { rootMargin: '-90px 0px -65% 0px' });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, [practice, revealed, id]); // eslint-disable-line
 
   if (!q) return <div className="mx-auto max-w-xl px-4 py-16"><Empty icon={FileText} title="Question not found" text="This question does not exist. Return to the library to choose one." action={<a className="btn-primary" href="#/questions">Browse questions</a>} /></div>;
 
@@ -153,10 +125,6 @@ export default function Answer({ id }) {
   const showAnswer = !practice || revealed;
   const nDiagrams = answerMode === 'ten' ? diagramsOf(q.answer).length : 0;
 
-  const pick = (sid) => {
-    setOpen((o) => ({ ...o, [sid]: true }));
-    setTimeout(() => document.getElementById(sid)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
-  };
   const copy = async () => {
     const text = answerMode !== 'ten'
       ? sections.map((s) => `${s.title}\\n${(s.blocks || []).map((b) => b.text || (b.items || []).join('\\n') || (b.lines || []).join('\\n')).join('\\n')}`).join('\\n\\n')
@@ -178,10 +146,8 @@ export default function Answer({ id }) {
 
   return (
     <>
-      <div className="progress-bar fixed inset-x-0 top-0 z-[60] h-1 bg-transparent" aria-hidden="true"><div className="h-full bg-brand" style={{ width: `${prog * 100}%`, transition: 'width .1s linear' }} /></div>
-
       <div className="mx-auto flex max-w-[1180px] gap-10 px-4 py-6 sm:px-8 sm:py-8">
-        <article ref={articleRef} className="min-w-0 flex-1" aria-labelledby="q-title">
+        <article className="min-w-0 flex-1" aria-labelledby="q-title">
           <nav aria-label="Breadcrumb" className="no-print mb-4 flex flex-wrap items-center gap-1.5 text-xs text-mute">
             <a href="#/dashboard" className="hover:text-ink">Dashboard</a><ChevronRight size={12} />
             <a href={`#/module/${q.module}`} className="hover:text-ink">Module {q.module}</a><ChevronRight size={12} /><span className="font-semibold text-ink">{q.code}</span>
@@ -257,14 +223,6 @@ export default function Answer({ id }) {
             </div>
           </section>
 
-          {/* Mobile TOC */}
-          {showAnswer && (
-            <details className="no-print card mt-6 xl:hidden">
-              <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold"><ListTree size={16} />On this page</summary>
-              <Toc items={sections} active={active} onPick={pick} className="px-4 pb-3" />
-            </details>
-          )}
-
           {/* Practice mode gate */}
           {practice && !revealed && (
             <div className="card mt-8 p-8 text-center animate-rise">
@@ -289,7 +247,8 @@ export default function Answer({ id }) {
           )}
 
           {showAnswer && (
-            <div className="reading mt-8">
+            <UniversalAnswerNavigation contentId={`core-answer-${id}`} />
+            <div id={`core-answer-${id}`} className="reading mt-8">
               {presentationMode === 'original'
                 ? sections.map((s) => <Section key={s.id} s={s} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)
                 : structuredSections.map((s) => <StructuredSection key={s.id} s={s} number={s.structuredNumber} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)}
@@ -312,15 +271,6 @@ export default function Answer({ id }) {
           <div className="no-print mt-4 flex justify-center"><a href="#/dashboard" className="btn-ghost"><LayoutDashboard size={16} />Back to Dashboard</a></div>
         </article>
 
-        {showAnswer && !focus && (
-          <aside className="no-print hidden w-60 shrink-0 xl:block">
-            <div className="sticky top-24">
-              <p className="eyebrow mb-3 flex items-center gap-2"><ListTree size={13} />On this page</p>
-              <Toc items={sections} active={active} onPick={pick} />
-              <div className="mt-6 text-xs text-mute">Reading progress <b className="tabular-nums text-ink">{Math.round(prog * 100)}%</b></div>
-            </div>
-          </aside>
-        )}
       </div>
     </>
   );
