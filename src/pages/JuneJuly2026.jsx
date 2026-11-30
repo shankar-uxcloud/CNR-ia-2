@@ -7,6 +7,7 @@ import ModuleTabs from '../components/ModuleTabs';
 import './AnswerPresentation.css';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 
 const BOOKMARK_KEY = 'cnr-june-july-2026-bookmarks-v1';
 const COMPLETE_KEY = 'cnr-june-july-2026-completed-v1';
@@ -49,14 +50,15 @@ function AcademicDiagram({ type }) {
 function AnswerCard({ item, index, total, bookmarked, completed, expanded, printId, onBookmark, onComplete, onExpand, onPrint, onNavigate }) {
   const [presentationMode, setPresentationMode] = useState('original');
   return <article id={item.id} className="jj-answer-card card" data-answer-id={item.id} style={printId && printId !== 'all' && printId !== item.id ? { display: 'none' } : undefined}>
-    <div className="jj-answer-top">
+    <div className="jj-answer-top" data-answer-nav-ignore>
       <div><div className="jj-question-kicker">{item.question} <span>·</span> Module {item.module}</div><h3>{item.title}</h3></div>
       <span className="jj-marks">10 MARKS</span>
     </div>
-    <p className="jj-answer-intro">{item.intro}</p>
+    <p className="jj-answer-intro" data-answer-heading="Introduction">{item.intro}</p>
     {item.diagram && <AcademicDiagram type={item.diagram}/>}
     {expanded && <>
       <AnswerPresentationSwitch value={presentationMode} onChange={setPresentationMode} className="my-3" />
+      <UniversalAnswerNavigation contentId={item.id} />
       <AnswerStudyTools answerId={`june-july-2026-${item.id}`} title={item.title} topic={`Module ${item.module} · ${EXAM_MODULES.find(module => module.id === item.module)?.title || 'Course topic'}`} marksLabel={`${item.marks} marks · expanded study answer`} readingText={[item.intro, ...item.sections.flatMap(section => [section.heading, ...section.points]), item.conclusion, item.source].join(' ')} printElementId={item.id} copyText={[item.question, item.title, item.intro, ...item.sections.flatMap(section => [section.heading, ...section.points]), 'Conclusion: ' + item.conclusion, 'Source: ' + item.source].join('\n\n')} checklist={item.sections.map(section => section.heading).concat(['Introduction'], item.diagram ? ['Practise the labelled diagram'] : [], ['Conclusion', 'Source reference'])} />
       {presentationMode === 'original' ? <div className="jj-answer-body">
         {item.sections.map((group) => <section key={group.heading} className="jj-answer-section"><h4>{group.heading}</h4><ol>{group.points.map((point, i) => <li key={i}>{point}</li>)}</ol></section>)}
@@ -71,7 +73,7 @@ function AnswerCard({ item, index, total, bookmarked, completed, expanded, print
         <StructuredSectionCard number={item.sections.length + 3} title="Source reference"><p>{item.source}</p></StructuredSectionCard>
       </div>}
     </>}
-    <div className="jj-answer-actions">
+    <div className="jj-answer-actions" data-answer-nav-ignore>
       <button type="button" className={bookmarked ? 'jj-action is-active' : 'jj-action'} onClick={onBookmark} aria-pressed={bookmarked}><Bookmark size={16}/> {bookmarked ? 'Bookmarked' : 'Bookmark'}</button>
       <button type="button" className={completed ? 'jj-action is-active' : 'jj-action'} onClick={onComplete} aria-pressed={completed}><CheckCircle2 size={16}/> {completed ? 'Completed' : 'Mark complete'}</button>
       <button type="button" className="jj-action" onClick={onPrint}><Printer size={16}/> Print answer</button>
