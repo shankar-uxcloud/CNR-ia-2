@@ -3,7 +3,7 @@ import { ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function HorizontalQuestionNavigator({ groups, title = 'Question navigator', description = 'Select a subquestion to jump directly to its complete answer. The active question follows your reading position.', navigatorId = 'question-navigator', hashRoute = null, onActiveChange }) {
+export default function HorizontalQuestionNavigator({ groups, title = 'Question navigator', description = 'Select a subquestion to jump directly to its complete answer. The active question follows your reading position.', navigatorId = 'question-navigator', hashRoute = null, onActiveChange, onNavigate, observationKey }) {
   const trackRef = useRef(null);
   const chipRefs = useRef(new Map());
   const items = useMemo(() => groups.flatMap((group) => group.items), [groups]);
@@ -35,15 +35,16 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
   }, [hashRoute]);
 
   const navigateTo = useCallback((id, pushHistory = true) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    if (pushHistory && window.location.hash !== hashForQuestion(id)) window.history.pushState({ questionNavigator: true }, '', hashForQuestion(id));
     const item = items.find((entry) => entry.id === id);
+    const target = document.getElementById(id);
+    if (pushHistory && window.location.hash !== hashForQuestion(id)) window.history.pushState({ questionNavigator: true }, '', hashForQuestion(id));
+    if (item) onNavigate?.(item, { targetAvailable: !!target });
     setActiveId(id);
     if (item) onActiveChange?.(item);
     revealActiveChip(id);
-    target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
-  }, [hashForQuestion, items, onActiveChange, revealActiveChip]);
+    if (target) target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    else if (item && onNavigate) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }));
+  }, [hashForQuestion, items, onActiveChange, onNavigate, revealActiveChip]);
 
   useEffect(() => {
     const validIds = new Set(items.map((item) => item.id));
@@ -51,10 +52,13 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
       const id = questionFromHash();
       if (!validIds.has(id)) return;
       const item = items.find((entry) => entry.id === id);
+      const target = document.getElementById(id);
+      if (item && !target) onNavigate?.(item, { targetAvailable: false });
       setActiveId(id);
       if (item) onActiveChange?.(item);
       revealActiveChip(id, 'auto');
-      document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      else if (item && onNavigate) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' }));
     };
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -78,7 +82,7 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
       window.removeEventListener('popstate', syncHash);
       window.removeEventListener('hashchange', syncHash);
     };
-  }, [hashForQuestion, items, onActiveChange, questionFromHash, revealActiveChip]);
+  }, [hashForQuestion, items, onActiveChange, onNavigate, observationKey, questionFromHash, revealActiveChip]);
 
   const scrollTrack = (direction) => {
     const track = trackRef.current;
