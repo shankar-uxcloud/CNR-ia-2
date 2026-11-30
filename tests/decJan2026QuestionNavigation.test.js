@@ -14,7 +14,7 @@ test('December/January navigator uses its own twenty original answer records and
   const ids = ['q1-a','q1-b','q2-a','q2-b','q3-a','q3-b',...dataIds.map((id) => { const [,n,p]=id.match(/^([0-9]+)([a-z])$/); return 'q'+n+'-'+p; })];
   assert.equal(ids.length,20);
   assert.equal(new Set(ids).size,20);
-  assert.ok(page.includes('questionNavItems.filter((item) => item.label.startsWith(number + ' + "')')" + '))'));
+  assert.ok(page.includes("questionNavItems.filter((item) => item.label.startsWith(number + ')'))"));
   assert.ok(page.includes('onActiveChange={handleNavigatorActiveChange}'));
 });
 
