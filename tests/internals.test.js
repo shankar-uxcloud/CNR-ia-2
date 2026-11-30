@@ -23,6 +23,10 @@ test('every subquestion contains 2-, 5- and 10-mark answer formats', () => {
     assert.ok(question.answers['5']?.trim(), `${question.id} is missing its 5-mark answer`);
     assert.ok(question.answers['10']?.trim(), `${question.id} is missing its 10-mark answer`);
     assert.ok(question.source?.trim(), `${question.id} is missing source metadata`);
+    const wordCount = (value) => value.trim().split(/\\s+/).length;
+    assert.ok(wordCount(question.answers['2']) >= 30 && wordCount(question.answers['2']) <= 60, `${question.id} 2-mark answer should be 30–60 words`);
+    assert.ok(wordCount(question.answers['5']) >= 150 && wordCount(question.answers['5']) <= 250, `${question.id} 5-mark answer should be 150–250 words`);
+    assert.ok(wordCount(question.answers['10']) >= 300 && wordCount(question.answers['10']) <= 500, `${question.id} 10-mark answer should be 300–500 words`);
   }
   assert.equal(IA1_QUESTIONS.length * 3, 30);
 });
