@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronsDownUp, ChevronsUpDown, ClipboardList, Copy,
   Eye, FileText, LayoutDashboard, Maximize2, Printer, Settings2, Clock, ListTree, Minus, Plus,
