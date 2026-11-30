@@ -6,6 +6,7 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 export default function HorizontalQuestionNavigator({ groups, title = 'Question navigator', description = 'Select a subquestion to jump directly to its complete answer. The active question follows your reading position.', navigatorId = 'question-navigator', hashRoute = null, onActiveChange, onNavigate, observationKey }) {
   const trackRef = useRef(null);
   const chipRefs = useRef(new Map());
+  const initialHashSyncRef = useRef(false);
   const items = useMemo(() => groups.flatMap((group) => group.items), [groups]);
   const [activeId, setActiveId] = useState(() => items[0]?.id || '');
   const activeIndex = items.findIndex((item) => item.id === activeId);
@@ -76,7 +77,10 @@ export default function HorizontalQuestionNavigator({ groups, title = 'Question 
     });
     window.addEventListener('popstate', syncHash);
     window.addEventListener('hashchange', syncHash);
-    if (window.location.hash) requestAnimationFrame(syncHash);
+    if (!initialHashSyncRef.current) {
+      initialHashSyncRef.current = true;
+      if (window.location.hash) requestAnimationFrame(syncHash);
+    }
     return () => {
       observer.disconnect();
       window.removeEventListener('popstate', syncHash);
