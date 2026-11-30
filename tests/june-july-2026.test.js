@@ -56,9 +56,9 @@ test('academic diagrams identify source PDF pages and disclose when no figure nu
 });
 
 test('June/July navigator is generated from the separate June/July answer collection', () => {
-  assert.match(page, /HorizontalQuestionNavigator groups=\\{questionNavigatorGroups\\}/);
-  assert.match(page, /visible\\.filter\\(\\(item\\) => item\\.question\\.startsWith\\('Q' \\+ number \\+ '\('/);
-  assert.match(page, /id: item\\.id/);
-  assert.match(page, /label: number \\+ '\)'/);
-  assert.equal((data.match(/answer\\('q\\d+[ab]'/g) || []).length, 20);
+  assert.ok(page.includes('<HorizontalQuestionNavigator groups={questionNavigatorGroups}'));
+  assert.ok(page.includes("visible.filter((item) => item.question.startsWith('Q' + number + '('))"));
+  assert.ok(page.includes('id: item.id'));
+  assert.ok(page.includes("label: number + ')'"));
+  assert.equal([...data.matchAll(/answer\('q\d+[ab]'/g)].length, 20);
 });
