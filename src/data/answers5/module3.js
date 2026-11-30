@@ -317,10 +317,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
         'The Montreal Protocol supports the phase-out of ozone-depleting substances.',
       ]),
     ]),
-    section('source-note', 'Source limitation', [
-      note('The uploaded notes directly explain the ozone-depletion mechanism and human-health effects (PDF viewer pp. 30–31), including skin cancer, cataracts and immune-system effects.', 'gap'),
-    ]),
-  ], ['Ozone depletion', 'UV-B', 'Human health'], 'The source map classifies this question as partially supported. Manual review is required before marking the answer complete.'),
+  ], ['Ozone depletion', 'UV-B', 'Human health'], 'The uploaded notes directly explain the ozone-depletion mechanism and human-health effects (PDF viewer pp. 30–31), including skin cancer, cataracts and immune-system effects.'),
   answer('21cv654-6-b-', 'draft-needs-academic-review', [
     section('definition', 'Meaning of rock-forming minerals', [
       p('Rock-forming minerals are naturally occurring inorganic solids with a definite chemical composition and an ordered crystalline structure. They are the basic constituents of rocks.'),
