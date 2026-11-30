@@ -42,6 +42,16 @@ test('all supplied subquestions are retained: ten records and thirty variants', 
   for (const format of ['2','5','10']) {
     assert.deepEqual(Object.keys(IA2_ANSWER_BANKS[format]).sort(), [...ids].sort());
   }
+  for (const id of ids) {
+    assert.ok(IA2_ANSWER_BANKS['2'][id].text?.trim(), id + ' has a 2-mark answer');
+    assert.equal(IA2_ANSWER_BANKS['2'][id].keyPoints.length, 2, id + ' has two scoring points');
+    for (const format of ['5','10']) {
+      const sections = IA2_ANSWER_BANKS[format][id].sections;
+      assert.ok(sections.length >= 3, id + ' has structured ' + format + '-mark sections');
+      assert.ok(sections.every((section) => section.blocks.length > 0), id + ' has non-empty ' + format + '-mark sections');
+      assert.ok(!sections.some((section) => section.blocks.some((block) => block.type === 'section')), id + ' uses only supported shared answer block types');
+    }
+  }
 });
 
 test('all question records map to the requested modules and five-mark original allocation', () => {
@@ -70,7 +80,7 @@ test('module resources point to existing Resource Vault entries', () => {
 });
 
 test('route, sidebar, source links, navigation, filters, bookmarks and copy are integrated', async () => {
-  const [app, shell, page, css, diagrams, ia1Page, ia1Data, ia1Tests] = await Promise.all([
+  const [app, shell, page, css, diagrams, ia1Page, ia1Data, ia1Tests, internalsPage] = await Promise.all([
     readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/Shell.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/IA2.jsx', import.meta.url), 'utf8'),
@@ -79,12 +89,16 @@ test('route, sidebar, source links, navigation, filters, bookmarks and copy are 
     readFile(new URL('../src/pages/IA1.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/data/internals/ia1.js', import.meta.url), 'utf8'),
     readFile(new URL('./internals.test.js', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/Internals.jsx', import.meta.url), 'utf8'),
   ]);
   assert.match(app, /path === '\/internals\/ia-2'/);
   assert.match(app, /path === '\/internals\/ia-1'/);
   assert.match(ia1Page, /IA1_QUESTIONS/);
   assert.match(ia1Data, /IA1_GROUPS/);
   assert.match(ia1Tests, /IA-1 metadata/);
+  assert.match(internalsPage, /route: '\/internals\/ia-2'/);
+  assert.match(internalsPage, /Internal Assessment 3/);
+  assert.match(internalsPage, /Coming soon/);
   assert.match(app, /path === '\/internals'/);
   assert.match(shell, /to: '\/internals\/ia-2', label: 'IA-2 · BCV755B'/);
   assert.match(page, /HorizontalQuestionNavigator/);
