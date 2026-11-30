@@ -48,8 +48,8 @@ function EarthArtwork() {
     <span className="welcome-earth-label welcome-label-a">BIODIVERSITY</span><span className="welcome-earth-label welcome-label-b">WATER SYSTEMS</span><span className="welcome-earth-label welcome-label-c">CLIMATE</span>
   </div>;
 }
-function SectionHeading({ eyebrow, title, text }) {
-  return <div className="max-w-3xl"><p className="eyebrow">{eyebrow}</p><h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>{text && <p className="mt-3 text-sm leading-7 text-mute sm:text-base">{text}</p>}</div>;
+function SectionHeading({ title, text }) {
+  return <div className="max-w-3xl"><h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>{text && <p className="mt-3 text-sm leading-7 text-mute sm:text-base">{text}</p>}</div>;
 }
 
 export default function NexusWelcome() {
@@ -144,7 +144,7 @@ export default function NexusWelcome() {
     </nav>
 
     <section id="about" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-14 sm:px-8">
-      <SectionHeading eyebrow="01 / THE SUBJECT" title="Learn the science. Understand the balance. Protect the future." text="Explore Conservation of Natural Resources through the connected systems of land, water, air, biodiversity and climate. Build a clear understanding of resource planning, pollution, ecosystem functioning and environmental assessment — one syllabus topic at a time." />
+      <SectionHeading title="Learn the science. Understand the balance. Protect the future." text="Explore Conservation of Natural Resources through the connected systems of land, water, air, biodiversity and climate. Build a clear understanding of resource planning, pollution, ecosystem functioning and environmental assessment — one syllabus topic at a time." />
       <div className="mt-7 grid gap-4 md:grid-cols-3">
         {[['Natural resources','Land, water, soil and air are studied as resources whose availability, quality and use need informed planning.'],['Ecological systems','Biodiversity, flora and fauna, biogeochemical cycling and ecosystem components connect living organisms with their environment.'],['Conservation decisions','Soil and water conservation, pollution control, biodiversity measures and EIA introduce practical resource-management concerns.']].map(([title,description],index) => <article key={title} className="card p-5"><span className="text-xs font-bold text-brand">0{index+1}</span><h3 className="mt-3 font-bold">{title}</h3><p className="mt-2 text-sm leading-7 text-mute">{description}</p></article>)}
       </div>
@@ -153,7 +153,7 @@ export default function NexusWelcome() {
 
     <section id="outcomes" className="scroll-mt-28 border-y border-line bg-sunk/35 py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <SectionHeading eyebrow="02 / WHAT YOU WILL STUDY" title="Course objectives and official outcomes" text="The objectives and course outcomes below are transcribed from the BCV755B syllabus. They are kept separate from the explanatory learning summaries used elsewhere on this page." />
+        <SectionHeading title="Course objectives and official outcomes" text="The objectives and course outcomes below are transcribed from the BCV755B syllabus. They are kept separate from the explanatory learning summaries used elsewhere on this page." />
         <div className="mt-7 grid gap-5 lg:grid-cols-2">
           <article className="card p-5"><div className="flex items-center gap-2"><Target size={18} className="text-brand" /><h3 className="font-bold">Course objectives</h3></div><ol className="mt-4 space-y-3">{COURSE_OBJECTIVES.map((item,index) => <li key={item} className="flex gap-3 text-sm leading-6 text-mute"><span className="font-bold text-brand">{index+1}.</span><span>{item}</span></li>)}</ol></article>
           <article className="card p-5"><div className="flex items-center gap-2"><CheckCircle2 size={18} className="text-brand" /><h3 className="font-bold">Course outcomes (official syllabus)</h3></div><ol className="mt-4 space-y-3">{COURSE_OUTCOMES.slice(0,showAllOutcomes?5:3).map((item,index) => <li key={item} className="flex gap-3 text-sm leading-6 text-mute"><span className="font-bold text-brand">CO{index+1}</span><span>{item}</span></li>)}</ol><button type="button" onClick={() => setShowAllOutcomes((value) => !value)} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-brand">{showAllOutcomes?'Show fewer':'Show all five outcomes'}<ChevronDown size={14} className={showAllOutcomes?'rotate-180':''}/></button></article>
@@ -162,7 +162,7 @@ export default function NexusWelcome() {
     </section>
 
     <section id="welcome-modules" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-14 sm:px-8">
-      <SectionHeading eyebrow="03 / OFFICIAL SYLLABUS · MODULE EXPLORER" title="Explore all five modules" text="The module names and topic lists follow the BCV755B syllabus. Resource and question counts are calculated from the repository catalogue and published question bank; they are not estimates of total syllabus coverage." />
+      <SectionHeading title="Explore all five modules" text="The module names and topic lists follow the BCV755B syllabus. Resource and question counts are calculated from the repository catalogue and published question bank; they are not estimates of total syllabus coverage." />
       <div className="relative mt-6 max-w-2xl"><Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mute"/><input value={search} onChange={(event)=>setSearch(event.target.value)} placeholder="Search modules, topics, questions and resources…" aria-label="Search modules, syllabus topics and resources" className="h-12 w-full rounded-xl border border-line bg-panel pl-10 pr-4 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"/></div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {moduleMatches.map((module) => {
@@ -235,7 +235,7 @@ export default function NexusWelcome() {
 
     <section id="welcome-resources" className="scroll-mt-28 border-y border-line bg-sunk/35 py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <SectionHeading eyebrow="04 / THE RESOURCE COLLECTION" title="Study files and examination references" text="The catalogue contains module PDFs and presentations, whole-course examination papers, a model paper and syllabus references. Open each original repository file or continue into the resource viewer." />
+        <SectionHeading title="Study files and examination references" text="The catalogue contains module PDFs and presentations, whole-course examination papers, a model paper and syllabus references. Open each original repository file or continue into the resource viewer." />
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{SYLLABUS_RESOURCES.map((resource) => <a key={resource.id} href={fileUrl(resource)} target="_blank" rel="noreferrer" className="card flex items-start gap-3 p-4"><FileText className="mt-1 text-brand" size={19}/><span><strong className="block text-sm">{resource.title}</strong><small className="mt-1 block text-xs leading-5 text-mute">{resource.description}</small></span></a>)}</div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">{paperMatches.map((resource) => <a key={resource.id} href={fileUrl(resource)} target="_blank" rel="noreferrer" className="card flex items-start gap-3 p-4"><FileQuestion className="mt-1 text-brand" size={19}/><span><strong className="block text-sm">{resource.title}</strong><small className="mt-1 block text-xs leading-5 text-mute">{resource.description} · {resource.year || 'Additional practice'}</small></span></a>)}</div>
         <p className="mt-3 text-xs text-mute">The model paper is listed as supplementary practice. Its original filename references 21CV654; it is not represented as an official BCV755B paper.</p>
@@ -243,13 +243,13 @@ export default function NexusWelcome() {
     </section>
 
     <section id="welcome-features" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-14 sm:px-8">
-      <SectionHeading eyebrow="05 / PLATFORM CAPABILITIES" title="What CNR-IA-2 currently offers" text="These cards describe routes and features present in the current application. Planned or unavailable capabilities are not advertised as working features." />
+      <SectionHeading title="What CNR-IA-2 currently offers" text="These cards describe routes and features present in the current application. Planned or unavailable capabilities are not advertised as working features." />
       <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{FEATURES.map(({icon:Icon,title,description,href,access}) => <article key={title} className="card flex min-h-48 flex-col p-5"><span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand"><Icon size={19}/></span><h3 className="mt-4 font-bold">{title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-mute">{description}</p><a href={'#'+href} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand">{access}<ArrowRight size={14}/></a></article>)}</div>
     </section>
 
     <section id="welcome-journey" className="scroll-mt-28 border-y border-line bg-sunk/35 py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <SectionHeading eyebrow="06 / A PRACTICAL STUDY WORKFLOW" title="From syllabus to confident preparation" text="Use the official module outline as your map, then move through the materials and tools that are actually published." />
+        <SectionHeading title="From syllabus to confident preparation" text="Use the official module outline as your map, then move through the materials and tools that are actually published." />
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[['01','Read the syllabus','Begin with the official module topics and course outcomes.'],['02','Open module notes','Use the matching PDF notes and lecture presentation in the resource catalogue.'],['03','Study and practise','Work through published answers, diagrams, quizzes and practice tools.'],['04','Review progress','Bookmark difficult questions and revisit your saved study activity.']].map(([number,title,description])=><article key={number} className="card p-5"><span className="text-xs font-black text-brand">{number}</span><h3 className="mt-2 font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-mute">{description}</p></article>)}</div>
       </div>
     </section>

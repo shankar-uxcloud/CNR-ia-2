@@ -1,5 +1,5 @@
 import { Component, useCallback, useEffect, useRef, useState } from 'react';
-import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
+import { Activity, Leaf } from 'lucide-react';
 import './CinematicIntro.css';
 import './StructuralBoxes.css';
 
@@ -9,13 +9,6 @@ export const STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS / 
 export const STARTUP_READY_STEP_INTERVAL_MS = 16;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
-
-const SYSTEM_MODULES = [
-  { label: 'Academic resources', Icon: BookOpen },
-  { label: 'Question papers', Icon: Database },
-  { label: 'Answer systems', Icon: Layers3 },
-  { label: 'Study environment', Icon: ShieldCheck },
-];
 
 const MODULE_FACE_NAMES = ['front', 'right', 'back', 'left', 'top'];
 const MODULE_CUBE_ROTATIONS = [
@@ -76,11 +69,9 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
       <div className="ci-module-panel-inner" data-flipped={flipped ? 'true' : 'false'}>
         <div className="ci-module-panel-side ci-module-panel-front" aria-hidden={flipped}>
           <div className="ci-module-panel-meta">
-            <span>MODULE {String(module.number).padStart(2, '0')}</span>
             <span>{module.contentStatus}</span>
           </div>
           <div className="ci-module-panel-heading">
-            <span>{module.eyebrow}</span>
             <h3>{module.title}{module.secondaryHeading ? <small> / {module.secondaryHeading}</small> : null}</h3>
             <p>{module.description}</p>
           </div>
@@ -95,24 +86,17 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
             <span><b>{questionCounts.fiveMark}</b> 5M SOURCES</span>
             <span><b>{questionCounts.tenMark}</b> 10M ANSWERS</span>
           </div>
-          <div className="ci-module-panel-hint"><Sparkles size={12} /> ROTATE TO EXPLORE QUESTION PREVIEW</div>
         </div>
 
         <div className="ci-module-panel-side ci-module-panel-back" aria-hidden={!flipped}>
-          <div className="ci-module-panel-meta">
-            <span>CONTENT PREVIEW / {question?.code || 'SYLLABUS'}</span>
-            <span>{question?.marks ? question.marks + '-MARK' : 'MODULE'}</span>
-          </div>
           {question ? (
             <>
               <div className="ci-module-question">
-                <span className="ci-module-section-label">REPRESENTATIVE QUESTION</span>
                 <h4>{question.title}</h4>
                 <p>{question.text}</p>
               </div>
               {question.answerPreview ? (
                 <blockquote className="ci-module-answer-preview">
-                  <span>ANSWER PREVIEW{question.reviewStatus.includes('draft') ? ' · DRAFT SOURCE' : ''}</span>
                   <p>{question.answerPreview}</p>
                 </blockquote>
               ) : null}
@@ -126,14 +110,13 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
           )}
           {DiagramComponent ? (
             <div className="ci-module-diagram-preview">
-              <div className="ci-module-diagram-heading"><span>EXISTING STUDY DIAGRAM</span><b>{diagram.title}</b></div>
+              <div className="ci-module-diagram-heading"><b>{diagram.title}</b></div>
               <DgCtx.Provider value={'startup-module-' + module.number}>
                 <div className="ci-module-diagram-art"><DiagramComponent /></div>
               </DgCtx.Provider>
               <small>{module.diagramPreview.caption}</small>
             </div>
           ) : null}
-          <div className="ci-module-panel-hint"><Layers3 size={12} /> VERIFIED PROJECT CONTENT · NO PLACEHOLDERS</div>
         </div>
       </div>
     </article>
@@ -158,10 +141,6 @@ function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
       aria-label="Five-module CNR learning content showcase"
     >
-      <div className="ci-module-showcase-heading">
-        <span><i /> LIVE CURRICULUM PREVIEW</span>
-        <b>{finalComposition ? '05 / 05 MODULES' : 'MODULE ' + String(activeModule.number).padStart(2, '0') + ' / 05'}</b>
-      </div>
       <div className="ci-module-cube-viewport">
         <div
           className="ci-module-cube"
@@ -189,15 +168,9 @@ function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
       <div className="ci-module-constellation" aria-label="All five modules assembled">
         {modules.map((module) => (
           <div className="ci-module-constellation-card" key={module.number}>
-            <span>MODULE {String(module.number).padStart(2, '0')}</span>
             <strong>{module.title}</strong>
-            <small>{module.topicCount} TOPICS · {module.questionCounts.total} QUESTIONS</small>
           </div>
         ))}
-      </div>
-      <div className="ci-module-showcase-footer">
-        <span>{finalComposition ? 'FIVE MODULES SYNCHRONIZED' : activeModule.eyebrow}</span>
-        <b>{finalComposition ? 'CONTENT SYSTEM ONLINE' : activeModule.questionCounts.total + ' QUESTION RECORDS INDEXED'}</b>
       </div>
     </div>
   );
@@ -302,10 +275,7 @@ function StructuralFramework({ progress, reducedMotion, showcaseData }) {
           <circle cx="210" cy="210" r="148" fill="none" stroke="var(--cyber-accent)" strokeOpacity=".78" strokeWidth="1.5" />
           <path d="M101 111A148 148 0 0 1 319 111" fill="none" stroke="var(--text-primary)" strokeOpacity=".8" strokeWidth="2" />
         </svg>
-        <span className="ci-earth-backdrop-label">EARTH / BIOSPHERE NETWORK</span>
       </div>
-      <div className="ci-structure-topline"><span>STRUCTURAL ANALYSIS / 01</span><span>FRAME MODEL · LIVE</span></div>
-      <div className="ci-phase-readout"><i />{phases[phase]}<b>{String(phase + 1).padStart(2, '0')} / 05</b></div>
 
       <svg className="ci-structure-art" viewBox="0 0 640 540" role="presentation" focusable="false" aria-hidden="true">
         <defs>
@@ -482,19 +452,8 @@ function StructuralFramework({ progress, reducedMotion, showcaseData }) {
           ))}
         </g>
         <path className="ci-final-light-sweep" d="M38 404L320 294 602 184" fill="none" stroke="url(#ci-sweep-gradient)" strokeWidth="12" strokeLinecap="round" />
-        <g className="ci-structure-labels" fill="var(--text-secondary)" fontSize="10" fontFamily="monospace" letterSpacing="1.5">
-          <text x="38" y="140">GRID A</text><text x="538" y="140">GRID B</text>
-          <text x="38" y="446">BASE / 00</text><text x="454" y="488">ELEVATION +03</text>
-          <text x="264" y="48">LOAD 01 / CORE</text>
-        </g>
       </svg>
       {showcaseData ? <ModuleShowcase progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} /> : null}
-      <div className="ci-structure-callout ci-structure-callout--left"><span>LOAD PATH</span><strong>CONNECTED</strong></div>
-      <div className="ci-structure-callout ci-structure-callout--right"><span>FRAME NODES</span><strong>12 ACTIVE</strong></div>
-      <div className="ci-structure-caption">
-        <span>ENGINEERING BLUEPRINT / CNR-IA-2</span>
-        <strong>{phase === 4 ? 'Infrastructure synchronized.' : 'Building the learning framework.'}</strong>
-      </div>
     </div>
   );
 }
@@ -678,7 +637,6 @@ export default function StartupExperience({ children }) {
               <span className="cinematic-intro-brand-mark"><Leaf size={19} /></span>
               <span><strong>CNR-IA-2</strong><small>CONSERVATION & NATURAL RESOURCES</small></span>
             </a>
-            <div className="cinematic-intro-course"><span className="ci-live-dot" /> VTU EXAMPREP ENGINE <i /> 21CV654</div>
             {!error ? (
               <button
                 type="button"
@@ -694,9 +652,7 @@ export default function StartupExperience({ children }) {
 
           <main className="cinematic-intro-main">
             <div className="cinematic-intro-copy">
-              <span className="cinematic-intro-kicker"><span className="ci-kicker-line" /> INITIALIZING EXAMPREP</span>
               <h1>Your learning universe is <em>coming online.</em></h1>
-              <p className="cinematic-intro-subtitle">A focused command environment for your VTU Conservation of Natural Resources journey.</p>
 
               <div className={'ci-system-state' + (completed ? ' is-ready' : '')} aria-live="polite">
                 <div className="ci-state-icon"><Activity size={17} /></div>
@@ -731,36 +687,16 @@ export default function StartupExperience({ children }) {
                   >
                     <span className="cinematic-progress-fill" style={{ width: progress + '%' }} />
                   </div>
-                  <div className="ci-progress-meta">
-                    <span>{completed ? 'SYSTEM READY' : appReady ? 'APP READY · FINISHING PRESENTATION' : 'INITIALIZING CORE SYSTEMS'}</span>
-                    <span>{String(progress).padStart(2, '0')}% {completed ? '· COMPLETE' : '· IN PROGRESS'}</span>
-                  </div>
                 </div>
               )}
 
-              <div className="ci-module-grid" aria-label="Learning systems">
-                {SYSTEM_MODULES.map(({ label, Icon }) => (
-                  <div className="ci-module-chip" key={label}>
-                    <Icon size={15} /><span>{label}</span><i className={completed ? 'is-ready' : ''} />
-                  </div>
-                ))}
-              </div>
             </div>
 
             <div className="ci-visual-column">
               <StructuralFramework progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} />
-              <div className="ci-telemetry-row">
-                <div><span>CORE</span><strong>{completed ? 'ONLINE' : error ? 'RECOVERY' : 'STARTING'}</strong></div>
-                <div><span>DATABASE</span><strong>{completed ? 'AVAILABLE' : error ? 'RETRY' : 'CONNECTING'}</strong></div>
-                <div><span>INTERFACE</span><strong>{completed ? 'READY' : error ? 'BLOCKED' : 'MOUNTING'}</strong></div>
-              </div>
             </div>
           </main>
 
-          <footer className="cinematic-intro-footer">
-            <span>LAND <i /> WATER <i /> AIR <i /> BIODIVERSITY <i /> CLIMATE</span>
-            <span>BUILT FOR VTU LEARNING <b>·</b> CNR-IA-2</span>
-          </footer>
         </section>
       )}
     </>

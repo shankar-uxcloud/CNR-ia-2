@@ -340,7 +340,6 @@ function Nav({ path, onNavigate, collapsed = false, instance = 'desktop' }) {
           aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={completedQuestions} aria-valuetext={completedQuestions + ' of ' + totalQuestions + ' questions completed'}>
           <span style={{ width: (progress * 100) + '%' }} />
         </div>
-        <span className="sidebar-progress-caption sidebar-progress-copy">{progress >= 1 ? 'Every question completed — excellent work.' : progress >= .5 ? 'Great momentum. Keep it going.' : progress > 0 ? 'A strong start. One question at a time.' : 'Your learning journey starts here.'}</span>
       </a>
     </nav>
   );
