@@ -19,10 +19,12 @@ const all = [
 test('the three paper collections retain 70 distinct module-mapped answer records', () => {
   assert.equal(all.length, 70);
   assert.equal(new Set(all.map((item) => item.id)).size, 70);
-  assert.deepEqual(
-    [1, 2, 3, 4, 5].map((module) => all.filter((item) => item.id.includes('module-' + module)).length),
-    [0, 0, 0, 0, 0],
-  );
+  for (const moduleAnswers of [FIVE_MARK_MODULE_1_ANSWERS, FIVE_MARK_MODULE_2_ANSWERS, FIVE_MARK_MODULE_3_ANSWERS, FIVE_MARK_MODULE_4_ANSWERS, FIVE_MARK_MODULE_5_ANSWERS]) {
+    assert.equal(moduleAnswers.length, 14);
+    assert.equal(moduleAnswers.filter((item) => item.id.startsWith('june-july-2026-')).length, 4);
+    assert.equal(moduleAnswers.filter((item) => item.id.startsWith('dec-jan-2026-')).length, 4);
+    assert.equal(moduleAnswers.filter((item) => item.id.startsWith('21cv654-')).length, 6);
+  }
 });
 
 test('source verification is recorded without promoting partial or gap answers to complete', () => {
