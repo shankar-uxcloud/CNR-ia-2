@@ -304,17 +304,9 @@
   place-items: center;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid color-mix(in srgb, var(--cyber-accent) 32%, var(--border-color));
-  border-radius: 26px;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--surface-primary) 70%, transparent), color-mix(in srgb, var(--surface-secondary) 45%, transparent)),
-    var(--bg-secondary);
-  box-shadow: 0 28px 80px color-mix(in srgb, var(--bg-primary) 30%, transparent),
-    inset 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent),
-    0 0 48px color-mix(in srgb, var(--cyber-accent) 9%, transparent);
-  backdrop-filter: blur(24px) saturate(1.2);
 }
 .ci-blueprint-grid {
+  display: none;
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -328,6 +320,7 @@
   mask-image: linear-gradient(145deg, #000 12%, transparent 96%);
 }
 .ci-blueprint-glow {
+  display: none;
   position: absolute;
   inset: -20%;
   z-index: -1;
@@ -445,7 +438,7 @@
 @keyframes ci-network-flow { 0% { opacity: 0; stroke-dashoffset: 46; } 18% { opacity: .85; } 78% { opacity: .55; } 100% { opacity: 0; stroke-dashoffset: 0; } }
 @keyframes ci-blueprint-breathe { from { opacity: .55; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
 @media (max-width: 760px) {
-  .ci-structure-stage { width: min(100%, 520px); min-height: 250px; aspect-ratio: 1.12; border-radius: 19px; }
+  .ci-structure-stage { width: min(100%, 520px); min-height: 250px; aspect-ratio: 1.12; }
   .ci-structure-art { width: 100%; }
   .ci-structure-topline { top: 12px; left: 12px; right: 12px; font-size: 6px; }
   .ci-structure-callout { padding: 7px 8px; }
