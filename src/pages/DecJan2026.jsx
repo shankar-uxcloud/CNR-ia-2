@@ -4,6 +4,7 @@ import { additionalDecJanAnswers, moduleNames } from '../data/decJan2026Addition
 import { evaluationScheme } from '../data/decJan2026Evaluation';
 import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import ModuleTabs from '../components/ModuleTabs';
 import './AnswerPresentation.css';
 import './DecJan2026.modules.css';
@@ -117,7 +118,8 @@ export default function DecJan2026() {
       </div>
       <AnswerPresentationSwitch value={presentationFor('q1-a')} onChange={(mode) => setPresentationFor('q1-a', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q1-a" title={questionNavItems.find(item => item.id === 'q1-a')?.question} topic="Module 1 · Land" contentElementId="q1-a" printElementId="q1-a" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction', 'Ecological importance of land', 'Economic importance of land', 'Conclusion', 'Source reference']} />
-      <div className="reading mt-5 space-y-5">
+      <UniversalAnswerNavigation contentId="q1-a-reading" />
+      <div id="q1-a-reading" className="reading mt-5 space-y-5">
         <section className="card p-5 sm:p-6">
           <h2 className="text-xl font-bold">Introduction</h2>
           <p className="mt-2 text-sm leading-7 text-mute">Land is a basic and valuable natural resource. It provides space and support for natural ecosystems as well as human activities. It is essential for maintaining ecological balance, agriculture, industries and human development. Its importance can be explained under two headings.</p>
@@ -134,7 +136,8 @@ export default function DecJan2026() {
       <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">1)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold leading-snug">What are the objectives of conservation of landforms? Explain the strategies to conserve landforms.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q1-b')} onChange={(mode) => setPresentationFor('q1-b', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q1-b" title={questionNavItems.find(item => item.id === 'q1-b')?.question} topic="Module 1 · Land" contentElementId="q1-b" printElementId="q1-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction and definition of landforms', 'Objectives of conservation', 'Strategies to conserve landforms', 'Revision diagram', 'Conclusion', 'Source reference']} />
-      <div className="reading mt-5 space-y-5">
+      <UniversalAnswerNavigation contentId="q1-b-reading" />
+      <div id="q1-b-reading" className="reading mt-5 space-y-5">
         <section className="card p-5 sm:p-6"><h2 className="text-xl font-bold">Introduction</h2><p className="mt-2 text-sm leading-7 text-mute">Landforms are the natural physical features of the Earth's surface, such as mountains, valleys, plains and coastal dunes. Conservation of landforms means protecting and managing these features to maintain geological stability, prevent erosion and reduce the risk of natural disasters.</p></section>
         <section className="card p-5 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-bold">A. Objectives of conservation of landforms</h2><span className="study-marks">5 MARKS</span></div><ol className="study-points mt-4 space-y-4">{[
 ['Conservation of biodiversity','Protect mountains, forests, hills, valleys and wetlands that provide habitats for plants, animals and microorganisms. This maintains species diversity and ecological balance.'],
@@ -309,7 +312,8 @@ export default function DecJan2026() {
           )}
           <AnswerPresentationSwitch value={presentationFor(answer.id)} onChange={(mode) => setPresentationFor(answer.id, mode)} className="mb-4" />
           <AnswerStudyTools answerId={`dec-jan-2026-${answer.id}`} title={answer.question} topic={`Module ${answer.module} · ${moduleNames[answer.module]}`} marksLabel={`${evaluationScheme[answer.id]?.marks || 10} marks · expanded study answer`} readingText={[answer.intro, ...answer.sections.flatMap(section => [section.title, ...section.points.flat()]), answer.diagram, answer.conclusion, answer.note || ''].join(' ')} printElementId={'q' + answer.id.match(/^(\d+)([a-z])$/)?.[1] + '-' + answer.id.match(/^(\d+)([a-z])$/)?.[2]} copyText={[answer.question, answer.intro, ...answer.sections.flatMap(section => [section.title, ...section.points.map(point => point.join(' — '))]), answer.diagram, answer.conclusion, answer.note || ''].join('\n\n')} checklist={answer.sections.map(section => section.title).concat(answer.diagram ? ['Practise the revision schematic'] : []).concat(['Conclusion', 'Source reference'])} />
-          <div className="reading space-y-4">
+          <UniversalAnswerNavigation contentId={`dec-reading-${answer.id}`} />
+          <div id={`dec-reading-${answer.id}`} className="reading space-y-4">
             <section className="card p-5 sm:p-6">
               <h3 className="text-lg font-bold">Introduction</h3>
               <p className="mt-2 text-sm leading-7 text-mute">{answer.intro}</p>
