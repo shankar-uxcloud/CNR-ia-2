@@ -20,6 +20,11 @@ test('shared module tabs expose five accessible horizontal SVG-inspired tabs', a
   assert.match(component, /<svg/);
   assert.match(styles, /grid-template-columns: repeat\(5/);
   assert.match(styles, /overflow-x: auto/);
+  assert.match(styles, /@media \\(max-width: 560px\\)/);
+  assert.match(styles, /scroll-snap-type: x mandatory/);
+  assert.match(styles, /var\\(--brand/);
+  assert.match(styles, /var\\(--panel/);
+  assert.doesNotMatch(styles, /#[0-9a-f]{3,8}\\b|rgba?\\(/i);
   assert.match(styles, /:focus-visible/);
   assert.match(styles, /prefers-reduced-motion/);
 });
