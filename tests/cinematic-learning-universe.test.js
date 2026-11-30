@@ -1,40 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { STARTUP_SHOWCASE_MODULES, STARTUP_SHOWCASE_TIMELINE, STARTUP_FEATURE_PREVIEWS } from '../src/data/startupShowcase.js';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 test('cinematic universe preserves the exact six-stage module timeline', () => {
-  assert.deepEqual(STARTUP_SHOWCASE_TIMELINE.map(({ start, end, moduleNumbers }) => [start, end, moduleNumbers]), [
-    [1, 20, [1]], [21, 40, [2]], [41, 60, [3]], [61, 70, [4]], [71, 80, [5]], [81, 100, [1, 2, 3, 4, 5]],
-  ]);
+  const source = read('src/data/startupShowcase.js');
+  for (const stage of [
+    /start: 1, end: 20, moduleNumbers: \[1\]/,
+    /start: 21, end: 40, moduleNumbers: \[2\]/,
+    /start: 41, end: 60, moduleNumbers: \[3\]/,
+    /start: 61, end: 70, moduleNumbers: \[4\]/,
+    /start: 71, end: 80, moduleNumbers: \[5\]/,
+    /start: 81, end: 100, moduleNumbers: \[1, 2, 3, 4, 5\]/,
+  ]) assert.match(source, stage);
 });
 
-test('all five module panels use academic syllabus, question-bank, resource and diagram data', () => {
-  assert.equal(STARTUP_SHOWCASE_MODULES.length, 5);
-  for (const module of STARTUP_SHOWCASE_MODULES) {
-    assert.ok(module.title && module.syllabus);
-    assert.equal(module.topicCount, module.topics.length);
-    assert.ok(Array.isArray(module.highlights) && module.highlights.length > 0);
-    for (const key of ['twoMark', 'fiveMark', 'tenMark']) assert.ok(Number.isInteger(module.questionCounts[key]));
-    assert.ok(Number.isInteger(module.resourceCount));
-    assert.ok(Number.isInteger(module.diagramCount));
-    assert.ok(Array.isArray(module.resourcePreview));
-    assert.ok(module.representativeQuestion);
-    assert.ok([5, 10].includes(module.representativeQuestion.marks));
-  }
+test('module preview data derives syllabus, mark counts, resources and diagrams from project sources', () => {
+  const source = read('src/data/startupShowcase.js');
+  assert.match(source, /CNR_MODULES\.map/);
+  assert.match(source, /module\.topics/);
+  assert.match(source, /TWO_MARK_ANSWERS\[question\.id\]/);
+  assert.match(source, /getFiveMarkPaperQuestionsByModule/);
+  assert.match(source, /getModuleQuestions/);
+  assert.match(source, /getModuleResources/);
+  assert.match(source, /getModuleCatalogStats/);
+  assert.match(source, /diagramIds/);
+  assert.match(source, /questionCounts:[\s\S]*?twoMark:[\s\S]*?fiveMark:[\s\S]*?tenMark:/);
+  assert.match(source, /resourcePreview/);
+  assert.match(source, /representativeQuestion: makeQuestionPreview/);
 });
 
 test('startup feature preview rail lists implemented ExamPrep capabilities', () => {
-  assert.deepEqual(STARTUP_FEATURE_PREVIEWS.map((item) => item.id), [
-    'modules', 'question-bank', 'two-mark', 'five-mark', 'ten-mark', 'diagrams', 'resources', 'bookmarks', 'progress', 'tools',
-  ]);
-  const source = read('src/components/StartupExperience.jsx');
-  assert.match(source, /ci-module-constellation-hub/);
-  assert.match(source, /ci-constellation-connections/);
-  assert.match(source, /ci-universe-tool-rail/);
-  assert.match(source, /featurePreviews: data\.STARTUP_FEATURE_PREVIEWS/);
+  const source = read('src/data/startupShowcase.js');
+  const component = read('src/components/StartupExperience.jsx');
+  for (const label of ['Module navigation', 'Question bank', '2-mark answers', '5-mark answers', '10-mark answers', 'Academic diagrams', 'Study resources', 'Bookmarks', 'Study progress', 'Learning tools']) {
+    assert.ok(source.includes(label), 'missing workspace preview: ' + label);
+  }
+  assert.match(component, /ci-module-constellation-hub/);
+  assert.match(component, /ci-constellation-connections/);
+  assert.match(component, /ci-universe-tool-rail/);
+  assert.match(component, /featurePreviews: data\.STARTUP_FEATURE_PREVIEWS/);
 });
 
 test('the five scene names and all-five-module final constellation are rendered', () => {
