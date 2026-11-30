@@ -9,11 +9,11 @@ import './AnswerPresentation.css';
 import './DecJan2026.modules.css';
 import { ArrowLeft, BookOpen, CalendarDays, CheckCircle2, FileText, GraduationCap, Minus, Plus, RotateCcw, Type } from 'lucide-react';
 const coreQuestionNavItems = [
-  { id: 'q1-a', label: '1)a)', question: 'Ecological and economic importance of land', module: 'Module 1 · Land' },
-  { id: 'q1-b', label: '1)b)', question: 'Objectives and strategies for conservation of landforms', module: 'Module 1 · Land' },
-  { id: 'q2-a', label: '2)a)', question: 'Indicators and improvement of soil health', module: 'Module 1 · Land' },
-  { id: 'q2-b', label: '2)b)', question: 'Causes and impacts of deforestation', module: 'Module 1 · Land' },
-  { id: 'q3-a', label: '3)a)', question: 'Global water resources', module: 'Module 2 · Water' },
+  { id: 'q1-a', label: '1)a)', question: 'Discuss the ecological and economic importance of land as a natural resource.', module: 'Module 1 · Land' },
+  { id: 'q1-b', label: '1)b)', question: 'What are the objectives of conservation of landforms? Explain the strategies to conserve landforms.', module: 'Module 1 · Land' },
+  { id: 'q2-a', label: '2)a)', question: 'Explain the indicators of soil health and discuss the strategies to improve soil health.', module: 'Module 1 · Land' },
+  { id: 'q2-b', label: '2)b)', question: 'Brief the causes and impact of deforestation on land resource.', module: 'Module 1 · Land' },
+  { id: 'q3-a', label: '3)a)', question: 'Discuss briefly on global water resource.', module: 'Module 2 · Water' },
   { id: 'q3-b', label: '3)b)', question: 'Inter-basin water transfer in India', module: 'Module 2 · Water' },
 ];
 const questionNavItems = [...coreQuestionNavItems, ...additionalDecJanAnswers.map((answer) => {
@@ -25,15 +25,6 @@ const questionNavItems = [...coreQuestionNavItems, ...additionalDecJanAnswers.ma
     module: 'Module ' + answer.module + ' · ' + moduleNames[answer.module],
   };
 })];
-
-const questionNavigatorGroups = Array.from({ length: 10 }, (_, index) => {
-  const number = index + 1;
-  return {
-    id: 'question-' + number,
-    label: 'Q' + number,
-    items: questionNavItems.filter((item) => item.label.startsWith(number + ')')),
-  };
-}).filter((group) => group.items.length);
 
 const sections = [
   {
