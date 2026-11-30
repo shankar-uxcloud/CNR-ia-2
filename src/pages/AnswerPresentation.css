@@ -49,3 +49,26 @@
     padding: .55rem .65rem;
   }
 }
+
+
+/* Shared exam-answer revision controls used by all three question-paper pages. */
+.answer-study-tools { margin: 0 0 1.15rem; overflow: hidden; border: 1px solid var(--line, rgb(127 127 127 / .22)); border-radius: 1rem; background: var(--panel, rgb(127 127 127 / .045)); }
+.answer-study-tools-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem 1rem; }
+.answer-study-tools-head > div:first-child { display: grid; gap: .15rem; }
+.answer-study-kicker { color: var(--text-muted, #888); font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
+.answer-study-tools-head strong { font-size: .85rem; }
+.answer-study-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.answer-study-actions button, .answer-study-reset { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1px solid var(--line, rgb(127 127 127 / .25)); border-radius: .7rem; padding: .5rem .7rem; font-size: .75rem; font-weight: 700; }
+.answer-study-actions button:hover, .answer-study-reset:hover { border-color: var(--brand, #38bdf8); }
+.answer-study-actions button.is-active { color: var(--brand, #38bdf8); border-color: var(--brand, #38bdf8); background: rgb(56 189 248 / .08); }
+.answer-study-checklist { border-top: 1px solid var(--line, rgb(127 127 127 / .2)); padding: .9rem 1rem 1rem; }
+.answer-study-progress { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; font-weight: 700; }
+.answer-study-track { height: .4rem; margin: .55rem 0 .8rem; overflow: hidden; border-radius: 999px; background: rgb(127 127 127 / .16); }
+.answer-study-track span { display: block; height: 100%; border-radius: inherit; background: var(--brand, #38bdf8); transition: width .2s ease; }
+.answer-study-checklist ul { display: grid; gap: .5rem; }
+.answer-study-checklist label { display: flex; align-items: flex-start; gap: .6rem; font-size: .8rem; line-height: 1.5; cursor: pointer; }
+.answer-study-checklist input { margin-top: .2rem; accent-color: var(--brand, #38bdf8); }
+.answer-study-checklist input:checked + span { opacity: .62; text-decoration: line-through; }
+.answer-study-reset { margin-top: .8rem; padding: .35rem .55rem; font-size: .7rem; }
+@media (prefers-reduced-motion: reduce) { .answer-study-track span { transition: none; } }
+@media print { .answer-study-tools { display: none !important; } }
