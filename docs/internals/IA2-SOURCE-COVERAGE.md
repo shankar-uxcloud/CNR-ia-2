@@ -2,7 +2,7 @@
 
 ## Repository audit findings
 
-The current `main` tree had an Internal Assessments sidebar group with links to `/internals` and `/internals/ia-1`, but it did not contain `src/pages/Internals.jsx`, `src/pages/IA1.jsx`, or an `src/data/internals/` directory. The route destinations were not registered in `src/App.jsx`. This PR adds an assessment centre and the IA-2 route without replacing or fabricating IA-1 answer content. The existing IA-1 sidebar link is left untouched; its referenced page still needs to be supplied or restored separately.
+The PR base commit already contains the IA-1 implementation: `src/pages/Internals.jsx`, `src/pages/IA1.jsx`, `src/data/internals/ia1.js`, the IA-1 route and IA-1 regression tests. This PR preserves that architecture and data, adds the IA-2 route and a separate IA-2 data directory, and changes only the IA-2 assessment-centre card from Coming soon to Available. IA-1 content, route and answer records are not modified.
 
 The repository already contains:
 - Module 3, Module 4 and Module 5 BCV755B PDFs.
@@ -56,4 +56,4 @@ The three alternative pairs are Q1 OR Q2, Q3 OR Q4, and Q5 OR Q6. Students choos
 
 ## IA-1 preservation
 
-No IA-1 content files existed in the inspected base tree. This PR does not create replacement IA-1 questions or answers and does not overwrite IA-1 data. The existing sidebar IA-1 entry is retained unchanged. The assessment centre explains the missing source-page condition transparently; IA-1 should be restored from its actual source branch or files in a separate change.
+The existing IA-1 page and dataset are present in the PR base and remain separate. The IA-1 route, `IA1.jsx`, `ia1.js`, IA-1 answer content and IA-1 regression tests are not edited by this PR. The assessment centre retains the IA-1 card and makes only the IA-2 card available. IA-3 remains a future-ready placeholder.
