@@ -166,6 +166,10 @@ const NAV_GROUPS = [
     { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark, countFrom: 'bookmarks' },
     { to: '/revision', label: 'Revision Mode', icon: Zap },
   ]},
+  { id: 'internals', title: 'Internal Assessments', icon: ClipboardCheck, defaultOpen: true, items: [
+    { to: '/internals', label: 'Assessment Centre', icon: ClipboardCheck },
+    { to: '/internals/ia-1', label: 'IA-1 · BCV755B', icon: FileText },
+  ]},
   { id: 'exam', title: 'Exam Preparation', icon: ClipboardCheck, defaultOpen: true, items: [
     { to: '/practice', label: 'Practice Centre', icon: ClipboardCheck },
     { to: '/five-mark-answers', label: '5-Mark Answers', icon: BookOpenText, count: FIVE_MARK_TOTAL_COUNT },
