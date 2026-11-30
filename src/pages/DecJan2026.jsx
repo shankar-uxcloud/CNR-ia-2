@@ -6,6 +6,7 @@ import AnswerStudyTools from '../components/AnswerStudyTools';
 import ModuleTabs from '../components/ModuleTabs';
 import './AnswerPresentation.css';
 import './ModuleTabs.css';
+import './DecJan2026.modules.css';
 import { ArrowLeft, BookOpen, CalendarDays, CheckCircle2, FileText, GraduationCap, Minus, Plus, RotateCcw, Type } from 'lucide-react';
 const coreQuestionNavItems = [
   { id: 'q1-a', label: '1)a)', question: 'Ecological and economic importance of land', module: 'Module 1 · Land' },
