@@ -245,44 +245,6 @@ function StructuralFramework({ progress, reducedMotion, showcaseData }) {
     <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} style={{ '--camera-scale': 1.06 - progress / 100 * 0.06 }}>
       <div className="ci-blueprint-grid" />
       <div className="ci-blueprint-glow" />
-      <div className="ci-earth-backdrop" aria-hidden="true">
-        <div className="ci-earth-backdrop-aura" />
-        <div className="ci-earth-backdrop-orbit ci-earth-backdrop-orbit--outer"><i /></div>
-        <div className="ci-earth-backdrop-orbit ci-earth-backdrop-orbit--inner"><i /></div>
-        <svg className="ci-earth-backdrop-art" viewBox="0 0 420 420" focusable="false">
-          <defs>
-            <radialGradient id="ci-orbit-ocean" cx="32%" cy="25%" r="78%">
-              <stop offset="0" stopColor="var(--cyber-tertiary)" stopOpacity=".9" />
-              <stop offset=".45" stopColor="var(--cyber-accent)" />
-              <stop offset="1" stopColor="var(--bg-secondary)" />
-            </radialGradient>
-            <linearGradient id="ci-orbit-land" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="var(--cyber-tertiary)" /><stop offset="1" stopColor="var(--cyber-accent)" />
-            </linearGradient>
-            <linearGradient id="ci-orbit-night" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="var(--bg-primary)" stopOpacity="0" /><stop offset="1" stopColor="var(--bg-primary)" stopOpacity=".68" />
-            </linearGradient>
-            <clipPath id="ci-orbit-clip"><circle cx="210" cy="210" r="148" /></clipPath>
-          </defs>
-          <circle cx="210" cy="210" r="158" fill="none" stroke="var(--cyber-accent)" strokeOpacity=".42" strokeWidth="3" />
-          <g clipPath="url(#ci-orbit-clip)">
-            <circle cx="210" cy="210" r="148" fill="url(#ci-orbit-ocean)" />
-            <g fill="none" stroke="var(--text-primary)" strokeOpacity=".2">
-              <ellipse cx="210" cy="210" rx="54" ry="148" /><ellipse cx="210" cy="210" rx="105" ry="148" />
-              <ellipse cx="210" cy="210" rx="148" ry="52" /><ellipse cx="210" cy="210" rx="148" ry="102" />
-              <path d="M62 210H358M210 62V358" />
-            </g>
-            <g fill="url(#ci-orbit-land)" stroke="var(--cyber-tertiary)" strokeOpacity=".55" strokeWidth="1.2">
-              <path d="M91 119l17-21 25-8 17 9 7 18-11 13-4 18-18 9-8 22-17-4-8-19-17-8 5-17zM153 181l19-9 16 9 8 23-8 20-9 27-16 12-9-19-13-14 4-22-9-14zM210 105l19-15 28 5 18 17 24 6 13 19-12 14-21-5-11 15-19 2-11 20-17-8-5-21-18-12-9-20zM253 205l18-10 25 9 17 20-8 18-18 5-9 23-19-3-8-19-16-13zM319 293l18-9 14 12-8 19-17 7-13-12z" />
-            </g>
-            <path d="M210 62A148 148 0 0 1 210 358A148 148 0 0 0 210 62Z" fill="url(#ci-orbit-night)" />
-            <path d="M73 168q48-26 87 3t87-2 100 8M74 249q49-18 91 5t89-1 101 3" fill="none" stroke="var(--text-primary)" strokeOpacity=".25" strokeWidth="5" strokeLinecap="round" />
-          </g>
-          <circle cx="210" cy="210" r="148" fill="none" stroke="var(--cyber-accent)" strokeOpacity=".78" strokeWidth="1.5" />
-          <path d="M101 111A148 148 0 0 1 319 111" fill="none" stroke="var(--text-primary)" strokeOpacity=".8" strokeWidth="2" />
-        </svg>
-      </div>
-
       <svg className="ci-structure-art" viewBox="0 0 640 540" role="presentation" focusable="false" aria-hidden="true">
         <defs>
           <linearGradient id="ci-frame-metal" x1="0" y1="0" x2="1" y2="1">
