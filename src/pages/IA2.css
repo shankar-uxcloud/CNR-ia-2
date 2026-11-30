@@ -30,7 +30,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid var(--border-color);
   border-radius: .8rem; padding: .72rem 1rem; color: var(--text-secondary); font-size: .8rem; font-weight: 800; transition: .18s ease;
 }
-.ia2-hero-actions button.is-selected, .ia2-primary-btn { color: var(--bg-primary); border-color: var(--cyber-accent); background: var(--cyber-accent); }
+.ia2-hero-actions button.is-selected, .ia2-primary-btn { color: var(--text-primary); border-color: var(--cyber-accent); background: var(--cyber-accent); }
 .ia2-hero-actions button:hover, .ia2-secondary-btn:hover, .ia2-clear-btn:hover { border-color: var(--cyber-accent); color: var(--cyber-accent); }
 .ia2-overview { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; }
 .ia2-overview-copy strong { font-size: .9rem; }
@@ -59,7 +59,7 @@
 .ia2-subquestion-label { color: var(--text-secondary); font-size: .68rem; font-weight: 900; letter-spacing: .08em; }
 .ia2-paper-subquestion p { margin-top: .45rem; font-size: .9rem; font-weight: 650; line-height: 1.65; }
 .ia2-paper-subquestion button { display: inline-flex; align-items: center; gap: .35rem; margin-top: .7rem; color: var(--cyber-accent); font-size: .75rem; font-weight: 850; }
-.ia2-or-separator { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; transform: translate(-50%,-50%); border: 1px solid var(--cyber-accent); border-radius: 50%; background: var(--bg-primary); color: var(--cyber-accent); font-size: .65rem; font-weight: 950; }
+.ia2-or-separator { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; transform: translate(-50%,-50%); border: 1px solid var(--cyber-accent); border-radius: 50%; background: var(--surface-primary); color: var(--cyber-accent); font-size: .65rem; font-weight: 950; }
 .ia2-format-switch { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin: 1.2rem 0; }
 .ia2-format-switch button { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .8rem; border: 1px solid var(--border-color); border-radius: .9rem; background: var(--surface-secondary); color: var(--text-secondary); }
 .ia2-format-switch button strong { font-size: .82rem; font-weight: 900; }
