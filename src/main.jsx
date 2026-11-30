@@ -11,6 +11,7 @@ import './styles/premium-sitewide.css';
 import './styles/responsive-v2.css';
 import './styles/module-photos.css';
 import './styles/question-discovery.css';
+import './pages/KnowledgeUniverse.css';
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   // When a new deployment activates, immediately leave any document still running
