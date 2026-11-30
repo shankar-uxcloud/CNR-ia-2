@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { additionalDecJanAnswers, moduleNames } from '../data/decJan2026Additional';
 import { evaluationScheme } from '../data/decJan2026Evaluation';
 import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
+import AnswerStudyTools from '../components/AnswerStudyTools';
 import './AnswerPresentation.css';
 import { ArrowLeft, BookOpen, CalendarDays, CheckCircle2, FileText, GraduationCap, Minus, Plus, RotateCcw, Type } from 'lucide-react';
 const coreQuestionNavItems = [
@@ -316,6 +317,7 @@ export default function DecJan2026() {
             </aside>
           )}
           <AnswerPresentationSwitch value={presentationFor(answer.id)} onChange={(mode) => setPresentationFor(answer.id, mode)} className="mb-4" />
+          <AnswerStudyTools answerId={`dec-jan-2026-${answer.id}`} title={answer.question} marksLabel={`${evaluationScheme[answer.id]?.marks || 10} marks · expanded study answer`} checklist={['Introduction', ...answer.sections.map(section => section.title), 'Diagram / revision schematic', 'Conclusion', 'Source reference']} />
           <div className="reading space-y-4">
             <section className="card p-5 sm:p-6">
               <h3 className="text-lg font-bold">Introduction</h3>
