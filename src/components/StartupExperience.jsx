@@ -12,11 +12,11 @@ const EXIT_TRANSITION_MS = 480;
 
 const MODULE_FACE_NAMES = ['front', 'right', 'back', 'left', 'top'];
 const MODULE_CUBE_ROTATIONS = [
-  { x: 0, y: 0 },
-  { x: 0, y: -90 },
-  { x: 0, y: -180 },
-  { x: 0, y: 90 },
-  { x: -90, y: 0 },
+  { x: 0, y: 0, z: 0 },
+  { x: 0, y: -90, z: -0.8 },
+  { x: 0, y: -180, z: 0.8 },
+  { x: 0, y: -270, z: 0 },
+  { x: -90, y: -270, z: 0 },
 ];
 
 const NETWORK_COLUMNS = 12;
@@ -76,9 +76,9 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
             <p>{module.description}</p>
           </div>
           <div className="ci-module-topic-block">
-            <span className="ci-module-section-label">SYLLABUS TOPICS</span>
+            <span className="ci-module-section-label">KEY CONCEPTS</span>
             <div className="ci-module-topic-list">
-              {module.topics.slice(0, 3).map((topic) => <span key={topic}>{topic}</span>)}
+              {module.highlights.map((topic) => <span key={topic}>{topic}</span>)}
             </div>
           </div>
           <div className="ci-module-count-row">
@@ -147,6 +147,7 @@ function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
           style={{
             '--cube-rotate-x': (finalComposition ? -18 : rotation.x) + 'deg',
             '--cube-rotate-y': (finalComposition ? 26 : rotation.y) + 'deg',
+            '--cube-rotate-z': (finalComposition ? 0 : rotation.z) + 'deg',
           }}
         >
           {modules.map((module, index) => (
