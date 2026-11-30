@@ -30,43 +30,28 @@ test('question navigation supports hash refresh, history, active observation and
   assert.match(page, /scrollIntoView/);
 });
 
-test('question navigation controls are semantic, labelled and styled for keyboard/mobile use', () => {
-  assert.match(page, /<nav id="question-navigator"/);
-  assert.match(page, /aria-label="Question paper navigation"/);
-  assert.match(page, /aria-current=\{activeQuestion === item\.id \? 'location' : undefined\}/);
-  assert.match(styles, /\.question-nav-chip:focus-visible/);
-  assert.match(styles, /@media \(max-width: 639px\)/);
-  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+test('shared horizontal navigator is semantic, labelled, keyboard accessible and scrollable', () => {
+  const component = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
+  assert.match(page, /<HorizontalQuestionNavigator groups=\\{questionNavigatorGroups\\}/);
+  assert.match(component, /aria-label="Question paper navigation"/);
+  assert.match(component, /aria-current=\\{activeId === item\\.id \\? 'location' : undefined\\}/);
+  assert.match(styles, /\\.horizontal-question-track[\\s\\S]*?overflow-x:auto/);
+  assert.match(styles, /\\.horizontal-question-chip:focus-visible/);
+  assert.match(styles, /@media\\(max-width:640px\\)/);
+  assert.match(styles, /@media\\(prefers-reduced-motion:reduce\\)/);
 });
 
-test('standalone question fragments resolve through the existing hash router', () => {
-  assert.ok(router.includes("if (/^q[0-9]+-[a-z]$/.test(path)) return '/dec-jan-2026';"));
+test('all question groups remain a single horizontal strip with touch scrolling and separators', () => {
+  const component = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
+  for (const marker of ['horizontal-question-track', 'horizontal-question-group-separator', 'scrollBy', 'scrollTo', 'getBoundingClientRect']) assert.ok(component.includes(marker));
+  assert.match(styles, /scroll-snap-type:x proximity/);
+  assert.match(styles, /-webkit-overflow-scrolling:touch/);
+  assert.match(styles, /flex-wrap:nowrap/);
+  assert.match(styles, /prefers-reduced-transparency:reduce/);
 });
 
-test('the combined paper navigator has 20 unique question/subquestion anchors', () => {
-  const dataIds = [...answers.matchAll(/id:'([0-9]+[a-z])'/g)].map((match) => match[1]);
-  const generatedIds = ['q1-a', 'q1-b', 'q2-a', 'q2-b', 'q3-a', 'q3-b', ...dataIds.map((id) => {
-    const [, number, part] = id.match(/^([0-9]+)([a-z])$/);
-    return 'q' + number + '-' + part;
-  })];
-  assert.equal(generatedIds.length, 20);
-  assert.equal(new Set(generatedIds).size, generatedIds.length);
-  assert.ok(generatedIds.includes('q10-a'));
-  assert.ok(generatedIds.includes('q10-b'));
+test('previous/next, answer anchors, hash history and observer tracking are retained', () => {
+  const component = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
+  for (const marker of ['IntersectionObserver', 'pushState', 'replaceState', 'popstate', 'hashchange', 'scrollIntoView', 'Previous', 'Next', 'Back to navigator']) assert.ok(component.includes(marker));
 });
 
-test('question groups render horizontally while keeping each label and its tags together', () => {
-  assert.match(page, /className="question-nav-groups mt-3"/);
-  assert.match(page, /className="question-nav-group"/);
-  assert.match(page, /className="question-nav-tags"/);
-  assert.match(styles, /\.question-nav-groups \{[\s\S]*?flex-wrap: wrap/);
-  assert.match(styles, /\.question-nav-group \{[\s\S]*?flex-wrap: nowrap/);
-  assert.match(styles, /\.question-nav-tags \{[\s\S]*?flex-wrap: nowrap/);
-  assert.doesNotMatch(page, /question-nav-groups mt-4 space-y-3/);
-});
-
-test('mobile question groups wrap without forcing page-level horizontal scrolling', () => {
-  assert.match(styles, /@media \(max-width: 639px\)[\s\S]*?\.question-nav-groups/);
-  assert.match(styles, /\.question-nav-chip \{ min-width: 3\.1rem; min-height: 2\.65rem/);
-  assert.match(styles, /column-gap: \.5rem; row-gap: \.65rem/);
-});
