@@ -39,7 +39,7 @@ test('study feature cards and walkthrough describe existing study tools', () => 
   const source = read('src/components/StartupExperience.jsx');
   for (const feature of ['Bookmarks','Reading progress','Personal appearance','Resource reader','STUDY_STEPS','A SIMPLE STUDY FLOW']) assert.ok(source.includes(feature));
   assert.match(source, /Study state stays in this browser/);
-  assert.match(source, /Progress analytics/);
+  assert.match(source, /progress analytics/);
   assert.match(source, /searchable academic resource vault/i);
 });
 
