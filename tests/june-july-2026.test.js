@@ -54,3 +54,10 @@ test('academic diagrams identify source PDF pages and disclose when no figure nu
     assert.ok(page.includes(marker), 'missing diagram provenance: '+marker);
   }
 });
+
+test('June/July navigator is generated from the separate twenty-answer examination collection', () => {
+  assert.ok(page.includes('<HorizontalQuestionNavigator groups={questionNavigatorGroups}'));
+  assert.ok(page.includes('hashRoute="/question-papers/june-july-2026"'));
+  assert.ok(page.includes("visible.filter((item) => item.question.startsWith('Q' + number + '('))"));
+  assert.equal([...data.matchAll(/answer\('q\d+[ab]'/g)].length,20);
+});

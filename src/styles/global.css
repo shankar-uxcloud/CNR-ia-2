@@ -251,6 +251,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .five-mark-question-nav-item { transition: none; }
 }
+/* Keep answer anchors clear of sticky study controls when navigated from the shared strip. */
+.question-answer-anchor { scroll-margin-top: 7rem; }
+
 /* Shared premium horizontal navigator for the three examination collections. */
 .horizontal-question-navigator{min-width:0;max-width:100%;margin-top:1.5rem;padding:1rem;overflow:hidden;border:1px solid color-mix(in srgb,var(--cyber-accent,var(--brand)) 22%,var(--border-color,var(--line)));border-radius:1.2rem;background:color-mix(in srgb,var(--surface-secondary,var(--panel)) 78%,transparent);box-shadow:0 12px 32px color-mix(in srgb,var(--text-primary,var(--ink)) 5%,transparent),inset 0 1px 0 color-mix(in srgb,white 24%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);scroll-margin-top:1rem}
 .horizontal-question-navigator-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;min-width:0}
