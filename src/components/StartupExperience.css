@@ -50,3 +50,116 @@
 @media(max-height:760px) and (min-width:821px){.si-main{padding-block:10px}.si-progress-column h1{font-size:clamp(31px,3.6vw,48px)}.si-status-panel{margin-top:12px}.si-introduction{min-height:340px;padding:17px}.si-module-grid,.si-paper-grid,.si-tools-layout{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.startup-intro,.startup-intro *,.startup-intro *:before,.startup-intro *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.si-progress-fill{transition:none!important}}
 @media(forced-colors:active){.startup-intro{border:1px solid CanvasText}.si-skip,.si-retry{border:1px solid ButtonText}.si-progress-track{outline:1px solid CanvasText}.si-progress-fill{background:Highlight}}
+
+
+/* Animation-only polish: preserve the existing loader geometry, copy and sequence. */
+@media (prefers-reduced-motion: no-preference) {
+  .startup-intro:not(.is-skip-pending) {
+    animation: si-surface-enter 420ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-header,
+  .startup-intro:not(.is-skip-pending) .si-footer {
+    animation: si-content-enter 480ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-main {
+    animation: si-content-enter 520ms cubic-bezier(.2,.75,.25,1) 35ms both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-brand-mark,
+  .startup-intro:not(.is-skip-pending) .si-status-icon,
+  .startup-intro:not(.is-skip-pending) .si-stage-icon,
+  .startup-intro:not(.is-skip-pending) .si-welcome-mark,
+  .startup-intro:not(.is-skip-pending) .si-loading-mark {
+    animation: si-mark-enter 560ms cubic-bezier(.2,.8,.2,1) 100ms both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-introduction {
+    animation: si-content-enter 420ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-module-card,
+  .startup-intro:not(.is-skip-pending) .si-paper-card,
+  .startup-intro:not(.is-skip-pending) .si-feature-card,
+  .startup-intro:not(.is-skip-pending) .si-answer-counts > div,
+  .startup-intro:not(.is-skip-pending) .si-how-to li {
+    animation: si-item-enter 420ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-module-card:nth-child(2),
+  .startup-intro:not(.is-skip-pending) .si-paper-card:nth-child(2),
+  .startup-intro:not(.is-skip-pending) .si-feature-card:nth-child(2),
+  .startup-intro:not(.is-skip-pending) .si-answer-counts > div:nth-child(2),
+  .startup-intro:not(.is-skip-pending) .si-how-to li:nth-child(2) { animation-delay: 55ms; }
+
+  .startup-intro:not(.is-skip-pending) .si-module-card:nth-child(3),
+  .startup-intro:not(.is-skip-pending) .si-paper-card:nth-child(3),
+  .startup-intro:not(.is-skip-pending) .si-feature-card:nth-child(3),
+  .startup-intro:not(.is-skip-pending) .si-answer-counts > div:nth-child(3),
+  .startup-intro:not(.is-skip-pending) .si-how-to li:nth-child(3) { animation-delay: 100ms; }
+
+  .startup-intro:not(.is-skip-pending) .si-module-card:nth-child(4),
+  .startup-intro:not(.is-skip-pending) .si-paper-card:nth-child(4),
+  .startup-intro:not(.is-skip-pending) .si-feature-card:nth-child(4),
+  .startup-intro:not(.is-skip-pending) .si-how-to li:nth-child(4) { animation-delay: 145ms; }
+
+  .startup-intro:not(.is-skip-pending) .si-how-to li:nth-child(5) { animation-delay: 190ms; }
+
+  .startup-intro:not(.is-skip-pending) .si-progress-fill {
+    transition: width 160ms cubic-bezier(.22,.7,.25,1);
+  }
+
+  .startup-intro.is-complete .si-progress-fill {
+    animation: si-progress-ready 620ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .startup-intro.is-complete .si-status-panel.is-ready {
+    animation: si-ready-arrive 460ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-stage-progress span {
+    transition: background-color 260ms ease, opacity 260ms ease, transform 260ms ease;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-skip,
+  .startup-intro:not(.is-skip-pending) .si-retry {
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .startup-intro:not(.is-skip-pending) .si-skip:hover,
+  .startup-intro:not(.is-skip-pending) .si-retry:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes si-surface-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes si-content-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes si-mark-enter {
+  from { opacity: .55; transform: translateY(5px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes si-item-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes si-progress-ready {
+  0% { opacity: .88; transform: scaleY(.88); }
+  55% { opacity: 1; transform: scaleY(1.12); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes si-ready-arrive {
+  from { transform: translateY(2px); }
+  to { transform: translateY(0); }
+}
