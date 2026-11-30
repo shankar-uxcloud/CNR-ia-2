@@ -69,6 +69,7 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
       <div className="ci-module-panel-inner" data-flipped={flipped ? 'true' : 'false'}>
         <div className="ci-module-panel-side ci-module-panel-front" aria-hidden={flipped}>
           <div className="ci-module-panel-meta">
+            <span>MODULE {String(module.number).padStart(2, '0')}</span>
             <span>{module.contentStatus}</span>
           </div>
           <div className="ci-module-panel-heading">
@@ -89,6 +90,10 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
         </div>
 
         <div className="ci-module-panel-side ci-module-panel-back" aria-hidden={!flipped}>
+          <div className="ci-module-panel-meta">
+            <span>MODULE {String(module.number).padStart(2, '0')}</span>
+            <span>{question ? question.marks + '-MARK SOURCE' : 'SYLLABUS TOPICS'}</span>
+          </div>
           {question ? (
             <>
               <div className="ci-module-question">
