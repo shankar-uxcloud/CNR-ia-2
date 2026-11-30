@@ -51,7 +51,7 @@ test('all question records map to the requested modules and five-mark original a
 
 test('source coverage is visible and gaps are not silently attributed to PDFs', () => {
   const statuses = new Set(IA2_QUESTIONS.map((q) => q.sourceCoverage));
-  assert.deepEqual([...statuses].sort(), ['PARTIAL','SUPPORTED','SUPPLEMENTARY']);
+  assert.deepEqual([...statuses].sort(), ['PARTIAL','SUPPLEMENTARY','SUPPORTED']);
   assert.equal(IA2_QUESTIONS.find((q) => q.id === 'ia2-q4b').sourceCoverage, 'SUPPLEMENTARY');
   assert.equal(IA2_QUESTIONS.find((q) => q.id === 'ia2-q5b').sourceCoverage, 'PARTIAL');
   assert.equal(IA2_QUESTIONS.find((q) => q.id === 'ia2-q6a').sourceCoverage, 'PARTIAL');
@@ -70,12 +70,12 @@ test('module resources point to existing Resource Vault entries', () => {
 });
 
 test('route, sidebar, source links, navigation, filters, bookmarks and copy are integrated', async () => {
-  const [app, shell, page, css, diagrams] = await Promise.all([
+  const [app, shell, page, css, diagrams, ia1Page, ia1Data, ia1Tests] = await Promise.all([
     readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/Shell.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/IA2.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/pages/IA2.css', import.meta.url), 'utf8'),
-    readFile(new URL('../src/diagrams/index.js', import.meta.url), 'utf8'),
+    readFile(new URL('../src/diagrams/index.js', import.meta.url), 'utf8'),\n    readFile(new URL('../src/pages/IA1.jsx', import.meta.url), 'utf8'),\n    readFile(new URL('../src/data/internals/ia1.js', import.meta.url), 'utf8'),\n    readFile(new URL('./internals.test.js', import.meta.url), 'utf8'),
   ]);
   assert.match(app, /path === '\/internals\/ia-2'/);
   assert.match(app, /path === '\/internals'/);
