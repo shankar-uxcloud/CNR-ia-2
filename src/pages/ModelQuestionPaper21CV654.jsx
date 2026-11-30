@@ -96,7 +96,7 @@ export default function ModelQuestionPaper21CV654() {
           </button>
           {expanded&&<div className="border-t border-line px-4 py-5 sm:px-6">
             <AnswerPresentationSwitch value={presentationFor(id)} onChange={(mode)=>setPresentationFor(id,mode)} className="mb-4" />
-            <AnswerStudyTools answerId={`21cv654-${id}`} title={p.question} marksLabel={`${p.marks} marks in original paper · detailed study answer`} checklist={p.answer.split(/\\n{2,}/).map((part) => part.match(/^\\*\\*([^*]+)\\*\\*/)?.[1]).filter(Boolean)} />
+            <AnswerStudyTools answerId={`21cv654-${id}`} title={p.question} marksLabel={`${p.marks} marks in original paper · detailed study answer`} checklist={p.answer.split(/\n{2,}/).map((part) => part.match(/^\*\*([^*]+)\*\*/)?.[1]).filter(Boolean)} />
             {presentationFor(id) === 'original' ? <div className="answer-prose whitespace-pre-line text-[15px] leading-8">{formatAnswer(p.answer)}</div> : <div className="space-y-3">
               {p.answer.split(/\n{2,}/).map((paragraph, paragraphIndex) => {
                 const heading = paragraph.match(/^\*\*([^*]+)\*\*/);
