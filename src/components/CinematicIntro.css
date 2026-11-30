@@ -737,7 +737,6 @@
   inset: 0;
   pointer-events: none;
   perspective: 1500px;
-  --ci-cube-depth: 205px;
 }
 .ci-module-showcase-heading {
   position: absolute;
@@ -772,10 +771,15 @@
 .ci-module-cube {
   position: absolute;
   inset: 0;
+  --ci-cube-depth: 205px;
   transform: rotateZ(var(--cube-rotate-z, 0deg)) rotateX(var(--cube-rotate-x, 0deg)) rotateY(var(--cube-rotate-y, 0deg));
   transform-style: preserve-3d;
   transition: transform 1.35s cubic-bezier(.2,.72,.18,1), opacity .8s ease, filter .8s ease;
   will-change: transform;
+}
+@supports (width: 1cqw) {
+  .ci-module-showcase { container-type: inline-size; }
+  .ci-module-cube { --ci-cube-depth: min(28cqw, 205px); }
 }
 .ci-cube-face {
   position: absolute;
@@ -1046,12 +1050,18 @@
 .ci-module-showcase[data-final="true"] .ci-module-constellation { opacity: 1; transform: translateY(0) scale(1); }
 .ci-module-showcase[data-final="true"] .ci-module-showcase-footer { color: var(--cyber-accent); }
 @media (max-width: 980px) {
-  .ci-module-cube-viewport { width: min(62%, 390px); height: auto; aspect-ratio: 1; min-width: 300px; }
+  .ci-module-cube-viewport { width: min(62%, 390px); height: auto; aspect-ratio: 1; min-width: 0; }
+  @supports (width: 1cqw) {
+    .ci-module-cube { --ci-cube-depth: min(31cqw, 195px); }
+  }
   .ci-module-showcase-heading { top: 68px; }
   .ci-module-panel-side { padding: 18px 19px 16px; gap: 10px; }
 }
 @media (max-width: 760px) {
-  .ci-module-showcase { --ci-cube-depth: clamp(130px, 44vw, 180px); }
+  .ci-module-cube { --ci-cube-depth: clamp(130px, 42vw, 180px); }
+  @supports (width: 1cqw) {
+    .ci-module-cube { --ci-cube-depth: min(42cqw, 180px); }
+  }
   .ci-module-showcase-heading { top: 59px; left: 6%; right: 6%; font-size: 6px; }
   .ci-module-cube-viewport { top: 56%; width: min(84%, 360px); height: auto; aspect-ratio: 1; min-width: 0; min-height: 0; max-height: none; }
   .ci-module-panel-side { padding: 16px 17px 14px; gap: 9px; }
@@ -1074,7 +1084,10 @@
   .ci-module-constellation-card small { font-size: 5px; }
 }
 @media (max-width: 390px) {
-  .ci-module-showcase { --ci-cube-depth: clamp(125px, 45vw, 155px); }
+  .ci-module-cube { --ci-cube-depth: clamp(125px, 45vw, 155px); }
+  @supports (width: 1cqw) {
+    .ci-module-cube { --ci-cube-depth: min(45cqw, 155px); }
+  }
   .ci-module-cube-viewport { width: min(90%, 310px); height: auto; aspect-ratio: 1; top: 56%; }
   .ci-module-panel-side { padding: 13px 14px 12px; gap: 8px; }
   .ci-module-panel-meta { font-size: 7px; }
