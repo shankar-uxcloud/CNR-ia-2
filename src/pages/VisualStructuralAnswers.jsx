@@ -111,6 +111,8 @@ export default function VisualStructuralAnswers() {
             <VisualStructureRenderer item={current} type={visualType}/>
           </div>
         </div>
+        <UniversalAnswerNavigation contentId={`visual-reading-${current.id}`} />
+        <div id={`visual-reading-${current.id}`}>
         <section className="mt-5">
           <h3 className="flex items-center gap-2 text-sm font-bold"><BookOpenText size={16}/> Short explanations</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">{current.visualSections.map((section) => <div key={section.id} className="rounded-xl border border-line bg-sunk/60 p-3">
@@ -122,6 +124,7 @@ export default function VisualStructuralAnswers() {
         {current.diagramAudit.status !== 'complete' && <p className="visual-answer-note mt-4"><strong>Audit warning:</strong> This record needs source content or additional connected diagram structure before it can be marked complete.</p>}
         {current.diagramAudit.sourcePage && <p className="mt-3 text-xs text-mute">Source: handwritten VTU Scheme &amp; Solutions outline, PDF page {current.diagramAudit.sourcePage}.</p>}
         <p className="mt-4 text-[10px] leading-5 text-mute">Structural content source: {current.visualSourceLabel}. Original answer content is displayed in its existing section elsewhere and is not edited by this visual layer.</p>
+        </div>
       </article>}
     </div>
   </main>;
