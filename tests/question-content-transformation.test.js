@@ -8,6 +8,7 @@ import { MODEL_21CV654 } from '../src/data/modelQuestionPaper21cv654.js';
 const decPage = readFileSync(new URL('../src/pages/DecJan2026.jsx', import.meta.url), 'utf8');
 const modelPage = readFileSync(new URL('../src/pages/ModelQuestionPaper21CV654.jsx', import.meta.url), 'utf8');
 const junePage = readFileSync(new URL('../src/pages/JuneJuly2026.jsx', import.meta.url), 'utf8');
+const studyTools = readFileSync(new URL('../src/components/AnswerStudyTools.jsx', import.meta.url), 'utf8');
 
 test('December/January collection retains all six core and fourteen additional subquestions', () => {
   const coreIds = ['q1-a', 'q1-b', 'q2-a', 'q2-b', 'q3-a', 'q3-b'];
@@ -56,4 +57,13 @@ test('all three answer collections expose reading-time, copy and focused-print i
   assert.match(modelPage, /readingText=/);
   assert.match(modelPage, /copyText=/);
   assert.match(modelPage, /printElementId=/);
+});
+
+test('shared study tools calculate reading time, persist checklists, copy answer text and print one selected answer', () => {
+  assert.match(studyTools, /readingMinutes/);
+  assert.match(studyTools, /domReadingText/);
+  assert.match(studyTools, /navigator\.clipboard/);
+  assert.match(studyTools, /window\.print\(\)/);
+  assert.match(studyTools, /data-print-target/);
+  assert.match(studyTools, /localStorage\.setItem/);
 });
