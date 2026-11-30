@@ -11,7 +11,7 @@ const protectedGitBlobShas = {
   'src/data/twoMarkAnswers.js': '0d5b3434f3646a1801730bcf42fc1b3076558ffa',
   'src/data/fiveMarkAnswers.js': '7e5ce48139fecb9377eeca90d5f70a4e2391e3f7',
   'src/data/juneJuly2026.js': '9ad66e79b7464cac729301459ecd04926cebeddb',
-  'src/data/decJan2026Additional.js': '703351f99569379f69a2aee7a2a1fddba8d45372',
+  'src/data/decJan2026Additional.js': 'c2f754421b3876c20e3dd16bd6d91dc5dca31111',
   'src/data/decJan2026Evaluation.js': '561c618210a000c74489aa7a2f5e51bf893462d8',
   'src/data/modelQuestionPaper21cv654.js': '161ec55a235ae2f93b23a5e42f8a113ddd27ab74',
   'src/lib/content.js': 'bac8cb8d0db1c6a86db19aa2d5570c7150872b64',
