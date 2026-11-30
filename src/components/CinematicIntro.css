@@ -1474,3 +1474,166 @@
 .ci-structure-stage .ci-box-system {
   display: none !important;
 }
+
+
+/* CINEMATIC LEARNING UNIVERSE 2.0 — progress-driven scene composition */
+.ci-module-showcase { overflow: hidden; isolation: isolate; }
+.ci-module-scene-heading {
+  position: absolute; z-index: 12; top: 11%; left: 6%; right: 6%;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  color: var(--text-muted); font: 800 7px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .12em; text-transform: uppercase; transition: opacity .45s ease, transform .65s cubic-bezier(.2,.72,.2,1);
+}
+.ci-module-scene-heading span { display: inline-flex; min-width: 0; align-items: center; gap: 7px; color: var(--cyber-accent); }
+.ci-module-scene-heading span i { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--cyber-accent); box-shadow: 0 0 12px var(--cyber-accent); }
+.ci-module-scene-heading b { color: var(--text-secondary); font-weight: 750; text-align: right; }
+.ci-module-scene-footer {
+  position: absolute; z-index: 12; right: 7%; bottom: 9%; left: 7%;
+  display: flex; justify-content: space-between; gap: 10px;
+  color: var(--text-muted); font: 750 7px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .09em;
+}
+.ci-module-scene-footer span:last-child { color: var(--cyber-secondary); text-align: right; }
+.ci-module-showcase[data-scene="land"] .ci-earth-backdrop { filter: saturate(.92) drop-shadow(0 0 26px color-mix(in srgb, var(--cyber-accent) 22%, transparent)); }
+.ci-module-showcase[data-scene="water"] .ci-module-cube-viewport { animation: ci-water-spatial-arrive .9s cubic-bezier(.18,.72,.2,1) both; }
+.ci-module-showcase[data-scene="water"] .ci-earth-backdrop { transform: translateX(-2%) rotate(-5deg); }
+.ci-module-showcase[data-scene="air"] .ci-module-cube { filter: drop-shadow(0 24px 36px color-mix(in srgb, var(--cyber-secondary) 12%, transparent)); }
+.ci-module-showcase[data-scene="air"] .ci-earth-backdrop { opacity: .72; transform: scale(.96) rotate(7deg); }
+.ci-module-showcase[data-scene="biodiversity"] .ci-module-cube-viewport { animation: ci-biodiversity-organic-arrive .9s cubic-bezier(.2,.72,.2,1) both; }
+.ci-module-showcase[data-scene="biodiversity"] .ci-earth-backdrop { filter: saturate(1.16) drop-shadow(0 0 26px color-mix(in srgb, var(--cyber-tertiary) 22%, transparent)); }
+.ci-module-showcase[data-scene="climate"] .ci-module-cube-viewport { animation: ci-climate-depth-arrive .95s cubic-bezier(.2,.72,.2,1) both; }
+.ci-module-showcase[data-final="true"] .ci-module-scene-heading,
+.ci-module-showcase[data-final="true"] .ci-module-scene-footer { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.ci-module-constellation {
+  inset: 17% 4% 18%; grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 9px; align-items: stretch;
+}
+.ci-constellation-connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ci-constellation-connections path {
+  fill: none; stroke: var(--cyber-accent); stroke-width: 1.15; stroke-dasharray: 4 7;
+  opacity: .42; vector-effect: non-scaling-stroke; animation: ci-constellation-connect 2.4s ease-out both;
+}
+.ci-module-constellation-card {
+  position: relative; z-index: 2; min-height: 0; padding: 9px 10px; gap: 5px; align-content: center;
+  border-color: color-mix(in srgb, var(--cyber-accent) 34%, var(--border-color));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface-primary) 88%, transparent), color-mix(in srgb, var(--surface-secondary) 76%, transparent));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--bg-primary) 24%, transparent), inset 0 1px color-mix(in srgb, var(--text-primary) 13%, transparent);
+  text-align: left; overflow: hidden;
+}
+.ci-module-constellation-card:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+.ci-module-constellation-card:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; }
+.ci-module-constellation-card:nth-child(3) { grid-column: 5 / span 2; grid-row: 1; }
+.ci-module-constellation-card:nth-child(4) { grid-column: 2 / span 2; grid-row: 3; }
+.ci-module-constellation-card:nth-child(5) { grid-column: 4 / span 2; grid-row: 3; }
+.ci-module-constellation-card span {
+  display: block; overflow: hidden; color: var(--cyber-accent);
+  font: 800 6px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .065em;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.ci-module-constellation-card strong {
+  display: block; overflow: hidden; color: var(--text-primary);
+  font-size: clamp(10px, 1.05vw, 13px); font-weight: 850; line-height: 1.15; text-overflow: ellipsis;
+}
+.ci-module-constellation-card p {
+  display: -webkit-box; overflow: hidden; margin: 0; color: var(--text-secondary);
+  font-size: 8px; line-height: 1.35; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.ci-module-constellation-card small {
+  display: block; overflow: hidden; color: var(--text-muted);
+  font: 700 6px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .035em;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.ci-module-constellation-hub {
+  position: relative; z-index: 3; display: grid; grid-column: 3 / span 2; grid-row: 2;
+  align-content: center; justify-items: center; min-width: 0; margin: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--cyber-secondary) 44%, var(--border-color)); border-radius: 15px;
+  color: var(--text-primary); background: color-mix(in srgb, var(--surface-elevated) 84%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--cyber-secondary) 13%, transparent), inset 0 1px color-mix(in srgb, var(--text-primary) 15%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); text-align: center;
+}
+.ci-module-constellation-hub strong { font-size: clamp(13px, 1.5vw, 18px); font-weight: 900; letter-spacing: -.04em; }
+.ci-module-constellation-hub span { color: var(--cyber-accent); font: 850 7px/1.4 ui-monospace, monospace; letter-spacing: .16em; }
+.ci-module-constellation-hub small { margin-top: 3px; color: var(--text-muted); font: 750 6px/1.3 ui-monospace, monospace; letter-spacing: .06em; }
+.ci-universe-tool-rail {
+  position: absolute; z-index: 12; right: 5%; bottom: 3%; left: 5%;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
+  opacity: 0; transform: translateY(9px); transition: opacity .65s ease .12s, transform .75s cubic-bezier(.2,.72,.2,1) .12s;
+}
+.ci-universe-tool {
+  display: flex; min-width: 0; align-items: center; gap: 6px; padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 82%, transparent); border-radius: 8px;
+  color: var(--text-secondary); background: color-mix(in srgb, var(--surface-primary) 78%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.ci-universe-tool b { flex: 0 0 auto; color: var(--cyber-accent); font: 850 7px/1.2 ui-monospace, monospace; }
+.ci-universe-tool small { overflow: hidden; color: var(--text-muted); font-size: 7px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.ci-module-showcase[data-final="true"] .ci-module-constellation { opacity: 1; transform: translateY(0) scale(1); }
+.ci-module-showcase[data-final="true"] .ci-universe-tool-rail { opacity: 1; transform: translateY(0); }
+.ci-module-showcase[data-reduced-motion="true"] .ci-module-cube-viewport,
+.ci-module-showcase[data-reduced-motion="true"] .ci-module-constellation,
+.ci-module-showcase[data-reduced-motion="true"] .ci-universe-tool-rail { animation: none !important; transition: none !important; }
+.ci-module-showcase[data-reduced-motion="true"] .ci-constellation-connections path { animation: none !important; stroke-dasharray: none; opacity: .35; }
+@keyframes ci-water-spatial-arrive {
+  from { opacity: .35; transform: translate(calc(-50% + 42px), -50%) scale(.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes ci-biodiversity-organic-arrive {
+  from { opacity: .45; transform: translate(-50%, -50%) scale(.93) rotate(-2deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+@keyframes ci-climate-depth-arrive {
+  from { opacity: .3; transform: translate(-50%, -50%) scale(.9) rotateX(9deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotateX(0); }
+}
+@keyframes ci-constellation-connect { from { stroke-dashoffset: 38; opacity: 0; } to { stroke-dashoffset: 0; opacity: .42; } }
+@media (max-width: 980px) {
+  .ci-module-constellation { inset: 18% 3% 20%; gap: 7px; }
+  .ci-module-constellation-card { padding: 8px 7px; }
+  .ci-module-constellation-card p { font-size: 7px; }
+}
+@media (max-width: 760px) {
+  .ci-module-scene-heading { top: 8%; left: 5%; right: 5%; font-size: 6px; letter-spacing: .06em; }
+  .ci-module-scene-heading b { max-width: 38%; }
+  .ci-module-scene-footer { bottom: 7%; left: 6%; right: 6%; font-size: 6px; }
+  .ci-module-constellation {
+    inset: 16% 4% 23%; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .ci-module-constellation-card:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .ci-module-constellation-card:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .ci-module-constellation-card:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .ci-module-constellation-card:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .ci-module-constellation-card:nth-child(5) { grid-column: 1; grid-row: 3; }
+  .ci-module-constellation-hub { grid-column: 2; grid-row: 3; margin: 2px; border-radius: 10px; }
+  .ci-module-constellation-card { padding: 6px 7px; border-radius: 9px; gap: 3px; }
+  .ci-module-constellation-card span { font-size: 5px; }
+  .ci-module-constellation-card strong { font-size: 9px; }
+  .ci-module-constellation-card p { font-size: 6.5px; -webkit-line-clamp: 2; }
+  .ci-module-constellation-card small { font-size: 5px; }
+  .ci-module-constellation-hub strong { font-size: 12px; }
+  .ci-module-constellation-hub span { font-size: 6px; }
+  .ci-module-constellation-hub small { font-size: 5px; }
+  .ci-universe-tool-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; bottom: 2%; }
+  .ci-universe-tool { padding: 4px 5px; gap: 4px; }
+  .ci-universe-tool b, .ci-universe-tool small { font-size: 6px; }
+}
+@media (max-width: 390px) {
+  .ci-module-scene-heading { top: 6%; font-size: 5px; }
+  .ci-module-scene-footer { bottom: 5%; font-size: 5px; }
+  .ci-module-constellation { inset: 14% 3% 25%; gap: 5px; }
+  .ci-module-constellation-card { padding: 5px; }
+  .ci-module-constellation-card strong { font-size: 8px; }
+  .ci-module-constellation-card p { font-size: 6px; }
+  .ci-universe-tool-rail { bottom: 1.5%; gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-module-showcase *, .ci-module-showcase *::before, .ci-module-showcase *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  .ci-constellation-connections path { stroke-dasharray: none; stroke-dashoffset: 0; opacity: .35; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ci-module-constellation-card, .ci-module-constellation-hub, .ci-universe-tool {
+    backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-primary);
+  }
+}

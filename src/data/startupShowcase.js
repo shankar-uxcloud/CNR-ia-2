@@ -1,4 +1,5 @@
-import { CNR_MODULES, getModuleQuestions } from './cnrAcademic.js';
+import { CNR_MODULES, getModuleCatalogStats, getModuleQuestions, getModuleResources } from './cnrAcademic.js';
+import { TWO_MARK_ANSWERS } from './twoMarkAnswers.js';
 import { getFiveMarkPaperQuestionsByModule } from './fiveMarkPaperBank.js';
 
 function cleanPreview(value = '') {
@@ -47,10 +48,10 @@ function findDiagramPreview(sections = []) {
 // Highlight selections are exact entries from the verified BCV755B module topic lists.
 const MODULE_HIGHLIGHT_INDEXES = {
   1: [5, 3, 8, 9],
-  2: [4, 6, 11, 12],
-  3: [3, 4, 7, 9],
-  4: [1, 4, 7, 17],
-  5: [2, 3, 4, 8],
+  2: [0, 1, 4, 7, 12],
+  3: [1, 2, 3, 4, 7, 9],
+  4: [1, 4, 8, 12, 17],
+  5: [0, 1, 3, 5, 6, 8],
 };
 
 function makeQuestionPreview(question) {
@@ -75,6 +76,13 @@ export const STARTUP_SHOWCASE_MODULES = CNR_MODULES.map((module) => {
   const diagramPreview = diagramSource
     ? findDiagramPreview(getAnswerSections(diagramSource))
     : null;
+  const diagramIds = [...new Set(combinedQuestions.flatMap((question) => {
+    const preview = findDiagramPreview(getAnswerSections(question));
+    return preview ? [preview.id] : [];
+  }))];
+  const resources = getModuleResources(module.number);
+  const catalogStats = getModuleCatalogStats(module.number);
+  const twoMarkCount = tenMarkQuestions.filter((question) => Boolean(TWO_MARK_ANSWERS[question.id])).length;
 
   return {
     number: module.number,
@@ -82,14 +90,22 @@ export const STARTUP_SHOWCASE_MODULES = CNR_MODULES.map((module) => {
     secondaryHeading: module.secondaryHeading || '',
     eyebrow: module.eyebrow,
     description: module.description,
+    syllabus: module.syllabus,
     topics: module.topics,
-    highlights: MODULE_HIGHLIGHT_INDEXES[module.number].map((index) => module.topics[index]),
+    highlights: MODULE_HIGHLIGHT_INDEXES[module.number].map((index) => module.topics[index]).filter(Boolean),
     topicCount: module.topics.length,
     questionCounts: {
+      twoMark: twoMarkCount,
       fiveMark: fiveMarkQuestions.length,
       tenMark: tenMarkQuestions.length,
       total: fiveMarkQuestions.length + tenMarkQuestions.length,
     },
+    resourceCount: catalogStats.fileCount,
+    resourcePreview: resources.slice(0, 2).map((resource) => ({
+      title: resource.title,
+      category: resource.category,
+    })),
+    diagramCount: diagramIds.length,
     representativeQuestion: makeQuestionPreview(representative),
     diagramPreview,
     contentStatus: tenMarkQuestions.length
@@ -107,4 +123,19 @@ export const STARTUP_SHOWCASE_TIMELINE = [
   { start: 61, end: 70, moduleNumbers: [4], phase: 'BIODIVERSITY / FLIP' },
   { start: 71, end: 80, moduleNumbers: [5], phase: 'CLIMATE / EIA' },
   { start: 81, end: 100, moduleNumbers: [1, 2, 3, 4, 5], phase: 'FIVE-MODULE CONSTELLATION' },
+];
+
+// Labels mirror capabilities already present in the website; this rail is a
+// visual miniature only and never mounts a second navigation or study control.
+export const STARTUP_FEATURE_PREVIEWS = [
+  { id: 'modules', shortLabel: '01', label: 'Module navigation' },
+  { id: 'question-bank', shortLabel: 'Q', label: 'Question bank' },
+  { id: 'two-mark', shortLabel: '2M', label: '2-mark answers' },
+  { id: 'five-mark', shortLabel: '5M', label: '5-mark answers' },
+  { id: 'ten-mark', shortLabel: '10M', label: '10-mark answers' },
+  { id: 'diagrams', shortLabel: 'SVG', label: 'Academic diagrams' },
+  { id: 'resources', shortLabel: 'PDF', label: 'Study resources' },
+  { id: 'bookmarks', shortLabel: '★', label: 'Bookmarks' },
+  { id: 'progress', shortLabel: '↗', label: 'Study progress' },
+  { id: 'tools', shortLabel: 'LAB', label: 'Learning tools' },
 ];

@@ -84,8 +84,10 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
           </div>
           <div className="ci-module-count-row">
             <span><b>{module.topicCount}</b> TOPICS</span>
-            <span><b>{questionCounts.fiveMark}</b> 5M SOURCES</span>
-            <span><b>{questionCounts.tenMark}</b> 10M ANSWERS</span>
+            <span><b>{questionCounts.twoMark}</b> 2M</span>
+            <span><b>{questionCounts.fiveMark}</b> 5M</span>
+            <span><b>{questionCounts.tenMark}</b> 10M</span>
+            <span><b>{module.resourceCount}</b> RESOURCES</span>
           </div>
         </div>
 
@@ -129,7 +131,7 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
 }
 
 function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
-  const { modules, timeline, diagrams, DgCtx } = showcaseData;
+  const { modules, timeline, diagrams, DgCtx, featurePreviews } = showcaseData;
   const activeIndex = getActiveShowcaseIndex(progress, timeline);
   const finalComposition = progress >= 81;
   const activeModule = modules[activeIndex];
@@ -137,15 +139,23 @@ function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
   const flipAt = activeStage.start + (activeStage.end - activeStage.start) * 0.52;
   const flipped = !finalComposition && progress >= flipAt;
   const rotation = MODULE_CUBE_ROTATIONS[activeIndex];
+  const sceneNames = ['land', 'water', 'air', 'biodiversity', 'climate'];
+  const sceneName = sceneNames[activeIndex];
 
   return (
     <div
       className="ci-module-showcase"
       data-active-module={activeModule.number}
+      data-scene={sceneName}
       data-final={finalComposition ? 'true' : 'false'}
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
+      data-progress={progress}
       aria-label="Five-module CNR learning content showcase"
     >
+      <div className="ci-module-scene-heading" aria-hidden={finalComposition}>
+        <span><i /> MODULE {String(activeModule.number).padStart(2, '0')} / {activeModule.eyebrow}</span>
+        <b>{activeStage.phase}</b>
+      </div>
       <div className="ci-module-cube-viewport">
         <div
           className="ci-module-cube"
@@ -171,17 +181,38 @@ function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
           </div>
         </div>
       </div>
-      <div className="ci-module-constellation" aria-label="All five modules assembled">
+      <div className="ci-module-scene-footer" aria-hidden={finalComposition}>
+        <span>{activeModule.topicCount} VERIFIED SYLLABUS TOPICS</span>
+        <span>{activeModule.resourceCount} STUDY RESOURCES · {activeModule.diagramCount} DIAGRAMS</span>
+      </div>
+      <div className="ci-module-constellation" aria-label="All five modules assembled" aria-hidden={!finalComposition}>
+        <svg className="ci-constellation-connections" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M100 42L300 130L500 42M100 42L200 218L300 130L400 218L500 42M200 218L400 218" />
+        </svg>
         {modules.map((module) => (
-          <div className="ci-module-constellation-card" key={module.number}>
-            <strong>{module.title}</strong>
-          </div>
+          <article className="ci-module-constellation-card" data-module={module.number} key={module.number}>
+            <span>MODULE {String(module.number).padStart(2, '0')} · {module.eyebrow}</span>
+            <strong>{module.title}{module.secondaryHeading ? ' / ' + module.secondaryHeading : ''}</strong>
+            <p>{module.highlights.slice(0, 2).join(' · ')}</p>
+            <small>{module.topicCount} TOPICS · {module.questionCounts.twoMark} 2M · {module.questionCounts.fiveMark} 5M · {module.questionCounts.tenMark} 10M</small>
+          </article>
+        ))}
+        <div className="ci-module-constellation-hub">
+          <strong>CNR-IA-2</strong>
+          <span>LEARNING CORE</span>
+          <small>5 MODULES SYNCHRONIZED</small>
+        </div>
+      </div>
+      <div className="ci-universe-tool-rail" aria-label="ExamPrep workspace feature preview" aria-hidden={!finalComposition}>
+        {(featurePreviews || []).map((feature) => (
+          <span className="ci-universe-tool" key={feature.id}>
+            <b>{feature.shortLabel}</b><small>{feature.label}</small>
+          </span>
         ))}
       </div>
     </div>
   );
 }
-
 export function getStartupStatus(progress) {
   if (progress >= 100) return 'System Ready – Welcome to CNR-IA-2';
   if (progress >= 89) return 'Finalizing Learning Environment';
@@ -501,6 +532,7 @@ export default function StartupExperience({ children }) {
         timeline: data.STARTUP_SHOWCASE_TIMELINE,
         diagrams: registry.DIAGRAMS,
         DgCtx: diagramKit.DgCtx,
+        featurePreviews: data.STARTUP_FEATURE_PREVIEWS,
       });
       setShowcaseReady(true);
     }).catch(() => {
