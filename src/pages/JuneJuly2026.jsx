@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, ListFilter, Printer, Search, Type, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, Printer, Search, Type, X } from 'lucide-react';
 import { EXAM_ANSWERS, EXAM_META, EXAM_MODULES, EXAM_QUESTION_PAPER } from '../data/juneJuly2026';
 import './JuneJuly2026.css';
+import ModuleTabs from '../components/ModuleTabs';
 import './AnswerPresentation.css';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
@@ -81,7 +82,7 @@ function AnswerCard({ item, index, total, bookmarked, completed, expanded, print
 
 export default function JuneJuly2026() {
   const [search, setSearch] = useState('');
-  const [moduleFilter, setModuleFilter] = useState('all');
+  const [moduleFilter, setModuleFilter] = useState('1');
   const [bookmarks, setBookmarks] = useState(() => readArray(BOOKMARK_KEY));
   const [completed, setCompleted] = useState(() => readArray(COMPLETE_KEY));
   const [fontSize, setFontSize] = useState(readFont);
@@ -97,7 +98,7 @@ export default function JuneJuly2026() {
   const visible = useMemo(() => EXAM_ANSWERS.filter((item) => {
     const q = search.trim().toLowerCase();
     const matches = !q || [item.question, item.title, item.intro, item.conclusion, item.source, ...item.sections.flatMap((s) => [s.heading, ...s.points])].join(' ').toLowerCase().includes(q);
-    return matches && (moduleFilter === 'all' || item.module === Number(moduleFilter));
+    return matches && item.module === Number(moduleFilter);
   }), [search, moduleFilter]);
   const percent = Math.round((completed.length / EXAM_ANSWERS.length) * 100);
   const toggle = (list, setter, id) => setter((old) => old.includes(id) ? old.filter((value) => value !== id) : [...old, id]);
@@ -131,11 +132,12 @@ export default function JuneJuly2026() {
 
     <section className="jj-tools card" aria-label="Study controls">
       <div className="jj-search"><Search size={18}/><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search question, topic, keyword or technical term…" aria-label="Search questions and answers"/>{search && <button type="button" onClick={() => setSearch('')} aria-label="Clear search"><X size={16}/></button>}</div>
-      <div className="jj-tool-row"><label><ListFilter size={15}/> Module <select value={moduleFilter} onChange={(e) => setModuleFilter(e.target.value)}><option value="all">All modules</option>{EXAM_MODULES.map((m) => <option key={m.id} value={m.id}>Module {m.id}</option>)}</select></label><label><Type size={15}/> Text size <button type="button" onClick={() => setFontSize((n) => Math.max(15, n - 1))} disabled={fontSize <= 15} aria-label="Decrease text size">−</button><span>{fontSize}px</span><button type="button" onClick={() => setFontSize((n) => Math.min(22, n + 1))} disabled={fontSize >= 22} aria-label="Increase text size">+</button></label><button type="button" onClick={expandAll} className="jj-plain-tool">{visible.every((item) => collapsed.includes(item.id)) ? 'Expand all' : 'Collapse all'}</button><button type="button" className="jj-plain-tool" onClick={() => { setPrintId('all'); }}><Printer size={15}/> Print paper + answers</button></div>
+      <div className="jj-tool-row"><label><Type size={15}/> Text size <button type="button" onClick={() => setFontSize((n) => Math.max(15, n - 1))} disabled={fontSize <= 15} aria-label="Decrease text size">−</button><span>{fontSize}px</span><button type="button" onClick={() => setFontSize((n) => Math.min(22, n + 1))} disabled={fontSize >= 22} aria-label="Increase text size">+</button></label><button type="button" onClick={expandAll} className="jj-plain-tool">{visible.every((item) => collapsed.includes(item.id)) ? 'Expand all' : 'Collapse all'}</button><button type="button" className="jj-plain-tool" onClick={() => { setPrintId('all'); }}><Printer size={15}/> Print paper + answers</button></div>
     </section>
 
-    <nav className="jj-module-nav" aria-label="Jump to module">{EXAM_MODULES.map((mod) => <a key={mod.id} href={'#jj-module-' + mod.id}>M{mod.id} · {mod.title}</a>)}</nav>
+    <ModuleTabs value={Number(moduleFilter)} onChange={(module) => setModuleFilter(String(module))} className="jj-module-tabs-spacing" />
 
+    <div id={`cnr-module-panel-${moduleFilter}`} role="tabpanel" aria-labelledby={`cnr-module-tab-${moduleFilter}`}>
     {EXAM_MODULES.map((mod) => {
       const moduleAnswers = visible.filter((item) => item.module === mod.id);
       if (!moduleAnswers.length) return null;
@@ -144,7 +146,8 @@ export default function JuneJuly2026() {
         <div className="jj-answer-list">{moduleAnswers.map((item) => <AnswerCard key={item.id} item={item} index={visible.findIndex((a) => a.id === item.id)} total={visible.length} bookmarked={bookmarks.includes(item.id)} completed={completed.includes(item.id)} expanded={isExpanded(item.id)} onBookmark={() => toggle(bookmarks,setBookmarks,item.id)} onComplete={() => toggle(completed,setCompleted,item.id)} onExpand={() => toggle(collapsed,setCollapsed,item.id)} printId={printId} onPrint={() => setPrintId(item.id)} onNavigate={navigateTo}/>)}</div>
       </section>;
     })}
-    {!visible.length && <div className="jj-empty card"><Search size={26}/><h2>No matching answers</h2><p>Try a different keyword or module.</p><button type="button" onClick={() => {setSearch('');setModuleFilter('all');}}>Clear filters</button></div>}
+    {!visible.length && <div className="jj-empty card"><Search size={26}/><h2>No matching answers</h2><p>Try a different keyword or module.</p><button type="button" onClick={() => {setSearch('');}}>Clear filters</button></div>}
+    </div>
     <footer className="jj-footer"><p>Prepared from the supplied BCV755B Full Notes. Source page numbers refer to PDF page positions, not any printed page numbering.</p><p>Study content is stored locally for bookmarks, completion and reading size. It remains available offline once the site has been cached by the existing PWA.</p></footer>
     {printId && <span className="jj-print-state" aria-live="polite">Preparing print view…</span>}
   </main>;

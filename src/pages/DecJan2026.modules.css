@@ -1,0 +1,7 @@
+.decjan-module-page[data-active-module="1"] .question-answer-anchor[data-module]:not([data-module="1"]),
+.decjan-module-page[data-active-module="2"] .question-answer-anchor[data-module]:not([data-module="2"]),
+.decjan-module-page[data-active-module="3"] .question-answer-anchor[data-module]:not([data-module="3"]),
+.decjan-module-page[data-active-module="4"] .question-answer-anchor[data-module]:not([data-module="4"]),
+.decjan-module-page[data-active-module="5"] .question-answer-anchor[data-module]:not([data-module="5"]) {
+  display: none !important;
+}
