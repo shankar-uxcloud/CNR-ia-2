@@ -4,11 +4,14 @@ import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('curriculum showcase data is passed from startup state into the structural stage', () => {
+test('real CNR module and paper catalogue data are passed into the introduction stage', () => {
   const source = read('src/components/StartupExperience.jsx');
-  assert.match(source, /function StructuralFramework\(\{ progress, reducedMotion, showcaseData \}\)/);
-  assert.match(source, /<StructuralFramework progress=\{progress\} reducedMotion=\{reducedMotion\} showcaseData=\{showcaseData\} \/>/);
-  assert.match(source, /\{showcaseData \? <ModuleShowcase/);
+  assert.match(source, /function ActiveIntroduction\(\{ progress, showcaseData \}\)/);
+  assert.match(source, /<ActiveIntroduction key=\{getStageIndex\(progress\)\} progress=\{progress\} showcaseData=\{showcaseData\} \/>/);
+  assert.match(source, /modules: data\.STARTUP_SHOWCASE_MODULES/);
+  assert.match(source, /papers: resources\.DRIVE_RESOURCES\.filter/);
+  assert.match(source, /ModuleCards/);
+  assert.match(source, /PaperCards/);
 });
 
 test('PWA precache skips missing deployment assets instead of rejecting worker installation', () => {
