@@ -1,7 +1,6 @@
 import { Component, useCallback, useEffect, useRef, useState } from 'react';
-import { Activity, BookOpen, Database, Layers3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
+import { Activity, Leaf } from 'lucide-react';
 import './CinematicIntro.css';
-import './StructuralBoxes.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
 export const STARTUP_TICK_MS = 16;
@@ -9,13 +8,6 @@ export const STARTUP_SEQUENCE_STEP_INTERVAL_MS = STARTUP_SEQUENCE_DURATION_MS / 
 export const STARTUP_READY_STEP_INTERVAL_MS = 16;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
-
-const SYSTEM_MODULES = [
-  { label: 'Academic resources', Icon: BookOpen },
-  { label: 'Question papers', Icon: Database },
-  { label: 'Answer systems', Icon: Layers3 },
-  { label: 'Study environment', Icon: ShieldCheck },
-];
 
 const MODULE_FACE_NAMES = ['front', 'right', 'back', 'left', 'top'];
 const MODULE_CUBE_ROTATIONS = [
@@ -26,7 +18,6 @@ const MODULE_CUBE_ROTATIONS = [
   { x: -90, y: 0 },
 ];
 
-/* Decorative network mesh removed; the Earth and module showcase remain the visual focus. */
 function getActiveShowcaseIndex(progress, timeline) {
   const stage = timeline.find((item) => progress >= item.start && progress <= item.end);
   return stage?.moduleNumbers.length === 1 ? stage.moduleNumbers[0] - 1 : 4;
