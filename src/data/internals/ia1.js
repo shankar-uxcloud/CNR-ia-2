@@ -164,7 +164,7 @@ Core operational principles:
 
 Important tools include land capability classification, which identifies suitable uses based on soil, slope and climate; zoning and land-use regulations, which separate agricultural, residential, industrial and conservation areas; integrated watershed management; and agroforestry, which combines trees with farming.
 
-These principles reduce land-use conflicts, prevent degradation and support sustainable development.`,
+These principles reduce land-use conflicts, prevent degradation and support sustainable development. Periodic review keeps plans aligned with changing land conditions.`,
           10: `Sustainable land use planning is a systematic process of assessing, allocating and managing land resources to balance economic development, social equity and environmental protection. Its main objective is to meet current requirements without reducing the ability of future generations to meet their own needs.
 
 Core operational principles:
@@ -271,7 +271,7 @@ Groundwater recharge can be improved through rooftop rainwater harvesting, perco
 2. Domestic sector: It uses about 5–7% of water for drinking, cooking, washing and sanitation. Population growth and urbanization increase demand. The main challenge is ensuring reliable access to safe drinking water.
 3. Industrial sector: It accounts for around 8–10% and includes manufacturing, power generation and other processes. Industrial growth increases demand, while untreated effluents can contaminate surface water and groundwater.
 
-Thus, water management must address both quantity and quality. Efficient irrigation, conservation in households, recycling and treatment of industrial wastewater are important measures for sustainable use. These steps also reduce pressure on rivers and aquifers.`,
+Thus, water management must address both quantity and quality. Efficient irrigation, conservation in households, recycling and treatment of industrial wastewater are important measures for sustainable use. These steps also reduce pressure on rivers and aquifers. Reuse can reduce freshwater demand in factories.`,
           10: `Water is essential for human survival, food production and economic development. In India, water use is generally grouped into three major sectors: agriculture, domestic activities and industry. The supplied notes show that agricultural use is much larger than the other two sectors.
 
 1. Agricultural sector:
