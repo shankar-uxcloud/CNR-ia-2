@@ -271,7 +271,7 @@ export default function FiveMarkAnswers() {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mute">
             Source-linked question bank across all five modules, with core syllabus questions kept separate from paper-derived questions.
           </p>
-          <p className="mt-2 text-sm font-medium text-ink">Complete 5-mark answers are expanded by default for direct study.</p>
+          <p className="mt-2 text-sm font-medium text-ink">Question numbers are shown on every card, and complete 5-mark answers are expanded by default for direct study.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <span className="chip">80 questions</span>
