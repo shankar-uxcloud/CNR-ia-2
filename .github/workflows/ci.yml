@@ -15,6 +15,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Extract repository PDF text for academic content audit
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          mkdir -p /tmp/cnr-source-text
+          find public/resources -type f -iname '*.pdf' -print0 | while IFS= read -r -d '' file; do
+            name=$(printf '%s' "$file" | sed 's#public/resources/##; s#[/ ]#_#g')
+            pdftotext -layout "$file" "/tmp/cnr-source-text/${name}.txt" || true
+          done
+          cd /tmp && zip -qr cnr-source-text.zip cnr-source-text
+      - name: Upload temporary source-text audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cnr-source-text-audit
+          path: /tmp/cnr-source-text.zip
+          retention-days: 1
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
