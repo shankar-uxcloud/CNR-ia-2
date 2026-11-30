@@ -33,6 +33,7 @@ export const IA2_SOURCE_CATALOG = {
     presentation: byId('cnr-m5-presentation'),
     coverageNote: 'Global-warming indicators and EIA are covered. Detailed India-specific examples, a complete set of climate agreements and the full ordered EIA procedure require supplementary verification.',
   },
+  syllabus: byId('cnr-syllabus-2026-27'),
 };
 
 export const IA2_FULL_NOTES_AVAILABILITY = {
