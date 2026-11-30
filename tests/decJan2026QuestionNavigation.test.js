@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const page = readFileSync(new URL('../src/pages/DecJan2026.jsx', import.meta.url), 'utf8');
 const answers = readFileSync(new URL('../src/data/decJan2026Additional.js', import.meta.url), 'utf8');
-const styles = readFileSync(new URL('../src/styles/premium-sitewide.css', import.meta.url), 'utf8');
+const styles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 const router = readFileSync(new URL('../src/lib/router.js', import.meta.url), 'utf8');
 
 test('question navigator exposes all six existing Q1–Q3 subquestions', () => {
@@ -22,23 +22,24 @@ test('Q4–Q10 anchors are generated from the existing answer data IDs', () => {
 });
 
 test('question navigation supports hash refresh, history, active observation and reduced motion', () => {
-  assert.match(page, /window\.history\.pushState/);
-  assert.match(page, /window\.addEventListener\('popstate'/);
-  assert.match(page, /window\.addEventListener\('hashchange'/);
-  assert.match(page, /new IntersectionObserver/);
-  assert.match(page, /prefers-reduced-motion: reduce/);
-  assert.match(page, /scrollIntoView/);
+  const component = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
+  assert.match(component, /window\.history\.pushState/);
+  assert.match(component, /window\.addEventListener\('popstate'/);
+  assert.match(component, /window\.addEventListener\('hashchange'/);
+  assert.match(component, /new IntersectionObserver/);
+  assert.match(component, /prefers-reduced-motion: reduce/);
+  assert.match(component, /scrollIntoView/);
 });
 
 test('shared horizontal navigator is semantic, labelled, keyboard accessible and scrollable', () => {
   const component = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
-  assert.match(page, /<HorizontalQuestionNavigator groups=\\{questionNavigatorGroups\\}/);
+  assert.match(page, /<HorizontalQuestionNavigator groups=\{questionNavigatorGroups\}/);
   assert.match(component, /aria-label="Question paper navigation"/);
   assert.match(component, /aria-current=\\{activeId === item\\.id \\? 'location' : undefined\\}/);
-  assert.match(styles, /\\.horizontal-question-track[\\s\\S]*?overflow-x:auto/);
-  assert.match(styles, /\\.horizontal-question-chip:focus-visible/);
-  assert.match(styles, /@media\\(max-width:640px\\)/);
-  assert.match(styles, /@media\\(prefers-reduced-motion:reduce\\)/);
+  assert.match(styles, /\.horizontal-question-track[\s\S]*?overflow-x:auto/);
+  assert.match(styles, /\.horizontal-question-chip:focus-visible/);
+  assert.match(styles, /@media\(max-width:640px\)/);
+  assert.match(styles, /@media\(prefers-reduced-motion:reduce\)/);
 });
 
 test('all question groups remain a single horizontal strip with touch scrolling and separators', () => {
