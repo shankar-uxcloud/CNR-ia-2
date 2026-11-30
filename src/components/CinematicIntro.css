@@ -1383,3 +1383,39 @@
     background: var(--surface-primary);
   }
 }
+
+
+/* Simplify the startup hero: remove the heavy architectural/benzene-like frame. */
+.ci-structure-stage > .ci-structure-topline,
+.ci-structure-stage > .ci-structure-art,
+.ci-structure-stage > .ci-structure-callout,
+.ci-structure-stage > .ci-structure-caption {
+  display: none !important;
+}
+.ci-structure-stage > .ci-blueprint-grid {
+  opacity: .16;
+}
+.ci-structure-stage > .ci-earth-backdrop {
+  top: 50%;
+  right: 50%;
+  width: min(52%, 390px);
+  opacity: .96;
+  transform: translate(50%, -50%);
+}
+.ci-structure-stage > .ci-earth-backdrop-label {
+  right: -5%;
+  bottom: 4%;
+}
+@media (max-width: 760px) {
+  .ci-structure-stage > .ci-earth-backdrop {
+    top: 50%;
+    right: 50%;
+    width: min(56%, 310px);
+    transform: translate(50%, -50%);
+  }
+}
+@media (max-width: 390px) {
+  .ci-structure-stage > .ci-earth-backdrop {
+    width: min(62%, 270px);
+  }
+}
