@@ -1,7 +1,9 @@
 import { Component, useCallback, useEffect, useRef, useState } from 'react';
-import { Activity, Leaf } from 'lucide-react';
-import './CinematicIntro.css';
-import './StructuralBoxes.css';
+import {
+  Activity, ArrowRight, BookOpen, Bookmark, CheckCircle2, ClipboardCheck,
+  FileText, GraduationCap, Layers3, Leaf, LibraryBig, Palette, Sparkles,
+} from 'lucide-react';
+import './StartupExperience.css';
 
 export const STARTUP_SEQUENCE_DURATION_MS = 20000;
 export const STARTUP_TICK_MS = 16;
@@ -10,221 +12,49 @@ export const STARTUP_READY_STEP_INTERVAL_MS = 16;
 const COMPLETION_HOLD_MS = 400;
 const EXIT_TRANSITION_MS = 480;
 
-const MODULE_FACE_NAMES = ['front', 'right', 'back', 'left', 'top'];
-const MODULE_CUBE_ROTATIONS = [
-  { x: 0, y: 0, z: 0 },
-  { x: 0, y: -90, z: -0.8 },
-  { x: 0, y: -180, z: 0.8 },
-  { x: 0, y: -270, z: 0 },
-  { x: -90, y: -270, z: 0 },
+const INTRO_STAGES = [
+  { start: 1, end: 20, eyebrow: 'WELCOME TO YOUR STUDY SPACE', title: 'A clearer way to prepare for CNR.', description: 'CNR-IA-2 brings BCV755B learning resources, question papers and focused examination-preparation tools into one browser-based workspace.', icon: GraduationCap },
+  { start: 21, end: 40, eyebrow: 'FIVE-MODULE LEARNING', title: 'Explore the syllabus, one module at a time.', description: 'Move from Land and Water to Air, Biodiversity and Global Warming. Open module notes, presentations and the learning resources catalogued for each topic.', icon: Layers3 },
+  { start: 41, end: 60, eyebrow: 'QUESTION PAPER COLLECTION', title: 'Practise with the papers that are actually available.', description: 'Choose the December 2025 / January 2026 or June / July 2026 university paper. The scheme-specific paper and the separately labelled model paper remain distinct resources.', icon: FileText },
+  { start: 61, end: 80, eyebrow: 'STRUCTURED EXAM PREPARATION', title: 'Study answers in an exam-oriented format.', description: 'Use the published 2-mark, 5-mark and 10-mark answer resources where available, with structured explanations, tables, lists and subject diagrams.', icon: ClipboardCheck },
+  { start: 81, end: 100, eyebrow: 'YOUR PERSONAL STUDY WORKSPACE', title: 'Make each revision session more organized.', description: 'Save useful material, keep track of completed study items, adjust the reading experience and return to practice or revision tools when you need them.', icon: Sparkles },
 ];
 
-const NETWORK_COLUMNS = 12;
-const NETWORK_ROWS = 10;
-const NETWORK_NODES = Array.from({ length: NETWORK_COLUMNS * NETWORK_ROWS }, (_, index) => {
-  const column = index % NETWORK_COLUMNS;
-  const row = Math.floor(index / NETWORK_COLUMNS);
-  const tier = (row * 3 + column * 5) % 11 === 0
-    ? 'core'
-    : (row + column) % 4 === 0 ? 'major' : 'minor';
-  return {
-    x: 72 + column * 45,
-    y: 86 + row * 42,
-    tier,
-    radius: tier === 'core' ? 2.8 : tier === 'major' ? 2.1 : 1.35,
-  };
-});
-const NETWORK_CONNECTIONS = NETWORK_NODES.flatMap((node, index) => {
-  const column = index % NETWORK_COLUMNS;
-  const row = Math.floor(index / NETWORK_COLUMNS);
-  const links = [];
-  if (column < NETWORK_COLUMNS - 1) links.push([index, index + 1]);
-  if (row < NETWORK_ROWS - 1) links.push([index, index + NETWORK_COLUMNS]);
-  if (row < NETWORK_ROWS - 1 && column < NETWORK_COLUMNS - 1 && (row + column) % 2 === 0) {
-    links.push([index, index + NETWORK_COLUMNS + 1]);
-  } else if (row < NETWORK_ROWS - 1 && column > 0 && (row + column) % 2 === 1) {
-    links.push([index, index + NETWORK_COLUMNS - 1]);
-  }
-  return links;
-});
+const STUDY_FEATURES = [
+  { icon: Bookmark, title: 'Bookmarks', detail: 'Save useful answers and resource-vault items for quick return.' },
+  { icon: CheckCircle2, title: 'Reading progress', detail: 'Mark study items complete and review your activity in progress analytics.' },
+  { icon: Palette, title: 'Personal appearance', detail: 'Switch light/dark appearance, accent palettes and Glass UI where available.' },
+  { icon: LibraryBig, title: 'Resource reader', detail: 'Search the academic vault, filter by module or resource type, and read supported files online.' },
+];
 
-function getActiveShowcaseIndex(progress, timeline) {
-  const stage = timeline.find((item) => progress >= item.start && progress <= item.end);
-  return stage?.moduleNumbers.length === 1 ? stage.moduleNumbers[0] - 1 : 4;
+const STUDY_STEPS = [
+  'Open the required question-paper collection or study library.',
+  'Choose a module or examination session.',
+  'Browse the questions and open the relevant answer or paper.',
+  'Study the structured explanation and diagrams where provided.',
+  'Bookmark useful items, mark progress and continue with practice or revision.',
+];
+
+function getStageIndex(progress) {
+  return INTRO_STAGES.findIndex((stage) => progress >= stage.start && progress <= stage.end);
 }
 
-function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
-  const diagram = module.diagramPreview ? diagrams[module.diagramPreview.id] : null;
-  const DiagramComponent = diagram?.Component;
-  const question = module.representativeQuestion;
-  const questionCounts = module.questionCounts;
-
-  return (
-    <article
-      className={'ci-cube-face ci-cube-face--' + face}
-      data-active={active ? 'true' : 'false'}
-      aria-hidden={!active}
-      aria-label={'Module ' + String(module.number).padStart(2, '0') + ': ' + module.title}
-    >
-      <div className="ci-module-panel-inner" data-flipped={flipped ? 'true' : 'false'}>
-        <div className="ci-module-panel-side ci-module-panel-front" aria-hidden={flipped}>
-          <div className="ci-module-panel-meta">
-            <span>MODULE {String(module.number).padStart(2, '0')}</span>
-            <span>{module.contentStatus}</span>
-          </div>
-          <div className="ci-module-panel-heading">
-            <h3>{module.title}{module.secondaryHeading ? <small> / {module.secondaryHeading}</small> : null}</h3>
-            <p>{module.description}</p>
-          </div>
-          <div className="ci-module-topic-block">
-            <span className="ci-module-section-label">KEY CONCEPTS</span>
-            <div className="ci-module-topic-list">
-              {module.highlights.map((topic) => <span key={topic}>{topic}</span>)}
-            </div>
-          </div>
-          <div className="ci-module-count-row">
-            <span><b>{module.topicCount}</b> TOPICS</span>
-            <span><b>{questionCounts.twoMark}</b> 2M</span>
-            <span><b>{questionCounts.fiveMark}</b> 5M</span>
-            <span><b>{questionCounts.tenMark}</b> 10M</span>
-            <span><b>{module.resourceCount}</b> RESOURCES</span>
-          </div>
-        </div>
-
-        <div className="ci-module-panel-side ci-module-panel-back" aria-hidden={!flipped}>
-          <div className="ci-module-panel-meta">
-            <span>MODULE {String(module.number).padStart(2, '0')}</span>
-            <span>{question ? question.marks + '-MARK SOURCE' : 'SYLLABUS TOPICS'}</span>
-          </div>
-          {question ? (
-            <>
-              <div className="ci-module-question">
-                <h4>{question.title}</h4>
-                <p>{question.text}</p>
-              </div>
-              {question.answerPreview ? (
-                <blockquote className="ci-module-answer-preview">
-                  <p>{question.answerPreview}</p>
-                </blockquote>
-              ) : null}
-            </>
-          ) : (
-            <div className="ci-module-question">
-              <span className="ci-module-section-label">SYLLABUS PREVIEW</span>
-              <h4>{module.title}</h4>
-              <p>{module.topics.slice(0, 4).join(' · ')}</p>
-            </div>
-          )}
-          {DiagramComponent ? (
-            <div className="ci-module-diagram-preview">
-              <div className="ci-module-diagram-heading"><b>{diagram.title}</b></div>
-              <DgCtx.Provider value={'startup-module-' + module.number}>
-                <div className="ci-module-diagram-art"><DiagramComponent /></div>
-              </DgCtx.Provider>
-              <small>{module.diagramPreview.caption}</small>
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function ModuleShowcase({ progress, reducedMotion, showcaseData }) {
-  const { modules, timeline, diagrams, DgCtx, featurePreviews } = showcaseData;
-  const activeIndex = getActiveShowcaseIndex(progress, timeline);
-  const finalComposition = progress >= 81;
-  const activeModule = modules[activeIndex];
-  const activeStage = timeline[activeIndex];
-  const flipAt = activeStage.start + (activeStage.end - activeStage.start) * 0.52;
-  const flipped = !finalComposition && progress >= flipAt;
-  const rotation = MODULE_CUBE_ROTATIONS[activeIndex];
-  const sceneNames = ['land', 'water', 'air', 'biodiversity', 'climate'];
-  const sceneName = sceneNames[activeIndex];
-
-  return (
-    <div
-      className="ci-module-showcase"
-      data-active-module={activeModule.number}
-      data-scene={sceneName}
-      data-final={finalComposition ? 'true' : 'false'}
-      data-reduced-motion={reducedMotion ? 'true' : 'false'}
-      data-progress={progress}
-      aria-label="Five-module CNR learning content showcase"
-    >
-      <div className="ci-module-scene-heading" aria-hidden={finalComposition}>
-        <span><i /> MODULE {String(activeModule.number).padStart(2, '0')} / {activeModule.eyebrow}</span>
-        <b>{activeStage.phase}</b>
-      </div>
-      <div className="ci-module-cube-viewport">
-        <div
-          className="ci-module-cube"
-          style={{
-            '--cube-rotate-x': (finalComposition ? -18 : rotation.x) + 'deg',
-            '--cube-rotate-y': (finalComposition ? 26 : rotation.y) + 'deg',
-            '--cube-rotate-z': (finalComposition ? 0 : rotation.z) + 'deg',
-          }}
-        >
-          {modules.map((module, index) => (
-            <ModuleCubeFace
-              key={module.number}
-              module={module}
-              face={MODULE_FACE_NAMES[index]}
-              active={!finalComposition && index === activeIndex}
-              flipped={index === activeIndex && flipped}
-              diagrams={diagrams}
-              DgCtx={DgCtx}
-            />
-          ))}
-          <div className="ci-cube-face ci-cube-face--bottom" aria-hidden="true">
-            <strong>CNR-IA-2</strong><span>CONSERVATION & NATURAL RESOURCES</span><b>21CV654 / LEARNING CORE</b>
-          </div>
-        </div>
-      </div>
-      <div className="ci-module-scene-footer" aria-hidden={finalComposition}>
-        <span>{activeModule.topicCount} VERIFIED SYLLABUS TOPICS</span>
-        <span>{activeModule.resourceCount} STUDY RESOURCES · {activeModule.diagramCount} DIAGRAMS</span>
-      </div>
-      <div className="ci-module-constellation" aria-label="All five modules assembled" aria-hidden={!finalComposition}>
-        <svg className="ci-constellation-connections" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M100 42L300 130L500 42M100 42L200 218L300 130L400 218L500 42M200 218L400 218" />
-        </svg>
-        {modules.map((module) => (
-          <article className="ci-module-constellation-card" data-module={module.number} key={module.number}>
-            <span>MODULE {String(module.number).padStart(2, '0')} · {module.eyebrow}</span>
-            <strong>{module.title}{module.secondaryHeading ? ' / ' + module.secondaryHeading : ''}</strong>
-            <p>{module.highlights.slice(0, 2).join(' · ')}</p>
-            <small>{module.topicCount} TOPICS · {module.questionCounts.twoMark} 2M · {module.questionCounts.fiveMark} 5M · {module.questionCounts.tenMark} 10M</small>
-          </article>
-        ))}
-        <div className="ci-module-constellation-hub">
-          <strong>CNR-IA-2</strong>
-          <span>LEARNING CORE</span>
-          <small>5 MODULES SYNCHRONIZED</small>
-        </div>
-      </div>
-      <div className="ci-universe-tool-rail" aria-label="ExamPrep workspace feature preview" aria-hidden={!finalComposition}>
-        {(featurePreviews || []).map((feature) => (
-          <span className="ci-universe-tool" key={feature.id}>
-            <b>{feature.shortLabel}</b><small>{feature.label}</small>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 export function getStartupStatus(progress) {
   if (progress >= 100) return 'System Ready – Welcome to CNR-IA-2';
   if (progress >= 89) return 'Finalizing Learning Environment';
   if (progress >= 76) return 'Initializing Study Tools';
-  if (progress >= 61) return 'Preparing Structural Diagrams';
-  if (progress >= 46) return 'Synchronizing Answer Database';
-  if (progress >= 31) return 'Preparing VTU Question Papers';
+  if (progress >= 61) return 'Preparing Structured Answers';
+  if (progress >= 46) return 'Preparing VTU Question Papers';
+  if (progress >= 31) return 'Loading Module-wise Learning';
   if (progress >= 16) return 'Loading Academic Resources';
   return 'Initializing ExamPrep Environment';
 }
 
-class StartupErrorBoundary extends Component {
+function StartupErrorBoundary({ children, onError }) {
+  return <ErrorBoundary onError={onError}>{children}</ErrorBoundary>;
+}
+
+class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = { failed: false };
@@ -250,210 +80,123 @@ function StartupReadinessSignal({ onReady, ready }) {
   return null;
 }
 
-function StructuralFramework({ progress, reducedMotion, showcaseData }) {
-  const nodes = [
-    [112, 148], [250, 148], [390, 148], [528, 148],
-    [112, 286], [250, 286], [390, 286], [528, 286],
-    [112, 424], [250, 424], [390, 424], [528, 424],
-  ];
-  const connections = [
-    [0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7],
-    [8, 9], [9, 10], [10, 11], [0, 4], [1, 5], [2, 6],
-    [3, 7], [4, 8], [5, 9], [6, 10], [7, 11],
-    [0, 5], [1, 4], [1, 6], [2, 5], [2, 7], [3, 6],
-    [4, 9], [5, 8], [5, 10], [6, 9], [6, 11], [7, 10],
-  ];
-  const phase = Math.min(4, Math.floor(Math.max(0, progress - 1) / 20));
-  const phases = [
-    'BLUEPRINT INITIALIZATION',
-    'FOUNDATION CONSTRUCTION',
-    'STRUCTURAL FRAME ASSEMBLY',
-    'NETWORK INTEGRATION',
-    'STRUCTURE FINALIZATION',
-  ];
+function ModuleCards({ modules }) {
+  return (
+    <div className="si-module-grid">
+      {modules.map((module) => (
+        <article className="si-module-card" key={module.number}>
+          <span className="si-card-index">0{module.number}</span>
+          <div>
+            <span className="si-card-kicker">MODULE {module.number}</span>
+            <h3>{module.title}{module.secondaryHeading ? ` · ${module.secondaryHeading}` : ''}</h3>
+            <p>{module.description}</p>
+            <div className="si-card-meta">
+              <span>{module.topicCount} syllabus topics</span>
+              <span>{module.resourceCount} catalogued resources</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function PaperCards({ papers }) {
+  return (
+    <div className="si-paper-grid">
+      {papers.map((paper) => {
+        const isModel = paper.category === 'mqps';
+        const isScheme = paper.id.includes('scheme');
+        return (
+          <article className="si-paper-card" key={paper.id}>
+            <span className="si-paper-icon"><FileText size={17} /></span>
+            <div>
+              <span className="si-card-kicker">{isModel ? 'MODEL QUESTION PAPER' : isScheme ? 'SCHEME-SPECIFIC UNIVERSITY PAPER' : 'UNIVERSITY QUESTION PAPER'}</span>
+              <h3>{paper.title}</h3>
+              <p>{paper.description}</p>
+              {isModel ? <small>Source filename references 21CV654; presented separately from the BCV755B university papers.</small> : null}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+function AnswerCoverage({ modules }) {
+  const totals = modules.reduce((sum, module) => ({
+    twoMark: sum.twoMark + module.questionCounts.twoMark,
+    fiveMark: sum.fiveMark + module.questionCounts.fiveMark,
+    tenMark: sum.tenMark + module.questionCounts.tenMark,
+  }), { twoMark: 0, fiveMark: 0, tenMark: 0 });
 
   return (
-    <div className="ci-structure-stage" data-phase={phase} data-progress={progress} data-reduced-motion={reducedMotion ? 'true' : 'false'} style={{ '--camera-scale': 1.06 - progress / 100 * 0.06 }}>
-      <div className="ci-blueprint-grid" />
-      <div className="ci-blueprint-glow" />
-      <svg className="ci-structure-art" viewBox="0 0 640 540" role="presentation" focusable="false" aria-hidden="true">
-        <defs>
-          <linearGradient id="ci-frame-metal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--cyber-accent)" />
-            <stop offset=".52" stopColor="var(--cyber-tertiary)" />
-            <stop offset="1" stopColor="var(--cyber-secondary)" />
-          </linearGradient>
-          <linearGradient id="ci-slab-glass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--cyber-accent)" stopOpacity=".24" />
-            <stop offset="1" stopColor="var(--cyber-secondary)" stopOpacity=".06" />
-          </linearGradient>
-          <linearGradient id="ci-sweep-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="var(--cyber-accent)" stopOpacity="0" />
-            <stop offset=".48" stopColor="var(--text-primary)" stopOpacity=".95" />
-            <stop offset="1" stopColor="var(--cyber-secondary)" stopOpacity="0" />
-          </linearGradient>
-          <filter id="ci-frame-glow"><feGaussianBlur stdDeviation="5" /></filter>
-        </defs>
-
-        <g className="ci-structure-guides" fill="none" stroke="var(--cyber-accent)" strokeWidth="1">
-          {Array.from({ length: 9 }, (_, index) => <path key={'v' + index} d={`M${54 + index * 66} 54 V484`} />)}
-          {[92, 178, 264, 350, 436].map((y) => <path key={y} d={`M42 ${y} H598`} />)}
-          <path d="M320 34V508M78 270H562" strokeDasharray="3 9" />
-        </g>
-        <g className="ci-blueprint-measurements" fill="none" stroke="var(--cyber-secondary)" strokeWidth="1.1" strokeDasharray="4 6">
-          <path d="M78 148V424M562 148V424M112 468H528M320 56V500" />
-          <path d="M70 148H86M70 424H86M554 148H570M554 424H570M112 460V476M528 460V476" />
-          <path d="M112 122H528M112 116V130M528 116V130" />
-        </g>
-        <g className="ci-foundation">
-          <path d="M82 424L320 510 558 424 320 338Z" fill="url(#ci-slab-glass)" stroke="url(#ci-frame-metal)" strokeWidth="3" />
-          <path d="M112 424L320 468 528 424M112 424V444L320 526 528 444V424" fill="none" stroke="var(--cyber-accent)" strokeWidth="2" />
-          <path d="M112 424L112 454M250 472V496M390 472V496M528 424V454" stroke="var(--cyber-secondary)" strokeWidth="4" strokeLinecap="round" />
-          <path d="M96 438L112 444 128 438M234 482L250 488 266 482M374 482L390 488 406 482M512 438L528 444 544 438" fill="none" stroke="var(--cyber-accent)" strokeWidth="2" />
-        </g>
-        <g className="ci-floor-plates" fill="url(#ci-slab-glass)" stroke="var(--cyber-accent)" strokeOpacity=".66" strokeWidth="1.6">
-          <path d="M112 148L320 66 528 148 320 230Z" />
-          <path d="M112 286L320 204 528 286 320 368Z" />
-          <path d="M112 424L320 342 528 424 320 506Z" opacity=".5" />
-          <path d="M112 148L112 286L320 368L320 230Z" opacity=".2" />
-          <path d="M528 148L528 286L320 368L320 230Z" opacity=".28" />
-        </g>
-        <g className="ci-frame-beams" fill="none" stroke="url(#ci-frame-metal)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M112 424V148L320 66 528 148V424" />
-          <path d="M112 286H528M112 148H528M112 424H528" />
-          <path d="M250 94V472M390 94V472" />
-          <path d="M112 148L250 286 390 148 528 286" />
-          <path d="M112 286L250 424 390 286 528 424" />
-          <path d="M250 94L320 66 390 94" strokeWidth="3" />
-        </g>
-        <g className="ci-bracing" fill="none" stroke="var(--cyber-secondary)" strokeWidth="2.6" strokeLinecap="round">
-          <path d="M112 148L250 148 112 286M250 148L390 286 528 148M390 148L528 286 390 286" />
-          <path d="M112 286L250 286 112 424M250 286L390 424 528 286M390 286L528 424 390 424" />
-          <path d="M250 148L390 286M390 148L250 286M250 286L390 424M390 286L250 424" strokeWidth="2" opacity=".72" />
-        </g>
-        <g className="ci-structure-shadow" fill="none" stroke="var(--cyber-accent)" strokeWidth="13" opacity=".16" filter="url(#ci-frame-glow)">
-          <path d="M112 424V148L320 66 528 148V424M112 286H528M112 148H528M250 94V472M390 94V472" />
-        </g>
-        <g className="ci-technical-orbits" fill="none" stroke="var(--cyber-secondary)" strokeWidth="1.2" strokeDasharray="3 8">
-          <ellipse cx="320" cy="284" rx="276" ry="92" transform="rotate(-18 320 284)" />
-          <ellipse cx="320" cy="284" rx="258" ry="112" transform="rotate(24 320 284)" />
-          <path d="M44 284Q320 18 596 284Q320 522 44 284Z" opacity=".4" />
-        </g>
-        <g className="ci-box-system" aria-hidden="true">
-          <g className="ci-box-connectors">
-            <path className="ci-box-connector" d="M184 218H320M320 218H456M184 356H320M320 356H456M184 218V356M320 218V356M456 218V356" />
-            <path className="ci-box-connector ci-box-connector--diagonal" d="M184 218L320 356M456 218L320 356M184 356L320 218M456 356L320 218" />
-          </g>
-          <g className="ci-box-unit ci-box-unit--a" transform="translate(184 218)">
-            <path className="ci-box-glass" d="M-38 -22H22L38 -12V28H-22L-38 18Z" />
-            <path className="ci-box-edge" d="M-38 -22L-22 -32H38L22 -22M22 -22L38 -12M-22 -32V8L-38 18M-22 8H38V-12M-22 8L-22 28M38 -12V28" />
-            <path className="ci-box-detail" d="M-10 -18V-2H12V-18M-10 -2L0 4L12 -2" />
-          </g>
-          <g className="ci-box-unit ci-box-unit--b" transform="translate(320 218)">
-            <path className="ci-box-glass" d="M-30 -18H30L42 -8V26H-18L-30 16Z" />
-            <path className="ci-box-edge" d="M-30 -18L-18 -28H42L30 -18M30 -18L42 -8M-18 -28V6L-30 16M-18 6H42V-8M-18 6V26M42 -8V26" />
-            <path className="ci-box-detail" d="M-6 -14V-1H18V-14" />
-          </g>
-          <g className="ci-box-unit ci-box-unit--c" transform="translate(456 218)">
-            <path className="ci-box-glass" d="M-38 -22H22L38 -12V28H-22L-38 18Z" />
-            <path className="ci-box-edge" d="M-38 -22L-22 -32H38L22 -22M22 -22L38 -12M-22 -32V8L-38 18M-22 8H38V-12M-22 8V28M38 -12V28" />
-            <path className="ci-box-detail" d="M-10 -18V-2H12V-18" />
-          </g>
-          <g className="ci-box-unit ci-box-unit--d" transform="translate(184 356)">
-            <path className="ci-box-glass" d="M-30 -18H30L42 -8V26H-18L-30 16Z" />
-            <path className="ci-box-edge" d="M-30 -18L-18 -28H42L30 -18M30 -18L42 -8M-18 -28V6L-30 16M-18 6H42V-8M-18 6V26M42 -8V26" />
-            <path className="ci-box-detail" d="M-6 -14V-1H18V-14" />
-          </g>
-          <g className="ci-box-unit ci-box-unit--e" transform="translate(320 356)">
-            <path className="ci-box-glass" d="M-38 -22H22L38 -12V28H-22L-38 18Z" />
-            <path className="ci-box-edge" d="M-38 -22L-22 -32H38L22 -22M22 -22L38 -12M-22 -32V8L-38 18M-22 8H38V-12M-22 8V28M38 -12V28" />
-            <path className="ci-box-detail" d="M-10 -18V-2H12V-18" />
-          </g>
-          <g className="ci-box-unit ci-box-unit--f" transform="translate(456 356)">
-            <path className="ci-box-glass" d="M-30 -18H30L42 -8V26H-18L-30 16Z" />
-            <path className="ci-box-edge" d="M-30 -18L-18 -28H42L30 -18M30 -18L42 -8M-18 -28V6L-30 16M-18 6H42V-8M-18 6V26M42 -8V26" />
-            <path className="ci-box-detail" d="M-6 -14V-1H18V-14" />
-          </g>
-          <g className="ci-box-junctions">
-            {[[184,218],[320,218],[456,218],[184,356],[320,356],[456,356],[320,287]].map(([x,y], index) => (
-              <circle key={index} cx={x} cy={y} r={index === 6 ? 4 : 3} />
-            ))}
-          </g>
-        </g>
-        <g className="ci-network-layer">
-          {connections.map(([from, to], index) => {
-            const [x1, y1] = nodes[from];
-            const [x2, y2] = nodes[to];
-            return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} style={{ '--signal-delay': (index % 9) * -0.31 + 's' }} />;
-          })}
-        </g>
-        <g className="ci-network-mesh" aria-hidden="true">
-          <g className="ci-network-mesh-links">
-            {NETWORK_CONNECTIONS.map(([from, to], index) => {
-              const start = NETWORK_NODES[from];
-              const end = NETWORK_NODES[to];
-              return (
-                <line
-                  key={'link-' + index}
-                  className="ci-network-link"
-                  x1={start.x}
-                  y1={start.y}
-                  x2={end.x}
-                  y2={end.y}
-                  pathLength="1"
-                  style={{ '--link-delay': (index * 0.012) + 's' }}
-                />
-              );
-            })}
-          </g>
-          <g className="ci-network-mesh-signals">
-            {NETWORK_CONNECTIONS.map(([from, to], index) => {
-              const start = NETWORK_NODES[from];
-              const end = NETWORK_NODES[to];
-              return (
-                <line
-                  key={'signal-' + index}
-                  className="ci-network-signal"
-                  x1={start.x}
-                  y1={start.y}
-                  x2={end.x}
-                  y2={end.y}
-                  pathLength="1"
-                  style={{ '--signal-start-delay': (index * 0.012 + 1.15) + 's' }}
-                />
-              );
-            })}
-          </g>
-          <g className="ci-network-mesh-nodes">
-            {NETWORK_NODES.map((node, index) => (
-              <circle
-                key={'node-' + index}
-                className={'ci-network-node ci-network-node--' + node.tier}
-                cx={node.x}
-                cy={node.y}
-                r={node.radius}
-                style={{ '--node-delay': (index * 0.018) + 's' }}
-              />
-            ))}
-          </g>
-        </g>
-        <g className="ci-structure-joints">
-          {nodes.map(([x, y], index) => <circle key={index} cx={x} cy={y} r={index % 3 === 0 ? 6 : 4.5} />)}
-          <circle cx="320" cy="66" r="7" /><circle cx="320" cy="510" r="6" />
-        </g>
-        <g className="ci-joint-rings">
-          <circle cx="250" cy="286" r="12" /><circle cx="390" cy="286" r="12" />
-          <circle cx="320" cy="66" r="10" /><circle cx="320" cy="510" r="10" />
-        </g>
-        <g className="ci-technical-particles" fill="var(--cyber-accent)">
-          {[[72,190],[566,206],[164,78],[474,82],[78,370],[558,370],[320,38],[320,486],[206,518],[434,518]].map(([x,y], index) => (
-            <circle key={index} cx={x} cy={y} r={index % 3 === 0 ? 2.6 : 1.7} style={{ '--particle-delay': (index * -0.47) + 's' }} />
-          ))}
-        </g>
-        <path className="ci-final-light-sweep" d="M38 404L320 294 602 184" fill="none" stroke="url(#ci-sweep-gradient)" strokeWidth="12" strokeLinecap="round" />
-      </svg>
-      {showcaseData ? <ModuleShowcase progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} /> : null}
+    <div className="si-answer-content">
+      <div className="si-answer-intro">
+        <span className="si-card-kicker">AVAILABLE ANSWER RESOURCES</span>
+        <p>Coverage is shown from the current answer banks; it is not implied that every question or every module has every answer length.</p>
+      </div>
+      <div className="si-answer-counts">
+        <div><strong>{totals.twoMark}</strong><span>2-mark entries</span></div>
+        <div><strong>{totals.fiveMark}</strong><span>5-mark answers</span></div>
+        <div><strong>{totals.tenMark}</strong><span>10-mark answers</span></div>
+      </div>
+      <div className="si-answer-benefits">
+        <span><CheckCircle2 size={14} /> Understand key concepts</span>
+        <span><CheckCircle2 size={14} /> Revise important topics</span>
+        <span><CheckCircle2 size={14} /> Practise structured exam responses</span>
+      </div>
     </div>
+  );
+}
+
+function ActiveIntroduction({ progress, showcaseData }) {
+  const index = Math.max(0, getStageIndex(progress));
+  const stage = INTRO_STAGES[index];
+  const StageIcon = stage.icon;
+  const modules = showcaseData?.modules || [];
+  const papers = showcaseData?.papers || [];
+
+  return (
+    <section className="si-introduction" aria-label="CNR-IA-2 introduction">
+      <div className="si-stage-heading">
+        <span className="si-stage-icon"><StageIcon size={18} /></span>
+        <div>
+          <span className="si-card-kicker">{stage.eyebrow}</span>
+          <h2>{stage.title}</h2>
+          <p>{stage.description}</p>
+        </div>
+      </div>
+
+      {index === 0 ? (
+        <div className="si-welcome-panel">
+          <div className="si-welcome-mark"><Leaf size={30} /></div>
+          <div>
+            <strong>BCV755B · Conservation of Natural Resources</strong>
+            <p>A focused VTU learning space for organized study, topic exploration and examination practice.</p>
+          </div>
+          <div className="si-welcome-tags"><span>VTU 2022 Scheme</span><span>Five modules</span><span>Browser-based study</span></div>
+        </div>
+      ) : null}
+
+      {index === 1 ? <ModuleCards modules={modules} /> : null}
+      {index === 2 ? <PaperCards papers={papers} /> : null}
+      {index === 3 ? <AnswerCoverage modules={modules} /> : null}
+      {index === 4 ? (
+        <div className="si-tools-layout">
+          <div className="si-feature-grid">
+            {STUDY_FEATURES.map((feature) => {
+              const Icon = feature.icon;
+              return <article className="si-feature-card" key={feature.title}><Icon size={17} /><div><h3>{feature.title}</h3><p>{feature.detail}</p></div></article>;
+            })}
+          </div>
+          <div className="si-how-to">
+            <span className="si-card-kicker">A SIMPLE STUDY FLOW</span>
+            <ol>{STUDY_STEPS.map((step, stepIndex) => <li key={step}><span>{stepIndex + 1}</span>{step}</li>)}</ol>
+          </div>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -478,23 +221,18 @@ export default function StartupExperience({ children }) {
   const nextProgressAtRef = useRef(0);
   const skipRequestedRef = useRef(false);
 
-  // Load the curriculum catalogue and SVG diagrams as separate chunks so the
-  // app's initial JavaScript bundle does not absorb every answer/diagram file.
-  // The readiness signal waits for these real preview assets before completion.
+  // Load real curriculum and paper-catalogue metadata in a small deferred chunk.
+  // The introduction does not import the diagram gallery or mount duplicate study UI.
   useEffect(() => {
     let cancelled = false;
     Promise.all([
       import('../data/startupShowcase.js'),
-      import('../diagrams/index.js'),
-      import('../diagrams/kit.jsx'),
-    ]).then(([data, registry, diagramKit]) => {
+      import('../data/resourceCatalog.js'),
+    ]).then(([data, resources]) => {
       if (cancelled) return;
       setShowcaseData({
         modules: data.STARTUP_SHOWCASE_MODULES,
-        timeline: data.STARTUP_SHOWCASE_TIMELINE,
-        diagrams: registry.DIAGRAMS,
-        DgCtx: diagramKit.DgCtx,
-        featurePreviews: data.STARTUP_FEATURE_PREVIEWS,
+        papers: resources.DRIVE_RESOURCES.filter((item) => ['pyqs', 'mqps'].includes(item.category)),
       });
       setShowcaseReady(true);
     }).catch(() => {
@@ -515,9 +253,8 @@ export default function StartupExperience({ children }) {
     errorRef.current = error;
   }, [error]);
 
-  // A single frame-paced clock advances one integer at a time over the full
-  // 20-second intro. Early app readiness never shortens the presentation; if
-  // initialization is still pending at 99%, the loader waits there until ready.
+  // Keep the original sequential 20-second 1–100 counter and readiness gate.
+  // The interval is a clock only: each due tick increments the value by exactly one.
   useEffect(() => {
     sequenceStartedAtRef.current = Date.now();
     nextProgressAtRef.current = sequenceStartedAtRef.current + STARTUP_SEQUENCE_STEP_INTERVAL_MS;
@@ -606,9 +343,7 @@ export default function StartupExperience({ children }) {
     setAttempt((current) => current + 1);
   };
 
-  const status = error
-    ? 'Initialization failed'
-    : getStartupStatus(progress);
+  const status = error ? 'Initialization failed' : getStartupStatus(progress);
   const statusDetail = error
     ? 'The learning workspace could not finish starting. Retry to mount the application again.'
     : completed
@@ -626,77 +361,72 @@ export default function StartupExperience({ children }) {
 
       {visible && (
         <section
-          className={'cinematic-intro' + (leaving ? ' is-leaving' : '') + (reducedMotion ? ' is-reduced-motion' : '') + (completed ? ' is-complete' : '') + (skipRequested ? ' is-skip-pending' : '')}
+          className={'startup-intro' + (leaving ? ' is-leaving' : '') + (reducedMotion ? ' is-reduced-motion' : '') + (completed ? ' is-complete' : '') + (skipRequested ? ' is-skip-pending' : '')}
           role="region"
-          aria-label="CNR-IA-2 system initialization"
+          aria-label="CNR-IA-2 startup introduction"
           aria-busy={!completed && !error}
         >
-          <div className="cinematic-intro-atmosphere" aria-hidden="true" />
-          <header className="cinematic-intro-header">
-            <a className="cinematic-intro-brand" href="#/" aria-label="CNR-IA-2 home">
-              <span className="cinematic-intro-brand-mark"><Leaf size={19} /></span>
-              <span><strong>CNR-IA-2</strong><small>CONSERVATION & NATURAL RESOURCES</small></span>
+          <div className="si-atmosphere" aria-hidden="true" />
+          <header className="si-header">
+            <a className="si-brand" href="#/" aria-label="CNR-IA-2 home">
+              <span className="si-brand-mark"><Leaf size={19} /></span>
+              <span><strong>CNR-IA-2</strong><small>CONSERVATION OF NATURAL RESOURCES</small></span>
             </a>
+            <span className="si-course-pill">VTU <i /> BCV755B <i /> 2022 SCHEME</span>
             {!error ? (
-              <button
-                type="button"
-                className="cinematic-intro-skip"
-                onClick={skipIntro}
-                disabled={skipRequested}
-                aria-label={skipRequested ? 'Intro skipped; waiting for application initialization' : 'Skip Intro'}
-              >
-                Skip Intro
+              <button type="button" className="si-skip" onClick={skipIntro} disabled={skipRequested}>
+                {skipRequested ? 'Waiting for workspace…' : 'Skip intro'} <ArrowRight size={14} />
               </button>
             ) : null}
           </header>
 
-          <main className="cinematic-intro-main">
-            <div className="cinematic-intro-copy">
-              <h1>Your learning universe is <em>coming online.</em></h1>
+          <main className="si-main">
+            <section className="si-progress-column" aria-label="Application loading progress">
+              <span className="si-eyebrow"><span className="si-live-dot" /> LEARNING WORKSPACE INITIALIZATION</span>
+              <h1>Prepare with purpose.<br /><em>Understand every module.</em></h1>
+              <p className="si-lead">A focused VTU study space for BCV755B — organized resources, structured answers and tools to guide your revision.</p>
 
-              <div className={'ci-system-state' + (completed ? ' is-ready' : '')} aria-live="polite">
-                <div className="ci-state-icon"><Activity size={17} /></div>
-                <div className="ci-state-copy">
-                  <span>{error ? 'INITIALIZATION ERROR' : completed ? 'ENVIRONMENT STATUS' : 'INITIALIZATION STATUS'}</span>
-                  <strong>{status}</strong>
-                  <small>{statusDetail}</small>
-                </div>
-                <span className={'ci-state-indicator' + (completed ? ' is-ready' : '')} />
+              <div className={'si-status-panel' + (completed ? ' is-ready' : '')} aria-live="polite">
+                <span className="si-status-icon"><Activity size={17} /></span>
+                <div><small>{error ? 'INITIALIZATION ERROR' : completed ? 'WORKSPACE STATUS' : 'CURRENT STATUS'}</small><strong>{status}</strong><p>{statusDetail}</p></div>
+                <span className="si-status-light" />
               </div>
 
               {error ? (
-                <div className="ci-error-panel" role="alert">
+                <div className="si-error-panel" role="alert">
                   <strong>We couldn’t start ExamPrep.</strong>
                   <p>Your study data has not been changed. Retry the startup process to recover the learning workspace.</p>
-                  <button type="button" className="ci-retry-button" onClick={retryInitialization}>Retry initialization</button>
+                  <button type="button" className="si-retry" onClick={retryInitialization}>Retry initialization</button>
                 </div>
               ) : (
-                <div className="cinematic-progress-panel">
-                  <div className="cinematic-progress-heading">
-                    <span>Workspace initialization</span>
-                    <strong className="cinematic-percentage" aria-live="off"><span className="ci-counter-value" key={progress}>{String(progress).padStart(2, '0')}</span><span>%</span></strong>
+                <div className="si-progress-panel">
+                  <div className="si-progress-heading"><span>Application loading</span><strong className="si-percentage" aria-live="off"><span key={progress}>{String(progress).padStart(2, '0')}</span><i>%</i></strong></div>
+                  <div className="si-progress-track" role="progressbar" aria-label="Application initialization progress" aria-valuemin={1} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={progress + '% — ' + status}>
+                    <span className="si-progress-fill" style={{ width: progress + '%' }} />
                   </div>
-                  <div
-                    className="cinematic-progress-track"
-                    role="progressbar"
-                    aria-label="Application initialization progress"
-                    aria-valuemin={1}
-                    aria-valuemax={100}
-                    aria-valuenow={progress}
-                    aria-valuetext={progress + '% — ' + status}
-                  >
-                    <span className="cinematic-progress-fill" style={{ width: progress + '%' }} />
-                  </div>
+                  <div className="si-progress-foot"><span>Sequential startup sequence</span><span>{progress}% / 100%</span></div>
                 </div>
               )}
+              <div className="si-trust-row"><span><CheckCircle2 size={13} /> No account required</span><span><CheckCircle2 size={13} /> Study state stays in this browser</span></div>
+            </section>
 
-            </div>
-
-            <div className="ci-visual-column">
-              <StructuralFramework progress={progress} reducedMotion={reducedMotion} showcaseData={showcaseData} />
-            </div>
+            <section className="si-content-column">
+              <div className="si-content-topline"><span>DISCOVER CNR-IA-2</span><span>0{Math.max(1, getStageIndex(progress) + 1)} / 05</span></div>
+              {showcaseReady && showcaseData ? (
+                <ActiveIntroduction key={getStageIndex(progress)} progress={progress} showcaseData={showcaseData} />
+              ) : (
+                <div className="si-loading-content" aria-label="Preparing the CNR study overview"><span className="si-loading-mark"><BookOpen size={20} /></span><strong>Preparing your CNR study overview</strong><p>Loading the published module and resource catalogue…</p></div>
+              )}
+              <div className="si-stage-progress" aria-hidden="true">
+                {INTRO_STAGES.map((stage, stageIndex) => <span key={stage.start} className={getStageIndex(progress) === stageIndex ? 'is-active' : getStageIndex(progress) > stageIndex ? 'is-done' : ''} />)}
+              </div>
+            </section>
           </main>
 
+          <footer className="si-footer">
+            <span><b>CNR-IA-2</b> · BCV755B · CONSERVATION OF NATURAL RESOURCES</span>
+            <span>Understand <i /> Explore <i /> Practise <i /> Revise</span>
+          </footer>
         </section>
       )}
     </>

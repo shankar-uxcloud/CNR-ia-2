@@ -38,9 +38,9 @@ test('module explorer exposes searchable topics, filters and working existing de
   assert.match(source, /#\/q\//);
 });
 
-test('premium system intro mounts the app underneath one overlay and uses real readiness', () => {
+test('premium startup introduction preserves app readiness and uses real CNR data', () => {
   const source = read('src/components/StartupExperience.jsx');
-  const css = read('src/components/CinematicIntro.css');
+  const css = read('src/components/StartupExperience.css');
   assert.match(source, /const \[visible, setVisible\] = useState\(true\)/);
   assert.match(source, /<StartupErrorBoundary key=\{attempt\}/);
   assert.match(source, /\{children\}/);
@@ -49,15 +49,19 @@ test('premium system intro mounts the app underneath one overlay and uses real r
   assert.match(source, /progressRef\.current = next/);
   assert.match(source, /next === 100 && appReadyRef\.current/);
   assert.match(source, /prefers-reduced-motion: reduce/);
-  assert.match(source, /className="cinematic-intro-skip"/);
-  assert.match(source, /Skip Intro/);
+  assert.match(source, /className="si-skip"/);
+  assert.match(source, /Skip intro/);
   assert.match(source, /const skipIntro = useCallback/);
   assert.match(source, /skipRequestedRef\.current/);
-  assert.match(css, /cinematic-intro\.is-skip-pending/);
-  assert.match(source, /ci-structure-art/);
+  assert.match(source, /STARTUP_SEQUENCE_DURATION_MS/);
+  assert.match(source, /STARTUP_SEQUENCE_STEP_INTERVAL_MS/);
+  assert.match(source, /STARTUP_READY_STEP_INTERVAL_MS/);
+  assert.match(source, /progressRef\.current \+ 1/);
+  assert.match(source, /ActiveIntroduction/);
+  assert.match(source, /STARTUP_SHOWCASE_MODULES/);
   assert.match(source, /aria-valuenow=\{progress\}/);
+  assert.match(css, /startup-intro\.is-skip-pending/);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /ci-structure-stage/);
 });
 
 test('all five syllabus modules have distinct real-photo hero and card imagery', () => {
@@ -65,11 +69,9 @@ test('all five syllabus modules have distinct real-photo hero and card imagery',
   const page = read('src/pages/NexusWelcome.jsx');
   const styles = read('src/styles/module-photos.css');
   const welcomeStyles = read('src/pages/NexusWelcome.css');
-  for (const moduleNumber of [1, 2, 3, 4, 5]) {
-    assert.match(photos, new RegExp('^\\s*' + moduleNumber + ': \\{', 'm'), 'missing photo for module ' + moduleNumber);
-  }
-  assert.equal(photos.split('images.unsplash.com/photo-').length - 1, 5, 'each module must use its own Unsplash photograph');
-  assert.equal((photos.match(/alt: '/g) || []).length, 5, 'each photograph needs descriptive alternative text');
+  for (const moduleNumber of [1, 2, 3, 4, 5]) assert.match(photos, new RegExp('^\\s*' + moduleNumber + ': \\{', 'm'), 'missing photo for module ' + moduleNumber);
+  assert.equal(photos.split('images.unsplash.com/photo-').length - 1, 5);
+  assert.equal((photos.match(/alt: '/g) || []).length, 5);
   assert.match(page, /<ModulePhotography moduleNumber=\{module\.number\} variant="tile" \/>/);
   assert.match(page, /<ModulePhotography moduleNumber=\{activeModule\.number\} variant="hero" \/>/);
   assert.match(welcomeStyles, /cnr-module-detail-visual-grid/);
