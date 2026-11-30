@@ -59,6 +59,7 @@ export default function UniversalAnswerNavigation({ contentId, label = 'On this 
   const [activeId, setActiveId] = useState('');
   const progressRef = useRef(null);
   const percentRef = useRef(null);
+  const progressTrackRef = useRef(null);
   const rootRef = useRef(null);
 
   const updateProgress = useCallback(() => {
@@ -68,12 +69,12 @@ export default function UniversalAnswerNavigation({ contentId, label = 'On this 
     const maxDistance = Math.max(0, rect.height - window.innerHeight);
     let progress = maxDistance > 0
       ? Math.min(1, Math.max(0, -rect.top / maxDistance))
-      : (rect.bottom <= window.innerHeight ? 1 : 0);
+      : (rect.top <= 0 && rect.bottom <= window.innerHeight ? 1 : 0);
     if (rect.top > window.innerHeight || rect.bottom < 0) progress = rect.bottom < 0 ? 1 : 0;
     const value = Math.round(progress * 100);
     progressRef.current.style.width = value + '%';
     percentRef.current.textContent = value + '%';
-    progressRef.current.setAttribute('aria-valuenow', String(value));
+    progressTrackRef.current?.setAttribute('aria-valuenow', String(value));
   }, []);
 
   useEffect(() => {
@@ -137,7 +138,7 @@ export default function UniversalAnswerNavigation({ contentId, label = 'On this 
     return () => observer.disconnect();
   }, [items]);
 
-  const navigate = (item) => {
+  const navigate = (item, updateHistory = true) => {
     const target = document.getElementById(item.id);
     if (!target) return;
     const hidden = target.closest('[hidden]');
@@ -146,7 +147,10 @@ export default function UniversalAnswerNavigation({ contentId, label = 'On this 
       const trigger = section?.querySelector('h2 button[aria-expanded="false"]');
       trigger?.click();
     }
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (updateHistory && window.history?.pushState) {
+      window.history.pushState({ ...(window.history.state || {}), __cnrAnswerSection: item.id }, '', window.location.href);
+    }
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       target.focus({ preventScroll: true });
@@ -154,13 +158,23 @@ export default function UniversalAnswerNavigation({ contentId, label = 'On this 
     setActiveId(item.id);
   };
 
+  useEffect(() => {
+    const onPopState = (event) => {
+      const id = event.state?.__cnrAnswerSection;
+      const item = items.find((entry) => entry.id === id);
+      if (item) navigate(item, false);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [items]);
+
   return (
     <section className={'uar-panel no-print ' + className} aria-label="Answer navigation and reading progress">
       <div className="uar-progress-row">
         <div className="uar-progress-title"><BookOpen size={16} aria-hidden="true"/><span>Reading progress</span></div>
         <strong ref={percentRef} className="uar-percent" aria-live="off">0%</strong>
       </div>
-      <div className="uar-progress-track" role="progressbar" aria-label="Answer reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div ref={progressTrackRef} className="uar-progress-track" role="progressbar" aria-label="Answer reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span ref={progressRef} className="uar-progress-fill"/>
       </div>
       {items.length > 0 && (
