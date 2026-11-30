@@ -72,12 +72,12 @@ export default function DecJan2026() {
   const presentationFor = (id) => presentationModes[id] || 'original';
   const setPresentationFor = (id, mode) => setPresentationModes((current) => ({ ...current, [id]: mode }));
   const [activeModule, setActiveModule] = useState(1);
-  const visibleQuestionNavItems = questionNavItems.filter((item) => Number(item.module.match(/^Module (\\d+)/)?.[1]) === activeModule);
+  const visibleQuestionNavItems = questionNavItems.filter((item) => Number(item.module.match(/^Module (\d+)/)?.[1]) === activeModule);
   const [activeQuestion, setActiveQuestion] = useState(() => questionNavItems[0]?.id ?? '');
   const activeQuestionIndex = visibleQuestionNavItems.findIndex((item) => item.id === activeQuestion);
   const handleModuleChange = (module) => {
     setActiveModule(Number(module));
-    const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\\d+)/)?.[1]) === Number(module));
+    const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\d+)/)?.[1]) === Number(module));
     if (firstQuestion) {
       setActiveQuestion(firstQuestion.id);
       if (window.location.hash !== '#' + firstQuestion.id) window.history.replaceState(null, '', '#' + firstQuestion.id);
@@ -93,7 +93,7 @@ export default function DecJan2026() {
   useEffect(() => {
     const syncHash = () => {
       const id = window.location.hash.slice(1);
-      if (questionNavItems.some((item) => item.id === id && Number(item.module.match(/^Module (\\d+)/)?.[1]) === activeModule)) {
+      if (questionNavItems.some((item) => item.id === id && Number(item.module.match(/^Module (\d+)/)?.[1]) === activeModule)) {
         setActiveQuestion(id);
         document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
@@ -117,7 +117,7 @@ export default function DecJan2026() {
     <div className="flex flex-wrap items-center gap-2">
       <span className="chip"><CalendarDays size={14}/> December 2025 / January 2026</span>
       <span className="chip">BCV755B</span>
-      <span className="chip">Module 1 · Land</span>
+      <span className="chip">Module {activeModule} · {({1: "Land", 2: "Water", 3: "Air", 4: "Biodiversity", 5: "Global Warming and EIA"})[activeModule]}</span>
     </div>
     <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">VTU Question Paper with Answers</h1>
     <p className="mt-3 max-w-3xl leading-7 text-mute">Conservation of Natural Resources — exam-oriented answers with module mapping and source references. Answers are being added question by question.</p>
