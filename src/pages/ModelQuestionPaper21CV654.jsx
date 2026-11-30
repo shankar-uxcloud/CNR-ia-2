@@ -69,7 +69,7 @@ export default function ModelQuestionPaper21CV654() {
   const questionNavigatorGroups=useMemo(()=>groups.map(g=>({id:'question-'+g.number,label:'Q'+g.number,items:g.parts.map(p=>({id:'answer-'+g.number+'-'+p.code,label:g.number+')'+(p.code.match(/\(([a-z])\)/)?.[1] || '')+')',question:p.question,module:'Module '+g.module}))})),[groups]);
   return <main className="mx-auto max-w-6xl px-4 py-7 sm:px-8 sm:py-10">
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div><p className="eyebrow">21CV654 · CONSERVATION OF NATURAL RESOURCES</p><h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Complete Model Paper Answers</h1><p className="mt-3 max-w-3xl leading-7 text-mute">All five modules · every sub-question · expanded study answers, based on the supplied BCV755B module notes.</p></div>
+      <div><p className="eyebrow">21CV654 · SUPPLEMENTARY MODEL PAPER · CONSERVATION OF NATURAL RESOURCES</p><h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Complete Model Paper Answers</h1><p className="mt-3 max-w-3xl leading-7 text-mute">All five modules · every sub-question · expanded study answers, based on the supplied BCV755B module notes.</p></div>
       <button onClick={()=>window.print()} className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold"><Printer size={16}/> Print answers</button>
     </div>
     <section className="mt-6 grid gap-3 sm:grid-cols-3">
