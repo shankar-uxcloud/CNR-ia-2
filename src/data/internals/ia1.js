@@ -8,7 +8,7 @@ export const IA1_META = {
   assessment: 'IA-1',
   duration: '1 hour',
   maximumMarks: 25,
-  instruction: 'Answer any THREE full questions. Each full question carries 10 marks; the paper contains five full questions. Each subquestion carries 5 marks.',
+  instruction: 'Answer any THREE full questions as stated in the supplied brief. Each subquestion carries 5 marks. The stated 25-mark maximum requires confirmation because three complete two-part questions would total 30 marks.',
 };
 
 export const IA1_GROUPS = [
