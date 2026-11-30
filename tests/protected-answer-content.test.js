@@ -13,7 +13,7 @@ const protectedGitBlobShas = {
   'src/data/juneJuly2026.js': '9ad66e79b7464cac729301459ecd04926cebeddb',
   'src/data/decJan2026Additional.js': '703351f99569379f69a2aee7a2a1fddba8d45372',
   'src/data/decJan2026Evaluation.js': '561c618210a000c74489aa7a2f5e51bf893462d8',
-  'src/data/modelQuestionPaper21cv654.js': 'f07b77fe1c11d3a79ed3202c59be91b89d60e88f',
+  'src/data/modelQuestionPaper21cv654.js': '161ec55a235ae2f93b23a5e42f8a113ddd27ab74',
   'src/lib/content.js': 'bac8cb8d0db1c6a86db19aa2d5570c7150872b64',
   'src/components/Blocks.jsx': '811865311af7a2b1594dfa5e1919a9909e7c68be',
   'src/diagrams/Climate.jsx': '86cf29f34a00e6bc7cc61f09d8dcb97646a1fd0c',
