@@ -116,7 +116,7 @@ test('existing app composition and initialization recovery remain intact', () =>
   assert.match(source, /Retry initialization/);
   assert.match(source, /const restartProgress = skipRequestedRef\.current \? 99 : 1/);
   assert.match(source, /setAttempt\(\(current\) => current \+ 1\)/);
-  assert.equal((source.match(/<section/g) || []).length, 3);
+  assert.equal((source.match(/<section/g) || []).length, 4);
 });
 
 test('redesigned loader is theme-token based, responsive and reduced-motion aware', () => {
