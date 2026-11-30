@@ -41,6 +41,7 @@ function ModuleCubeFace({ module, face, active, flipped, diagrams, DgCtx }) {
           <div className="ci-module-panel-heading">
             <h3>{module.title}{module.secondaryHeading ? <small> / {module.secondaryHeading}</small> : null}</h3>
             <p>{module.description}</p>
+            <span className="ci-module-content-status">{module.contentStatus}</span>
           </div>
           <div className="ci-module-topic-block">
             <div className="ci-module-topic-list">
