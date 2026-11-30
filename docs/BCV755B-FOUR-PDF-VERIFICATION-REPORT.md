@@ -90,8 +90,8 @@ Long-form answer locations retained: the six Dec/Jan core answers remain in `src
 ## Validation
 
 - Source transcription: 70 original subquestions retained; original marks checked against the scans.
-- Dataset QA: existing tests require 20 June/July records, 14 additional Dec/Jan records, 30 model-paper records, unique IDs, complete structured sections and at least 150 words per expanded model-paper answer.
-- **Automated tests:** 351 passed, 0 failed (GitHub Actions run #621, `npm test`).
+- Dataset QA: existing tests require 20 June/July records, 14 additional Dec/Jan records, 30 model-paper records, unique IDs and complete structured sections. The new answer-depth test checks all 20 June/July 10-mark answers and all 14 additional Dec/Jan long-form answers at 150+ words; existing model-paper tests check all 30 model answers at 150+ words. The six Dec/Jan core answers remain in the existing page and use the original 10-mark format split into two 5-mark answer sections.
+- **Automated tests:** 352 passed, 0 failed (GitHub Actions run #625, `npm test`).
 - **Production build:** passed (same run; Vite build completed successfully in 5.35 seconds).
 - The first CI attempt exposed two stale test expectations caused by the new verification metadata and the corrected model-paper source reference. Both expectations were updated; the final run passed all tests and the production build.
 - `npm ci` reported 2 dependency audit advisories (1 moderate, 1 high); no dependency versions were changed in this PR.
