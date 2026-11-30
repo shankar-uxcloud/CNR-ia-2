@@ -1534,3 +1534,23 @@
     background: var(--surface-primary);
   }
 }
+
+
+/* Keep the existing interactive curriculum cube in its own bounded visual stage. */
+.ci-orbit-showcase {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  aspect-ratio: 1.42;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--ci-accent) 22%, var(--border-color));
+  border-radius: 17px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface-primary) 34%, transparent), color-mix(in srgb, var(--surface-secondary) 22%, transparent));
+}
+@media (max-width: 760px) {
+  .ci-orbit-showcase { min-height: 320px; aspect-ratio: 1.12; border-radius: 13px; }
+}
+@media (max-width: 390px) {
+  .ci-orbit-showcase { min-height: 300px; }
+}
