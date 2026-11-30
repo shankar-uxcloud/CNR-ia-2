@@ -58,6 +58,8 @@ test('academic diagrams identify source PDF pages and disclose when no figure nu
 test('June/July navigator is generated from the separate twenty-answer examination collection', () => {
   assert.ok(page.includes('<HorizontalQuestionNavigator groups={questionNavigatorGroups}'));
   assert.ok(page.includes('hashRoute="/question-papers/june-july-2026"'));
-  assert.ok(page.includes("visible.filter((item) => item.question.startsWith('Q' + number + '('))"));
+  assert.ok(page.includes("EXAM_ANSWERS.filter((item) => item.question.startsWith('Q' + number + '('))"));
+  assert.ok(page.includes('onNavigate={handleQuestionNavigatorNavigate}'));
+  assert.ok(page.includes('observationKey={moduleFilter + \' :\' + search}') || page.includes("observationKey={moduleFilter + ':' + search}"));
   assert.equal([...data.matchAll(/answer\('q\d+[ab]'/g)].length,20);
 });
