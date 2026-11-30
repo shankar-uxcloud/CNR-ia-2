@@ -336,6 +336,10 @@ function Nav({ path, onNavigate, collapsed = false, instance = 'desktop' }) {
             <b>{Math.round(progress * 100)}%</b>
           </span>
         </div>
+        <div className="sidebar-progress-track" role="progressbar" aria-label="Questions completed"
+          aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={completedQuestions} aria-valuetext={completedQuestions + ' of ' + totalQuestions + ' questions completed'}>
+          <span style={{ width: (progress * 100) + '%' }} />
+        </div>
       </a>
     </nav>
   );
