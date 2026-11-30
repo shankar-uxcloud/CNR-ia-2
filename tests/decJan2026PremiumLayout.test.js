@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 
 const page = readFileSync(new URL('../src/pages/DecJan2026.jsx', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../src/styles/premium-sitewide.css', import.meta.url), 'utf8');
+const navigatorStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+const navigator = readFileSync(new URL('../src/components/HorizontalQuestionNavigator.jsx', import.meta.url), 'utf8');
 const data = readFileSync(new URL('../src/data/decJan2026Additional.js', import.meta.url), 'utf8');
 
 test('Dec-Jan paper retains six authored anchors and fourteen data-driven answers', () => {
@@ -26,7 +28,8 @@ test('layout uses theme tokens, responsive overflow handling and print rules', (
   for (const token of required) assert.ok(styles.includes(token), 'missing layout support: ' + token);
 });
 
-test('horizontal question navigation behavior remains present', () => {
-  const required = ['question-nav-groups', 'question-nav-chip', 'navigateToQuestion', 'IntersectionObserver', 'popstate', 'hashchange', 'Viewing:'];
-  for (const token of required) assert.ok(page.includes(token), 'missing navigation feature: ' + token);
+test('shared horizontal question navigation behavior remains present', () => {
+  assert.ok(page.includes('<HorizontalQuestionNavigator groups={questionNavigatorGroups}'));
+  for (const token of ['horizontal-question-track', 'horizontal-question-group-separator', 'navigateTo', 'IntersectionObserver', 'popstate', 'hashchange', 'Viewing:']) assert.ok(navigator.includes(token), 'missing navigation feature: ' + token);
+  for (const token of ['.horizontal-question-navigator', '.horizontal-question-chip', 'overflow-x:auto', 'scroll-snap-type:x proximity']) assert.ok(navigatorStyles.includes(token), 'missing navigator styling: ' + token);
 });

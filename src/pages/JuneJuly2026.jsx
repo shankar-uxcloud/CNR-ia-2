@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, Printer, Search, Type, X } from 'lucide-react';
 import { EXAM_ANSWERS, EXAM_META, EXAM_MODULES, EXAM_QUESTION_PAPER } from '../data/juneJuly2026';
 import './JuneJuly2026.css';
@@ -100,6 +100,22 @@ export default function JuneJuly2026() {
     const matches = !q || [item.question, item.title, item.intro, item.conclusion, item.source, ...item.sections.flatMap((s) => [s.heading, ...s.points])].join(' ').toLowerCase().includes(q);
     return matches && item.module === Number(moduleFilter);
   }), [search, moduleFilter]);
+  const questionNavigatorGroups = useMemo(() => Array.from({ length: 10 }, (_, index) => {
+    const number = index + 1;
+    const groupItems = EXAM_ANSWERS.filter((item) => item.question.startsWith('Q' + number + '(')).map((item) => ({
+      id: item.id,
+      label: number + ')' + (item.question.match(/\(([a-z])\)/)?.[1] || '') + ')',
+      question: EXAM_QUESTION_PAPER.flatMap((paperGroup) => [...paperGroup.parts, ...paperGroup.alternative]).find((part) => part.id === item.id)?.text || item.title,
+      module: item.module,
+    }));
+    return { id: 'question-' + number, label: 'Q' + number, items: groupItems };
+  }).filter((group) => group.items.length), []);
+  const handleQuestionNavigatorNavigate = useCallback((item, { targetAvailable }) => {
+    if (!targetAvailable) {
+      setSearch('');
+      setModuleFilter(String(item.module));
+    }
+  }, []);
   const percent = Math.round((completed.length / EXAM_ANSWERS.length) * 100);
   const toggle = (list, setter, id) => setter((old) => old.includes(id) ? old.filter((value) => value !== id) : [...old, id]);
   const navigateTo = (index) => { const item = visible[index]; if (!item) return; document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -136,6 +152,8 @@ export default function JuneJuly2026() {
     </section>
 
     <ModuleTabs value={Number(moduleFilter)} onChange={(module) => setModuleFilter(String(module))} className="jj-module-tabs-spacing" />
+
+    <HorizontalQuestionNavigator groups={questionNavigatorGroups} title="June / July 2026 question navigator" hashRoute="/question-papers/june-july-2026" observationKey={moduleFilter + ':' + search} onNavigate={handleQuestionNavigatorNavigate} />
 
     <div id={`cnr-module-panel-${moduleFilter}`} role="tabpanel" aria-labelledby={`cnr-module-tab-${moduleFilter}`}>
     {EXAM_MODULES.map((mod) => {
