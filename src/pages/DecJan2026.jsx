@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import HorizontalQuestionNavigator from '../components/HorizontalQuestionNavigator';
 import { additionalDecJanAnswers, moduleNames } from '../data/decJan2026Additional';
 import { evaluationScheme } from '../data/decJan2026Evaluation';
 import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
@@ -24,6 +25,15 @@ const questionNavItems = [...coreQuestionNavItems, ...additionalDecJanAnswers.ma
     module: 'Module ' + answer.module + ' · ' + moduleNames[answer.module],
   };
 })];
+
+const questionNavigatorGroups = Array.from({ length: 10 }, (_, index) => {
+  const number = index + 1;
+  return {
+    id: 'question-' + number,
+    label: 'Q' + number,
+    items: questionNavItems.filter((item) => item.label.startsWith(number + ')')),
+  };
+}).filter((group) => group.items.length);
 
 const sections = [
   {
@@ -71,47 +81,27 @@ export default function DecJan2026() {
   const presentationFor = (id) => presentationModes[id] || 'original';
   const setPresentationFor = (id, mode) => setPresentationModes((current) => ({ ...current, [id]: mode }));
   const [activeModule, setActiveModule] = useState(1);
-  const visibleQuestionNavItems = questionNavItems.filter((item) => Number(item.module.match(/^Module (\d+)/)?.[1]) === activeModule);
-  const [activeQuestion, setActiveQuestion] = useState(() => questionNavItems[0]?.id ?? '');
-  const activeQuestionIndex = visibleQuestionNavItems.findIndex((item) => item.id === activeQuestion);
+  const questionNavigatorGroups = useMemo(() => Array.from({ length: 10 }, (_, index) => {
+    const number = index + 1;
+    return {
+      id: 'question-' + number,
+      label: 'Q' + number,
+      items: questionNavItems.filter((item) => item.label.startsWith(number + ')')),
+    };
+  }).filter((group) => group.items.length), []);
   const handleModuleChange = (module) => {
     setActiveModule(Number(module));
-    const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\d+)/)?.[1]) === Number(module));
+    const firstQuestion = questionNavItems.find((item) => Number(item.module.match(/^Module (\\d+)/)?.[1]) === Number(module));
     if (firstQuestion) {
-      setActiveQuestion(firstQuestion.id);
       requestAnimationFrame(() => document.getElementById(firstQuestion.id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
-      if (window.location.hash !== '#' + firstQuestion.id) window.history.replaceState(null, '', '#' + firstQuestion.id);
+      const hash = '#' + firstQuestion.id;
+      if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
     }
   };
-  const navigateToQuestion = (id, updateHistory = true) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    if (updateHistory && window.location.hash !== '#' + id) window.history.pushState(null, '', '#' + id);
-    setActiveQuestion(id);
-    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  };
-  useEffect(() => {
-    const syncHash = () => {
-      const id = window.location.hash.slice(1);
-      if (questionNavItems.some((item) => item.id === id && Number(item.module.match(/^Module (\d+)/)?.[1]) === activeModule)) {
-        setActiveQuestion(id);
-        document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-    };
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible[0]?.target.id) {
-        const id = visible[0].target.id;
-        setActiveQuestion(id);
-        if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
-      }
-    }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
-    document.querySelectorAll('[data-question-anchor][data-module="' + activeModule + '"]').forEach((element) => observer.observe(element));
-    window.addEventListener('popstate', syncHash);
-    window.addEventListener('hashchange', syncHash);
-    if (window.location.hash) requestAnimationFrame(syncHash);
-    return () => { observer.disconnect(); window.removeEventListener('popstate', syncHash); window.removeEventListener('hashchange', syncHash); };
-  }, [activeModule]);
+  const handleNavigatorActiveChange = useCallback((item) => {
+    const module = Number(item.module.match(/^Module (\\d+)/)?.[1]);
+    if (module) setActiveModule(module);
+  }, []);
   return <main id={`cnr-module-panel-${activeModule}`} className="study-page decjan-module-page mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-10" data-active-module={activeModule} aria-labelledby={`cnr-module-tab-${activeModule}`} data-answer-presentation="original" style={{ '--study-font-scale': fontScale }}>
     <a href="#/mqps" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><ArrowLeft size={16}/> Question papers</a>
     <div className="flex flex-wrap items-center gap-2">
@@ -128,17 +118,7 @@ export default function DecJan2026() {
     </div>
     <section className="study-reading-tools mt-6 card p-4 sm:p-5" aria-label="Reading appearance controls"><div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-2"><Type size={19} className="text-brand"/><div><h2 className="font-bold">Comfortable reading</h2><p className="text-xs text-mute">Adjust text size across the whole answer page.</p></div></div><div className="flex items-center gap-2" role="group" aria-label="Adjust reading text size"><button type="button" className="study-size-button" onClick={() => setFontScale(v => Math.max(0.9, Number((v - 0.1).toFixed(1))))} aria-label="Decrease text size" disabled={fontScale <= 0.9}><Minus size={16}/><span>A−</span></button><span className="study-size-value" aria-live="polite">{Math.round(fontScale * 100)}%</span><button type="button" className="study-size-button" onClick={() => setFontScale(v => Math.min(1.4, Number((v + 0.1).toFixed(1))))} aria-label="Increase text size" disabled={fontScale >= 1.4}><Plus size={16}/><span>A+</span></button><button type="button" className="study-size-button study-reset-button" onClick={() => setFontScale(1)} aria-label="Reset text size"><RotateCcw size={15}/><span>Reset</span></button></div></div></section>
     <ModuleTabs value={activeModule} onChange={handleModuleChange} className="mt-6" />
-    <nav id="question-navigator" className="question-navigator mt-4 card p-4 sm:p-5" aria-label="Question paper navigation">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="eyebrow">JUMP TO ANSWER</p><h2 className="mt-1 text-lg font-extrabold">Question navigator</h2><p className="mt-1 text-xs leading-5 text-mute">Select any subquestion to jump directly to its complete answer. The active tag follows your reading position.</p></div><span className="chip">{visibleQuestionNavItems.length} subquestions</span></div>
-      <div className="question-nav-groups mt-3" aria-label="Questions 1 through 10">
-        {Array.from({ length: 10 }, (_, index) => {
-          const questionNumber = index + 1;
-          const items = visibleQuestionNavItems.filter((item) => item.label.startsWith(questionNumber + ')'));
-          return items.length ? <div key={questionNumber} className="question-nav-group"><span className="question-nav-group-label">Q{questionNumber}</span><div className="question-nav-tags">{items.map((item) => <button key={item.id} type="button" className={'question-nav-chip' + (activeQuestion === item.id ? ' is-active' : '')} aria-current={activeQuestion === item.id ? 'location' : undefined} aria-label={'Go to question ' + item.label + ' — ' + item.question} onClick={() => navigateToQuestion(item.id)}>{item.label}</button>)}</div></div> : null;
-        })}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3"><span className="text-xs text-mute" aria-live="polite">Viewing: {visibleQuestionNavItems[activeQuestionIndex]?.label ?? '—'} · {visibleQuestionNavItems[activeQuestionIndex]?.module ?? ''}</span><div className="flex flex-wrap gap-2"><button type="button" className="question-nav-action" disabled={activeQuestionIndex <= 0} onClick={() => navigateToQuestion(visibleQuestionNavItems[activeQuestionIndex - 1]?.id)}>Previous</button><button type="button" className="question-nav-action" disabled={activeQuestionIndex < 0 || activeQuestionIndex >= questionNavItems.length - 1} onClick={() => navigateToQuestion(visibleQuestionNavItems[activeQuestionIndex + 1]?.id)}>Next</button><button type="button" className="question-nav-action" onClick={() => document.getElementById('question-navigator')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}>Back to navigator ↑</button></div></div>
-    </nav>
+    <HorizontalQuestionNavigator groups={questionNavigatorGroups} onActiveChange={handleNavigatorActiveChange} />
     <section id="q1-a" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q1-a')} className="mt-8 question-answer-anchor">
       <div className="flex items-start gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">1)a)</span>
