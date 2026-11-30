@@ -108,7 +108,7 @@ export default function AnswerStudyTools({
       <div className="answer-study-track"><span style={{ width: percent + '%' }}/></div>
       {tasks.length ? <ul>{tasks.map(task => <li key={task}>
         <label><input type="checkbox" checked={checked.has(task)} onChange={() => toggleTask(task)}/><span>{task}</span></label>
-      </li>) : <p className="text-sm text-mute">No section headings are available for a checklist on this answer.</p>}
+      </li>)}</ul> : <p className="text-sm text-mute">No section headings are available for a checklist on this answer.</p>}
       <button type="button" className="answer-study-reset" onClick={reset}><RotateCcw size={13}/> Reset checklist</button>
     </div>}
   </section>;
