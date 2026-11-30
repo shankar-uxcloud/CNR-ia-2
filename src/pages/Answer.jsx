@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronsDownUp, ChevronsUpDown, ClipboardList, Copy,
-  Eye, FileText, LayoutDashboard, Maximize2, Printer, Settings2, Clock, ListTree, Minus, Plus,
+  Eye, FileText, LayoutDashboard, Maximize2, Printer, Settings2, Clock, Minus, Plus,
 } from 'lucide-react';
 import { QUESTIONS, byId, SUBJECT, MODULES } from '../data/questions';
 import { FIVE_MARK_ANSWERS } from '../data/fiveMarkAnswers';
@@ -70,21 +70,6 @@ function StructuredSection({ s, number, open, toggle }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function Toc({ items, active, onPick, className = '' }) {
-  return (
-    <nav aria-label="Table of contents" className={className}>
-      <ol className="space-y-0.5 border-l border-line">
-        {items.map((s) => (
-          <li key={s.id}>
-            <a href={`#${s.id}`} onClick={(e) => { e.preventDefault(); onPick(s.id); }} aria-current={active === s.id ? 'location' : undefined}
-              className={`-ml-px block border-l-2 py-1.5 pl-3 pr-2 text-[13px] leading-snug transition ${active === s.id ? 'border-brand font-semibold text-brand' : 'border-transparent text-mute hover:text-ink'}`}>{s.title}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
   );
 }
 
