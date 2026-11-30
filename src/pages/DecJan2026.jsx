@@ -112,7 +112,7 @@ export default function DecJan2026() {
     <ModuleTabs value={activeModule} onChange={handleModuleChange} className="mt-6" />
     <HorizontalQuestionNavigator groups={questionNavigatorGroups} onActiveChange={handleNavigatorActiveChange} observationKey={activeModule} />
     <section id="q1-a" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q1-a')} className="mt-8 question-answer-anchor">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-3" data-answer-nav-ignore>
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">1)a)</span>
         <div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold leading-snug">Discuss the ecological and economic importance of land as a natural resource.</h2></div>
       </div>
@@ -133,7 +133,7 @@ export default function DecJan2026() {
     </section>
 
     <section id="q1-b" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q1-b')} className="mt-10 border-t border-line pt-8 question-answer-anchor">
-      <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">1)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold leading-snug">What are the objectives of conservation of landforms? Explain the strategies to conserve landforms.</h2></div></div>
+      <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">1)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold leading-snug">What are the objectives of conservation of landforms? Explain the strategies to conserve landforms.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q1-b')} onChange={(mode) => setPresentationFor('q1-b', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q1-b" title={questionNavItems.find(item => item.id === 'q1-b')?.question} topic="Module 1 · Land" contentElementId="q1-b" printElementId="q1-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction and definition of landforms', 'Objectives of conservation', 'Strategies to conserve landforms', 'Revision diagram', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q1-b" />
@@ -161,7 +161,7 @@ export default function DecJan2026() {
 
 
     <section id="q2-a" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q2-a')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
-      <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">2)a)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold">Explain the indicators of soil health and discuss the strategies to improve soil health.</h2></div></div>
+      <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">2)a)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold">Explain the indicators of soil health and discuss the strategies to improve soil health.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q2-a')} onChange={(mode) => setPresentationFor('q2-a', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q2-a" title={questionNavItems.find(item => item.id === 'q2-a')?.question} topic="Module 1 · Land" contentElementId="q2-a" printElementId="q2-a" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction to soil health', 'Physical indicators', 'Chemical indicators', 'Biological indicators', 'Soil-health improvement strategies', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q2-a" />
@@ -184,7 +184,7 @@ export default function DecJan2026() {
       <section className="card p-5 sm:p-6"><h3 className="font-bold">Q2(a) – Source references</h3><p className="mt-2 text-sm leading-7 text-mute"><b>BCV755B Full Notes.pdf, PDF page 10/57:</b> Soil-health definition and physical, chemical and biological indicators. <b>Pages 10–11/57:</b> Ecological and economic importance of soil. <b>Pages 11–12/57:</b> Soil degradation and need for soil conservation. <b>Page 13/57:</b> Agroforestry and integrated watershed management. The five indicators and four improvement strategies above follow the supplied Q2(a) scheme of evaluation, with explanations supported by the soil-health and sustainable land-management material in the full-notes PDF.</p></section>
     </section>
     <section id="q2-b" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q2-b')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
-      <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">2)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold">Brief the causes and impact of deforestation on land resource.</h2></div></div>
+      <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">2)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold">Brief the causes and impact of deforestation on land resource.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q2-b')} onChange={(mode) => setPresentationFor('q2-b', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q2-b" title={questionNavItems.find(item => item.id === 'q2-b')?.question} topic="Module 1 · Land" contentElementId="q2-b" printElementId="q2-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction to deforestation', 'Major causes', 'Environmental impacts', 'Socio-economic impacts', 'Conservation and restoration measures', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q2-b" />
@@ -224,7 +224,7 @@ export default function DecJan2026() {
     </section>
 
     <section id="q3-a" data-question-anchor data-module="2" data-answer-presentation={presentationFor('q3-a')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
-      <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)a)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Discuss briefly on global water resource.</h2></div></div>
+      <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)a)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Discuss briefly on global water resource.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q3-a')} onChange={(mode) => setPresentationFor('q3-a', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q3-a" title={questionNavItems.find(item => item.id === 'q3-a')?.question} topic="Module 2 · Water" contentElementId="q3-a" printElementId="q3-a" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction to global water resources', 'Global water distribution', 'Freshwater availability', 'Water-resource challenges', 'Conservation measures', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q3-a" />
@@ -239,7 +239,7 @@ export default function DecJan2026() {
       <section className="card p-5 sm:p-6"><h3 className="font-bold">Q3(a) – PDF references</h3><p className="mt-2 text-sm leading-7 text-mute"><b>BCV755B Full Notes.pdf, PDF page 14/57:</b> Module 2 introduction and global water resource overview. <b>Page 15/57:</b> freshwater distribution (68.7% glaciers and ice caps, 30.1% groundwater, 1.2% surface freshwater) and transition to Indian water resources. No numbered source figure is assigned to the distribution in the extracted notes; the chart above is an original study diagram.</p></section>
     </section>
     <section id="q3-b" data-question-anchor data-module="2" data-answer-presentation={presentationFor('q3-b')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
-      <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)b)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Explain briefly inter-basin water transfer and its importance in India.</h2></div></div>
+      <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)b)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Explain briefly inter-basin water transfer and its importance in India.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q3-b')} onChange={(mode) => setPresentationFor('q3-b', mode)} className="mb-4" />
       <AnswerStudyTools answerId="dec-jan-2026-q3-b" title={questionNavItems.find(item => item.id === 'q3-b')?.question} topic="Module 2 · Water" contentElementId="q3-b" printElementId="q3-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Definition and need for inter-basin transfer', 'Surplus and deficit basins', 'Transfer mechanism', 'Indian example', 'Benefits and limitations', 'Revision diagram', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q3-b" />
