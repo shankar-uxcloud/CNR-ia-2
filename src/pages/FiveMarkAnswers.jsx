@@ -274,7 +274,6 @@ export default function FiveMarkAnswers() {
       <nav className="five-mark-question-navigator mt-5" aria-label="Jump to a five-mark question">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-ink">Quick question navigator</h2>
-          <span className="text-xs text-mute">Select a number to jump directly to its answer</span>
         </div>
         <div className="five-mark-question-navigator-track" role="group" aria-label="Five-mark question numbers">
           {filtered.map((item) => (
