@@ -11,7 +11,7 @@ function readState() {
 
 /** Per-answer revision controls. Progress is stored locally without modifying answer content. */
 export default function AnswerStudyTools({
-  answerId, title, topic, readingText = '', copyText = '', contentElementId,
+  answerId, title, topic, readingText = '', copyText = '', contentElementId, printElementId,
   checklist = [], marksLabel = 'Expanded study answer'
 }) {
   const [saved, setSaved] = useState(readState);
@@ -38,6 +38,21 @@ export default function AnswerStudyTools({
   const wordSource = readingText || copyText || tasks.join(' ');
   const readingMinutes = Math.max(1, Math.ceil(wordSource.trim().split(/\s+/).filter(Boolean).length / 200));
   const completionLabel = percent === 100 ? 'Checklist complete' : checked.size ? 'In progress' : 'Not started';
+
+  const printAnswer = () => {
+    if (!printElementId) return;
+    const target = document.getElementById(printElementId);
+    if (!target) return;
+    target.setAttribute('data-print-target', 'true');
+    const reset = () => {
+      target.removeAttribute('data-print-target');
+      document.body.removeAttribute('data-print-answer');
+      window.removeEventListener('afterprint', reset);
+    };
+    document.body.setAttribute('data-print-answer', 'true');
+    window.addEventListener('afterprint', reset);
+    window.print();
+  };
 
   const copyAnswer = async () => {
     let text = copyText;
@@ -81,6 +96,7 @@ export default function AnswerStudyTools({
         <button type="button" onClick={copyAnswer} disabled={!copyText && !contentElementId}>
           <Copy size={15}/>{copied ? 'Copied' : 'Copy answer'}
         </button>
+        {printElementId && <button type="button" onClick={printAnswer}>Print answer</button>}
         <button type="button" onClick={() => setShowChecklist(value => !value)} aria-expanded={showChecklist}>
           <CheckSquare size={15}/>{showChecklist ? 'Hide checklist' : 'Exam checklist'}
         </button>
