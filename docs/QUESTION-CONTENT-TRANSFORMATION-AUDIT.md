@@ -124,7 +124,7 @@ The current 21CV654 answer dataset contains 30 expanded answer strings, approxim
 - [x] Label supplementary material for the three model-paper source gaps and thermal-power EIA applications; partial-coverage items remain explicitly qualified.
 - [ ] Audit diagrams, labels, comparison tables, formulas, examples, keywords, and revision sequences.
 - [ ] Verify every answer's mark-appropriate length and structure.
-- [ ] Run the full test suite and production build; inspect CI results.
+- [x] Run the full test suite and production build; inspect CI results (350 tests passed, 0 failed; Vite build passed in PR #168 run #618).
 - [ ] Test mobile/tablet/desktop and all existing themes; verify navigation, PWA, and localStorage preservation.
 
-**Verification status: source mapping complete for all 70 original subquestions. 54 answer records are source-verified, 13 have partial source coverage, and 3 require clearly labelled supplementary content. Automated tests and the production build remain a completion gate until GitHub Actions reports success; full browser-based visual regression is not claimed.**
+**Verification status: source mapping is complete for all 70 original subquestions. The five-module parallel 5-mark bank has 54 source-verified records, 13 partial-source records and 3 explicit supplement records. PR #168 CI is green (350/350 tests; production build passed). The 13 partial items and 3 source gaps remain disclosed rather than falsely marked complete. No UI code changed; full browser-based visual regression was not run.**
