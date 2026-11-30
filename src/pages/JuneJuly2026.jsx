@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, ListFilter, Printer, Search, Type, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, ChevronUp, FileText, Printer, Search, Type, X } from 'lucide-react';
 import { EXAM_ANSWERS, EXAM_META, EXAM_MODULES, EXAM_QUESTION_PAPER } from '../data/juneJuly2026';
 import './JuneJuly2026.css';
 import ModuleTabs from '../components/ModuleTabs';
