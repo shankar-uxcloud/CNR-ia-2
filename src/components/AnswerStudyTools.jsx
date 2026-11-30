@@ -17,6 +17,7 @@ export default function AnswerStudyTools({
   const [saved, setSaved] = useState(readState);
   const [showChecklist, setShowChecklist] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [domReadingText, setDomReadingText] = useState('');
   const item = saved[answerId] || { bookmarked: false, checked: [] };
   const tasks = useMemo(() => [...new Set(checklist.filter(Boolean))].slice(0, 12), [checklist]);
   useEffect(() => {
@@ -35,7 +36,12 @@ export default function AnswerStudyTools({
   });
   const reset = () => setSaved(current => ({ ...current, [answerId]: { bookmarked: !!item.bookmarked, checked: [] } }));
   const percent = tasks.length ? Math.round((tasks.filter(task => checked.has(task)).length / tasks.length) * 100) : 0;
-  const wordSource = readingText || copyText || tasks.join(' ');
+  useEffect(() => {
+    if (readingText || copyText || !contentElementId) return;
+    const source = document.getElementById(contentElementId);
+    setDomReadingText(source ? (source.innerText || source.textContent || '') : '');
+  }, [contentElementId, readingText, copyText]);
+  const wordSource = readingText || copyText || domReadingText || tasks.join(' ');
   const readingMinutes = Math.max(1, Math.ceil(wordSource.trim().split(/\s+/).filter(Boolean).length / 200));
   const completionLabel = percent === 100 ? 'Checklist complete' : checked.size ? 'In progress' : 'Not started';
 
