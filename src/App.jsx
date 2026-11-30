@@ -5,12 +5,14 @@ import Shell, { Toasts } from './components/Shell';
 import { Skeleton, Empty } from './components/ui';
 import { FileQuestion } from 'lucide-react';
 import StudyAccessHub from './pages/StudyAccessHub';
+import Internals from './pages/Internals';
 import Dashboard from './pages/Dashboard';
 import Library from './pages/Library';
 import PWAStatus from './components/PWAStatus';
 import ConnectivityToast from './components/ConnectivityToast';
 import StartupExperience from './components/StartupExperience';
 
+const IA2 = lazy(() => import('./pages/IA2'));
 const Answer = lazy(() => import('./pages/Answer'));
 const Revision = lazy(() => import('./pages/Revision'));
 const Practice = lazy(() => import('./pages/Practice'));
@@ -39,6 +41,8 @@ const VisualStructuralAnswers = lazy(() => import('./pages/VisualStructuralAnswe
 const JuneJuly2026 = lazy(() => import('./pages/JuneJuly2026'));
 
 function Router({ path }) {
+  if (path === '/internals/ia-2') return <IA2 />;
+  if (path === '/internals') return <Internals />;
   if (path === '/welcome') return <NexusWelcome revisit />;
   if (path === '/learning-hub') return <LearningHub />;
   if (path === '/cnr-notes/all') return <ResourceVault initialCategory="notes" />;
