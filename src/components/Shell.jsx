@@ -169,6 +169,7 @@ const NAV_GROUPS = [
   { id: 'internals', title: 'Internal Assessments', icon: ClipboardCheck, defaultOpen: true, items: [
     { to: '/internals', label: 'Assessment Centre', icon: ClipboardCheck },
     { to: '/internals/ia-1', label: 'IA-1 · BCV755B', icon: FileText },
+    { to: '/internals/ia-2', label: 'IA-2 · BCV755B', icon: FileText },
   ]},
   { id: 'exam', title: 'Exam Preparation', icon: ClipboardCheck, defaultOpen: true, items: [
     { to: '/practice', label: 'Practice Centre', icon: ClipboardCheck },
