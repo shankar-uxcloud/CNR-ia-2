@@ -87,6 +87,7 @@ The other items previously listed here (wildlife-sanctuary examples and addition
 
 Partial-source questions that need careful scope control:
 - Model Q1(a), Q1(b), Q4(c), Q5(b), Q8(a), Q8(b), Q8(c)/Q9(c), Q9(a), Q10(b), Q10(c).
+- The two BCV755B thermal-power-plant EIA answers (December/January Q10(a), June/July Q10(b)) use clearly labelled supplementary applications because the notes' detailed case study is hydropower.
 - Core Q02, Q03, Q04, Q05 and Q07.
 
 ## D. Figure and diagram policy
@@ -99,12 +100,6 @@ All 57 notes pages were text-inspected. Relevant page visuals were also reviewed
 
 ## E. Gate before Phase 3
 
-The following source gaps need the user's approval or additional supplied course material before full answer drafting:
-- Rock-forming minerals (Q6(b)).
-- Physical/biogeochemical weathering (Q6(c)).
-- India wildlife-sanctuary list (Q8(a)).
-- Expanded plant-derived drug examples (Q8(b)).
-- Conjunctive groundwater use diagram (Q3(b)).
-- Five detailed biogeochemical cycles and diagrams (core Q08).
+The three source gaps within the 21CV654 model paper are Q3(b), Q6(b) and Q6(c). Each answer remains explicitly labelled supplementary and is not attributed to the supplied notes. Q8(a) and Q8(b) are partial-coverage questions, with missing examples disclosed. Core Q08 (five detailed biogeochemical cycles) is a separate legacy answer outside the 70-question paper inventory.
 
-Until those sources are supplied, subsequent answer changes must either preserve a clearly marked content-gap note or limit the answer strictly to supported material. No external web research or unsourced model-knowledge expansion is used in this phase.
+No external web research is used in this verification pass. No unsupported material is described as originating from the uploaded notes.
