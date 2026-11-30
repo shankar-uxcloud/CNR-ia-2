@@ -72,7 +72,6 @@ test('palette choices preserve light mode and accessible motion fallbacks', () =
   assert.ok(read('src/styles/utilities.css').includes('max-width: 767px'));
 });
 
-
 test('all neon modes synchronize legacy accents, diagram focus and feedback tokens', () => {
   const contract = ['--neon-cyan:', '--neon-blue:', '--neon-purple:', '--ux-green:', '--diagram-node-active:', '--diagram-node-active-ink:', '--status-info:', '--glow-cyan:'];
   for (const name of ['ultra-cyber', 'arctic', 'purple', 'eco']) {
@@ -84,28 +83,29 @@ test('all neon modes synchronize legacy accents, diagram focus and feedback toke
   }
 });
 
-test('cinematic intro uses an isolated accessible palette and reduced-motion fallback', () => {
-  const startup = read('src/components/CinematicIntro.css');
+test('the startup introduction uses active theme tokens and removes the old 3D animation stage', () => {
+  const startup = read('src/components/StartupExperience.css');
   const component = read('src/components/StartupExperience.jsx');
-  assert.ok(startup.includes('.cinematic-intro'));
-  assert.ok(startup.includes('prefers-reduced-motion: reduce'));
+  assert.ok(startup.includes('.startup-intro'));
+  assert.ok(startup.includes('prefers-reduced-motion:reduce'));
   assert.ok(startup.includes('safe-area-inset-top'));
-  assert.ok(component.includes('StructuralFramework'));
-  assert.ok(component.includes('ci-structure-art'));
-  assert.ok(component.includes('ModuleShowcase'));
+  assert.ok(startup.includes('var(--cyber-accent'));
+  assert.ok(startup.includes('var(--surface-primary'));
+  assert.ok(component.includes('ActiveIntroduction'));
+  assert.ok(component.includes('ModuleCards'));
+  assert.ok(component.includes('PaperCards'));
   assert.ok(component.includes('STARTUP_SHOWCASE_MODULES'));
-  assert.ok(component.includes('cinematic-intro-skip'), 'the loader exposes the requested Skip Intro control');
-  assert.ok(component.includes('Skip Intro'));
+  assert.ok(component.includes('si-skip'));
+  assert.ok(component.includes('Skip intro'));
   assert.ok(component.includes('skipRequestedRef.current'));
   assert.ok(component.includes('STARTUP_SEQUENCE_DURATION_MS'));
   assert.ok(component.includes('STARTUP_SEQUENCE_STEP_INTERVAL_MS'));
   assert.ok(component.includes('STARTUP_READY_STEP_INTERVAL_MS'));
   assert.ok(component.includes('progressRef.current + 1'));
-  assert.ok(!component.includes('STARTUP_EARLY_FINISH_DURATION_MS'));
-  assert.ok(!component.includes('easedProgress'));
+  assert.ok(!component.includes('StructuralFramework'));
+  assert.ok(!component.includes('ci-structure-art'));
   assert.ok(component.includes('next === 100 && appReadyRef.current'));
 });
-
 
 test('dashboard daily focus surfaces due tasks and a data-backed revision recommendation', () => {
   const dashboard = read('src/pages/Dashboard.jsx');
