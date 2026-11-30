@@ -1,3 +1,4 @@
+// Repository-source regression checks intentionally avoid importing Vite-resolved extensionless modules in Node.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
