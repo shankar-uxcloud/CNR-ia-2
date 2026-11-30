@@ -29,19 +29,22 @@ test('shared module tabs expose five accessible horizontal SVG-inspired tabs', a
   assert.match(styles, /prefers-reduced-motion/);
 });
 
-test('December/January page filters its original question anchors by module', async () => {
+test('December/January page retains all original question anchors and syncs module tabs from navigation', async () => {
   const page = await read('../src/pages/DecJan2026.jsx');
   const visibility = await read('../src/pages/DecJan2026.modules.css');
   assert.match(page, /import ModuleTabs from '\.\.\/components\/ModuleTabs'/);
   assert.match(page, /const \[activeModule, setActiveModule\] = useState\(1\)/);
-  assert.match(page, /visibleQuestionNavItems/);
+  assert.match(page, /questionNavigatorGroups = useMemo/);
+  assert.match(page, /questionNavItems\.filter/);
+  assert.match(page, /onActiveChange=\{handleNavigatorActiveChange\}/);
+  assert.match(page, /data-active-module=\{activeModule\}/);
   assert.match(page, /data-module=\{answer\.module\}/);
   for (const module of [1, 2, 3, 4, 5]) {
     assert.match(visibility, new RegExp('data-active-module="' + module + '"'));
   }
   for (const id of ['q1-a', 'q1-b', 'q2-a', 'q2-b']) assert.match(page, new RegExp('id="' + id + '" data-question-anchor data-module="1"'));
   for (const id of ['q3-a', 'q3-b']) assert.match(page, new RegExp('id="' + id + '" data-question-anchor data-module="2"'));
-  assert.match(page, /visibleQuestionNavItems\.filter/);
+  assert.match(page, /handleModuleChange/);
 });
 
 test('June/July page uses the same tabs and filters the existing 20-answer dataset', async () => {
