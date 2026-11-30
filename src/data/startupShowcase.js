@@ -44,6 +44,15 @@ function findDiagramPreview(sections = []) {
   return null;
 }
 
+// Highlight selections are exact entries from the verified BCV755B module topic lists.
+const MODULE_HIGHLIGHT_INDEXES = {
+  1: [5, 3, 8, 9],
+  2: [4, 6, 11, 12],
+  3: [3, 4, 7, 9],
+  4: [1, 4, 7, 17],
+  5: [2, 3, 4, 8],
+};
+
 function makeQuestionPreview(question) {
   if (!question) return null;
   const isTenMark = Boolean(question.code);
@@ -74,6 +83,7 @@ export const STARTUP_SHOWCASE_MODULES = CNR_MODULES.map((module) => {
     eyebrow: module.eyebrow,
     description: module.description,
     topics: module.topics,
+    highlights: MODULE_HIGHLIGHT_INDEXES[module.number].map((index) => module.topics[index]),
     topicCount: module.topics.length,
     questionCounts: {
       fiveMark: fiveMarkQuestions.length,
