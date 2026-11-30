@@ -283,7 +283,7 @@ Domestic water is used for drinking, cooking, bathing, washing and sanitation. I
 3. Industrial sector:
 Industrial use accounts for approximately 8–10% of water use. It includes manufacturing, power generation and other industrial processes. Industrial expansion increases demand for water. A major problem is the discharge of untreated or inadequately treated industrial effluents, which may contaminate surface water and groundwater. Industrial water management must therefore address both the amount withdrawn and the quality of wastewater released.
 
-The three sectors compete for a limited resource. Agriculture requires better irrigation efficiency, households need conservation and safe supply, and industries need efficient processes, wastewater treatment and reuse. Integrated resource planning is necessary to balance demand, protect water quality and ensure equitable and sustainable water availability.`,
+The three sectors compete for a limited resource. Agriculture requires better irrigation efficiency, households need conservation and safe supply, and industries need efficient processes, wastewater treatment and reuse. Integrated resource planning is necessary to balance demand, protect water quality and ensure equitable and sustainable water availability for future generations as well.`,
         },
       },
       {
@@ -400,7 +400,7 @@ AQI categories and effects:
 - Very Poor (301–400): Respiratory illness on prolonged exposure.
 - Severe (401–500): Serious risk of respiratory illness.
 
-AQI helps the public understand air pollution, take precautions and support pollution-control measures.`,
+AQI helps the public understand air pollution, take precautions and support pollution-control measures and informed daily decisions.`,
           10: `The Air Quality Index (AQI) is a system used to communicate the quality of outdoor air to the public in a simple and understandable form. It converts the measured concentrations of different air pollutants into a single index value and commonly uses colour categories to indicate the level of pollution and its associated health risk. The AQI is based on the National Ambient Air Quality Standards (NAAQS).
 
 Significance of AQI:
