@@ -69,13 +69,13 @@ function SourceReferences({ question }) {
 
 function AnswerBody({ answer, format }) {
   if (format === '2') return (
-    <div className="ia2-short-answer">
+    <div className="ia2-short-answer reading ia2-reading">
       <p><Inline text={answer?.text || 'Answer content is being prepared.'}/></p>
       <ul>{(answer?.keyPoints || []).map((point) => <li key={point}><Inline text={point}/></li>)}</ul>
     </div>
   );
   return (
-    <div className={'ia2-long-answer ia2-long-answer-' + format}>
+    <div className={'ia2-long-answer reading ia2-reading ia2-long-answer-' + format}>
       {(answer?.sections || []).map((section) => (
         <section className="ia2-answer-section" key={section.id}>
           <h4>{section.title}</h4>
