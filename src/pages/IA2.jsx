@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpenText, Bookmark, Check, ClipboardList, Co
 import HorizontalQuestionNavigator from '../components/HorizontalQuestionNavigator';
 import { Blocks, Inline } from '../components/Blocks';
 import { useStudy } from '../lib/study';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import {
   IA2_METADATA, IA2_QUESTIONS, IA2_QUESTION_GROUPS, IA2_OR_PAIRS,
   IA2_FORMATS, IA2_ANSWER_BANKS, IA2_SOURCE_CATALOG,
@@ -237,7 +238,8 @@ export default function IA2() {
                     <button type="button" onClick={() => onCopy(question)}><Copy size={15}/>{copiedId === question.id + '-' + format ? <><Check size={14}/> Copied</> : 'Copy answer'}</button>
                     <span>{format === '2' ? 'Quick revision' : format === '5' ? 'Internal examination format' : 'Detailed university preparation'}</span>
                   </div>
-                  <div className="ia2-answer-content"><AnswerBody answer={answer} format={format}/></div>
+                  <UniversalAnswerNavigation contentId={`ia2-reading-${question.id}`} />
+                  <div id={`ia2-reading-${question.id}`} className="ia2-answer-content"><AnswerBody answer={answer} format={format}/></div>
                   <SourceReferences question={question}/>
                 </article>
               );

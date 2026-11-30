@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search, ZoomIn, ZoomOut, Maximize2, Network, BookOpenText } from 'lucide-react';
 import { VISUAL_STRUCTURAL_ANSWERS, VISUAL_PAPER_OPTIONS, VISUAL_COVERAGE_REPORT } from '../data/visualStructuralAnswers';
 import { VisualStructureRenderer } from '../components/VisualStructures';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import './VisualStructuralAnswers.css';
 
 const paperFor = (item) => item.id.startsWith('dec-jan-2026-') ? 'dec-jan'
@@ -105,6 +106,8 @@ export default function VisualStructuralAnswers() {
             <option value="auto">Adaptive structure</option><option value="flow">Flowchart</option><option value="tree">Hierarchical tree</option><option value="block">Block diagram</option><option value="timeline">Step timeline</option><option value="comparison">Comparison chart</option><option value="classification">Classification</option><option value="cycle">Cycle / lifecycle</option><option value="concept">Concept map</option><option value="formula">Formula / calculation layout</option>
           </select>
         </div>
+        <UniversalAnswerNavigation contentId={`visual-reading-${current.id}`} />
+        <div id={`visual-reading-${current.id}`}>
         <div className="visual-answer-canvas mt-3">
           <div className="visual-answer-canvas-inner" style={{ transform: `scale(${zoom})`, width: zoom > 1 ? `${100 / zoom}%` : '100%' }}>
             <VisualStructureRenderer item={current} type={visualType}/>
@@ -121,6 +124,7 @@ export default function VisualStructuralAnswers() {
         {current.diagramAudit.status !== 'complete' && <p className="visual-answer-note mt-4"><strong>Audit warning:</strong> This record needs source content or additional connected diagram structure before it can be marked complete.</p>}
         {current.diagramAudit.sourcePage && <p className="mt-3 text-xs text-mute">Source: handwritten VTU Scheme &amp; Solutions outline, PDF page {current.diagramAudit.sourcePage}.</p>}
         <p className="mt-4 text-[10px] leading-5 text-mute">Structural content source: {current.visualSourceLabel}. Original answer content is displayed in its existing section elsewhere and is not edited by this visual layer.</p>
+        </div>
       </article>}
     </div>
   </main>;

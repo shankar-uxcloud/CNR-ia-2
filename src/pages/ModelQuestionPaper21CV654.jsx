@@ -4,6 +4,7 @@ import HorizontalQuestionNavigator from '../components/HorizontalQuestionNavigat
 import { MODEL_21CV654 } from '../data/modelQuestionPaper21cv654';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import './AnswerPresentation.css';
 
 const MODULES = [1,2,3,4,5];
@@ -99,7 +100,9 @@ export default function ModelQuestionPaper21CV654() {
           </button>
           {expanded&&<div className="border-t border-line px-4 py-5 sm:px-6">
             <AnswerPresentationSwitch value={presentationFor(id)} onChange={(mode)=>setPresentationFor(id,mode)} className="mb-4" />
+            <UniversalAnswerNavigation contentId={`model-reading-${id}`} />
             <AnswerStudyTools answerId={`21cv654-${id}`} title={p.question} topic={'Module ' + g.module + ' · ' + ['','Land and Soil','Water Resources','Air and Air Pollution','Biodiversity','Climate Change and EIA'][g.module]} readingText={p.answer} printElementId={"answer-" + id} copyText={p.question + '\n\n' + p.answer} marksLabel={`${p.marks} marks in original paper · detailed study answer`} checklist={p.answer.split(/\n{2,}/).map((part) => part.match(/^\*\*([^*]+)\*\*/)?.[1]).filter(Boolean).concat(/diagram|flowchart|schematic/i.test(p.answer) ? ['Practise the labelled diagram or flowchart'] : [])} />
+            <div id={`model-reading-${id}`}>
             {presentationFor(id) === 'original' ? <div className="answer-prose whitespace-pre-line text-[15px] leading-8">{formatAnswer(p.answer)}</div> : <div className="space-y-3">
               {p.answer.split(/\n{2,}/).map((paragraph, paragraphIndex) => {
                 const heading = paragraph.match(/^\*\*([^*]+)\*\*/);
@@ -108,6 +111,7 @@ export default function ModelQuestionPaper21CV654() {
                 </StructuredSectionCard>;
               })}
             </div>}
+            </div>
             <div className={'mt-5 rounded-xl border p-3 text-xs leading-5 '+STATUS_CLASS[status]}><strong>{STATUS_LABEL[status]}:</strong> {note}</div>
             <div className="mt-3 rounded-xl bg-sunk p-3 text-xs leading-5 text-mute"><BookOpen size={14} className="mr-1 inline"/> Reference: BCV755B Full Notes.pdf · {p.pages}. Page numbers refer to PDF page order (1–57), not a printed textbook page number.</div>
           </div>}

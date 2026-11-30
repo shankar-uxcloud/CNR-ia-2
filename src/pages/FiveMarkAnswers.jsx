@@ -10,6 +10,7 @@ import { Blocks } from '../components/Blocks';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import FiveMarkStructure from '../components/FiveMarkStructure';
 import FiveMarkHeading from '../components/FiveMarkHeading';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import { useStudy } from '../lib/study';
 import { formatFiveMarkQuestionNumber } from '../lib/fiveMarkPresentation';
 
@@ -87,7 +88,9 @@ const REVIEW_LABELS = {
 
 function AnswerSections({ item, presentationMode }) {
   return (
-    <div className="five-mark-answer mt-4 border-t border-line pt-2">
+    <>
+    <UniversalAnswerNavigation contentId={`five-mark-reading-${item.id}`} />
+    <div id={`five-mark-reading-${item.id}`} className="five-mark-answer mt-4 border-t border-line pt-2">
       <FiveMarkStructure item={item} />
       {item.answer.map((section, index) => presentationMode === 'structured' ? (
         <StructuredSectionCard key={section.id} number={index + 1} title={section.title}>
@@ -112,6 +115,7 @@ function AnswerSections({ item, presentationMode }) {
         </section>
       ))}
     </div>
+    </>
   );
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpenText, Bookmark, Check, ChevronDown, Clipboard, Clock3, FileText, Printer, Search, ShieldAlert } from 'lucide-react';
 import { useStudy } from '../lib/study';
+import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import { IA1_GROUPS, IA1_META, IA1_QUESTIONS, IA1_SOURCE_GAPS } from '../data/internals/ia1';
 
 const FORMATS = [
@@ -83,7 +84,8 @@ function AnswerCard({ question, format, onFormatChange, onJump }) {
           <button type="button" onClick={() => onJump(question.id)} className="btn-quiet !px-3 !py-2 text-xs">Focus <ArrowRight size={13} /></button>
         </div>
       </div>
-      <div className="mt-4 rounded-xl border border-line bg-panel p-4 sm:p-5">
+      <UniversalAnswerNavigation contentId={`ia1-reading-${question.id}`} />
+      <div id={`ia1-reading-${question.id}`} className="mt-4 rounded-xl border border-line bg-panel p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-bold uppercase tracking-wider text-mute">{format}-mark answer</p><span className="text-xs text-mute">{FORMATS.find((item) => item.value === format)?.hint}</span></div>
         <div className="whitespace-pre-line text-sm leading-7 text-ink">{answer}</div>
       </div>
