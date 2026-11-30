@@ -60,6 +60,6 @@ test('June/July navigator is generated from the separate twenty-answer examinati
   assert.ok(page.includes('hashRoute="/question-papers/june-july-2026"'));
   assert.ok(page.includes("EXAM_ANSWERS.filter((item) => item.question.startsWith('Q' + number + '('))"));
   assert.ok(page.includes('onNavigate={handleQuestionNavigatorNavigate}'));
-  assert.ok(page.includes('observationKey={moduleFilter + \' :\' + search}') || page.includes("observationKey={moduleFilter + ':' + search}"));
+  assert.ok(page.includes("observationKey={moduleFilter + ':' + search}"));
   assert.equal([...data.matchAll(/answer\('q\d+[ab]'/g)].length,20);
 });
