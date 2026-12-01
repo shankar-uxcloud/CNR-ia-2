@@ -94,6 +94,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
         'Improve irrigation and drainage to prevent salinity and waterlogging.',
         'Avoid excessive tillage, compaction and unsafe waste disposal.',
       ], false),
+      diagram('soilErosion', 'Cause-and-effect diagram of vegetation loss, runoff, topsoil removal and practical soil-conservation measures.'),
       diagram('soilFoodSecurity', 'Original study schematic: soil degradation reduces soil functions and crop productivity, increasing food-security risks.'),
     ]),
     section('conclusion', 'Conclusion', [
