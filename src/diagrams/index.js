@@ -2,6 +2,7 @@ import { Greenhouse, EiaFlow, ConservationTree } from './Climate';
 import { CarbonCycle, NitrogenCycle, OxygenCycle, PhosphorusCycle, WaterCycle } from './Cycles';
 import { Esp, Baghouse, Cyclone, Scrubber } from './Equipment';
 import { OzoneDepletion } from './Ozone';
+import { SoilErosion, RainwaterRecharge, AirPollutionSources, BiodiversityLevels, FoodWeb, ClimateImpacts } from './ModuleConcepts';
 import {
   SoilFoodSecurity,
   LandUsePlanning,
@@ -32,4 +33,10 @@ export const DIAGRAMS = {
   waterDistribution: { title: 'Global water-resource distribution', Component: WaterDistribution },
   riverLinking: { title: 'Himalayan and Peninsular river-linking components', Component: RiverLinking },
   seawaterIngress: { title: 'Seawater ingress in a coastal aquifer', Component: SeawaterIngress },
+  soilErosion: { title: 'Soil erosion process and conservation', Component: SoilErosion },
+  rainwaterRecharge: { title: 'Rooftop rainwater harvesting and groundwater recharge', Component: RainwaterRecharge },
+  airPollutionSources: { title: 'Sources and formation of air pollutants', Component: AirPollutionSources },
+  biodiversityLevels: { title: 'Three levels of biodiversity', Component: BiodiversityLevels },
+  foodWeb: { title: 'Simplified terrestrial food web', Component: FoodWeb },
+  climateImpacts: { title: 'Climate change impacts on biodiversity', Component: ClimateImpacts },
 };
