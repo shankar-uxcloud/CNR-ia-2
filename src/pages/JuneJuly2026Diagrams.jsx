@@ -1,13 +1,8 @@
 import { Printer, ArrowLeft } from 'lucide-react';
 import QuestionConceptMap from '../components/QuestionConceptMap';
+import { prepareConceptMapSections } from '../lib/juneJulyDiagramAtlas';
 import { SOLVED_PAPER_ANSWERS, SOLVED_PAPER_META, SOLVED_PAPER_MODULES } from '../data/juneJuly2026Solved';
 import './JuneJuly2026Diagrams.css';
-
-const toMapSections = (answer) => answer.sections.map((section, index) => ({
-  id: `${answer.id}-branch-${index + 1}`,
-  title: section.heading,
-  points: section.points,
-}));
 
 export default function JuneJuly2026Diagrams() {
   return <main className="jj-page jj-diagram-atlas mx-auto max-w-6xl px-4 pt-5 sm:px-6">
@@ -35,7 +30,7 @@ export default function JuneJuly2026Diagrams() {
               <div><p className="jj-question-kicker">{answer.question} · MODULE {answer.module}</p><h3 className="text-base font-extrabold">{answer.wording}</h3></div>
               <span className="jj-marks">{answer.marks} MARKS</span>
             </div>
-            <QuestionConceptMap question={answer.wording} intro={answer.intro} sections={toMapSections(answer)}/>
+            <QuestionConceptMap question={answer.wording} intro={answer.intro} sections={prepareConceptMapSections(answer)}/>
             <p className="jj-source"><strong>Academic basis:</strong> {answer.source}</p>
           </article>)}
         </div>
