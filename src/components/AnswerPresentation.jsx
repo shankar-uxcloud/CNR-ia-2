@@ -1,21 +1,24 @@
-import { ListTree } from 'lucide-react';
+import { ListTree, Network } from 'lucide-react';
 
 export function AnswerPresentationSwitch({ value, onChange, className = '' }) {
+  const options = [
+    { id: 'original', label: 'Original' },
+    { id: 'structured', label: 'Structured' },
+    { id: 'diagrammatic', label: 'Diagrammatic' },
+  ];
   return (
     <div className={`no-print flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-sunk px-4 py-3 sm:px-5 ${className}`} role="group" aria-label="Choose answer presentation">
       <div className="flex min-w-0 items-center gap-2.5 text-sm font-bold text-ink">
-        <ListTree size={18} className="shrink-0 text-brand" aria-hidden="true" />
+        {value === 'diagrammatic' ? <Network size={18} className="shrink-0 text-brand" aria-hidden="true" /> : <ListTree size={18} className="shrink-0 text-brand" aria-hidden="true" />}
         <span>Answer presentation</span>
       </div>
-      <div className="inline-flex shrink-0 rounded-xl border border-line bg-panel p-1" role="group" aria-label="Presentation mode">
-        <button type="button" onClick={() => onChange('original')} aria-pressed={value === 'original'}
-          className={`rounded-lg px-3.5 py-2 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 ${value === 'original' ? 'bg-brand/12 text-brand' : 'text-mute hover:text-ink'}`}>
-          Original
-        </button>
-        <button type="button" onClick={() => onChange('structured')} aria-pressed={value === 'structured'}
-          className={`rounded-lg px-3.5 py-2 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 ${value === 'structured' ? 'bg-brand/12 text-brand' : 'text-mute hover:text-ink'}`}>
-          Structured
-        </button>
+      <div className="inline-flex flex-wrap gap-1 rounded-xl border border-line bg-panel p-1" role="group" aria-label="Presentation mode">
+        {options.map((option) => (
+          <button key={option.id} type="button" onClick={() => onChange(option.id)} aria-pressed={value === option.id}
+            className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 sm:text-sm ${value === option.id ? 'bg-brand/12 text-brand' : 'text-mute hover:text-ink'}`}>
+            {option.label}
+          </button>
+        ))}
       </div>
     </div>
   );
