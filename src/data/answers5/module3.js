@@ -55,6 +55,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
         'Acid-rain-related pollutants can corrode buildings, bridges and monuments, increasing repair costs.',
         'Poor air quality can reduce tourism and outdoor economic activity.',
       ]),
+      diagram('airPollutionImpacts', 'Flowchart of health, ecosystem, material and economic effects of air pollution.'),
     ]),
     section('control', 'Control measures', [
       list([
