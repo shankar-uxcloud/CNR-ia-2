@@ -92,7 +92,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Appraisal and decision: the competent authority reviews the report and decides on clearance and conditions.',
         'Monitoring: check compliance and environmental performance after approval.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart.'),
     ]),
     section('benefits', 'Benefits', [
       list([
@@ -130,7 +130,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Develop greenbelts, control noise and monitor air and water quality.',
         'Prepare an Environmental Management Plan with responsibilities, budget and reporting.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart used to plan assessment, mitigation, approval and monitoring.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart used to plan assessment, mitigation, approval and monitoring.'),
     ]),
     section('conclusion', 'Conclusion', [
       p('EIA helps thermal power projects reduce pollution, protect water and land, address community concerns and comply with environmental-clearance conditions.'),
@@ -194,7 +194,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Obtain appraisal and a decision from the competent central or state authority.',
         'Implement clearance conditions and post-clearance monitoring.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart.'),
     ]),
     section('conclusion', 'Conclusion', [
       p('Environmental clearance ensures that scheduled projects are examined before implementation. Exact applicability depends on project type, capacity, location and the current notification.'),
@@ -224,7 +224,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Develop greenbelts and monitor air, water, noise and health indicators.',
         'Prepare an Environmental Management Plan and emergency-response arrangements.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart from project proposal through monitoring.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart from project proposal through monitoring.'),
     ]),
     section('conclusion', 'Conclusion', [
       p('EIA helps thermal power plants identify risks early, select safer alternatives and implement mitigation and monitoring before and during operation.'),
@@ -283,7 +283,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Appraisal and regulatory decision.',
         'Post-clearance compliance, monitoring and reporting.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart; the exact hydropower regulatory route must be checked for the project.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart; the exact hydropower regulatory route must be checked for the project.'),
     ]),
     section('hydropower-impacts', 'Hydropower-specific impacts and safeguards', [
       list([
@@ -392,7 +392,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Obtain appraisal and a decision from the competent central or state authority.',
         'Implement clearance conditions and post-clearance monitoring.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart.'),
     ]),
     section('source-note', 'Source limitation', [
       note('The supplied notes provide examples of project groups, but not a complete current Schedule with every threshold and amendment. Check the official EIA Notification before treating this as an exhaustive list.', 'gap'),
@@ -411,7 +411,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Compares alternative sites and technologies and specifies pollution-control measures.',
         'Prepares an Environmental Management Plan with mitigation, monitoring and responsibilities.',
       ]),
-      diagram('eia', 'Existing EIA process flowchart.'),
+      diagram('eiaNotification', 'Existing EIA process flowchart.'),
     ]),
     section('mitigation', 'Typical mitigation measures', [
       list([
