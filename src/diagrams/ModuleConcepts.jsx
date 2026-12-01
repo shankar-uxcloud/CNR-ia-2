@@ -138,12 +138,12 @@ export function LandUseClassification() {
     <Svg vb="0 0 760 340" label="Classification of land types into arable, forest, pasture and grazing, barren or wasteland, and urban or industrial uses">
       <Bx x={250} y={18} w={260} h={48} tone="n" b t="Land as a resource" />
       <Ar d="M380,66 V94 M84,94 H676" c="k" noHead />
-      {[84,232,380,528,676].map((x,i)=><Ar key={x} x1={x} y1="94" x2={x} y2="126" c={['g','g','n','w','b'][i]} />)}
-      <Bx x={8} y={128} w={152} h={86} tone="g" b s="s" t={['Arable land','Cultivation']} lh={17} />
-      <Bx x={156} y={128} w={152} h={86} tone="g" b s="s" t={['Forest land','Trees and habitats']} lh={17} />
-      <Bx x={304} y={128} w={152} h={86} tone="n" b s="s" t={['Pasture / grazing','Grasslands']} lh={17} />
-      <Bx x={452} y={128} w={152} h={86} tone="w" b s="s" t={['Barren / wasteland','Rocky or degraded']} lh={17} />
-      <Bx x={600} y={128} w={152} h={86} tone="b" b s="s" t={['Urban / industrial','Built infrastructure']} lh={17} />
+      {[82,230,380,528,676].map((x,i)=><Ar key={x} x1={x} y1="94" x2={x} y2="126" c={['g','g','n','w','b'][i]} />)}
+      <Bx x={12} y={128} w={140} h={86} tone="g" b s="s" t={['Arable land','Cultivation']} lh={17} />
+      <Bx x={160} y={128} w={140} h={86} tone="g" b s="s" t={['Forest land','Trees and habitats']} lh={17} />
+      <Bx x={308} y={128} w={140} h={86} tone="n" b s="s" t={['Pasture / grazing','Grasslands']} lh={17} />
+      <Bx x={456} y={128} w={140} h={86} tone="w" b s="s" t={['Barren / wasteland','Rocky or degraded']} lh={17} />
+      <Bx x={604} y={128} w={140} h={86} tone="b" b s="s" t={['Urban / industrial','Built infrastructure']} lh={17} />
       <Tx x="380" y="264" s="s" b t="Land capability and suitability guide appropriate use." />
       <Tx x="380" y="290" s="xs" t="Categories are broad planning classes; local land-use inventories may use more detailed classifications." />
     </Svg>
