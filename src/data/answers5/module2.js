@@ -39,6 +39,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
         'Reuse treated wastewater where suitable and prevent pollution.',
         'Assess inter-basin transfers only after ecological, social and inter-state review.',
       ], false),
+      diagram('watershedManagement', 'Catchment-scale vegetation, contour bunds, check dams and recharge structures reduce erosion and moderate runoff.'),
       diagram('rainwaterRecharge', 'Rooftop catchment, first-flush filtration, storage and recharge-pit pathways; storage and aquifer recharge are shown as separate uses.'),
       diagram('basinImbalance', 'Study schematic of surplus and deficit basins cited in the supplied notes.'),
     ]),
