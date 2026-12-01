@@ -250,3 +250,34 @@ export function BiodiversityThreats() {
     </Svg>
   );
 }
+
+/** Indian EIA Notification workflow; screening and public consultation are conditional as noted. */
+export function EiaNotificationFlow() {
+  const stages = [
+    ['Screening', 'Category B proposals only', 'n'],
+    ['Scoping', 'Terms of Reference (ToR)', 'b'],
+    ['Public consultation', 'Where applicable', 'g'],
+    ['Appraisal and decision', 'EAC / SEAC review', 'v'],
+  ];
+  const xs = [18, 208, 398, 588];
+  return (
+    <Svg vb="0 0 760 390" label="EIA Notification 2006 workflow: project categorisation, Category B screening where applicable, scoping and terms of reference, EIA study and public consultation where required, appraisal and environmental-clearance decision, followed by monitoring">
+      <Tx x="380" y="24" s="m" b t="Environmental Impact Assessment (EIA) – India" />
+      <Bx x={235} y={42} w={290} h={48} tone="n" b s="s" t={['Project categorisation', 'Category A – central • Category B – state']} lh={16} />
+      <Ar x1="380" y1="90" x2="380" y2="116" c="k" />
+      {stages.map((stage, i) => (
+        <g key={stage[0]}>
+          <Bx x={xs[i]} y={120} w={i === 3 ? 154 : 164} h={86} tone={stage[2]} b s="s" t={[stage[0], stage[1]]} lh={18} />
+          <Nb x={xs[i] + 16} y={136} n={i + 1} tone={stage[2]} />
+          {i < stages.length - 1 && i !== 1 && <Ar x1={xs[i] + 164} y1="163" x2={xs[i + 1] - 3} y2="163" c="k" />}
+        </g>
+      ))}
+      <Bx x={42} y={232} w={676} h={72} tone="b" s="s" t={['EIA study under the approved ToR', 'Baseline data → impact prediction → alternatives → mitigation → Environmental Management Plan (EMP)']} lh={18} />
+      <Ar d="M290,206 V220 H380 V230" c="b" />
+      <Ar d="M380,304 V314 H480 V208" c="b" />
+      <Bx x={92} y={326} w={576} h={46} tone="g" s="s" b t="After clearance: implement conditions, monitor impacts and submit compliance reports" />
+      <Ar x1="380" y1="304" x2="380" y2="324" c="g" />
+      <Tx x="380" y="386" s="xs" t="Screening applies to Category B proposals; public consultation and exemptions follow the applicable notification provisions." />
+    </Svg>
+  );
+}
