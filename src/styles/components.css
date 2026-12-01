@@ -127,7 +127,7 @@ main table tbody tr:nth-child(even) { background: var(--table-row-alt); }
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyber-accent) 8%, transparent), 0 0 14px color-mix(in srgb, var(--cyber-accent) 8%, transparent);
 }
 [data-theme='dark'] .visual-studio svg[aria-label*='concept map'] line,
-[data-theme='dark'] .dg .ln.flow { stroke: var(--cyber-accent); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cyber-accent) 55%, transparent)); }
+
 [data-theme='dark'] .visual-studio svg[aria-label*='concept map'] g[role='button'] rect { stroke: var(--cyber-accent); }
 [data-theme='dark'] .lab-control { color: var(--text-primary); background: var(--surface-secondary); border-color: var(--border-color); }
 [data-theme='dark'] .lab-control:hover { border-color: var(--cyber-accent); background: color-mix(in srgb, var(--cyber-accent) 10%, var(--surface-secondary)); }
