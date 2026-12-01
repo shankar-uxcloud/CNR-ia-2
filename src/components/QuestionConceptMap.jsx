@@ -47,8 +47,27 @@ function makeSvgExport(question, intro, branches) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>VTU concept map: ${escapeXml(question)}</title><desc>Complete diagrammatic answer with ${branches.length} branches and ${branches.reduce((sum, branch) => sum + branch.items.length, 0)} supporting points.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#94a3b8" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#061426"/><rect x="150" y="22" width="820" height="104" rx="20" fill="#10243b" stroke="#67e8f9" stroke-width="2.5"/><text x="560" y="62" fill="#67e8f9" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">VTU · BCV755B · DIAGRAMMATIC ANSWER</text><foreignObject x="175" y="72" width="770" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;text-align:center;font:bold 17px/1.35 Arial,sans-serif">${escapeXml(question)}</div></foreignObject>${intro ? `<foreignObject x="60" y="132" width="1000" height="${introHeight}"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#cbd5e1;text-align:center;font:12px/1.5 Arial,sans-serif">${escapeXml(intro)}</div></foreignObject>` : ''}${connectorLines}${cards.join('')}</svg>`;
 }
 
-export default function QuestionConceptMap({ question, intro, sections }) {
-  const branches = useMemo(() => buildConceptBranches(sections), [sections]);
+export default function QuestionConceptMap({ question, intro, sections, sourceElementId }) {
+  const [sourceSections, setSourceSections] = useState([]);
+  useEffect(() => {
+    if (!sourceElementId) return;
+    const root = document.getElementById(sourceElementId);
+    if (!root) return;
+    const extracted = [...root.querySelectorAll('.card')].map((card, index) => {
+      const heading = card.querySelector('h2, h3, h4');
+      const points = [...card.querySelectorAll('li, p')]
+        .map((node) => node.innerText?.trim())
+        .filter((value) => value && value.length > 12);
+      return {
+        id: `page-section-${index + 1}`,
+        title: heading?.innerText?.trim() || `Answer section ${index + 1}`,
+        points,
+      };
+    }).filter((section) => section.points.length);
+    setSourceSections(extracted);
+  }, [sourceElementId]);
+  const mapSections = sections?.length ? sections : sourceSections;
+  const branches = useMemo(() => buildConceptBranches(mapSections), [mapSections]);
   const [expanded, setExpanded] = useState(false);
   const [zoom, setZoom] = useState(1);
 
