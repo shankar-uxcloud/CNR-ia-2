@@ -77,12 +77,12 @@ export function EiaFlow() {
         <g key={stage[0]}>
           <Bx x={xs[i]} y={120} w={i === 3 ? 154 : 164} h={86} tone={stage[2]} b s="s" t={[stage[0], stage[1]]} lh={18} />
           <Nb x={xs[i] + 16} y={136} n={i + 1} tone={stage[2]} />
-          {i < stages.length - 1 && <Ar x1={xs[i] + (i === 2 ? 164 : 164)} y1="163" x2={xs[i + 1] - 3} y2="163" c="k" />}
+          {i < stages.length - 1 && i !== 1 && <Ar x1={xs[i] + 164} y1="163" x2={xs[i + 1] - 3} y2="163" c="k" />}
         </g>
       ))}
       <Bx x={42} y={232} w={676} h={72} tone="b" s="s" t={['EIA study under the approved ToR', 'Baseline data → impact prediction → alternatives → mitigation → Environmental Management Plan (EMP)']} lh={18} />
       <Ar d="M290,206 V220 H380 V230" c="b" />
-      <Ar d="M480,206 V220 H380" c="b" noHead />
+      <Ar d="M380,304 V314 H480 V208" c="b" />
       <Bx x={92} y={326} w={576} h={46} tone="g" s="s" b t="After clearance: implement conditions, monitor impacts and submit compliance reports" />
       <Ar x1="380" y1="304" x2="380" y2="324" c="g" />
       <Tx x="380" y="386" s="xs" t="Screening applies to Category B proposals; public consultation and exemptions follow the applicable notification provisions." />
