@@ -22,7 +22,8 @@ function makeSvgExport(question, intro, branches) {
     const heights = pair.map((branch) => Math.max(170, 116 + branch.items.reduce((sum, item) => sum + Math.max(76, Math.ceil(String(item.text || '').length / 58) * 25 + 26), 0)));
     rows.push({ pair, heights, height: Math.max(...heights) });
   }
-  let y = 190;
+  const introHeight = intro ? Math.max(34, Math.ceil(intro.length / 125) * 20 + 8) : 0;
+  let y = 190 + introHeight;
   const cards = [];
   rows.forEach((row, rowIndex) => {
     row.pair.forEach((branch, column) => {
@@ -36,10 +37,10 @@ function makeSvgExport(question, intro, branches) {
   });
   const height = y + 30;
   const connectorLines = rows.map((row, index) => {
-    const rowY = 166 + rows.slice(0, index).reduce((sum, item) => sum + item.height + 44, 0);
+    const rowY = 166 + introHeight + rows.slice(0, index).reduce((sum, item) => sum + item.height + 44, 0);
     return `<path d="M560 ${index === 0 ? 126 : rowY - 28} V${rowY - 10} M294 ${rowY - 10} H826 M294 ${rowY - 10} V${rowY} M826 ${rowY - 10} V${rowY}" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>`;
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#94a3b8" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#061426"/><rect x="150" y="22" width="820" height="104" rx="20" fill="#10243b" stroke="#67e8f9" stroke-width="2.5"/><text x="560" y="62" fill="#67e8f9" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">VTU · BCV755B · DIAGRAMMATIC ANSWER</text><foreignObject x="175" y="72" width="770" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;text-align:center;font:bold 17px/1.35 Arial,sans-serif">${escapeXml(question)}</div></foreignObject>${intro ? `<text x="560" y="153" fill="#cbd5e1" text-anchor="middle" font-family="Arial" font-size="12">${escapeXml(intro.slice(0, 170))}</text>` : ''}${connectorLines}${cards.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>VTU concept map: ${escapeXml(question)}</title><desc>Complete diagrammatic answer with ${branches.length} branches and ${branches.reduce((sum, branch) => sum + branch.items.length, 0)} supporting points.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#94a3b8" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#061426"/><rect x="150" y="22" width="820" height="104" rx="20" fill="#10243b" stroke="#67e8f9" stroke-width="2.5"/><text x="560" y="62" fill="#67e8f9" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">VTU · BCV755B · DIAGRAMMATIC ANSWER</text><foreignObject x="175" y="72" width="770" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;text-align:center;font:bold 17px/1.35 Arial,sans-serif">${escapeXml(question)}</div></foreignObject>${intro ? `<foreignObject x="60" y="132" width="1000" height="${introHeight}"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#cbd5e1;text-align:center;font:12px/1.5 Arial,sans-serif">${escapeXml(intro)}</div></foreignObject>` : ''}${connectorLines}${cards.join('')}</svg>`;
 }
 
 export default function QuestionConceptMap({ question, intro, sections }) {
@@ -72,7 +73,7 @@ export default function QuestionConceptMap({ question, intro, sections }) {
   };
 
   const mapContent = (
-    <div className="min-w-0 rounded-2xl border border-cyan-300/20 bg-[#061426] p-3 text-slate-100 sm:p-5">
+    <div aria-label="Question-specific concept map with all answer sections and supporting points" className="min-w-0 rounded-2xl border border-cyan-300/20 bg-[#061426] p-3 text-slate-100 sm:p-5">
       <div className="mx-auto max-w-4xl rounded-2xl border-2 border-cyan-300/70 bg-[#10243b] px-4 py-4 text-center shadow-[0_0_28px_rgba(34,211,238,.14)] sm:px-7">
         <div className="mb-2 text-[10px] font-black uppercase tracking-[.22em] text-cyan-300">Core concept · BCV755B</div>
         <h4 className="text-base font-extrabold leading-relaxed text-white sm:text-lg">{question}</h4>
