@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Search, Bookmark, BookmarkCheck, CheckCircle2, Circle, ChevronLeft, ChevronRight,
-  BookOpenText, Sparkles, Network, Filter, ListChecks, ArrowUp, GraduationCap,
+  BookOpenText, Sparkles, Network, Filter, ListChecks, ArrowUp, GraduationCap, ListTree,
 } from 'lucide-react';
 import { SOLVED_BANK_MODULES, SOLVED_BANK_QUESTIONS } from '../data/solvedQuestionBank';
 import { FIVE_MARK_PAPER_ANSWERS } from '../data/answers5';
 import { getSolvedBankSupplementaryAnswer } from '../data/solvedQuestionBankAnswers';
-import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
+import { StructuredSectionCard } from '../components/AnswerPresentation';
 import { Blocks } from '../components/Blocks';
 import { useStudy } from '../lib/study';
 
@@ -59,6 +59,26 @@ function makeSections(question) {
     sections: [{ id: 'answer', title: 'Answer development', blocks: [{ type: 'p', text: 'This question is part of the verified original question-bank inventory. Its full answer is being assembled from the corresponding module notes and verified references.' }] }],
     intro: null, flow: [], status: 'needs-review', reason: 'Answer content requires module-source review.', origin: 'review-needed',
   };
+}
+
+function SolvedBankPresentationSwitch({ value, onChange }) {
+  const options = [
+    { id: 'original', label: 'Original' },
+    { id: 'structured', label: 'Structured' },
+    { id: 'diagrammatic', label: 'Diagrammatic' },
+  ];
+  return (
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-sunk px-4 py-3 sm:px-5" role="group" aria-label="Choose answer presentation">
+      <div className="flex items-center gap-2 text-sm font-bold text-ink">
+        {value === 'diagrammatic' ? <Network size={18} className="text-brand" aria-hidden="true" /> : <ListTree size={18} className="text-brand" aria-hidden="true" />}
+        <span>Answer presentation</span>
+      </div>
+      <div className="inline-flex flex-wrap gap-1 rounded-xl border border-line bg-panel p-1" role="group" aria-label="Presentation mode">
+        {options.map((option) => <button key={option.id} type="button" onClick={() => onChange(option.id)} aria-pressed={value === option.id}
+          className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 sm:text-sm ${value === option.id ? 'bg-brand/12 text-brand' : 'text-mute hover:text-ink'}`}>{option.label}</button>)}
+      </div>
+    </div>
+  );
 }
 
 function FlowDiagram({ steps }) {
@@ -272,7 +292,7 @@ export default function SolvedQuestionBank() {
             </nav>
 
             <section id="answer-presentation" className="scroll-mt-5">
-              <AnswerPresentationSwitch value={presentation} onChange={setPresentation} />
+              <SolvedBankPresentationSwitch value={presentation} onChange={setPresentation} />
             </section>
             <section id="answer-content" className="rounded-2xl border border-line bg-panel p-4 sm:p-6 scroll-mt-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
