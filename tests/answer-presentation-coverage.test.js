@@ -30,7 +30,9 @@ test('five-mark bank and June-July paper retain independent per-answer controls'
   const june = read('src/pages/JuneJuly2026.jsx');
   assert.match(five, /function QuestionCard/);
   assert.match(five, /const \[presentationMode, setPresentationMode\] = useState\('original'\)/);
-  assert.match(five, /<AnswerPresentationSwitch value=\{presentationMode\}/);
+  assert.match(five, /<FiveMarkPresentationSwitch value=\{presentationMode\}/);
+  assert.match(five, /presentationMode === 'diagrammatic'/);
+  assert.match(five, /<FiveMarkConceptMap question=\{item\.question\} sections=\{item\.answer\}/);
   assert.match(june, /function AnswerCard/);
   assert.match(june, /const \[presentationMode, setPresentationMode\] = useState\('original'\)/);
   assert.match(june, /<AnswerPresentationSwitch value=\{presentationMode\}/);
@@ -56,6 +58,21 @@ test('all 30 supplementary model-paper subanswers own independent presentation m
   assert.match(page, /: <div className="space-y-3">/);
   assert.match(page, /<StructuredSectionCard key=\{paragraphIndex\}/);
 });
+
+
+test('five-mark answer cards expose an independent neon concept-map presentation', () => {
+  const page = read('src/pages/FiveMarkAnswers.jsx');
+  const map = read('src/components/FiveMarkConceptMap.jsx');
+  assert.match(page, /function FiveMarkPresentationSwitch/);
+  assert.match(page, /label: 'Neon concept map'/);
+  assert.match(page, /presentationMode === 'diagrammatic'/);
+  assert.match(map, /bg-\[#061426\]/);
+  assert.match(map, /shadow-\[0_0_24px/);
+  assert.match(map, /Full screen/);
+  assert.match(map, /ZoomIn/);
+  assert.match(map, /How to reproduce this in VTU exam/);
+});
+
 
 test('structured mode preserves source content and uses responsive per-answer styling', () => {
   const component = read('src/components/AnswerPresentation.jsx');
