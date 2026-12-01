@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Wind, Leaf, Globe2, FolderOpen } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
 import { useStudy } from '../lib/study';
 import { go } from '../lib/router';
 import { QUESTIONS, SUBJECT } from '../data/questions';
@@ -175,6 +175,7 @@ const NAV_GROUPS = [
   { id: 'exam', title: 'Exam Preparation', icon: ClipboardCheck, defaultOpen: true, items: [
     { to: '/practice', label: 'Practice Centre', icon: ClipboardCheck },
     { to: '/five-mark-answers', label: '5-Mark Answers', icon: BookOpenText, count: FIVE_MARK_TOTAL_COUNT },
+    { to: '/solved-question-bank', label: 'Premium Solved Question Bank', icon: GraduationCap, count: 70 },
     { to: '/visual-structural-answers', label: 'Visual Structural Answers', icon: Network },
     { to: '/quiz', label: 'Quiz Centre', icon: Brain },
     { to: '/exam', label: 'VTU Exam Simulator', icon: FileText },
