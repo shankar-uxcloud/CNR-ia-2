@@ -34,7 +34,7 @@ export function RainwaterRecharge() {
       <Ar x1="584" y1="150" x2="632" y2="150" c="b" />
       <Bx x={634} y={112} w={108} h={76} tone="g" b t={['Clean', 'rainwater']} lh={16} />
       <Ar d="M688,188 V230 H350 V258" c="g" />
-      <Ar d="M688,230 H580 V258" c="g" noHead />
+      <Ar d="M688,230 H580 V258" c="g" />
       <Bx x={252} y={260} w={196} h={72} tone="b" b t={['Storage tank', 'Stored for later', 'non-potable use']} lh={16} />
       <Bx x={484} y={260} w={196} h={72} tone="g" b t={['Recharge pit / trench', 'Filtered water percolates', 'towards the aquifer']} lh={16} />
       <rect x="24" y="350" width="712" height="54" rx="10" className="f-gw" />
