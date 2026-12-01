@@ -88,24 +88,24 @@ export function BiodiversityLevels() {
 /** Simplified terrestrial food web with energy-flow arrows and decomposers. */
 export function FoodWeb() {
   return (
-    <Svg vb="0 0 760 420" label="Simplified terrestrial food web: plants feed herbivores, herbivores and smaller consumers feed predators, and decomposers recycle nutrients from dead organic matter">
+    <Svg vb="0 0 760 420" label="Simplified terrestrial food web: plants feed herbivores such as grasshoppers, rabbits and mice; these feed frogs, insect-eating birds and higher predators; decomposers recycle nutrients from dead organic matter">
       <Tx x="380" y="24" s="m" b t="Simplified terrestrial food web" />
       <Bx x={280} y={52} w={200} h={54} tone="g" b t={['Producers', 'Grass and other plants']} lh={16} />
-      <Bx x={42} y={166} w={190} h={58} tone="n" b t={['Primary consumers', 'Grasshopper • rabbit']} lh={16} />
-      <Bx x={285} y={166} w={190} h={58} tone="n" b t={['Primary consumers', 'Mouse • caterpillar']} lh={16} />
-      <Bx x={528} y={166} w={190} h={58} tone="b" b t={['Secondary consumers', 'Frog • insect-eating bird']} lh={16} />
-      <Bx x={282} y={274} w={196} h={56} tone="v" b t={['Higher-level predator', 'Snake • hawk']} lh={16} />
+      <Bx x={42} y={166} w={190} h={58} tone="n" b t={['Primary consumers', 'Grasshopper']} />
+      <Bx x={528} y={166} w={190} h={58} tone="n" b t={['Primary consumers', 'Rabbit • mouse']} />
+      <Bx x={270} y={268} w={220} h={58} tone="b" b t={['Secondary consumers', 'Frog • insect-eating bird']} lh={16} />
+      <Bx x={528} y={268} w={190} h={58} tone="v" b t={['Higher predators', 'Snake • hawk']} lh={16} />
       <Bx x={42} y={350} w={676} h={48} tone="w" b t={['Decomposers: bacteria and fungi', 'Dead organisms and wastes → nutrients returned to soil']} lh={16} />
-      <Ar d="M330,106 L142,164" c="g" />
-      <Ar d="M380,106 V164" c="g" />
-      <Ar d="M430,106 L623,164" c="g" />
-      <Ar d="M232,194 L282,294" c="k" />
-      <Ar d="M380,224 V272" c="k" />
-      <Ar d="M623,224 L478,294" c="b" />
-      <Ar d="M140,224 L140,348" c="w" />
-      <Ar d="M380,330 V348" c="w" />
-      <Ar d="M620,224 L620,348" c="w" />
-      <Tx x="380" y="414" s="xs" t="Arrows show the direction of energy transfer: from the food organism to the consumer." />
+      <Ar d="M320,106 L150,164" c="g" />
+      <Ar d="M440,106 L610,164" c="g" />
+      <Ar d="M232,195 Q252,240 300,266" c="k" />
+      <Ar d="M528,195 Q508,240 460,266" c="k" />
+      <Ar d="M490,297 H526" c="v" />
+      <Ar d="M618,224 V266" c="v" />
+      <Ar d="M140,224 V348" c="w" />
+      <Ar d="M380,326 V348" c="w" />
+      <Ar d="M620,326 V348" c="w" />
+      <Tx x="380" y="414" s="xs" t="Arrows show energy transfer from the food organism to the consumer; a food web contains interconnected feeding paths." />
     </Svg>
   );
 }
