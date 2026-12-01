@@ -157,14 +157,16 @@ export default function SolvedQuestionBank() {
     const matches = !query || item.question.toLowerCase().includes(query) || item.answerKey.toLowerCase().includes(query);
     return matches && (!bookmarksOnly || study.isMarked(item.id));
   }), [moduleQuestions, search, bookmarksOnly, study]);
-  const selectedQuestion = SOLVED_BANK_QUESTIONS.find((item) => item.id === selectedId) || filteredQuestions[0] || moduleQuestions[0];
+  const selectedQuestion = filteredQuestions.find((item) => item.id === selectedId) || filteredQuestions[0] || null;
   const selectedIndex = selectedQuestion ? moduleQuestions.findIndex((item) => item.id === selectedQuestion.id) : -1;
   const completedCount = SOLVED_BANK_QUESTIONS.filter((item) => study.isDone(item.id)).length;
   const bookmarkedCount = SOLVED_BANK_QUESTIONS.filter((item) => study.isMarked(item.id)).length;
 
   useEffect(() => {
-    if (!moduleQuestions.some((item) => item.id === selectedId)) setSelectedId(moduleQuestions[0]?.id || '');
-  }, [moduleQuestions, selectedId]);
+    if (filteredQuestions.length && !filteredQuestions.some((item) => item.id === selectedId)) {
+      setSelectedId(filteredQuestions[0].id);
+    }
+  }, [filteredQuestions, selectedId]);
   useEffect(() => {
     const update = () => {
       const root = document.documentElement;

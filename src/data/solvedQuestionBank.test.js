@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SOLVED_BANK_COUNTS, SOLVED_BANK_MODULES, SOLVED_BANK_QUESTIONS, SOLVED_BANK_TOTAL } from './solvedQuestionBank.js';
+import { SOLVED_BANK_SUPPLEMENTARY_ANSWERS } from './solvedQuestionBankAnswers.js';
 
 test('BCV755B solved question bank preserves the complete 70-question module inventory', () => {
   assert.equal(SOLVED_BANK_TOTAL, 70);
@@ -31,4 +32,23 @@ test('repeated zoological-garden question is retained independently in Modules 4
 test('all three answer presentation modes are represented by the bank UI contract', () => {
   const modes = ['original', 'structured', 'diagrammatic'];
   assert.equal(new Set(modes).size, 3);
+});
+
+test('every question resolves to a dedicated answer template or an existing module answer', () => {
+  const existingAnswerKeys = new Set([
+    'land-conservation', 'soil-importance', 'soil-degradation-food', 'sustainable-land-use',
+    'water-deficit-surplus', 'global-water-distribution', 'inter-basin-transfer',
+    'peninsular-river-linking', 'seawater-ingress', 'air-pollution-classification',
+    'air-health', 'air-control-equipment', 'ozone-depletion', 'biodiversity-importance',
+    'ecological-restoration', 'ecosystem-components', 'global-warming-effects',
+    'global-warming-causes', 'climate-biodiversity', 'eia-stages',
+    'hydropower-eia-clearance', 'eia-project-categories', 'environmental-clearance-projects',
+    'thermal-plant-eia', 'thermal-plant-impact',
+  ]);
+  for (const item of SOLVED_BANK_QUESTIONS) {
+    assert.ok(
+      Object.hasOwn(SOLVED_BANK_SUPPLEMENTARY_ANSWERS, item.answerKey) || existingAnswerKeys.has(item.answerKey),
+      `No answer content registered for ${item.id} (${item.answerKey})`,
+    );
+  }
 });
