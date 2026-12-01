@@ -8,6 +8,10 @@ const BRANCH_STYLES = [
   { border: 'border-emerald-400/60', glow: 'shadow-[0_0_22px_rgba(52,211,153,.10)]', heading: 'text-emerald-300', node: 'border-emerald-400/25 bg-emerald-400/[.07]', dot: 'bg-emerald-300' },
   { border: 'border-violet-400/60', glow: 'shadow-[0_0_22px_rgba(167,139,250,.10)]', heading: 'text-violet-300', node: 'border-violet-400/25 bg-violet-400/[.07]', dot: 'bg-violet-300' },
   { border: 'border-amber-400/60', glow: 'shadow-[0_0_22px_rgba(251,191,36,.10)]', heading: 'text-amber-300', node: 'border-amber-400/25 bg-amber-400/[.07]', dot: 'bg-amber-300' },
+  { border: 'border-rose-400/60', glow: 'shadow-[0_0_22px_rgba(251,113,133,.10)]', heading: 'text-rose-300', node: 'border-rose-400/25 bg-rose-400/[.07]', dot: 'bg-rose-300' },
+  { border: 'border-sky-400/60', glow: 'shadow-[0_0_22px_rgba(56,189,248,.10)]', heading: 'text-sky-300', node: 'border-sky-400/25 bg-sky-400/[.07]', dot: 'bg-sky-300' },
+  { border: 'border-lime-400/60', glow: 'shadow-[0_0_22px_rgba(163,230,53,.10)]', heading: 'text-lime-300', node: 'border-lime-400/25 bg-lime-400/[.07]', dot: 'bg-lime-300' },
+  { border: 'border-fuchsia-400/60', glow: 'shadow-[0_0_22px_rgba(232,121,249,.10)]', heading: 'text-fuchsia-300', node: 'border-fuchsia-400/25 bg-fuchsia-400/[.07]', dot: 'bg-fuchsia-300' },
 ];
 
 const escapeXml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[char]));
@@ -29,7 +33,7 @@ function makeSvgExport(question, intro, branches) {
     row.pair.forEach((branch, column) => {
       const x = 28 + column * (cardWidth + gap);
       const h = row.heights[column];
-      const color = ['#22d3ee', '#34d399', '#a78bfa', '#fbbf24'][((rowIndex * 2) + column) % 4];
+      const color = ['#22d3ee', '#34d399', '#a78bfa', '#fbbf24', '#fb7185', '#38bdf8', '#a3e635', '#e879f9'][((rowIndex * 2) + column) % 8];
       const points = branch.items.map((item, index) => `<div style="margin:7px 0;padding:9px 11px;border:1px solid ${color}55;border-radius:10px;background:#10243b;color:#e8f1fb;font:15px/1.45 Arial,sans-serif"><b style="color:${color}">${index + 1}.</b> ${escapeXml(item.text)}</div>`).join('');
       cards.push(`<rect x="${x}" y="${y}" width="${cardWidth}" height="${h}" rx="18" fill="#0b1b2e" stroke="${color}" stroke-width="2"/><foreignObject x="${x + 16}" y="${y + 14}" width="${cardWidth - 32}" height="${h - 28}"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#f8fafc;font-family:Arial,sans-serif"><h2 style="margin:0 0 10px;color:${color};font-size:19px">${escapeXml(branch.title)}</h2>${points}</div></foreignObject>`);
     });
