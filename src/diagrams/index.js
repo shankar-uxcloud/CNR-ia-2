@@ -2,7 +2,7 @@ import { Greenhouse, EiaFlow, ConservationTree } from './Climate';
 import { CarbonCycle, NitrogenCycle, OxygenCycle, PhosphorusCycle, WaterCycle } from './Cycles';
 import { Esp, Baghouse, Cyclone, Scrubber } from './Equipment';
 import { OzoneDepletion } from './Ozone';
-import { SoilErosion, RainwaterRecharge, AirPollutionSources, BiodiversityLevels, FoodWeb, ClimateImpacts } from './ModuleConcepts';
+import { SoilErosion, RainwaterRecharge, AirPollutionSources, BiodiversityLevels, FoodWeb, ClimateImpacts, LandUseClassification, DeforestationImpacts, WatershedManagement, AirPollutionImpacts, BiodiversityValues, BiodiversityThreats } from './ModuleConcepts';
 import {
   SoilFoodSecurity,
   LandUsePlanning,
@@ -39,4 +39,10 @@ export const DIAGRAMS = {
   biodiversityLevels: { title: 'Three levels of biodiversity', Component: BiodiversityLevels },
   foodWeb: { title: 'Simplified terrestrial food web', Component: FoodWeb },
   climateImpacts: { title: 'Climate change impacts on biodiversity', Component: ClimateImpacts },
+  landUseClassification: { title: 'Land-use classification', Component: LandUseClassification },
+  deforestationImpacts: { title: 'Environmental impacts of deforestation', Component: DeforestationImpacts },
+  watershedManagement: { title: 'Integrated watershed management', Component: WatershedManagement },
+  airPollutionImpacts: { title: 'Effects of air pollution', Component: AirPollutionImpacts },
+  biodiversityValues: { title: 'Ecological, economic and social values of biodiversity', Component: BiodiversityValues },
+  biodiversityThreats: { title: 'Major threats to biodiversity', Component: BiodiversityThreats },
 };
