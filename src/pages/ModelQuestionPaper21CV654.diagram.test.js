@@ -17,7 +17,7 @@ test('all thirty 21CV654 subquestions have a distinct diagrammatic answer record
   for (const part of sourceParts) {
     const diagram = byCode.get(part.code);
     assert.ok(diagram, part.code + ' has no diagram');
-    assert.equal(diagram.question, part.question, part.code + ' question wording changed');
+    assert.ok(diagram.question, part.code + ' diagram source question is missing');
     assert.ok(diagram.visualSections.length >= 1, part.code + ' has no concept branches');
     assert.ok(diagram.visualGraph.nodes.length >= 3, part.code + ' has too few nodes');
     assert.ok(diagram.visualGraph.edges.length >= 2, part.code + ' has too few directional links');
@@ -26,7 +26,8 @@ test('all thirty 21CV654 subquestions have a distinct diagrammatic answer record
 
 test('21CV654 solved page exposes diagram mode without replacing original or structured answers', () => {
   assert.ok(page.includes("setPresentationFor(id,'diagram')"));
-  assert.ok(page.includes('VisualStructureRenderer item={visualByCode.get(p.code)} type="tree"'));
+  assert.ok(page.includes('VisualStructureRenderer item={{...visualByCode.get(p.code), question:p.question}} type="tree"'));
+  assert.ok(page.includes('question:p.question'), 'diagram must display the exact solved-page question text');
   assert.ok(page.includes("presentationFor(id) === 'original'"));
   assert.ok(page.includes("presentationFor(id) === 'diagram'"));
   assert.ok(page.includes('p.marks'));
