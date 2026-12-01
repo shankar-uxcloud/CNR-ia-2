@@ -119,10 +119,11 @@ function AnswerBody({ question, presentation }) {
       ))}
       {presentation === 'diagrammatic' && (
         <>
-          <FlowDiagram steps={data.flow.length ? data.flow : data.sections.map((section) => section.title)} />
+          <FlowDiagram steps={data.flow} />
+          <p className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-3 text-sm leading-relaxed text-ink">Diagram-first view: topic-specific illustrations are placed before the full written explanation so you can study the labels, follow the arrows, and then read how each component works.</p>
           {data.sections.map((section, index) => (
             <StructuredSectionCard key={section.id} number={index + 1} title={section.title}>
-              <div className="space-y-3 text-[15px] leading-8 text-ink"><Blocks blocks={section.blocks} /></div>
+              <div className="space-y-3 text-[15px] leading-8 text-ink"><Blocks blocks={[...section.blocks.filter((block) => block.type === 'diagram'), ...section.blocks.filter((block) => block.type !== 'diagram')]} /></div>
             </StructuredSectionCard>
           ))}
         </>

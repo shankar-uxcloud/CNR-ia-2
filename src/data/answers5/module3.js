@@ -31,6 +31,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
         'Gaseous pollutants include CO, SO₂, NOx and hydrocarbons.',
         'Particulate pollutants include suspended solid particles and liquid droplets such as PM₁₀ and PM₂.₅.',
       ]),
+      diagram('airPollutionSources', 'Natural and human-made sources emit primary pollutants; atmospheric reactions form secondary pollutants.'),
     ]),
     section('conclusion', 'Conclusion', [
       p('Identifying pollutant sources and classes helps select suitable emission-prevention and air-pollution-control measures.'),
@@ -54,6 +55,7 @@ export const FIVE_MARK_MODULE_3_ANSWERS = [
         'Acid-rain-related pollutants can corrode buildings, bridges and monuments, increasing repair costs.',
         'Poor air quality can reduce tourism and outdoor economic activity.',
       ]),
+      diagram('airPollutionImpacts', 'Flowchart of health, ecosystem, material and economic effects of air pollution.'),
     ]),
     section('control', 'Control measures', [
       list([
