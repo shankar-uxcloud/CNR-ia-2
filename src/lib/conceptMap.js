@@ -1,4 +1,4 @@
-const clean = (value) => String(value ?? '').replace(/\\*\\*/g, '').trim();
+const clean = (value) => String(value ?? '').split('**').join('').trim();
 
 export function flattenAnswerBlocks(blocks = []) {
   return blocks.flatMap((block) => {
