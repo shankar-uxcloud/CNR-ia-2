@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, FileText, Printer, Search } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, FileText, Printer, Search, Network } from 'lucide-react';
 import HorizontalQuestionNavigator from '../components/HorizontalQuestionNavigator';
 import { MODEL_21CV654 } from '../data/modelQuestionPaper21cv654';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import './AnswerPresentation.css';
+import './ModelQuestionPaper21CV654.diagram.css';
+import { VISUAL_STRUCTURAL_ANSWERS } from '../data/visualStructuralAnswers.js';
+import { VisualStructureRenderer } from '../components/VisualStructures.jsx';
 
 const MODULES = [1,2,3,4,5];
 
@@ -67,6 +70,9 @@ export default function ModelQuestionPaper21CV654() {
   const [open,setOpen]=useState({});
   const groups=useMemo(()=>MODEL_21CV654.filter(g=>moduleFilter==='all'||g.module===Number(moduleFilter)).map(g=>({...g,parts:g.parts.filter(p=>(p.code+' '+p.question+' '+p.answer).toLowerCase().includes(query.toLowerCase()))})).filter(g=>g.parts.length),[moduleFilter,query]);
   const total=MODEL_21CV654.reduce((n,g)=>n+g.parts.length,0);
+  const visualByCode = useMemo(() => new Map(VISUAL_STRUCTURAL_ANSWERS
+    .filter((item) => item.id.startsWith('21cv654-'))
+    .map((item) => [item.sourceQuestionId, item])), []);
   const questionNavigatorGroups=useMemo(()=>groups.map(g=>({id:'question-'+g.number,label:'Q'+g.number,items:g.parts.map(p=>({id:'answer-'+g.number+'-'+p.code,label:g.number+')'+(p.code.match(/\(([a-z])\)/)?.[1] || '')+')',question:p.question,module:'Module '+g.module}))})),[groups]);
   return <main className="mx-auto max-w-6xl px-4 py-7 sm:px-8 sm:py-10">
     <div className="flex flex-wrap items-start justify-between gap-4">
@@ -99,11 +105,18 @@ export default function ModelQuestionPaper21CV654() {
             {expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}
           </button>
           {expanded&&<div className="border-t border-line px-4 py-5 sm:px-6">
-            <AnswerPresentationSwitch value={presentationFor(id)} onChange={(mode)=>setPresentationFor(id,mode)} className="mb-4" />
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <div className="min-w-0 flex-1"><AnswerPresentationSwitch value={presentationFor(id)} onChange={(mode)=>setPresentationFor(id,mode)} /></div>
+              <button type="button" onClick={()=>setPresentationFor(id,'diagram')} aria-pressed={presentationFor(id)==='diagram'} className={'inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition '+(presentationFor(id)==='diagram'?'border-cyan-400/60 bg-cyan-400/10 text-cyan-600 dark:text-cyan-300':'border-line bg-panel text-mute hover:text-ink')}><Network size={16}/> Flowchart</button>
+            </div>
             <UniversalAnswerNavigation contentId={`model-reading-${id}`} />
             <AnswerStudyTools answerId={`21cv654-${id}`} title={p.question} topic={'Module ' + g.module + ' · ' + ['','Land and Soil','Water Resources','Air and Air Pollution','Biodiversity','Climate Change and EIA'][g.module]} readingText={p.answer} printElementId={"answer-" + id} copyText={p.question + '\n\n' + p.answer} marksLabel={`${p.marks} marks in original paper · detailed study answer`} checklist={p.answer.split(/\n{2,}/).map((part) => part.match(/^\*\*([^*]+)\*\*/)?.[1]).filter(Boolean).concat(/diagram|flowchart|schematic/i.test(p.answer) ? ['Practise the labelled diagram or flowchart'] : [])} />
             <div id={`model-reading-${id}`}>
-            {presentationFor(id) === 'original' ? <div className="answer-prose whitespace-pre-line text-[15px] leading-8">{formatAnswer(p.answer)}</div> : <div className="space-y-3">
+            {presentationFor(id) === 'diagram' ? <section className="cnr-21cv654-diagram" aria-label={'Diagrammatic answer for '+p.code}>
+              <div className="cnr-21cv654-diagram-heading"><span className="cnr-21cv654-diagram-kicker">VTU EXAM CONCEPT MAP · {p.marks} MARKS</span><h3>{p.code} · {p.question}</h3><p>Read from the core concept down through each connected branch. All answer points are retained from the expanded study answer.</p></div>
+              {visualByCode.get(p.code) ? <div className="cnr-21cv654-diagram-canvas"><VisualStructureRenderer item={visualByCode.get(p.code)} type="tree"/></div> : <div className="cnr-21cv654-diagram-fallback">A verified diagram structure is not available for this sub-question yet. Use the Original or Structured answer while this record is reviewed.</div>}
+              {visualByCode.get(p.code)?.visualSections?.length > 0 && <div className="cnr-21cv654-diagram-key"><strong>Exam recall sequence</strong><div>{visualByCode.get(p.code).visualSections.map((section,index)=><span key={index}>{section.title}</span>)}</div></div>}
+            </section> : presentationFor(id) === 'original' ? <div className="answer-prose whitespace-pre-line text-[15px] leading-8">{formatAnswer(p.answer)}</div> : <div className="space-y-3">
               {p.answer.split(/\n{2,}/).map((paragraph, paragraphIndex) => {
                 const heading = paragraph.match(/^\*\*([^*]+)\*\*/);
                 return <StructuredSectionCard key={paragraphIndex} number={paragraphIndex + 1} title={heading?.[1] || 'Answer section ' + (paragraphIndex + 1)}>
