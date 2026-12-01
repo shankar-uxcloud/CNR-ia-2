@@ -2,7 +2,7 @@ import { Greenhouse, EiaFlow, ConservationTree } from './Climate';
 import { CarbonCycle, NitrogenCycle, OxygenCycle, PhosphorusCycle, WaterCycle } from './Cycles';
 import { Esp, Baghouse, Cyclone, Scrubber } from './Equipment';
 import { OzoneDepletion } from './Ozone';
-import { SoilErosion, RainwaterRecharge, AirPollutionSources, BiodiversityLevels, FoodWeb, ClimateImpacts, LandUseClassification, DeforestationImpacts, WatershedManagement, AirPollutionImpacts, BiodiversityValues, BiodiversityThreats } from './ModuleConcepts';
+import { SoilErosion, RainwaterRecharge, AirPollutionSources, BiodiversityLevels, FoodWeb, ClimateImpacts, LandUseClassification, DeforestationImpacts, WatershedManagement, AirPollutionImpacts, BiodiversityValues, BiodiversityThreats, EiaNotificationFlow } from './ModuleConcepts';
 import {
   SoilFoodSecurity,
   LandUsePlanning,
@@ -45,4 +45,5 @@ export const DIAGRAMS = {
   airPollutionImpacts: { title: 'Effects of air pollution', Component: AirPollutionImpacts },
   biodiversityValues: { title: 'Ecological, economic and social values of biodiversity', Component: BiodiversityValues },
   biodiversityThreats: { title: 'Major threats to biodiversity', Component: BiodiversityThreats },
+  eiaNotification: { title: 'Indian EIA Notification process', Component: EiaNotificationFlow },
 };
