@@ -1,8 +1,24 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { cloneElement, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X, ZoomIn, ZoomOut, RotateCcw, Shapes, Printer } from 'lucide-react';
 import { DIAGRAMS } from '../diagrams';
 import { DgCtx } from '../diagrams/kit';
+
+function AccessibleDiagram({ d, caption, uid }) {
+  const source = d.Component();
+  const titleId = uid + '-title';
+  const descriptionId = uid + '-description';
+  return cloneElement(source, {
+    label: undefined,
+    children: (
+      <>
+        <title id={titleId}>{d.title}</title>
+        <desc id={descriptionId}>{caption || d.title}</desc>
+        {source.props.children}
+      </>
+    ),
+  });
+}
 
 function Modal({ d, uid, onClose }) {
   const [z, setZ] = useState(1);
@@ -30,7 +46,7 @@ function Modal({ d, uid, onClose }) {
         </div>
         <div className="min-h-0 overflow-auto p-3 sm:p-6">
           <div style={{ width: `${z * 100}%`, minWidth: z > 1 ? `${z * 760}px` : '100%' }}>
-            <DgCtx.Provider value={uid + 'z'}><d.Component /></DgCtx.Provider>
+            <DgCtx.Provider value={uid + 'z'}><AccessibleDiagram d={d} caption={d.title} uid={uid + 'z'} /></DgCtx.Provider>
           </div>
         </div>
       </div>
@@ -45,7 +61,7 @@ export default function DiagramFrame({ id, caption }) {
   if (!d) return null;
   const close = () => { setZoom(false); trigger.current?.focus(); };
   return (
-    <figure className="diagram-frame avoid-break my-6 min-w-0 overflow-hidden rounded-2xl border border-line bg-[var(--dg-bg)] shadow-soft font-sans" aria-label={`Academic diagram: ${d.title}`}>
+    <figure className="diagram-frame avoid-break my-6 min-w-0 overflow-hidden rounded-2xl border border-line bg-[var(--dg-bg)] shadow-soft font-sans" aria-label={`Academic diagram: ${d.title}`} aria-describedby={uid + '-caption'}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5 no-print-border">
         <div className="flex min-w-0 items-center gap-2 text-xs font-semibold uppercase tracking-wide text-mute"><Shapes size={14} aria-hidden="true" /><span className="truncate">Diagram · {d.title}</span></div>
         <div className="no-print flex shrink-0 items-center gap-1.5">
@@ -53,8 +69,8 @@ export default function DiagramFrame({ id, caption }) {
           <button type="button" ref={trigger} onClick={() => setZoom(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Enlarge ${d.title} diagram`}><Maximize2 size={14} aria-hidden="true" />Enlarge</button>
         </div>
       </div>
-      <div className="w-full min-w-0 p-2 sm:p-4"><DgCtx.Provider value={uid}><d.Component /></DgCtx.Provider></div>
-      <figcaption className="border-t border-line px-4 py-3 text-[13px] leading-relaxed text-mute">{caption}<span className="mt-1 block text-[11px]">Exam tip: reproduce the main shapes, arrows and essential labels; omit decorative detail.</span></figcaption>
+      <div className="w-full min-w-0 p-2 sm:p-4"><DgCtx.Provider value={uid}><AccessibleDiagram d={d} caption={caption} uid={uid} /></DgCtx.Provider></div>
+      <figcaption id={uid + '-caption'} className="border-t border-line px-4 py-3 text-[13px] leading-relaxed text-mute">{caption}<span className="mt-1 block text-[11px]">Exam tip: reproduce the main shapes, arrows and essential labels; omit decorative detail.</span></figcaption>
       {zoom && <Modal d={d} uid={uid} onClose={close} />}
     </figure>
   );
