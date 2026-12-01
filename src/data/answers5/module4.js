@@ -23,6 +23,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
         ['Ecosystem diversity', 'Variety of habitats, ecological communities and ecological processes.'],
       ]),
       diagram('biodiversityLevels', 'Classification of biodiversity into genetic, species and ecosystem levels.'),
+      diagram('biodiversityValues', 'Ecological, economic, social-cultural, scientific and ethical values described in the answer.'),
     ]),
     section('importance', 'Importance of biodiversity', [
       list([
@@ -49,6 +50,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
         'Overexploitation and invasive species disturb ecological balance.',
         'Degraded ecosystems provide fewer services such as water regulation and soil protection.',
       ]),
+      diagram('biodiversityThreats', 'Major pressures that contribute to biodiversity loss and weakened ecosystem resilience.'),
     ]),
     section('methods', 'Restoration methods', [
       list([
