@@ -26,6 +26,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
         ['Barren and wasteland', 'Land with little agricultural or forestry productivity, such as rocky, desert or severely degraded areas.'],
         ['Urban and industrial land', 'Land used for houses, commercial activity, factories, roads and other infrastructure.'],
       ]),
+      diagram('landUseClassification', 'Broad land-use classes from the existing answer: arable, forest, pasture, barren or wasteland, and urban or industrial land.'),
     ]),
     section('conservation', 'Methods of land conservation', [
       list([
@@ -376,6 +377,7 @@ export const FIVE_MARK_MODULE_1_ANSWERS = [
         'Disturbs local water cycles and may reduce groundwater recharge and dry-season flows.',
         'Affects forest-dependent communities, livelihoods and ecosystem services.',
       ]),
+      diagram('deforestationImpacts', 'Cause-and-effect diagram linking forest-cover removal to habitat, soil, water, climate and livelihood impacts.'),
     ]),
     section('control', 'Control measures', [
       p('Afforestation and reforestation, sustainable forestry, protected areas, fire management, community participation and strict control of illegal felling help reduce deforestation.'),
