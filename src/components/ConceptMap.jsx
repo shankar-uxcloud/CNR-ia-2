@@ -65,9 +65,10 @@ function makeModel(answer) {
   const gap = columns === 3 ? 50 : 18;
   const total = columns * cardWidth + (columns - 1) * gap;
   const startX = (width - total) / 2;
-  const introLines = wrapWords(answer.intro, 112).slice(0, 2);
+  const titleLines = wrapWords(answer.wording, 88);
+  const introLines = wrapWords(answer.intro, 126);
   const rootY = 24;
-  const rootHeight = 112 + Math.max(0, introLines.length - 1) * 18;
+  const rootHeight = Math.max(150, 58 + titleLines.length * 20 + 8 + introLines.length * 16 + 16);
   const cardY = rootY + rootHeight + 84;
   const bodyLimit = columns === 3 ? 47 : 37;
   const cards = branches.map((branch, index) => {
@@ -77,8 +78,10 @@ function makeModel(answer) {
     return { ...branch, index, x, y: cardY, width: cardWidth, height, linesByPoint: branch.points.map((point) => wrapWords(point, bodyLimit)) };
   });
   const cardsBottom = Math.max(...cards.map((card) => card.y + card.height));
+  const conclusionLines = wrapWords(answer.conclusion || 'Apply the concepts through sustainable planning and regular monitoring.', 94);
   const conclusionY = cardsBottom + 72;
-  return { answer, branches, cards, width, height: conclusionY + 116, rootY, rootHeight, cardY, conclusionY, introLines };
+  const conclusionHeight = 48 + conclusionLines.length * 17;
+  return { answer, branches, cards, width, height: conclusionY + conclusionHeight + 40, rootY, rootHeight, cardY, conclusionY, conclusionHeight, titleLines, introLines, conclusionLines };
 }
 
 function textLines(lines, x, y, lineHeight, className, extra = {}) {
@@ -88,9 +91,9 @@ function textLines(lines, x, y, lineHeight, className, extra = {}) {
 }
 
 function DiagramSvg({ model, svgRef }) {
-  const { answer, cards, width, height, rootY, rootHeight, conclusionY, introLines } = model;
+  const { answer, cards, width, height, rootY, rootHeight, conclusionY, conclusionHeight, titleLines, introLines, conclusionLines } = model;
   const rootX = width / 2;
-  const rootWidth = 620;
+  const rootWidth = 900;
   const rootLeft = rootX - rootWidth / 2;
   const conclusionWidth = 760;
   const conclusionLeft = rootX - conclusionWidth / 2;
@@ -99,9 +102,10 @@ function DiagramSvg({ model, svgRef }) {
   const cardBottom = Math.max(...cards.map((card) => card.y + card.height));
   const branchColours = cards.map((card) => PALETTE[card.index % PALETTE.length]);
 
-  return <svg ref={svgRef} className="cnr-concept-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`map-title-${answer.id}`} xmlns="http://www.w3.org/2000/svg">
+  return <svg ref={svgRef} className="cnr-concept-svg" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`map-title-${answer.id}`} xmlns="http://www.w3.org/2000/svg">
     <title id={`map-title-${answer.id}`}>{answer.question} — {answer.wording} — concept map</title>
     <defs>
+      <style>{`.cnr-map-watermark{font:700 13px Arial,sans-serif;letter-spacing:2px;fill:#64748b}.cnr-map-question{font:900 15px Arial,sans-serif;letter-spacing:2px;fill:#67e8f9}.cnr-map-root-title{font:800 19px Arial,sans-serif;fill:#f8fafc}.cnr-map-intro{font:500 12px Arial,sans-serif;fill:#cbd5e1}.cnr-map-branch-title{font:850 16px Arial,sans-serif;fill:#f8fafc}.cnr-map-point{font:500 12px Arial,sans-serif;fill:#e2e8f0}.cnr-map-conclusion-title{font:900 13px Arial,sans-serif;letter-spacing:2px;fill:#6ee7b7}.cnr-map-conclusion{font:600 12px Arial,sans-serif;fill:#ecfdf5}`}</style>
       <linearGradient id={`map-bg-${answer.id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#071326"/><stop offset="100%" stopColor="#101b35"/></linearGradient>
       {branchColours.map((colour, index) => <filter key={index} id={`map-glow-${answer.id}-${index}`} x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="5" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>)}
       <marker id={`map-arrow-${answer.id}`} markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
@@ -110,8 +114,8 @@ function DiagramSvg({ model, svgRef }) {
     <text x={width - 34} y="38" textAnchor="end" className="cnr-map-watermark">CNR · VTU 2022 SCHEME · 10 MARKS</text>
     <rect x={rootLeft} y={rootY} width={rootWidth} height={rootHeight} rx="22" fill="#111f3d" stroke="#e2e8f0" strokeWidth="2"/>
     <text x={rootX} y={rootY + 31} textAnchor="middle" className="cnr-map-question">{answer.question} · CORE CONCEPT</text>
-    {textLines(wrapWords(answer.wording, 76).slice(0, 2), rootX, rootY + 58, 20, 'cnr-map-root-title', { textAnchor: 'middle' })}
-    {textLines(introLines, rootX, rootY + 91, 17, 'cnr-map-intro', { textAnchor: 'middle' })}
+    {textLines(titleLines, rootX, rootY + 58, 20, 'cnr-map-root-title', { textAnchor: 'middle' })}
+    {textLines(introLines, rootX, rootY + 58 + titleLines.length * 20 + 8, 16, 'cnr-map-intro', { textAnchor: 'middle' })}
     <path d={`M ${rootX} ${rootY + rootHeight} V ${railY}`} stroke="#94a3b8" strokeWidth="2.4" fill="none"/>
     <path d={`M ${Math.min(...cardCenters)} ${railY} H ${Math.max(...cardCenters)}`} stroke="#94a3b8" strokeWidth="2.4" fill="none"/>
     {cards.map((card, index) => {
@@ -136,9 +140,9 @@ function DiagramSvg({ model, svgRef }) {
     })}
     {cards.map((card, index) => <path key={index} d={`M ${card.x + card.width / 2} ${card.y + card.height} V ${cardBottom + 28}`} stroke={branchColours[index].stroke} strokeWidth="2" fill="none" opacity=".85"/>)}
     <path d={`M ${Math.min(...cardCenters)} ${cardBottom + 28} H ${Math.max(...cardCenters)} M ${rootX} ${cardBottom + 28} V ${conclusionY}`} stroke="#94a3b8" strokeWidth="2.2" fill="none" markerEnd={`url(#map-arrow-${answer.id})`}/>
-    <rect x={conclusionLeft} y={conclusionY} width={conclusionWidth} height="72" rx="18" fill="#102b2a" stroke="#34d399" strokeWidth="2"/>
+    <rect x={conclusionLeft} y={conclusionY} width={conclusionWidth} height={conclusionHeight} rx="18" fill="#102b2a" stroke="#34d399" strokeWidth="2"/>
     <text x={rootX} y={conclusionY + 29} textAnchor="middle" className="cnr-map-conclusion-title">FINAL TAKEAWAY</text>
-    {textLines(wrapWords(answer.conclusion || 'Apply the concepts through sustainable planning and regular monitoring.', 94).slice(0, 2), rootX, conclusionY + 52, 17, 'cnr-map-conclusion', { textAnchor: 'middle' })}
+    {textLines(conclusionLines, rootX, conclusionY + 52, 17, 'cnr-map-conclusion', { textAnchor: 'middle' })}
   </svg>;
 }
 
