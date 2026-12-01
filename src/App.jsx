@@ -41,6 +41,7 @@ const DecJan2026 = lazy(() => import('./pages/DecJan2026'));
 const VisualStructuralAnswers = lazy(() => import('./pages/VisualStructuralAnswers'));
 const JuneJuly2026 = lazy(() => import('./pages/JuneJuly2026'));
 const JuneJuly2026Solved = lazy(() => import('./pages/JuneJuly2026Solved'));
+const JuneJuly2026Diagrams = lazy(() => import('./pages/JuneJuly2026Diagrams'));
 const SolvedQuestionBank = lazy(() => import('./pages/SolvedQuestionBank'));
 
 function Router({ path }) {
@@ -58,6 +59,7 @@ function Router({ path }) {
   if (path === '/visual-structural-answers') return <VisualStructuralAnswers />;
   if (path === '/solved-question-bank') return <SolvedQuestionBank />;
   if (path === '/dec-jan-2026') return <DecJan2026 />;
+  if (path === '/question-papers/june-july-2026-diagrams') return <JuneJuly2026Diagrams />;
   if (path === '/question-papers/june-july-2026-solved') return <JuneJuly2026Solved />;
   if (path === '/question-papers/june-july-2026') return <JuneJuly2026 />;
   if (path === '/dashboard') return <Dashboard />;
