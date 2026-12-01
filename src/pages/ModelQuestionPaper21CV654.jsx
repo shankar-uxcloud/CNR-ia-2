@@ -6,6 +6,7 @@ import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/A
 import AnswerStudyTools from '../components/AnswerStudyTools';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import './AnswerPresentation.css';
+import './VisualStructuralAnswers.css';
 import './ModelQuestionPaper21CV654.diagram.css';
 import { VISUAL_STRUCTURAL_ANSWERS } from '../data/visualStructuralAnswers.js';
 import { VisualStructureRenderer } from '../components/VisualStructures.jsx';
