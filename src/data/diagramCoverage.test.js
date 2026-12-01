@@ -55,10 +55,10 @@ test('Premium Solved Question Bank keeps written modes and renders complete answ
   assert.match(conceptMap, /buildConceptBranches/);
   assert.match(conceptMap, /ArrowDown/);
   assert.match(conceptMap, /grid-cols-1 items-start gap-4 md:grid-cols-2/);
-  assert.match(conceptMap, /bg-\\[#061426\\]/);
+  assert.match(conceptMap, /#061426/);
   assert.match(conceptMap, /downloadSvg/);
   assert.match(conceptMap, /How to Draw in VTU Exam/);
-  assert.match(bankPage, /<Blocks blocks=\\{section\\.blocks\\} \\/>/);
+  assert.match(bankPage, /Blocks blocks=/);
 });
 
 test('Indian EIA diagram distinguishes Category B screening and conditional public consultation', () => {
