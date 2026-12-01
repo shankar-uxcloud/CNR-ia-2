@@ -4,39 +4,15 @@ import {
   BookOpenText, Sparkles, Network, Filter, ListChecks, ArrowUp, GraduationCap, ListTree,
 } from 'lucide-react';
 import { SOLVED_BANK_MODULES, SOLVED_BANK_QUESTIONS } from '../data/solvedQuestionBank';
+import { EXISTING_ANSWER_BY_KEY } from '../data/solvedQuestionBankAnswerMap';
 import { FIVE_MARK_PAPER_ANSWERS } from '../data/answers5';
 import { getSolvedBankSupplementaryAnswer } from '../data/solvedQuestionBankAnswers';
 import { StructuredSectionCard } from '../components/AnswerPresentation';
+import QuestionConceptMap from '../components/QuestionConceptMap';
 import { Blocks } from '../components/Blocks';
 import { useStudy } from '../lib/study';
 
-const EXISTING_ANSWER_BY_KEY = {
-  'land-conservation': 'june-july-2026-q1a',
-  'soil-importance': 'june-july-2026-q1b',
-  'soil-degradation-food': 'june-july-2026-q2a',
-  'sustainable-land-use': 'june-july-2026-q2b',
-  'water-deficit-surplus': 'june-july-2026-q3a',
-  'global-water-distribution': 'june-july-2026-q3b',
-  'inter-basin-transfer': 'june-july-2026-q3b',
-  'peninsular-river-linking': 'june-july-2026-q4a',
-  'seawater-ingress': 'june-july-2026-q4b',
-  'air-pollution-classification': 'june-july-2026-q5a',
-  'air-health': 'june-july-2026-q5b',
-  'air-control-equipment': 'june-july-2026-q6a',
-  'ozone-depletion': 'june-july-2026-q6b',
-  'biodiversity-importance': 'june-july-2026-q7a',
-  'ecological-restoration': 'june-july-2026-q7b',
-  'ecosystem-components': 'june-july-2026-q8a',
-  'global-warming-effects': 'june-july-2026-q9a',
-  'global-warming-causes': 'june-july-2026-q9a',
-  'climate-biodiversity': 'june-july-2026-q9b',
-  'eia-stages': 'june-july-2026-q10a',
-  'hydropower-eia-clearance': 'june-july-2026-q10a',
-  'eia-project-categories': 'june-july-2026-q10a',
-  'environmental-clearance-projects': 'june-july-2026-q10a',
-  'thermal-plant-eia': 'june-july-2026-q10b',
-  'thermal-plant-impact': 'june-july-2026-q10b',
-};
+
 const EXISTING_ANSWERS = new Map(FIVE_MARK_PAPER_ANSWERS.map((item) => [item.id, item]));
 
 function makeSections(question) {
@@ -81,31 +57,11 @@ function SolvedBankPresentationSwitch({ value, onChange }) {
   );
 }
 
-function FlowDiagram({ steps }) {
-  if (!steps?.length) return null;
-  return (
-    <div className="my-5 rounded-2xl border border-brand/25 bg-brand/5 p-4 sm:p-5">
-      <div className="mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.14em] text-brand">
-        <Network size={16} aria-hidden="true" /> Concept flow / diagram guide
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {steps.map((step, index) => (
-          <div key={step} className="flex items-center gap-2">
-            <div className="max-w-[220px] rounded-xl border border-line bg-panel px-3 py-2 text-sm font-semibold text-ink shadow-soft">{step}</div>
-            {index < steps.length - 1 && <span className="text-lg font-bold text-brand" aria-hidden="true">→</span>}
-          </div>
-        ))}
-      </div>
-      <p className="mt-3 text-xs leading-relaxed text-mute">Redraw this sequence as labelled boxes and arrows in the examination wherever a flow diagram is requested.</p>
-    </div>
-  );
-}
-
 function AnswerBody({ question, presentation }) {
   const data = useMemo(() => makeSections(question), [question]);
   return (
     <div className="space-y-4">
-      {data.intro && <p className="text-[15px] leading-8 text-ink">{data.intro}</p>}
+      {presentation !== 'diagrammatic' && data.intro && <p className="text-[15px] leading-8 text-ink">{data.intro}</p>}
       {presentation === 'original' && data.sections.map((section) => (
         <section key={section.id} className="answer-content-section">
           <h3 className="mb-2 text-base font-extrabold text-ink">{section.title}</h3>
@@ -118,15 +74,7 @@ function AnswerBody({ question, presentation }) {
         </StructuredSectionCard>
       ))}
       {presentation === 'diagrammatic' && (
-        <>
-          <FlowDiagram steps={data.flow} />
-          <p className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-3 text-sm leading-relaxed text-ink">Diagram-first view: topic-specific illustrations are placed before the full written explanation so you can study the labels, follow the arrows, and then read how each component works.</p>
-          {data.sections.map((section, index) => (
-            <StructuredSectionCard key={section.id} number={index + 1} title={section.title}>
-              <div className="space-y-3 text-[15px] leading-8 text-ink"><Blocks blocks={[...section.blocks.filter((block) => block.type === 'diagram'), ...section.blocks.filter((block) => block.type !== 'diagram')]} /></div>
-            </StructuredSectionCard>
-          ))}
-        </>
+        <QuestionConceptMap question={question.question} intro={data.intro} sections={data.sections} />
       )}
       {data.reason && (
         <aside className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm leading-relaxed text-ink">

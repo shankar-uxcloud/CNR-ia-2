@@ -8,6 +8,7 @@ const registry = read('../diagrams/index.js');
 const frame = read('../components/DiagramFrame.jsx');
 const kit = read('../diagrams/kit.jsx');
 const bankPage = read('../pages/SolvedQuestionBank.jsx');
+const conceptMap = read('../components/QuestionConceptMap.jsx');
 const globalCss = read('../styles/global.css');
 
 const idsByModule = modules.map((source) => [...source.matchAll(/diagram\(['"]([^'"]+)['"]/g)].map((match) => match[1]));
@@ -46,11 +47,18 @@ test('SVG primitives expose accessible title and description and the viewer supp
   assert.match(globalCss, /\.dg \{ width: 100%; height: auto; display: block; \}/);
 });
 
-test('diagrammatic answer mode places diagrams before the written explanation without replacing it', () => {
-  assert.match(bankPage, /Diagram-first view/);
-  assert.match(bankPage, /section\.blocks\.filter\(\(block\) => block\.type === 'diagram'\)/);
-  assert.match(bankPage, /section\.blocks\.filter\(\(block\) => block\.type !== 'diagram'\)/);
-  assert.match(bankPage, /<Blocks blocks=\{section\.blocks\} \/>/);
+test('Premium Solved Question Bank keeps written modes and renders complete answer-derived concept maps', () => {
+  assert.match(bankPage, /presentation === 'original'/);
+  assert.match(bankPage, /presentation === 'structured'/);
+  assert.match(bankPage, /presentation === 'diagrammatic'/);
+  assert.match(bankPage, /QuestionConceptMap question=/);
+  assert.match(conceptMap, /buildConceptBranches/);
+  assert.match(conceptMap, /ArrowDown/);
+  assert.match(conceptMap, /grid-cols-1 items-start gap-4 md:grid-cols-2/);
+  assert.match(conceptMap, /#061426/);
+  assert.match(conceptMap, /downloadSvg/);
+  assert.match(conceptMap, /How to Draw in VTU Exam/);
+  assert.match(bankPage, /Blocks blocks=/);
 });
 
 test('Indian EIA diagram distinguishes Category B screening and conditional public consultation', () => {
