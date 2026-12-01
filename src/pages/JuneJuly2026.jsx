@@ -8,6 +8,7 @@ import './AnswerPresentation.css';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
+import ConceptMap from '../components/ConceptMap';
 
 const BOOKMARK_KEY = 'cnr-june-july-2026-bookmarks-v1';
 const COMPLETE_KEY = 'cnr-june-july-2026-completed-v1';
@@ -57,10 +58,10 @@ function AnswerCard({ item, index, total, bookmarked, completed, expanded, print
     <p className="jj-answer-intro" data-answer-heading="Introduction">{item.intro}</p>
     {item.diagram && <AcademicDiagram type={item.diagram}/>}
     {expanded && <>
-      <AnswerPresentationSwitch value={presentationMode} onChange={setPresentationMode} className="my-3" />
+      <AnswerPresentationSwitch value={presentationMode} onChange={setPresentationMode} includeDiagrammatic className="my-3" />
       <UniversalAnswerNavigation contentId={item.id} />
       <AnswerStudyTools answerId={`june-july-2026-${item.id}`} title={item.title} topic={`Module ${item.module} · ${EXAM_MODULES.find(module => module.id === item.module)?.title || 'Course topic'}`} marksLabel={`${item.marks} marks · expanded study answer`} readingText={[item.intro, ...item.sections.flatMap(section => [section.heading, ...section.points]), item.conclusion, item.source].join(' ')} printElementId={item.id} copyText={[item.question, item.title, item.intro, ...item.sections.flatMap(section => [section.heading, ...section.points]), 'Conclusion: ' + item.conclusion, 'Source: ' + item.source].join('\n\n')} checklist={item.sections.map(section => section.heading).concat(['Introduction'], item.diagram ? ['Practise the labelled diagram'] : [], ['Conclusion', 'Source reference'])} />
-      {presentationMode === 'original' ? <div className="jj-answer-body">
+      {presentationMode === 'diagrammatic' ? <div className="jj-answer-body"><ConceptMap answer={{ ...item, wording: item.title }} /><p className="jj-source"><strong>Source reference:</strong> {item.source}</p></div> : presentationMode === 'original' ? <div className="jj-answer-body">
         {item.sections.map((group) => <section key={group.heading} className="jj-answer-section"><h4>{group.heading}</h4><ol>{group.points.map((point, i) => <li key={i}>{point}</li>)}</ol></section>)}
         <p className="jj-conclusion"><strong>Conclusion:</strong> {item.conclusion}</p>
         <p className="jj-source"><strong>Source reference:</strong> {item.source}</p>
@@ -134,6 +135,8 @@ export default function JuneJuly2026() {
     </header>
 
     <section className="jj-paper card" aria-label="Complete solved paper entry"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="jj-section-kicker">COMPLETE STUDY VERSION</p><h2 className="text-lg font-extrabold">All questions solved · Both OR alternatives</h2><p className="text-sm text-mute">Open the dedicated page with all 24 subquestions and three answer modes.</p></div><a href="#/question-papers/june-july-2026-solved" className="btn-primary inline-flex items-center gap-2">Open Complete Solved Paper <FileText size={16}/></a></div></section>
+
+    <section className="jj-paper card mt-4 flex flex-wrap items-center justify-between gap-3"><div><p className="jj-section-kicker">STANDALONE REVISION ATLAS</p><h2 className="text-lg font-extrabold">24 downloadable concept maps</h2><p className="text-sm text-mute">Open the complete diagram collection for all subquestions and OR alternatives.</p></div><a href="#/question-papers/june-july-2026-diagrams" className="btn-primary inline-flex items-center gap-2">Open Diagram Collection</a></section>
 
     <section className="jj-progress card" aria-label="Preparation progress">
       <div className="jj-progress-heading"><div><span className="jj-section-kicker">YOUR PREPARATION</span><h2>Study progress</h2></div><strong>{percent}%</strong></div>
