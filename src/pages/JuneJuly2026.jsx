@@ -133,6 +133,8 @@ export default function JuneJuly2026() {
       <p className="jj-exam-instruction"><strong>Original examination instruction:</strong> {EXAM_META.instruction}</p>
     </header>
 
+    <section className="jj-paper card" aria-label="Complete solved paper entry"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="jj-section-kicker">COMPLETE STUDY VERSION</p><h2 className="text-lg font-extrabold">All questions solved · Both OR alternatives</h2><p className="text-sm text-mute">Open the dedicated page with all 24 subquestions and three answer modes.</p></div><a href="#/question-papers/june-july-2026-solved" className="btn-primary inline-flex items-center gap-2">Open Complete Solved Paper <FileText size={16}/></a></div></section>
+
     <section className="jj-progress card" aria-label="Preparation progress">
       <div className="jj-progress-heading"><div><span className="jj-section-kicker">YOUR PREPARATION</span><h2>Study progress</h2></div><strong>{percent}%</strong></div>
       <div className="jj-progress-track"><span style={{ width: percent + '%' }}/></div>
