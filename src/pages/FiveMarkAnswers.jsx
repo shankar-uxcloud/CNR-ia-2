@@ -7,7 +7,8 @@ import { FIVE_MARK_ANSWERS } from '../data/fiveMarkAnswers';
 import { QUESTIONS } from '../data/questions';
 import { FIVE_MARK_PAPER_BANK } from '../data/fiveMarkPaperBank';
 import { Blocks } from '../components/Blocks';
-import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
+import { StructuredSectionCard } from '../components/AnswerPresentation';
+import FiveMarkConceptMap from '../components/FiveMarkConceptMap';
 import FiveMarkStructure from '../components/FiveMarkStructure';
 import FiveMarkHeading from '../components/FiveMarkHeading';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
@@ -119,6 +120,30 @@ function AnswerSections({ item, presentationMode }) {
   );
 }
 
+function FiveMarkPresentationSwitch({ value, onChange, className = '' }) {
+  const modes = [
+    { id: 'original', label: 'Original' },
+    { id: 'structured', label: 'Structured' },
+    { id: 'diagrammatic', label: 'Neon concept map' },
+  ];
+  return (
+    <div className={`no-print mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-sunk px-4 py-3 sm:px-5 ${className}`} role="group" aria-label="Choose five-mark answer presentation">
+      <div className="flex items-center gap-2 text-sm font-bold text-ink">
+        <BookOpenText size={18} className="text-brand" aria-hidden="true" />
+        <span>Answer presentation</span>
+      </div>
+      <div className="inline-flex flex-wrap rounded-xl border border-line bg-panel p-1" role="group" aria-label="Presentation mode">
+        {modes.map((mode) => (
+          <button key={mode.id} type="button" onClick={() => onChange(mode.id)} aria-pressed={value === mode.id}
+            className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 ${value === mode.id ? mode.id === 'diagrammatic' ? 'bg-cyan-400/15 text-cyan-600 dark:text-cyan-200' : 'bg-brand/12 text-brand' : 'text-mute hover:text-ink'}`}>
+            {mode.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SourceDetails({ item }) {
   if (item.sourceType === 'core') {
     return (
@@ -210,7 +235,7 @@ function QuestionCard({ item, expanded, onToggle, isDone, isMarked, toggleDone, 
       {expanded && (
         <div id={item.id + '-answer'} className="mt-4" aria-label={hasAnswer ? 'Five-mark answer' : 'Review status'}>
           {hasAnswer
-            ? <><AnswerPresentationSwitch value={presentationMode} onChange={setPresentationMode} className="mb-3" /><AnswerSections item={item} presentationMode={presentationMode} /></>
+            ? <><FiveMarkPresentationSwitch value={presentationMode} onChange={setPresentationMode} />{presentationMode === 'diagrammatic' ? <FiveMarkConceptMap question={item.question} sections={item.answer} /> : <AnswerSections item={item} presentationMode={presentationMode} />}</>
             : <div className="rounded-xl border border-line bg-sunk p-4 text-sm text-mute">
                 No answer has been authored for this source question. The review note above records what must be checked or supplied before it can be answered accurately.
               </div>}
