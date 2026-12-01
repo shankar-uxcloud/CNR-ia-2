@@ -4,6 +4,7 @@ import {
   BookOpenText, Sparkles, Network, Filter, ListChecks, ArrowUp, GraduationCap, ListTree,
 } from 'lucide-react';
 import { SOLVED_BANK_MODULES, SOLVED_BANK_QUESTIONS } from '../data/solvedQuestionBank';
+import { EXISTING_ANSWER_BY_KEY } from '../data/solvedQuestionBankAnswerMap';
 import { FIVE_MARK_PAPER_ANSWERS } from '../data/answers5';
 import { getSolvedBankSupplementaryAnswer } from '../data/solvedQuestionBankAnswers';
 import { StructuredSectionCard } from '../components/AnswerPresentation';
@@ -11,33 +12,7 @@ import QuestionConceptMap from '../components/QuestionConceptMap';
 import { Blocks } from '../components/Blocks';
 import { useStudy } from '../lib/study';
 
-const EXISTING_ANSWER_BY_KEY = {
-  'land-conservation': 'june-july-2026-q1a',
-  'soil-importance': 'june-july-2026-q1b',
-  'soil-degradation-food': 'june-july-2026-q2a',
-  'sustainable-land-use': 'june-july-2026-q2b',
-  'water-deficit-surplus': 'june-july-2026-q3a',
-  'global-water-distribution': 'june-july-2026-q3b',
-  'inter-basin-transfer': 'june-july-2026-q3b',
-  'peninsular-river-linking': 'june-july-2026-q4a',
-  'seawater-ingress': 'june-july-2026-q4b',
-  'air-pollution-classification': 'june-july-2026-q5a',
-  'air-health': 'june-july-2026-q5b',
-  'air-control-equipment': 'june-july-2026-q6a',
-  'ozone-depletion': 'june-july-2026-q6b',
-  'biodiversity-importance': 'june-july-2026-q7a',
-  'ecological-restoration': 'june-july-2026-q7b',
-  'ecosystem-components': 'june-july-2026-q8a',
-  'global-warming-effects': 'june-july-2026-q9a',
-  'global-warming-causes': 'june-july-2026-q9a',
-  'climate-biodiversity': 'june-july-2026-q9b',
-  'eia-stages': 'june-july-2026-q10a',
-  'hydropower-eia-clearance': 'june-july-2026-q10a',
-  'eia-project-categories': 'june-july-2026-q10a',
-  'environmental-clearance-projects': 'june-july-2026-q10a',
-  'thermal-plant-eia': 'june-july-2026-q10b',
-  'thermal-plant-impact': 'june-july-2026-q10b',
-};
+
 const EXISTING_ANSWERS = new Map(FIVE_MARK_PAPER_ANSWERS.map((item) => [item.id, item]));
 
 function makeSections(question) {
