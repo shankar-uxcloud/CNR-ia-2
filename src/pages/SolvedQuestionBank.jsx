@@ -3,7 +3,7 @@ import {
   Search, Bookmark, BookmarkCheck, CheckCircle2, Circle, ChevronLeft, ChevronRight,
   BookOpenText, Sparkles, Network, Filter, ListChecks, ArrowUp, GraduationCap,
 } from 'lucide-react';
-import { SOLVED_BANK_MODULES, SOLVED_BANK_QUESTIONS, SOLVED_BANK_TOTAL } from '../data/solvedQuestionBank';
+import { SOLVED_BANK_MODULES, SOLVED_BANK_QUESTIONS } from '../data/solvedQuestionBank';
 import { FIVE_MARK_PAPER_ANSWERS } from '../data/answers5';
 import { getSolvedBankSupplementaryAnswer } from '../data/solvedQuestionBankAnswers';
 import { AnswerPresentationSwitch, StructuredSectionCard } from '../components/AnswerPresentation';
@@ -40,15 +40,8 @@ const EXISTING_ANSWER_BY_KEY = {
 const EXISTING_ANSWERS = new Map(FIVE_MARK_PAPER_ANSWERS.map((item) => [item.id, item]));
 
 function makeSections(question) {
-  const existingId = EXISTING_ANSWER_BY_KEY[question.answerKey];
-  const existing = existingId ? EXISTING_ANSWERS.get(existingId) : null;
-  if (existing?.answer?.length) return { sections: existing.answer, intro: null, flow: [], status: existing.reviewStatus || 'needs-review', reason: existing.reviewReason || null, origin: 'repository-answer' };
   const supplementary = getSolvedBankSupplementaryAnswer(question.answerKey);
-  if (!supplementary) return {
-    sections: [{ id: 'answer', title: 'Answer development', blocks: [{ type: 'p', text: 'This question is part of the verified original question-bank inventory. Its full answer is being assembled from the corresponding module notes and verified references.' }] }],
-    intro: null, flow: [], status: 'needs-review', reason: 'Answer content requires module-source review.', origin: 'review-needed',
-  };
-  return {
+  if (supplementary) return {
     intro: supplementary.intro,
     sections: supplementary.sections.map((section, index) => ({
       id: `section-${index + 1}`, title: section.title,
@@ -58,6 +51,13 @@ function makeSections(question) {
     status: supplementary.status || 'source-aligned',
     reason: supplementary.status === 'supplementary' ? 'Supplementary explanation: this topic is not fully developed in the supplied module notes.' : null,
     origin: 'module-answer',
+  };
+  const existingId = EXISTING_ANSWER_BY_KEY[question.answerKey];
+  const existing = existingId ? EXISTING_ANSWERS.get(existingId) : null;
+  if (existing?.answer?.length) return { sections: existing.answer, intro: null, flow: [], status: existing.reviewStatus || 'needs-review', reason: existing.reviewReason || null, origin: 'repository-answer' };
+  return {
+    sections: [{ id: 'answer', title: 'Answer development', blocks: [{ type: 'p', text: 'This question is part of the verified original question-bank inventory. Its full answer is being assembled from the corresponding module notes and verified references.' }] }],
+    intro: null, flow: [], status: 'needs-review', reason: 'Answer content requires module-source review.', origin: 'review-needed',
   };
 }
 
@@ -141,7 +141,6 @@ export default function SolvedQuestionBank() {
   const selectedIndex = selectedQuestion ? moduleQuestions.findIndex((item) => item.id === selectedQuestion.id) : -1;
   const completedCount = SOLVED_BANK_QUESTIONS.filter((item) => study.isDone(item.id)).length;
   const bookmarkedCount = SOLVED_BANK_QUESTIONS.filter((item) => study.isMarked(item.id)).length;
-  const answerData = selectedQuestion ? makeSections(selectedQuestion) : null;
 
   useEffect(() => {
     if (!moduleQuestions.some((item) => item.id === selectedId)) setSelectedId(moduleQuestions[0]?.id || '');
