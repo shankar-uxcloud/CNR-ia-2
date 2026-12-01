@@ -45,10 +45,13 @@ export default function DiagramFrame({ id, caption }) {
   if (!d) return null;
   const close = () => { setZoom(false); trigger.current?.focus(); };
   return (
-    <figure className="diagram-frame avoid-break my-6 overflow-hidden rounded-2xl border border-line bg-[var(--dg-bg)] shadow-soft font-sans">
+    <figure className="diagram-frame avoid-break my-6 min-w-0 overflow-hidden rounded-2xl border border-line bg-[var(--dg-bg)] shadow-soft font-sans" aria-label={`Academic diagram: ${d.title}`}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5 no-print-border">
         <div className="flex min-w-0 items-center gap-2 text-xs font-semibold uppercase tracking-wide text-mute"><Shapes size={14} aria-hidden="true" /><span className="truncate">Diagram · {d.title}</span></div>
-        <div className="no-print flex shrink-0 items-center gap-1.5">\n          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Print page with ${d.title} diagram`}><Printer size={14} aria-hidden="true" /><span className="hidden sm:inline">Print</span></button>\n          <button type="button" ref={trigger} onClick={() => setZoom(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Enlarge ${d.title} diagram`}><Maximize2 size={14} aria-hidden="true" />Enlarge</button>\n        </div>
+        <div className="no-print flex shrink-0 items-center gap-1.5">
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Print page with ${d.title} diagram`}><Printer size={14} aria-hidden="true" /><span className="hidden sm:inline">Print</span></button>
+          <button type="button" ref={trigger} onClick={() => setZoom(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Enlarge ${d.title} diagram`}><Maximize2 size={14} aria-hidden="true" />Enlarge</button>
+        </div>
       </div>
       <div className="w-full min-w-0 p-2 sm:p-4"><DgCtx.Provider value={uid}><d.Component /></DgCtx.Provider></div>
       <figcaption className="border-t border-line px-4 py-3 text-[13px] leading-relaxed text-mute">{caption}<span className="mt-1 block text-[11px]">Exam tip: reproduce the main shapes, arrows and essential labels; omit decorative detail.</span></figcaption>
