@@ -65,8 +65,7 @@ body {
 .dg .ln { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .dg .ln-k { stroke: var(--dg-k); } .dg .ln-g { stroke: var(--dg-g); } .dg .ln-w { stroke: var(--dg-w); } .dg .ln-b { stroke: var(--dg-b); }
 .dg .ln-v { stroke: var(--dg-v); } .dg .ln-c { stroke: var(--dg-c); } .dg .ln-r { stroke: var(--dg-r); }
-.dg .dash { stroke-dasharray: 6 5; } .dg .flow { animation: dgflow 1.6s linear infinite; }
-@keyframes dgflow { to { stroke-dashoffset: -22; } }
+ .dg .dash { stroke-dasharray: 6 5; } .dg .flow { animation: none; }
 .dg .mk-k { fill: var(--dg-k); } .dg .mk-g { fill: var(--dg-g); } .dg .mk-w { fill: var(--dg-w); } .dg .mk-b { fill: var(--dg-b); }
 .dg .mk-v { fill: var(--dg-v); } .dg .mk-c { fill: var(--dg-c); } .dg .mk-r { fill: var(--dg-r); }
 .dg .nb { stroke-width: 0; } .dg .nb-g { fill: var(--dg-g); } .dg .nb-w { fill: var(--dg-w); } .dg .nb-b { fill: var(--dg-b); } .dg .nb-v { fill: var(--dg-v); } .dg .nb-n { fill: var(--dg-k); }
