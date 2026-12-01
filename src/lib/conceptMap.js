@@ -20,7 +20,7 @@ export function buildConceptBranches(sections = []) {
   return sections.map((section, index) => {
     const items = flattenAnswerBlocks(section.blocks || []);
     if (!items.length && Array.isArray(section.points)) {
-      items.push(...section.points.map((text) => ({ text: clean(text) })).filter((item) => item.text));
+      items.push(...section.points.map((point) => ({ text: clean(Array.isArray(point) ? point.filter(Boolean).join(' — ') : point) })).filter((item) => item.text));
     }
     return {
       id: section.id || `branch-${index + 1}`,

@@ -5,3 +5,11 @@
 .decjan-module-page[data-active-module="5"] .question-answer-anchor[data-module]:not([data-module="5"]) {
   display: none !important;
 }
+
+/* Diagrammatic mode focuses on the complete concept map while preserving the
+   original answer in the DOM for extraction, accessibility and mode switching. */
+.question-answer-anchor[data-answer-presentation="diagrammatic"] .reading,
+.question-answer-anchor[data-answer-presentation="diagrammatic"] > .card,
+.question-answer-anchor[data-answer-presentation="diagrammatic"] > section.card {
+  display: none !important;
+}
