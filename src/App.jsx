@@ -27,6 +27,7 @@ const EnvironmentalScienceLab = lazy(() => import('./components/EnvironmentalSci
 const KnowledgeUniverse = lazy(() => import('./pages/KnowledgeUniverse'));
 const SmartRevision = lazy(() => import('./pages/SmartRevision'));
 const AdditionalNotes = lazy(() => import('./pages/AdditionalNotes'));
+const AdditionalQuestions = lazy(() => import('./pages/AdditionalQuestions'));
 const StudyCoach = lazy(() => import('./pages/StudyCoach'));
 const DataBackup = lazy(() => import('./pages/DataBackup'));
 const EcoWebArchitect = lazy(() => import('./pages/EcoWebArchitect'));
@@ -74,6 +75,7 @@ function Router({ path }) {
   if (path === '/environment-lab') return <EnvironmentalScienceLab />;
   if (path === '/smart-revision') return <SmartRevision />;
   if (path === '/additional-notes') return <AdditionalNotes />;
+  if (path === '/additional-questions') return <AdditionalQuestions />;
   if (path === '/study-coach') return <StudyCoach />;
   if (path === '/data-backup') return <DataBackup />;
   if (path === '/ecoweb') return <EcoWebArchitect />;
