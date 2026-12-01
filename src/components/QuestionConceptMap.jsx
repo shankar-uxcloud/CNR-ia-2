@@ -19,7 +19,7 @@ function makeSvgExport(question, intro, branches) {
   const rows = [];
   for (let i = 0; i < branches.length; i += 2) {
     const pair = branches.slice(i, i + 2);
-    const heights = pair.map((branch) => Math.max(170, 116 + branch.items.length * 82));
+    const heights = pair.map((branch) => Math.max(170, 116 + branch.items.reduce((sum, item) => sum + Math.max(76, Math.ceil(String(item.text || '').length / 58) * 25 + 26), 0)));
     rows.push({ pair, heights, height: Math.max(...heights) });
   }
   let y = 190;
@@ -78,12 +78,13 @@ export default function QuestionConceptMap({ question, intro, sections }) {
         <h4 className="text-base font-extrabold leading-relaxed text-white sm:text-lg">{question}</h4>
         {intro && <p className="mx-auto mt-3 max-w-3xl text-xs leading-6 text-slate-300 sm:text-sm">{intro}</p>}
       </div>
-      <div className="flex justify-center py-2 text-cyan-300" aria-hidden="true"><ArrowDown size={24}/></div>
+      <div className="flex justify-center py-2 text-cyan-300 md:hidden" aria-hidden="true"><ArrowDown size={24}/></div>
+      <svg className="hidden h-8 w-full text-slate-500 md:block" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0 V10 H250 V30 M500 10 H750 V30" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M244 24 L250 31 L256 24 M744 24 L750 31 L756 24" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
         {branches.map((branch, index) => {
           const style = BRANCH_STYLES[index % BRANCH_STYLES.length];
           return (
-            <section key={branch.id} className={`relative min-w-0 rounded-2xl border-2 bg-[#0a1b2e] p-3 ${style.border} ${style.glow}`}>
+            <section key={branch.id} className={`relative min-w-0 rounded-2xl border-2 bg-[#0a1b2e] p-3 before:absolute before:-top-4 before:left-1/2 before:h-4 before:w-px before:bg-slate-500/80 ${style.border} ${style.glow}`}>
               <div className={`mb-3 rounded-xl border px-3 py-3 text-center ${style.border} ${style.node}`}>
                 <div className={`text-[10px] font-black uppercase tracking-[.18em] opacity-80 ${style.heading}`}>Branch {String(index + 1).padStart(2, '0')}</div>
                 <h5 className={`mt-1 text-sm font-extrabold leading-snug sm:text-base ${style.heading}`}>{branch.title}</h5>
