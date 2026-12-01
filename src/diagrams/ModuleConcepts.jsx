@@ -131,3 +131,122 @@ export function ClimateImpacts() {
     </Svg>
   );
 }
+
+/** Land categories reproduced from the existing Module 1 answer table. */
+export function LandUseClassification() {
+  return (
+    <Svg vb="0 0 760 340" label="Classification of land types into arable, forest, pasture and grazing, barren or wasteland, and urban or industrial uses">
+      <Bx x={250} y={18} w={260} h={48} tone="n" b t="Land as a resource" />
+      <Ar d="M380,66 V94 M84,94 H676" c="k" noHead />
+      {[84,232,380,528,676].map((x,i)=><Ar key={x} x1={x} y1="94" x2={x} y2="126" c={['g','g','n','w','b'][i]} />)}
+      <Bx x={8} y={128} w={152} h={86} tone="g" b s="s" t={['Arable land','Cultivation']} lh={17} />
+      <Bx x={156} y={128} w={152} h={86} tone="g" b s="s" t={['Forest land','Trees and habitats']} lh={17} />
+      <Bx x={304} y={128} w={152} h={86} tone="n" b s="s" t={['Pasture / grazing','Grasslands']} lh={17} />
+      <Bx x={452} y={128} w={152} h={86} tone="w" b s="s" t={['Barren / wasteland','Rocky or degraded']} lh={17} />
+      <Bx x={600} y={128} w={152} h={86} tone="b" b s="s" t={['Urban / industrial','Built infrastructure']} lh={17} />
+      <Tx x="380" y="264" s="s" b t="Land capability and suitability guide appropriate use." />
+      <Tx x="380" y="290" s="xs" t="Categories are broad planning classes; local land-use inventories may use more detailed classifications." />
+    </Svg>
+  );
+}
+
+/** Environmental pathways associated with forest-cover removal. */
+export function DeforestationImpacts() {
+  return (
+    <Svg vb="0 0 760 390" label="Deforestation impacts: forest clearing removes habitat and root cover, increasing soil erosion and runoff, disturbing water cycles, reducing carbon storage and affecting livelihoods">
+      <Bx x={245} y={24} w={270} h={54} tone="r" b t={['Deforestation','Forest-cover removal']} lh={17} />
+      <Ar x1="380" y1="78" x2="380" y2="112" c="r" />
+      <Ar d="M380,112 H90 V142 M380,112 H280 V142 M380,112 H480 V142 M380,112 H670 V142" c="k" noHead />
+      {[90,280,480,670].map((x,i)=><Ar key={x} x1={x} y1="126" x2={x} y2="142" c={['g','w','b','v'][i]} />)}
+      <Bx x={8} y={144} w={164} h={82} tone="g" b s="s" t={['Habitat loss','Fragmentation','Biodiversity decline']} lh={16} />
+      <Bx x={198} y={144} w={164} h={82} tone="w" b s="s" t={['Soil impacts','Erosion','Nutrient loss']} lh={16} />
+      <Bx x={398} y={144} w={164} h={82} tone="b" b s="s" t={['Water impacts','More runoff','Altered recharge']} lh={16} />
+      <Bx x={588} y={144} w={164} h={82} tone="v" b s="s" t={['Climate / people','Less carbon storage','Livelihood pressure']} lh={16} />
+      <Ar d="M90,226 V266 H380 M280,226 V266 M480,226 V266 M670,226 V266 H380" c="k" noHead />
+      <Ar x1="380" y1="266" x2="380" y2="288" c="g" />
+      <Bx x={145} y={290} w={470} h={62} tone="g" b t={['Response','Protect forests • restore native cover • sustainable forestry • community stewardship']} lh={17} />
+      <Tx x="380" y="378" s="xs" t="Impacts depend on the location, scale and type of forest conversion." />
+    </Svg>
+  );
+}
+
+/** Catchment-scale watershed interventions and their linked outcomes. */
+export function WatershedManagement() {
+  return (
+    <Svg vb="0 0 760 390" label="Watershed management: rainfall over a catchment is managed through vegetation, contour bunds, check dams and recharge structures to reduce erosion, slow runoff and support groundwater recharge">
+      <Tx x="380" y="24" s="m" b t="Integrated watershed management" />
+      <path d="M24 168 L142 72 L260 168 L382 104 L510 168 L640 82 L736 168" className="ln ln-g" style={{strokeWidth:3}} />
+      <Tx x="380" y="58" s="xs" b t="Catchment boundary / ridge line" />
+      <Ar d="M142,82 L142,132 M382,114 L382,164 M640,92 L640,144" c="b" dash />
+      <Tx x="142" y="146" s="xs" c="b" t="Rainfall" />
+      <Tx x="382" y="180" s="xs" c="b" t="Rainfall" />
+      <Tx x="640" y="160" s="xs" c="b" t="Rainfall" />
+      <Bx x={24} y={208} w={170} h={68} tone="g" b s="s" t={['Vegetation cover','Slows runoff','binds soil']} lh={16} />
+      <Bx x={210} y={208} w={170} h={68} tone="n" b s="s" t={['Contour bunds','Slow slope runoff','trap sediment']} lh={16} />
+      <Bx x={396} y={208} w={170} h={68} tone="b" b s="s" t={['Check dams','Store runoff','reduce flow speed']} lh={16} />
+      <Bx x={582} y={208} w={154} h={68} tone="v" b s="s" t={['Recharge pits','Promote','infiltration']} lh={16} />
+      <Ar x1="109" y1="276" x2="109" y2="308" c="g" />
+      <Ar x1="295" y1="276" x2="295" y2="308" c="k" />
+      <Ar x1="481" y1="276" x2="481" y2="308" c="b" />
+      <Ar x1="659" y1="276" x2="659" y2="308" c="v" />
+      <Bx x={40} y={310} w={680} h={54} tone="g" b t={['Catchment outcomes','Less soil loss • moderated runoff • groundwater recharge • improved water availability']} lh={17} />
+      <Tx x="380" y="384" s="xs" t="Plan land, water and community measures together at the catchment scale." />
+    </Svg>
+  );
+}
+
+/** Health, ecosystem, material and economic consequences of polluted air. */
+export function AirPollutionImpacts() {
+  return (
+    <Svg vb="0 0 760 360" label="Air pollution impacts on human health, ecosystems and crops, buildings and materials, and economic productivity and healthcare costs">
+      <Bx x={250} y={20} w={260} h={52} tone="r" b t="Air pollution exposure" />
+      <Ar x1="380" y1="72" x2="380" y2="104" c="k" />
+      <Ar d="M380,104 H92 V132 M380,104 H284 V132 M380,104 H476 V132 M380,104 H668 V132" c="k" noHead />
+      {[92,284,476,668].map((x,i)=><Ar key={x} x1={x} y1="116" x2={x} y2="132" c={['r','g','b','v'][i]} />)}
+      <Bx x={10} y={134} w={164} h={100} tone="r" b s="s" t={['Human health','Respiratory and','cardiovascular','effects']} lh={16} />
+      <Bx x={202} y={134} w={164} h={100} tone="g" b s="s" t={['Ecosystems','Crop injury','Acid deposition','habitat stress']} lh={16} />
+      <Bx x={394} y={134} w={164} h={100} tone="b" b s="s" t={['Materials','Corrosion','soiling and','surface damage']} lh={16} />
+      <Bx x={586} y={134} w={164} h={100} tone="v" b s="s" t={['Economy','Healthcare costs','absenteeism','productivity loss']} lh={16} />
+      <Ar d="M92,234 V270 H380 M284,234 V270 M476,234 V270 M668,234 V270 H380" c="k" noHead />
+      <Ar x1="380" y1="270" x2="380" y2="294" c="g" />
+      <Bx x={180} y={296} w={400} h={48} tone="g" b t="Prevention at source + suitable emission-control equipment" />
+    </Svg>
+  );
+}
+
+/** Major categories of biodiversity value represented in the answer. */
+export function BiodiversityValues() {
+  return (
+    <Svg vb="0 0 760 340" label="Biodiversity values: ecological services, economic resources, social and cultural significance, and scientific, educational and ethical values">
+      <Bx x={250} y={18} w={260} h={48} tone="n" b t="Values of biodiversity" />
+      <Ar d="M380,66 V94 M94,94 H666" c="k" noHead />
+      {[94,284,476,666].map((x,i)=><Ar key={x} x1={x} y1="94" x2={x} y2="126" c={['g','b','v','w'][i]} />)}
+      <Bx x={12} y={128} w={164} h={104} tone="g" b s="s" t={['Ecological','Nutrient cycling','pollination','soil and water']} lh={16} />
+      <Bx x={202} y={128} w={164} h={104} tone="b" b s="s" t={['Economic','Food • medicines','fisheries','forest products']} lh={16} />
+      <Bx x={394} y={128} w={164} h={104} tone="v" b s="s" t={['Social / cultural','Traditions','recreation','community identity']} lh={16} />
+      <Bx x={584} y={128} w={164} h={104} tone="w" b s="s" t={['Scientific / ethical','Research • learning','intrinsic value','future options']} lh={16} />
+      <Tx x="380" y="280" s="s" b t="These values are interdependent and support human well-being." />
+      <Tx x="380" y="306" s="xs" t="Examples are categories, not a ranking of the importance of species or ecosystems." />
+    </Svg>
+  );
+}
+
+/** Major direct and indirect pressures on biodiversity. */
+export function BiodiversityThreats() {
+  return (
+    <Svg vb="0 0 760 360" label="Major threats to biodiversity: habitat loss and fragmentation, overexploitation, invasive alien species, pollution and climate change contribute to population decline and ecosystem disruption">
+      <Bx x={250} y={18} w={260} h={48} tone="r" b t="Pressures on biodiversity" />
+      <Ar x1="380" y1="66" x2="380" y2="92" c="r" />
+      <Ar d="M380,92 H94 V118 M380,92 H284 V118 M380,92 H476 V118 M380,92 H666 V118" c="k" noHead />
+      {[94,284,476,666].map((x,i)=><Ar key={x} x1={x} y1="102" x2={x} y2="118" c={['r','w','v','b'][i]} />)}
+      <Bx x={12} y={120} w={164} h={80} tone="r" b s="s" t={['Habitat loss','and fragmentation']} />
+      <Bx x={202} y={120} w={164} h={80} tone="w" b s="s" t={['Overexploitation','and illegal trade']} />
+      <Bx x={394} y={120} w={164} h={80} tone="v" b s="s" t={['Invasive alien','species']} />
+      <Bx x={584} y={120} w={164} h={80} tone="b" b s="s" t={['Pollution and','climate change']} />
+      <Ar d="M94,200 V236 H380 M284,200 V236 M476,200 V236 M666,200 V236 H380" c="k" noHead />
+      <Ar x1="380" y1="236" x2="380" y2="258" c="r" />
+      <Bx x={170} y={260} w={420} h={58} tone="r" b t={['Biodiversity decline','Population loss • disrupted interactions • reduced ecosystem resilience']} lh={17} />
+      <Tx x="380" y="346" s="xs" t="Conservation combines habitat protection, sustainable use, restoration and pollution control." />
+    </Svg>
+  );
+}
