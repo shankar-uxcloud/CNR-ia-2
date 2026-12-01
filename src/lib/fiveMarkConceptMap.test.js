@@ -17,7 +17,7 @@ test('all supported answer block types are represented without dropping their co
   ];
   const mapped = flattenFiveMarkBlocks(blocks);
   assert.equal(mapped.length, 9);
-  for (const expected of ['Definition of the concept.', 'First type', 'Second type', 'Type · A — One', 'Type · B — Two', 'Reaction · A + B → C', 'Soil conservation cycle', 'Note: Important limitation.', 'Remember: Core exam point.']) {
+  for (const expected of ['Definition of the concept.', 'First type', 'Second type', 'Type · Feature — A — One', 'Type · Feature — B — Two', 'Reaction · A + B → C', 'Soil conservation cycle', 'Note: Important limitation.', 'Remember: Core exam point.']) {
     assert.ok(mapped.some((item) => item.text === expected), 'Missing mapped content: ' + expected);
   }
   assert.equal(mapped.find((item) => item.diagramId)?.diagramId, 'soilFoodSecurity');
