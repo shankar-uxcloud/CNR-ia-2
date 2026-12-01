@@ -41,7 +41,7 @@ function makeSvgExport(question, intro, branches) {
   });
   const height = y + 30;
   const connectorLines = rows.map((row, index) => {
-    const rowY = 166 + introHeight + rows.slice(0, index).reduce((sum, item) => sum + item.height + 44, 0);
+    const rowY = 190 + introHeight + rows.slice(0, index).reduce((sum, item) => sum + item.height + 44, 0);
     return `<path d="M560 ${index === 0 ? 126 : rowY - 28} V${rowY - 10} M294 ${rowY - 10} H826 M294 ${rowY - 10} V${rowY} M826 ${rowY - 10} V${rowY}" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>`;
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>VTU concept map: ${escapeXml(question)}</title><desc>Complete diagrammatic answer with ${branches.length} branches and ${branches.reduce((sum, branch) => sum + branch.items.length, 0)} supporting points.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#94a3b8" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#061426"/><rect x="150" y="22" width="820" height="104" rx="20" fill="#10243b" stroke="#67e8f9" stroke-width="2.5"/><text x="560" y="62" fill="#67e8f9" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">VTU · BCV755B · DIAGRAMMATIC ANSWER</text><foreignObject x="175" y="72" width="770" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;text-align:center;font:bold 17px/1.35 Arial,sans-serif">${escapeXml(question)}</div></foreignObject>${intro ? `<foreignObject x="60" y="132" width="1000" height="${introHeight}"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#cbd5e1;text-align:center;font:12px/1.5 Arial,sans-serif">${escapeXml(intro)}</div></foreignObject>` : ''}${connectorLines}${cards.join('')}</svg>`;
@@ -73,7 +73,7 @@ export default function QuestionConceptMap({ question, intro, sections }) {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const mapContent = (
@@ -128,7 +128,7 @@ export default function QuestionConceptMap({ question, intro, sections }) {
           <button type="button" onClick={() => setZoom((value) => Math.min(1.6, +(value + .15).toFixed(2)))} className="btn-secondary !px-2 !py-2" aria-label="Zoom in"><ZoomIn size={15}/></button>
           <button type="button" onClick={() => setZoom(1)} className="btn-secondary !px-2 !py-2" aria-label="Reset zoom"><RotateCcw size={15}/></button>
           <button type="button" onClick={downloadSvg} className="btn-secondary !px-2 !py-2" aria-label="Download concept map as SVG"><Download size={15}/><span className="hidden sm:inline">SVG</span></button>
-          <button type="button" onClick={() => window.print()} className="btn-secondary !px-2 !py-2" aria-label="Print concept map"><Printer size={15}/></button>
+          <button type="button" onClick={() => window.print()} className="btn-secondary !px-2 !py-2" aria-label="Print page with concept map"><Printer size={15}/></button>
           <button type="button" onClick={() => setExpanded((value) => !value)} className="btn-primary !px-2 !py-2" aria-label={expanded ? 'Exit full-screen concept map' : 'Expand concept map'}>{expanded ? <Minimize2 size={15}/> : <Expand size={15}/>}<span className="hidden sm:inline">{expanded ? 'Exit' : 'Full screen'}</span></button>
         </div>
       </div>
