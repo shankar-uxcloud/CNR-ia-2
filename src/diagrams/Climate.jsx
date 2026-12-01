@@ -61,42 +61,31 @@ const STEPS = [
   ['Monitoring and compliance', 'Conditions and management'],
 ];
 export function EiaFlow() {
-  const X = [30, 280, 530];
-  const Y = [20, 160, 300];
-  const pos = [
-    [0, 0], [1, 0], [2, 0],
-    [2, 1], [1, 1], [0, 1],
-    [0, 2], [1, 2], [2, 2],
+  const stages = [
+    ['Screening', 'Category B proposals only', 'n'],
+    ['Scoping', 'Terms of Reference (ToR)', 'b'],
+    ['Public consultation', 'Where applicable', 'g'],
+    ['Appraisal and decision', 'EAC / SEAC review', 'v'],
   ];
-  const tone = ['n', 'n', 'n', 'b', 'b', 'b', 'g', 'g', 'w'];
+  const xs = [18, 208, 398, 588];
   return (
-    <Svg vb="0 0 760 428" label="Flowchart of the nine steps of the EIA process from screening to monitoring and compliance">
-      {STEPS.map((s, i) => {
-        const [cx, cy] = pos[i];
-        const x = X[cx], y = Y[cy];
-        return (
-          <g key={s[0]}>
-            <Bx x={x} y={y} w={200} h={90} tone={tone[i]} />
-            <Nb x={x + 18} y={y + 18} n={i + 1} tone={tone[i] === 'n' ? 'g' : tone[i]} />
-            <Tx x={x + 108} y={y + 40} s="m" b t={s[0].length > 22 ? s[0].split(' and ').map((p, k) => (k ? 'and ' + p : p)) : s[0]} lh={15} />
-            <Tx x={x + 100} y={y + 74} s="s" t={s[1]} />
-          </g>
-        );
-      })}
-      {/* arrows row 1 */}
-      <Ar x1="230" y1="65" x2="278" y2="65" c="k" />
-      <Ar x1="480" y1="65" x2="528" y2="65" c="k" />
-      {/* row1 -> row2 */}
-      <Ar x1="630" y1="110" x2="630" y2="158" c="k" />
-      {/* row 2 leftwards */}
-      <Ar x1="528" y1="205" x2="482" y2="205" c="k" />
-      <Ar x1="278" y1="205" x2="232" y2="205" c="k" />
-      {/* row2 -> row3 */}
-      <Ar x1="130" y1="250" x2="130" y2="298" c="k" />
-      {/* row 3 */}
-      <Ar x1="230" y1="345" x2="278" y2="345" c="k" />
-      <Ar x1="480" y1="345" x2="528" y2="345" c="k" />
-      <Tx x="380" y="418" s="s" t="Decision point: step 8 – clearance may be granted, with conditions where applicable" />
+    <Svg vb="0 0 760 390" label="EIA Notification 2006 workflow: project categorisation, Category B screening where applicable, scoping and terms of reference, EIA study and public consultation where required, appraisal and environmental-clearance decision, followed by monitoring">
+      <Tx x="380" y="24" s="m" b t="Environmental Impact Assessment (EIA) – India" />
+      <Bx x={235} y={42} w={290} h={48} tone="n" b s="s" t={['Project categorisation', 'Category A – central • Category B – state']} lh={16} />
+      <Ar x1="380" y1="90" x2="380" y2="116" c="k" />
+      {stages.map((stage, i) => (
+        <g key={stage[0]}>
+          <Bx x={xs[i]} y={120} w={i === 3 ? 154 : 164} h={86} tone={stage[2]} b s="s" t={[stage[0], stage[1]]} lh={18} />
+          <Nb x={xs[i] + 16} y={136} n={i + 1} tone={stage[2]} />
+          {i < stages.length - 1 && <Ar x1={xs[i] + (i === 2 ? 164 : 164)} y1="163" x2={xs[i + 1] - 3} y2="163" c="k" />}
+        </g>
+      ))}
+      <Bx x={42} y={232} w={676} h={72} tone="b" s="s" t={['EIA study under the approved ToR', 'Baseline data → impact prediction → alternatives → mitigation → Environmental Management Plan (EMP)']} lh={18} />
+      <Ar d="M290,206 V220 H380 V230" c="b" />
+      <Ar d="M480,206 V220 H380" c="b" noHead />
+      <Bx x={92} y={326} w={576} h={46} tone="g" s="s" b t="After clearance: implement conditions, monitor impacts and submit compliance reports" />
+      <Ar x1="380" y1="304" x2="380" y2="324" c="g" />
+      <Tx x="380" y="386" s="xs" t="Screening applies to Category B proposals; public consultation and exemptions follow the applicable notification provisions." />
     </Svg>
   );
 }
