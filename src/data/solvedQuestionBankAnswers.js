@@ -182,11 +182,12 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
   'naaqs': a(
     'National Ambient Air Quality Standards (NAAQS) specify permissible concentrations of selected pollutants in outdoor air over defined averaging periods to protect human health and the environment.',
     [
-      s('Indian standards framework', ['India’s revised NAAQS were notified by the Central Pollution Control Board in 2009 and cover 12 pollutants.', 'The pollutants include sulphur dioxide, nitrogen dioxide, particulate matter PM₁₀ and PM₂.₅, ozone, lead, carbon monoxide, ammonia, benzene, benzo(a)pyrene, arsenic and nickel.', 'Different pollutants have different averaging periods such as annual, 24-hour, 8-hour or 1-hour values; some standards also distinguish sensitive ecological areas.']),
+      s('Indian standards framework', ['India’s revised NAAQS were notified by the Central Pollution Control Board on 18 November 2009 and cover 12 pollutants: SO₂, NO₂, PM₁₀, PM₂.₅, O₃, lead, CO, NH₃, benzene, benzo(a)pyrene, arsenic and nickel.', 'For industrial, residential, rural and other areas: SO₂ annual 50 and 24-hour 80 µg/m³; NO₂ annual 40 and 24-hour 80 µg/m³; PM₁₀ annual 60 and 24-hour 100 µg/m³; PM₂.₅ annual 40 and 24-hour 60 µg/m³.', 'Other short-term limits: O₃ 100 µg/m³ over 8 hours and 180 µg/m³ over 1 hour; CO 2 mg/m³ over 8 hours and 4 mg/m³ over 1 hour; lead 0.50 µg/m³ annual and 1.0 µg/m³ over 24 hours; NH₃ 100 µg/m³ annual and 400 µg/m³ over 24 hours.', 'Annual limits: benzene 5 µg/m³; benzo(a)pyrene 1 ng/m³; arsenic 6 ng/m³; nickel 20 ng/m³. For ecologically sensitive areas, the annual SO₂ limit is 20 µg/m³ and annual NO₂ is 30 µg/m³; other listed limits are the same as the general area values.']),
       s('Importance and use', ['Standards provide a basis for monitoring, comparing locations, identifying non-attainment areas and planning pollution-control measures.', 'They support public-health protection, regulatory assessment and evaluation of air-quality trends.']),
-      s('Exam caution', ['Do not mix pollutant units or averaging periods. A concentration limit is meaningful only with its pollutant, unit and averaging period.', 'Use the official CPCB table when reproducing exact numeric limits; a short answer should identify the framework and pollutant groups accurately.']),
+      s('Compliance and exam presentation', ['Annual arithmetic means require at least 104 measurements in a year at a site, taken twice a week at uniform intervals. Applicable 24-hour, 8-hour or 1-hour values are to comply 98% of the time; the permitted 2% exceedance must not occur on two consecutive monitoring days.', 'Always write the pollutant, unit and averaging period together. Source: CPCB Revised National Ambient Air Quality Standards notification dated 18 November 2009.']),
     ],
-    ['CPCB notifies ambient standards', 'Monitor specified pollutants', 'Compare concentration with matching averaging period', 'Identify exceedances', 'Plan emission controls and public-health response']
+    ['CPCB notifies 12-pollutant standards', 'Monitor with prescribed methods and averaging periods', 'Compare annual and short-term concentrations', 'Check annual completeness and 98% compliance rule', 'Investigate exceedances and plan emission controls'],
+    'supplementary'
   ),
   'aqi': a(
     'The Air Quality Index (AQI) converts measured concentrations of major air pollutants into a single category that communicates the likely health concern to the public.',
@@ -226,7 +227,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Metamorphic rocks', ['Existing rocks change mineralogy and texture under heat, pressure and chemically active fluids without complete melting.', 'Examples include slate, marble and gneiss.']),
       s('Cycle pathways', ['Any rock type may be uplifted and weathered, buried and metamorphosed, or melted to form magma.', 'The cycle has multiple pathways and does not proceed in one fixed sequence.']),
     ],
-    ['Magma', 'Cooling and crystallisation → igneous rock', 'Weathering + erosion + deposition + lithification → sedimentary rock', 'Heat + pressure → metamorphic rock', 'Melting → magma']
+    ['Magma', 'Cooling and crystallisation → igneous rock', 'Weathering + erosion + deposition + lithification → sedimentary rock', 'Heat + pressure → metamorphic rock', 'Melting → magma'],
+    'supplementary'
   ),
   'mineral-conservation': a(
     'Mineral conservation means using mineral resources efficiently, reducing extraction losses and ensuring that finite deposits are managed responsibly.',
@@ -254,7 +256,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Conservation functions', ['Protect breeding, feeding and migration habitats and reduce hunting and disturbance.', 'Support habitat restoration, fire management, invasive-species control, research and wildlife monitoring.', 'Provide opportunities for regulated education and nature interpretation.']),
       s('Management requirements', ['Management plans should address local threats, habitat connectivity, human–wildlife conflict, community livelihoods and law enforcement.', 'Avoid presenting a sanctuary as a zoo: sanctuaries conserve wildlife in natural habitats.']),
     ],
-    ['Identify important habitat', 'Notify protected area and boundaries', 'Regulate harmful activities', 'Restore habitat and monitor wildlife', 'Engage local communities']
+    ['Identify important habitat', 'Notify protected area and boundaries', 'Regulate harmful activities', 'Restore habitat and monitor wildlife', 'Engage local communities'],
+    'supplementary'
   ),
   'medicinal-plants-drugs': a(
     'Biodiversity provides plants and other organisms that contain bioactive compounds used in traditional and modern medicines. Conservation protects potential sources of future drugs.',
@@ -263,7 +266,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Value of biodiversity', ['Plants provide lead compounds for drug discovery, pharmaceutical research and traditional healthcare.', 'Genetic diversity allows selection and improvement of medicinal species and supports resilience to pests and climate stress.']),
       s('Sustainable use', ['Protect natural habitats, cultivate medicinal plants, prevent illegal harvesting and ensure benefit-sharing with local and indigenous communities.', 'Scientific validation, quality control and conservation are essential; traditional use alone does not establish safety or effectiveness.']),
     ],
-    ['Biodiverse habitat', 'Medicinal species and bioactive compounds', 'Research and validation', 'Responsible cultivation and regulated use', 'Conservation and benefit-sharing']
+    ['Biodiverse habitat', 'Medicinal species and bioactive compounds', 'Research and validation', 'Responsible cultivation and regulated use', 'Conservation and benefit-sharing'],
+    'supplementary'
   ),
   'zoological-gardens': a(
     'A zoological garden is a managed ex-situ conservation facility where wild animals are maintained under human care for conservation breeding, education, research and public awareness.',
@@ -272,7 +276,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Good management', ['Provide species-appropriate enclosures, social groupings, shelter, enrichment, hygiene and veterinary monitoring.', 'Maintain accurate animal records, genetic management and emergency plans.', 'Prioritise animal welfare and conservation outcomes rather than entertainment alone.']),
       s('Limitations and relationship to in-situ conservation', ['Zoos cannot replace functioning natural ecosystems or protect all ecological interactions.', 'Reintroduction is possible only when habitat threats are addressed and animals are suitable for release.', 'Ex-situ programmes complement protected areas, habitat restoration and community-based conservation.']),
     ],
-    ['Threatened species identified', 'Coordinated ex-situ care and breeding', 'Education + research + genetic management', 'Reintroduction only when suitable', 'Complement in-situ habitat protection']
+    ['Threatened species identified', 'Coordinated ex-situ care and breeding', 'Education + research + genetic management', 'Reintroduction only when suitable', 'Complement in-situ habitat protection'],
+    'supplementary'
   ),
   'wildlife-conservation': a(
     'Wildlife conservation is the protection and sustainable management of wild species and their habitats so that populations, ecological roles and genetic diversity persist.',
@@ -342,7 +347,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Impact assessment and consultation', ['Assess submergence, displacement, downstream flow changes, fish migration, erosion, landslides, construction impacts and associated roads/transmission lines.', 'Prepare alternatives and mitigation measures; undertake public consultation where required by the applicable rules.']),
       s('Appraisal, decision and compliance', ['Submit the EIA/EMP and supporting documents for expert appraisal; the authority may seek clarification or additional studies.', 'If clearance is granted, comply with conditions, environmental-flow requirements, rehabilitation measures, monitoring and periodic reporting.']),
     ],
-    ['Project proposal', 'Screening and category / authority check', 'Scoping and baseline studies', 'EIA + alternatives + EMP', 'Public consultation where applicable', 'Expert appraisal and decision', 'Compliance monitoring']
+    ['Project proposal', 'Screening and category / authority check', 'Scoping and baseline studies', 'EIA + alternatives + EMP', 'Public consultation where applicable', 'Expert appraisal and decision', 'Compliance monitoring'],
+    'supplementary'
   ),
   'climate-change-indicators': a(
     'Climate-change indicators are measurable observations that show long-term changes in the climate system and its impacts on land, oceans, ice and living systems.',
@@ -370,7 +376,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Category and authority', ['Category A projects are appraised at the central level by MoEFCC with the relevant Expert Appraisal Committee.', 'Category B projects are generally appraised at state level through SEIAA and SEAC, with applicable sub-categorisation and conditions.']),
       s('Important qualification', ['The exact project entry, capacity threshold, location criteria, general conditions and amendments determine applicability.', 'Do not treat a broad sector name as an automatic clearance rule; consult the current official Schedule and amendments for a real project.']),
     ],
-    ['Identify project and capacity', 'Check current EIA Schedule and amendments', 'Determine category and competent authority', 'Complete required studies and consultation', 'Appraisal and prior clearance decision']
+    ['Identify project and capacity', 'Check current EIA Schedule and amendments', 'Determine category and competent authority', 'Complete required studies and consultation', 'Appraisal and prior clearance decision'],
+    'supplementary'
   ),
   'thermal-plant-eia': a(
     'EIA is important for a thermal power plant because construction and operation can affect air, water, land, ecology and nearby communities. Assessment allows impacts to be predicted and managed before approval.',
@@ -379,7 +386,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Assessment and mitigation', ['Study baseline air, water, soil, noise, ecology, land use and socio-economic conditions.', 'Select cleaner fuels and efficient technology where feasible; install suitable particulate and gas-emission controls.', 'Provide closed-loop or efficient cooling where appropriate, wastewater treatment, ash management and greenbelt development.', 'Prepare an environmental management plan with monitoring, emergency response and community engagement.']),
       s('Decision and monitoring', ['EIA informs site selection, design alternatives, environmental clearance conditions and post-clearance compliance.', 'Continuous monitoring and transparent reporting help verify that emission, discharge and waste controls work as intended.']),
     ],
-    ['Project proposal and baseline study', 'Predict air / water / land / social impacts', 'Compare alternatives', 'Install emission + water + ash controls', 'Clearance conditions and monitoring']
+    ['Project proposal and baseline study', 'Predict air / water / land / social impacts', 'Compare alternatives', 'Install emission + water + ash controls', 'Clearance conditions and monitoring'],
+    'supplementary'
   ),
   'global-warming-effects': a(
     'Global warming is the long-term increase in Earth’s average surface temperature, mainly caused by the enhanced greenhouse effect from human activities.',
@@ -425,7 +433,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('Water, land and waste impacts', ['Large water withdrawals for cooling can compete with other uses; warm discharge can cause thermal stress in receiving waters.', 'Fly ash and bottom ash require engineered storage and beneficial utilisation with dust and leachate controls.', 'Coal storage, ash ponds, pipelines and plant infrastructure occupy land and may disturb habitats.']),
       s('Mitigation and management', ['Use efficient combustion and suitable particulate, sulphur and nitrogen-oxide controls.', 'Treat wastewater, optimise cooling-water use, manage ash safely and develop greenbelts.', 'Carry out EIA, public consultation where applicable, environmental monitoring and emergency planning.']),
     ],
-    ['Fuel extraction and transport', 'Combustion and power generation', 'Air emissions + water demand + ash + land impacts', 'Pollution-control and resource-efficiency measures', 'Monitoring and rehabilitation']
+    ['Fuel extraction and transport', 'Combustion and power generation', 'Air emissions + water demand + ash + land impacts', 'Pollution-control and resource-efficiency measures', 'Monitoring and rehabilitation'],
+    'supplementary'
   ),
   'environmental-clearance-projects': a(
     'Environmental clearance is a prior regulatory decision for specified projects under the applicable environmental assessment framework. The exact requirement depends on the current EIA Notification Schedule and its amendments.',
@@ -434,7 +443,8 @@ export const SOLVED_BANK_SUPPLEMENTARY_ANSWERS = {
       s('How applicability is decided', ['Check the project description, capacity, location, thresholds, general conditions and latest amendments.', 'Determine Category A or B and the relevant appraisal authority; some categories or conditions may alter the normal pathway.', 'Complete the required screening, scoping, EIA/EMP, consultation and appraisal steps before the project proceeds where prior clearance is required.']),
       s('Compliance', ['Clearance conditions may specify emission and discharge limits, environmental flows, waste handling, greenbelt, rehabilitation, monitoring and reporting.', 'The project proponent remains responsible for compliance through construction, operation and closure.']),
     ],
-    ['Identify project details', 'Match against current EIA Schedule', 'Check thresholds, location and category', 'Prepare EIA / EMP and consultation', 'Appraisal and prior clearance', 'Implement conditions and report compliance']
+    ['Identify project details', 'Match against current EIA Schedule', 'Check thresholds, location and category', 'Prepare EIA / EMP and consultation', 'Appraisal and prior clearance', 'Implement conditions and report compliance'],
+    'supplementary'
   ),
 };
 
