@@ -1,4 +1,4 @@
-import { createContext, useContext, useId } from 'react';
+import { createContext, useContext } from 'react';
 
 // Unique id prefix per rendered diagram so SVG markers never collide (important for collapsed / enlarged copies).
 export const DgCtx = createContext('dg');
@@ -17,14 +17,9 @@ function Defs() {
   );
 }
 
-export function Svg({ vb = '0 0 760 440', label, title, description, children }) {
-  const uid = useId().replace(/:/g, '');
-  const titleId = `${uid}-title`;
-  const descriptionId = `${uid}-description`;
+export function Svg({ vb = '0 0 760 440', label, children }) {
   return (
-    <svg className="dg" viewBox={vb} role="img" aria-labelledby={`${titleId} ${descriptionId}`} xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <title id={titleId}>{title || label || 'Academic diagram'}</title>
-      <desc id={descriptionId}>{description || label || title || 'Educational diagram illustrating the topic.'}</desc>
+    <svg className="dg" viewBox={vb} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
       <Defs />
       {children}
     </svg>
