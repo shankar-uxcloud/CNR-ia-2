@@ -22,6 +22,8 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
         ['Species diversity', 'Variety and relative abundance of species in a habitat or region.'],
         ['Ecosystem diversity', 'Variety of habitats, ecological communities and ecological processes.'],
       ]),
+      diagram('biodiversityLevels', 'Classification of biodiversity into genetic, species and ecosystem levels.'),
+      diagram('biodiversityValues', 'Ecological, economic, social-cultural, scientific and ethical values described in the answer.'),
     ]),
     section('importance', 'Importance of biodiversity', [
       list([
@@ -48,6 +50,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
         'Overexploitation and invasive species disturb ecological balance.',
         'Degraded ecosystems provide fewer services such as water regulation and soil protection.',
       ]),
+      diagram('biodiversityThreats', 'Major pressures that contribute to biodiversity loss and weakened ecosystem resilience.'),
     ]),
     section('methods', 'Restoration methods', [
       list([
@@ -87,6 +90,7 @@ export const FIVE_MARK_MODULE_4_ANSWERS = [
         'Decomposers break down dead organic matter and recycle nutrients.',
         'Abiotic factors such as sunlight, water, air, soil and temperature influence ecosystem structure.',
       ]),
+      diagram('foodWeb', 'Simplified food web showing producers, consumers, predators and decomposers; arrows indicate energy transfer.'),
     ]),
     section('conclusion', 'Conclusion', [
       p('Ecosystems differ in climate, water conditions and dominant organisms, but all depend on interactions between biotic and abiotic components.'),

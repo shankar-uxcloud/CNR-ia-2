@@ -62,45 +62,68 @@ export function BasinImbalance() {
 
 export function WaterDistribution() {
   return (
-    <Svg vb="0 0 760 380" label="Global water distribution: 97.5 percent saline and 2.5 percent freshwater; freshwater storage shares">
+    <Svg vb="0 0 760 390" label="Global water distribution: about 97.5 percent is saline and 2.5 percent is freshwater; freshwater is mainly stored in glaciers and ice caps, groundwater and other stores">
       <Tx x="380" y="28" s="m" b t="Global water resources" />
-      <Bx x={35} y={64} w={330} h={70} tone="b" b t={['Saline water', '97.5% of total global water']} lh={18} />
-      <Bx x={395} y={64} w={330} h={70} tone="g" b t={['Freshwater', '2.5% of total global water']} lh={18} />
-      <Ar x1="560" y1="134" x2="560" y2="178" c="k" />
-      <Bx x={35} y={192} w={215} h={92} tone="n" t={['Glaciers and ice caps', '68.7% of freshwater']} lh={17} />
-      <Bx x={273} y={192} w={215} h={92} tone="n" t={['Groundwater', '30.1% of freshwater']} lh={17} />
-      <Bx x={510} y={192} w={215} h={92} tone="n" t={['Surface freshwater', '1.2% of freshwater']} lh={17} />
-      <Tx x="380" y="330" s="xs" t="The lower percentages are shares of freshwater, not of all global water." />
+      <Bx x={35} y={64} w={330} h={70} tone="b" b t={['Saline water', 'About 97.5% of all global water']} lh={18} />
+      <Bx x={395} y={64} w={330} h={70} tone="g" b t={['Freshwater', 'About 2.5% of all global water']} lh={18} />
+      <Ar d="M560,134 V164 H380 V184" c="k" noHead />
+      <Ar x1="143" y1="184" x2="617" y2="184" c="k" noHead />
+      <Ar x1="143" y1="184" x2="143" y2="204" c="k" />
+      <Ar x1="380" y1="184" x2="380" y2="204" c="k" />
+      <Ar x1="617" y1="184" x2="617" y2="204" c="k" />
+      <Bx x={35} y={206} w={215} h={92} tone="n" b t={['Glaciers and ice caps', 'About 68.7%', 'of freshwater']} lh={17} />
+      <Bx x={273} y={206} w={215} h={92} tone="n" b t={['Groundwater', 'About 30.1%', 'of freshwater']} lh={17} />
+      <Bx x={510} y={206} w={215} h={92} tone="n" b t={['Other freshwater stores', 'About 1.2%', 'including soil, lakes and air']} lh={17} />
+      <Tx x="380" y="344" s="xs" t="Percentages in the lower row are shares of freshwater, not of all global water." />
+      <Tx x="380" y="364" s="xs" t="The small surface-water share is only part of the 'other freshwater stores' category." />
     </Svg>
   );
 }
 
 export function RiverLinking() {
   return (
-    <Svg vb="0 0 760 410" label="National River Linking Project split into Himalayan and Peninsular components">
+    <Svg vb="0 0 760 410" label="National River Linking Project concept divided into Himalayan and Peninsular components, with proposed reservoirs and link canals connecting selected river basins">
       <Bx x={220} y={18} w={320} h={58} tone="n" b t="National River Linking Project" />
-      <Ar d="M380,76 V105 M190,105 H570 M190,105 V135 M570,105 V135" c="k" noHead />
-      <Bx x={28} y={140} w={324} h={58} tone="b" b t="Himalayan component" />
-      <Bx x={408} y={140} w={324} h={58} tone="g" b t="Peninsular component" />
-      <Bx x={28} y={220} w={324} h={112} tone="n" t={['Ganga • Brahmaputra and tributaries', 'Storage reservoirs and link canals', 'Potential supply to deficit regions']} lh={17} />
-      <Bx x={408} y={220} w={324} h={112} tone="n" t={['Mahanadi • Godavari', 'Proposed links towards Krishna,', 'Pennar and Cauvery basins']} lh={17} />
-      <Tx x="380" y="370" s="xs" t="Proposals require ecological assessment, rehabilitation, finance and inter-state agreement." />
+      <Ar d="M380,76 V104 M190,104 H570" c="k" noHead />
+      <Ar x1="190" y1="104" x2="190" y2="132" c="b" />
+      <Ar x1="570" y1="104" x2="570" y2="132" c="g" />
+      <Bx x={28} y={134} w={324} h={58} tone="b" b t="Himalayan component" />
+      <Bx x={408} y={134} w={324} h={58} tone="g" b t="Peninsular component" />
+      <Ar x1="190" y1="192" x2="190" y2="216" c="b" />
+      <Ar x1="570" y1="192" x2="570" y2="216" c="g" />
+      <Bx x={28} y={218} w={324} h={112} tone="n" t={['Ganga • Brahmaputra and tributaries', 'Proposed storage reservoirs', 'and link canals to selected basins']} lh={17} />
+      <Bx x={408} y={218} w={324} h={112} tone="n" t={['Mahanadi • Godavari systems', 'Proposed links towards Krishna,', 'Pennar and Cauvery basins']} lh={17} />
+      <Tx x="380" y="366" s="xs" t="Conceptual proposal: links, feasibility and transfers are subject to basin studies, agreements and clearances." />
+      <Tx x="380" y="386" s="xs" t="Potential benefits must be weighed against ecological flows, displacement, biodiversity and cost." />
     </Svg>
   );
 }
 
 export function SeawaterIngress() {
   return (
-    <Svg vb="0 0 760 400" label="Coastal aquifer showing seawater intrusion when excessive pumping lowers freshwater pressure">
-      <Bx x={24} y={42} w={190} h={72} tone="b" b t={['Sea', 'Saline water']} lh={17} />
-      <Bx x={252} y={42} w={484} h={72} tone="g" b t={['Coastal freshwater aquifer', 'Freshwater normally flows towards the sea']} lh={17} />
-      <Ar x1="214" y1="78" x2="250" y2="78" c="w" dash />
-      <Bx x={36} y={158} w={300} h={84} tone="n" t={['Normal balance', 'Freshwater pressure resists', 'landward saline movement']} lh={17} />
-      <Bx x={424} y={158} w={300} h={84} tone="r" t={['Excessive coastal pumping', 'Groundwater level falls', 'Freshwater pressure decreases']} lh={17} />
-      <Ar x1="336" y1="200" x2="422" y2="200" c="k" />
-      <Ar x1="575" y1="242" x2="575" y2="284" c="r" />
-      <Bx x={160} y={290} w={440} h={72} tone="b" t={['Result: saline interface moves inland', 'Wells become brackish • crop and ecosystem impacts']} lh={17} />
-      <Tx x="380" y="386" s="xs" t="Control: reduce pumping • recharge aquifers • monitor groundwater salinity" />
+    <Svg vb="0 0 760 430" label="Coastal aquifer cross-section: freshwater normally flows seaward above denser saline groundwater; excessive pumping lowers freshwater pressure and allows the saline interface to move inland">
+      <Tx x="380" y="24" s="m" b t="Seawater intrusion in a coastal aquifer" />
+      <rect x="18" y="116" width="156" height="190" rx="8" className="f-sea" />
+      <Tx x="96" y="150" s="s" b t={['Sea', 'saline water']} lh={16} />
+      <path d="M174 210 L740 170 L740 344 L174 344 Z" className="f-land" />
+      <path d="M174 244 Q360 222 520 242 Q650 260 740 230 L740 344 L174 344 Z" className="f-gw" />
+      <path d="M174 286 Q290 270 410 296 Q485 314 548 344 L174 344 Z" className="f-sea" />
+      <path d="M174 286 Q290 270 410 296 Q485 314 548 344" className="ln ln-b dash" />
+      <Tx x="330" y="258" s="s" b c="g" t="Freshwater zone" />
+      <Tx x="294" y="326" s="s" b c="w" t="Saline wedge" />
+      <Ar d="M640,250 Q480,230 320,250 Q240,258 188,264" c="g" flow />
+      <Tx x="410" y="226" s="xs" b c="g" t="Natural freshwater flow towards sea" />
+      {/* Pumping well and drawdown */}
+      <rect x="570" y="124" width="18" height="174" rx="3" className="f-tube" />
+      <path d="M579 124 V92" className="ln ln-r" />
+      <Ar x1="579" y1="120" x2="579" y2="82" c="r" />
+      <Tx x="604" y="92" a="start" s="s" b c="r" t={['Pumping well', 'excessive abstraction']} lh={15} />
+      <path d="M480 242 Q579 190 680 238" className="ln ln-r dash" />
+      <Tx x="580" y="286" s="xs" b c="r" t="Lowered freshwater head" />
+      <Ar d="M178,278 Q240,278 300,290" c="r" />
+      <Tx x="216" y="366" s="xs" t="Saline interface moves inland when freshwater pressure is reduced." />
+      <Bx x={58} y={380} w={644} h={38} tone="g" s="xs" b t="Control: regulate pumping • recharge with suitable freshwater • monitor groundwater levels and salinity" />
     </Svg>
   );
 }
+
