@@ -62,6 +62,7 @@ export const FIVE_MARK_MODULE_5_ANSWERS = [
         'Population decline: species that cannot adapt or migrate may face reduced survival and greater extinction risk.',
         'Ecosystem disruption: changes in species interactions affect food webs, pollination and ecosystem services.',
       ]),
+      diagram('climateImpacts', 'Climate-driven changes in temperature, rainfall and oceans affect species ranges, seasonal timing and habitats.'),
     ]),
     section('conservation', 'Conservation responses', [
       list([
