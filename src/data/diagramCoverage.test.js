@@ -29,7 +29,7 @@ test('module-wise diagram coverage includes the audited academic topics', () => 
     ['watershedManagement', 'rainwaterRecharge', 'water', 'riverLinking', 'seawaterIngress'],
     ['airPollutionSources', 'airPollutionImpacts', 'esp', 'cyclone', 'baghouse', 'scrubber', 'ozone'],
     ['biodiversityLevels', 'biodiversityValues', 'biodiversityThreats', 'foodWeb', 'conservation'],
-    ['greenhouse', 'climateImpacts', 'eia'],
+    ['greenhouse', 'climateImpacts', 'eiaNotification'],
   ];
   required.forEach((expected, index) => {
     for (const id of expected) assert.ok(idsByModule[index].includes(id), `Missing ${id} from Module ${index + 1}`);
@@ -37,9 +37,9 @@ test('module-wise diagram coverage includes the audited academic topics', () => 
 });
 
 test('SVG primitives expose accessible title and description and the viewer supports responsive print and zoom', () => {
-  assert.match(kit, /<title id=\{titleId\}>/);
-  assert.match(kit, /<desc id=\{descriptionId\}>/);
-  assert.match(kit, /aria-labelledby=\{\`\$\{titleId\} \$\{descriptionId\}\`\}/);
+  assert.match(frame, /<title id=\{titleId\}>/);
+  assert.match(frame, /<desc id=\{descriptionId\}>/);
+  assert.match(frame, /aria-describedby=\{uid \+ '-caption'\}/);
   assert.match(frame, /window\.print\(\)/);
   assert.match(frame, /setZoom\(true\)/);
   assert.doesNotMatch(frame, /min-w-\[600px\]/);
@@ -54,7 +54,7 @@ test('diagrammatic answer mode places diagrams before the written explanation wi
 });
 
 test('Indian EIA diagram distinguishes Category B screening and conditional public consultation', () => {
-  const climate = read('../diagrams/Climate.jsx');
+  const climate = read('../diagrams/ModuleConcepts.jsx');
   assert.match(climate, /Screening/);
   assert.match(climate, /Category B proposals only/);
   assert.match(climate, /Public consultation/);
