@@ -39,6 +39,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
         'Reuse treated wastewater where suitable and prevent pollution.',
         'Assess inter-basin transfers only after ecological, social and inter-state review.',
       ], false),
+      diagram('rainwaterRecharge', 'Rooftop catchment, first-flush filtration, storage and recharge-pit pathways; storage and aquifer recharge are shown as separate uses.'),
       diagram('basinImbalance', 'Study schematic of surplus and deficit basins cited in the supplied notes.'),
     ]),
     section('conclusion', 'Conclusion', [
@@ -58,6 +59,7 @@ export const FIVE_MARK_MODULE_2_ANSWERS = [
         ['Surface freshwater', 'About 1.2% of freshwater'],
       ]),
       diagram('waterDistribution', 'Original study diagram showing global saline and freshwater shares.'),
+      diagram('water', 'Water cycle showing evaporation, transpiration, condensation, precipitation, runoff, infiltration and groundwater flow.'),
     ]),
     section('india', 'Indian water resources', [
       list([
