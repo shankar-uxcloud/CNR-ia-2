@@ -5,6 +5,7 @@ import { evaluationScheme } from '../data/decJan2026Evaluation';
 import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
 import AnswerStudyTools from '../components/AnswerStudyTools';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
+import QuestionConceptMap from '../components/QuestionConceptMap';
 import ModuleTabs from '../components/ModuleTabs';
 import './AnswerPresentation.css';
 import './DecJan2026.modules.css';
@@ -117,6 +118,7 @@ export default function DecJan2026() {
         <div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold leading-snug">Discuss the ecological and economic importance of land as a natural resource.</h2></div>
       </div>
       <AnswerPresentationSwitch value={presentationFor('q1-a')} onChange={(mode) => setPresentationFor('q1-a', mode)} className="mb-4" />
+      {presentationFor('q1-a') === 'diagrammatic' && <QuestionConceptMap question={questionNavItems.find((item) => item.id === 'q1-a')?.question} sourceElementId="q1-a" />}
       <AnswerStudyTools answerId="dec-jan-2026-q1-a" title={questionNavItems.find(item => item.id === 'q1-a')?.question} topic="Module 1 · Land" contentElementId="q1-a" printElementId="q1-a" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction', 'Ecological importance of land', 'Economic importance of land', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q1-a" />
       <div className="reading mt-5 space-y-5">
@@ -135,6 +137,7 @@ export default function DecJan2026() {
     <section id="q1-b" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q1-b')} className="mt-10 border-t border-line pt-8 question-answer-anchor">
       <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">1)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold leading-snug">What are the objectives of conservation of landforms? Explain the strategies to conserve landforms.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q1-b')} onChange={(mode) => setPresentationFor('q1-b', mode)} className="mb-4" />
+      {presentationFor('q1-b') === 'diagrammatic' && <QuestionConceptMap question={questionNavItems.find((item) => item.id === 'q1-b')?.question} sourceElementId="q1-b" />}
       <AnswerStudyTools answerId="dec-jan-2026-q1-b" title={questionNavItems.find(item => item.id === 'q1-b')?.question} topic="Module 1 · Land" contentElementId="q1-b" printElementId="q1-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction and definition of landforms', 'Objectives of conservation', 'Strategies to conserve landforms', 'Revision diagram', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q1-b" />
       <div className="reading mt-5 space-y-5">
@@ -163,6 +166,7 @@ export default function DecJan2026() {
     <section id="q2-a" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q2-a')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
       <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">2)a)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold">Explain the indicators of soil health and discuss the strategies to improve soil health.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q2-a')} onChange={(mode) => setPresentationFor('q2-a', mode)} className="mb-4" />
+      {presentationFor('q2-a') === 'diagrammatic' && <QuestionConceptMap question={questionNavItems.find((item) => item.id === 'q2-a')?.question} sourceElementId="q2-a" />}
       <AnswerStudyTools answerId="dec-jan-2026-q2-a" title={questionNavItems.find(item => item.id === 'q2-a')?.question} topic="Module 1 · Land" contentElementId="q2-a" printElementId="q2-a" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction to soil health', 'Physical indicators', 'Chemical indicators', 'Biological indicators', 'Soil-health improvement strategies', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q2-a" />
       <section className="card p-5 sm:p-6"><h3 className="text-lg font-bold">Introduction</h3><p className="mt-2 text-sm leading-7 text-mute">Soil health or soil quality is the continued capacity of soil to function as a living ecosystem that sustains plants, animals and humans. It depends on physical, chemical and biological characteristics, not merely chemical composition.</p></section>
@@ -186,6 +190,7 @@ export default function DecJan2026() {
     <section id="q2-b" data-question-anchor data-module="1" data-answer-presentation={presentationFor('q2-b')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
       <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">2)b)</span><div><p className="eyebrow">10 MARKS · MODULE 1: LAND</p><h2 className="mt-1 text-xl font-bold">Brief the causes and impact of deforestation on land resource.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q2-b')} onChange={(mode) => setPresentationFor('q2-b', mode)} className="mb-4" />
+      {presentationFor('q2-b') === 'diagrammatic' && <QuestionConceptMap question={questionNavItems.find((item) => item.id === 'q2-b')?.question} sourceElementId="q2-b" />}
       <AnswerStudyTools answerId="dec-jan-2026-q2-b" title={questionNavItems.find(item => item.id === 'q2-b')?.question} topic="Module 1 · Land" contentElementId="q2-b" printElementId="q2-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction to deforestation', 'Major causes', 'Environmental impacts', 'Socio-economic impacts', 'Conservation and restoration measures', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q2-b" />
       <section className="card p-5 sm:p-6"><h3 className="text-lg font-bold">Introduction</h3><p className="mt-2 text-sm leading-7 text-mute">Deforestation is the permanent removal or destruction of forest vegetation to make land available for non-forest uses such as agriculture, infrastructure, mining and urban settlements. It reduces the ability of land to support ecosystems and maintain soil, water and climate stability.</p></section>
@@ -226,6 +231,7 @@ export default function DecJan2026() {
     <section id="q3-a" data-question-anchor data-module="2" data-answer-presentation={presentationFor('q3-a')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
       <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)a)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Discuss briefly on global water resource.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q3-a')} onChange={(mode) => setPresentationFor('q3-a', mode)} className="mb-4" />
+      {presentationFor('q3-a') === 'diagrammatic' && <QuestionConceptMap question={questionNavItems.find((item) => item.id === 'q3-a')?.question} sourceElementId="q3-a" />}
       <AnswerStudyTools answerId="dec-jan-2026-q3-a" title={questionNavItems.find(item => item.id === 'q3-a')?.question} topic="Module 2 · Water" contentElementId="q3-a" printElementId="q3-a" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Introduction to global water resources', 'Global water distribution', 'Freshwater availability', 'Water-resource challenges', 'Conservation measures', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q3-a" />
       <section className="card p-5 sm:p-6"><h3 className="text-lg font-bold">1. Introduction</h3><p className="mt-2 text-sm leading-7 text-mute">Water is an essential natural resource required for life, agriculture, industry and the functioning of ecosystems. Although Earth contains an enormous quantity of water, only a very small proportion is readily available freshwater. Its distribution is uneven across regions and seasons, making conservation and sustainable management essential.</p></section>
@@ -241,6 +247,7 @@ export default function DecJan2026() {
     <section id="q3-b" data-question-anchor data-module="2" data-answer-presentation={presentationFor('q3-b')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
       <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)b)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Explain briefly inter-basin water transfer and its importance in India.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q3-b')} onChange={(mode) => setPresentationFor('q3-b', mode)} className="mb-4" />
+      {presentationFor('q3-b') === 'diagrammatic' && <QuestionConceptMap question={questionNavItems.find((item) => item.id === 'q3-b')?.question} sourceElementId="q3-b" />}
       <AnswerStudyTools answerId="dec-jan-2026-q3-b" title={questionNavItems.find(item => item.id === 'q3-b')?.question} topic="Module 2 · Water" contentElementId="q3-b" printElementId="q3-b" marksLabel="Detailed study answer · original paper pattern retained" checklist={['Definition and need for inter-basin transfer', 'Surplus and deficit basins', 'Transfer mechanism', 'Indian example', 'Benefits and limitations', 'Revision diagram', 'Conclusion', 'Source reference']} />
       <UniversalAnswerNavigation contentId="q3-b" />
       <section className="card p-5 sm:p-6"><h3 className="text-lg font-bold">1. Introduction and definition</h3><p className="mt-2 text-sm leading-7 text-mute"><b>Inter-basin water transfer (IBWT)</b> is the planned diversion or movement of water from a river basin having water surplus to another river basin experiencing water deficit, through canals, reservoirs, tunnels, pipelines and associated hydraulic structures. It is intended to reduce spatial and seasonal imbalance in water availability and support planned, equitable use of water.</p></section>
@@ -315,6 +322,7 @@ export default function DecJan2026() {
             </aside>
           )}
           <AnswerPresentationSwitch value={presentationFor(answer.id)} onChange={(mode) => setPresentationFor(answer.id, mode)} className="mb-4" />
+          {presentationFor(answer.id) === 'diagrammatic' && <QuestionConceptMap question={answer.question} sourceElementId={'q' + answer.id.match(/^(\\d+)([a-z])$/)?.[1] + '-' + answer.id.match(/^(\\d+)([a-z])$/)?.[2]} />}
           <AnswerStudyTools answerId={`dec-jan-2026-${answer.id}`} title={answer.question} topic={`Module ${answer.module} · ${moduleNames[answer.module]}`} marksLabel={`${evaluationScheme[answer.id]?.marks || 10} marks · expanded study answer`} readingText={[answer.intro, ...answer.sections.flatMap(section => [section.title, ...section.points.flat()]), answer.diagram, answer.conclusion, answer.note || ''].join(' ')} printElementId={'q' + answer.id.match(/^(\d+)([a-z])$/)?.[1] + '-' + answer.id.match(/^(\d+)([a-z])$/)?.[2]} copyText={[answer.question, answer.intro, ...answer.sections.flatMap(section => [section.title, ...section.points.map(point => point.join(' — '))]), answer.diagram, answer.conclusion, answer.note || ''].join('\n\n')} checklist={answer.sections.map(section => section.title).concat(answer.diagram ? ['Practise the revision schematic'] : []).concat(['Conclusion', 'Source reference'])} />
           <UniversalAnswerNavigation contentId={'q' + answer.id.slice(0, -1) + '-' + answer.id.slice(-1)} />
           <div className="reading space-y-4">
