@@ -1,0 +1,55 @@
+/* Premium neon visual study styles for Dec/Jan 2026 Q3(a) — global water resources. */
+.water-hero{background:radial-gradient(ellipse at 8% 5%,rgba(34,211,238,.22),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(59,130,246,.2),transparent 40%),linear-gradient(135deg,#071c32,#082d43 54%,#151d42)}
+.water-score{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px;border:1px solid rgba(103,232,249,.25);border-radius:17px;background:rgba(3,16,34,.55);box-shadow:0 0 28px rgba(34,211,238,.1)}
+.water-score div{display:grid;gap:3px;text-align:center}.water-score strong{font-size:27px;line-height:1;color:#67e8f9}.water-score span{font-size:8px;font-weight:900;letter-spacing:.12em;color:#bae6fd}.water-score i{height:30px;width:1px;background:rgba(103,232,249,.3)}.water-score small{flex-basis:100%;text-align:center;font-size:8px;letter-spacing:.14em;color:#a5f3fc}
+.water-question-nav a{border-color:rgba(34,211,238,.22)}.water-question-nav a.active{border-color:rgba(34,211,238,.65);background:rgba(8,145,178,.14);color:#a5f3fc}
+.water-question-card{border-color:rgba(34,211,238,.3)}
+.water-official-intro{border-color:rgba(34,211,238,.3)}
+.water-mark-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:17px}
+.water-mark-grid div{display:grid;gap:4px;padding:12px;border:1px solid rgba(34,211,238,.25);border-radius:11px;background:rgba(8,145,178,.08)}
+.water-mark-grid strong{font-size:16px;color:#67e8f9}.water-mark-grid span{font-size:11px;color:var(--text-secondary)}
+.water-answer-section{margin-top:16px;padding:clamp(17px,3vw,25px);border:1px solid rgba(34,211,238,.2);border-radius:17px;background:linear-gradient(145deg,rgba(8,47,73,.44),rgba(10,18,38,.95));color:#e2e8f0}
+.water-answer-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}.water-answer-heading>span{flex:none;padding:7px 9px;border:1px solid rgba(103,232,249,.35);border-radius:8px;background:rgba(8,145,178,.13);font-size:9px;font-weight:900;letter-spacing:.1em;color:#67e8f9}
+.water-answer-heading h2{font-size:clamp(17px,2vw,21px);font-weight:900;color:#f0f9ff}
+.water-answer-section>p{font-size:13px;line-height:1.8;color:#cbd5e1}.water-answer-section ol{display:grid;gap:11px;margin:12px 0 0;padding-left:22px;color:#cbd5e1;font-size:13px;line-height:1.8}.water-answer-section li strong{color:#f0f9ff}
+.water-exam-note{margin-top:14px;padding:12px 14px;border-left:3px solid #22d3ee;border-radius:0 9px 9px 0;background:rgba(8,145,178,.1);font-size:11px;line-height:1.7;color:#bae6fd}
+.water-source-list{display:grid;gap:10px;margin-top:14px}
+.water-source-list article{display:flex;gap:12px;padding:13px;border:1px solid rgba(103,232,249,.18);border-radius:12px;background:rgba(8,47,73,.34)}
+.water-source-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border:1px solid rgba(103,232,249,.32);border-radius:11px;background:rgba(8,145,178,.12);color:#67e8f9}
+.water-source-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.water-source-meta strong{font-size:13px;color:#f0f9ff}.water-source-meta span{flex:none;font-size:10px;font-weight:850;color:#67e8f9}
+.water-source-list p{margin-top:5px;font-size:12px;line-height:1.7;color:#cbd5e1}
+.water-issue-answer-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.water-issue-answer-list article{padding:14px;border:1px solid rgba(103,232,249,.22);border-radius:12px;background:rgba(8,47,73,.32)}
+.water-issue-answer-list article>div{display:flex;justify-content:space-between;align-items:center;color:#67e8f9}.water-issue-answer-list article>div span{font-size:9px;font-weight:900;letter-spacing:.1em}
+.water-issue-answer-list h3{margin-top:10px;font-size:14px;font-weight:900;color:#f0f9ff}.water-issue-answer-list p{margin-top:6px;font-size:11px;line-height:1.7;color:#cbd5e1}
+.water-issue-answer-list .pollution{border-color:rgba(52,211,153,.27)}.water-issue-answer-list .pollution svg{color:#6ee7b7}.water-issue-answer-list .climate{border-color:rgba(251,191,36,.27)}.water-issue-answer-list .climate svg{color:#fcd34d}
+.water-conclusion{border-color:rgba(34,211,238,.3)}
+.water-diagram-card{margin-top:17px;padding:clamp(16px,3vw,24px);border:1px solid rgba(34,211,238,.27);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.12),transparent 48%),#081426;color:#e2e8f0;box-shadow:0 0 28px rgba(34,211,238,.06)}
+.water-figure-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.water-figure-heading>div>span{font-size:9px;font-weight:900;letter-spacing:.15em;color:#67e8f9}.water-figure-heading h2{margin-top:5px;font-size:clamp(17px,2.4vw,22px);font-weight:900;color:#f0f9ff}.water-figure-heading p{margin-top:4px;font-size:11px;line-height:1.6;color:#94a3b8}.water-figure-heading>svg{flex:none;color:#67e8f9}
+.water-total{margin-top:20px;padding:15px;border:1px solid rgba(103,232,249,.2);border-radius:13px;background:rgba(8,47,73,.3)}
+.water-total-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.water-total-label span{font-size:10px;font-weight:850;letter-spacing:.1em;color:#bae6fd}.water-total-label strong{font-size:22px;color:#67e8f9}
+.water-track{display:flex;height:28px;overflow:hidden;margin-top:8px;border-radius:8px;background:#1e293b}.water-saline{background:linear-gradient(90deg,#0369a1,#0ea5e9)}.water-fresh{min-width:7px;background:linear-gradient(90deg,#34d399,#a7f3d0)}
+.water-total-legend,.water-storage-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.water-total-legend span,.water-storage-legend span{display:flex;align-items:center;gap:6px;font-size:10px;color:#cbd5e1}
+.water-total-legend i,.water-storage-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}.saline-dot{background:#0ea5e9}.fresh-dot{background:#34d399}.ice-dot{background:#60a5fa}.ground-dot{background:#10b981}.surface-dot{background:#fbbf24}
+.water-fresh-breakdown{margin-top:15px;padding:15px;border:1px solid rgba(103,232,249,.18);border-radius:13px;background:rgba(15,23,42,.7)}
+.water-fresh-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.water-fresh-title strong{font-size:13px;color:#f0f9ff}.water-fresh-title span{font-size:9px;color:#94a3b8}
+.water-storage-bar{display:flex;height:34px;overflow:hidden;margin-top:10px;border-radius:8px;background:#1e293b}.water-storage-bar>div{display:flex;align-items:center;justify-content:center;min-width:3px;font-size:10px;font-weight:900;color:white}.storage-ice{background:#2563eb}.storage-ground{background:#059669}.storage-surface{background:#f59e0b}
+.water-figure-note{margin-top:12px;font-size:10px;line-height:1.7;color:#94a3b8}
+.water-issues-flow{margin-top:15px;padding:16px;border:1px solid rgba(103,232,249,.16);border-radius:14px;background:rgba(8,20,38,.85)}
+.water-issues-core{display:grid;justify-items:center;gap:6px;padding:14px;border:1px solid rgba(34,211,238,.35);border-radius:12px;background:rgba(8,145,178,.1);color:#67e8f9}
+.water-issues-core strong{font-size:13px;letter-spacing:.12em;color:#ecfeff}.water-issues-core span{font-size:10px;color:#a5f3fc;text-align:center}
+.water-issues-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.water-issue-node{display:grid;justify-items:center;gap:7px;padding:14px 9px;border:1px solid rgba(103,232,249,.24);border-radius:12px;background:rgba(8,47,73,.34);text-align:center}
+.water-issue-node>span{font-size:9px;font-weight:900;color:#67e8f9}.water-issue-node svg{color:#67e8f9}.water-issue-node strong{font-size:12px;color:#f0f9ff}.water-issue-node small{font-size:9px;color:#94a3b8}
+.water-issue-node.pollution{border-color:rgba(52,211,153,.3)}.water-issue-node.pollution svg,.water-issue-node.pollution>span{color:#6ee7b7}.water-issue-node.climate{border-color:rgba(251,191,36,.3)}.water-issue-node.climate svg,.water-issue-node.climate>span{color:#fcd34d}
+.water-issues-result{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;padding:12px;border:1px solid rgba(244,114,182,.25);border-radius:10px;background:rgba(131,24,67,.12);font-size:10px;font-weight:800;line-height:1.5;text-align:center;color:#fbcfe8}.water-issues-result svg{flex:none;color:#f9a8d4}
+.water-visual-sources{margin-top:17px;padding:clamp(16px,3vw,24px);border:1px solid rgba(52,211,153,.23);border-radius:17px;background:linear-gradient(145deg,rgba(6,50,55,.35),rgba(10,18,38,.95));color:#e2e8f0}
+.water-visual-sources>.landform-eyebrow{color:#6ee7b7}.water-visual-sources>h2{margin-top:5px;font-size:20px;font-weight:900;color:#f0fdf4}
+.water-visual-sources>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.water-visual-sources article{position:relative;padding:14px;border:1px solid rgba(110,231,183,.2);border-radius:12px;background:rgba(6,78,59,.12)}
+.water-visual-sources article>span{position:absolute;top:11px;right:12px;font-size:9px;font-weight:900;color:#6ee7b7}.water-visual-sources article>svg{color:#6ee7b7}.water-visual-sources h3{margin-top:7px;font-size:13px;font-weight:900;color:#f0fdf4}.water-visual-sources article>b{display:block;margin-top:4px;font-size:10px;color:#6ee7b7}.water-visual-sources p{margin-top:7px;font-size:10px;line-height:1.65;color:#cbd5e1}
+.water-memory .landform-eyebrow{color:#67e8f9}.water-memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}.water-memory-grid article{padding:14px;border:1px solid rgba(34,211,238,.24);border-radius:12px;background:rgba(8,47,73,.35)}.water-memory-grid b{font-size:19px;letter-spacing:.08em;color:#67e8f9}.water-memory-grid p{margin-top:5px;font-size:10px;line-height:1.6;color:#cbd5e1}
+.water-sources{border-color:rgba(34,211,238,.24)}
+@media(max-width:720px){.water-issue-answer-list{grid-template-columns:1fr}.water-issues-branches{grid-template-columns:1fr}.water-issue-node{grid-template-columns:auto auto 1fr;justify-items:start;text-align:left}.water-issue-node small{grid-column:3}.water-visual-sources>div{grid-template-columns:1fr}}
+@media(max-width:560px){.water-mark-grid{grid-template-columns:1fr}.water-score{gap:8px}.water-score strong{font-size:23px}.water-fresh-title{align-items:flex-start;flex-direction:column;gap:3px}.water-storage-bar{height:27px}.water-source-meta{align-items:flex-start;flex-direction:column;gap:3px}.water-answer-heading{align-items:flex-start;flex-direction:column;gap:7px}.water-memory-grid{grid-template-columns:1fr}.water-total-legend,.water-storage-legend{gap:8px}}
+@media(prefers-reduced-motion:reduce){.water-premium-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
