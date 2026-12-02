@@ -1,0 +1,242 @@
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Compass, Leaf, Landmark, Sparkles, Sprout, Trees, Waves, Wind } from 'lucide-react';
+import './PremiumDecJan2026.css';
+
+const ecological = [
+  {
+    title: 'Habitat for biodiversity',
+    icon: Trees,
+    detail: 'Land provides natural habitats for plants, animals and microorganisms. Forests, grasslands, wetlands and other terrestrial ecosystems offer food, shelter and breeding spaces for different species.',
+    cue: 'Habitats · Flora · Fauna'
+  },
+  {
+    title: 'Nutrient cycling',
+    icon: Sprout,
+    detail: 'Dead plants and animals decompose on land. Decomposers return essential nutrients to the soil, where they become available again for plant growth and ecosystem productivity.',
+    cue: 'Decomposition · Nutrient return'
+  },
+  {
+    title: 'Water regulation',
+    icon: Waves,
+    detail: 'Land and healthy soil allow rainwater to infiltrate and recharge groundwater. Vegetation and soil also slow surface runoff, helping reduce floods and maintain water availability.',
+    cue: 'Infiltration · Groundwater · Runoff'
+  },
+  {
+    title: 'Carbon sequestration',
+    icon: Wind,
+    detail: 'Forests, vegetation and soils absorb and store carbon. This removes carbon dioxide from the atmosphere and helps regulate climate and mitigate global warming.',
+    cue: 'Carbon storage · Climate regulation'
+  },
+  {
+    title: 'Erosion control',
+    icon: Compass,
+    detail: 'Plant cover and roots bind soil particles and reduce their removal by wind and flowing water. This protects topsoil, maintains land stability and helps conserve soil fertility.',
+    cue: 'Root binding · Soil protection'
+  },
+  {
+    title: 'Biodiversity support',
+    icon: Leaf,
+    detail: 'Different land ecosystems support interconnected food webs and ecological interactions. A variety of habitats helps species survive and contributes to ecosystem balance and resilience.',
+    cue: 'Food webs · Ecosystem balance'
+  },
+  {
+    title: 'Plant growth',
+    icon: Sprout,
+    detail: 'Land provides the physical space and soil environment needed by plants. Soil supplies anchorage, water and nutrients, allowing vegetation to grow and sustain terrestrial food chains.',
+    cue: 'Anchorage · Water · Nutrients'
+  }
+];
+
+const economic = [
+  {
+    title: 'Agricultural productivity',
+    icon: Sprout,
+    detail: 'Fertile land is the foundation of crop cultivation and livestock-related activities. Productive land supports agricultural output and supplies raw materials for agro-based industries.',
+    cue: 'Crop production · Raw materials'
+  },
+  {
+    title: 'Food security',
+    icon: BookOpen,
+    detail: 'Agricultural land supports a dependable supply of food for the population. Conserving productive land helps maintain long-term food availability and reduces pressure on limited resources.',
+    cue: 'Food supply · Long-term production'
+  },
+  {
+    title: 'Livelihoods and rural economies',
+    icon: Landmark,
+    detail: 'Farming, forestry, grazing and other land-based activities provide employment and income to farmers, labourers and rural communities, strengthening local economies.',
+    cue: 'Employment · Income · Rural support'
+  },
+  {
+    title: 'Ecosystem services',
+    icon: Trees,
+    detail: 'Land-based ecosystems provide economically valuable services such as pollination, water regulation, soil fertility, water purification and carbon storage. These services support production and human well-being.',
+    cue: 'Pollination · Water · Soil fertility'
+  },
+  {
+    title: 'Carbon markets',
+    icon: Wind,
+    detail: 'Forests and other land ecosystems store carbon. Verified conservation and carbon-sequestration activities can contribute to carbon-credit mechanisms and create economic incentives for protecting ecosystems.',
+    cue: 'Carbon storage · Carbon credits'
+  },
+  {
+    title: 'Land value and real estate',
+    icon: Landmark,
+    detail: 'Land is a valuable economic asset used for houses, commercial buildings, industries, roads and public infrastructure. Its location, access and permitted use influence its real-estate value.',
+    cue: 'Property · Infrastructure · Development'
+  }
+];
+
+function MarkSection({ title, markLabel, tone, items }) {
+  return (
+    <section className={`premium-answer-panel premium-${tone}`}>
+      <div className="premium-panel-heading">
+        <div>
+          <span className="premium-kicker">{tone === 'eco' ? 'ECOLOGICAL VALUE' : 'ECONOMIC VALUE'}</span>
+          <h2>{title}</h2>
+        </div>
+        <span className="premium-mark-pill">{markLabel}</span>
+      </div>
+      <div className="premium-points-grid">
+        {items.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <article className="premium-point" key={item.title}>
+              <div className="premium-point-top">
+                <span className="premium-point-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="premium-point-icon"><Icon size={18} aria-hidden="true" /></span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              <span className="premium-memory-cue">{item.cue}</span>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function LandImportanceDiagram() {
+  return (
+    <section className="premium-diagram-panel" aria-labelledby="premium-diagram-title">
+      <div className="premium-diagram-heading">
+        <div>
+          <span className="premium-kicker">VISUAL REVISION · STUDY FIGURE 1</span>
+          <h2 id="premium-diagram-title">One resource. Two dimensions of value.</h2>
+          <p>Trace how land sustains natural systems and human economies.</p>
+        </div>
+        <span className="premium-live-orbit"><Sparkles size={15} /> CONCEPT MAP</span>
+      </div>
+      <div className="premium-map">
+        <svg className="premium-map-lines" viewBox="0 0 1000 450" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="premium-eco-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#22d3ee"/><stop offset="1" stopColor="#34d399"/></linearGradient>
+            <linearGradient id="premium-econ-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c084fc"/><stop offset="1" stopColor="#fb7185"/></linearGradient>
+          </defs>
+          <path d="M500 70 V110 H250 V165 M500 110 H750 V165" fill="none" stroke="url(#premium-eco-line)" strokeWidth="3" strokeLinecap="round"/>
+          <path d="M250 165 V205 M750 165 V205" fill="none" stroke="url(#premium-econ-line)" strokeWidth="3" strokeLinecap="round"/>
+          <circle cx="500" cy="110" r="6" fill="#67e8f9"/><circle cx="250" cy="165" r="5" fill="#34d399"/><circle cx="750" cy="165" r="5" fill="#c084fc"/>
+        </svg>
+        <div className="premium-map-root">
+          <span>FINITE NATURAL RESOURCE</span>
+          <strong>LAND</strong>
+          <small>Foundation for ecosystems and human activity</small>
+        </div>
+        <div className="premium-map-branches">
+          <div className="premium-map-branch eco">
+            <span className="premium-branch-label">01 · ECOLOGICAL</span>
+            <strong>Maintains life-support systems</strong>
+            <div className="premium-map-chips">
+              {['Biodiversity habitat', 'Nutrient cycling', 'Water regulation', 'Carbon storage', 'Erosion control', 'Plant growth'].map(x => <span key={x}>{x}</span>)}
+            </div>
+          </div>
+          <div className="premium-map-branch econ">
+            <span className="premium-branch-label">02 · ECONOMIC</span>
+            <strong>Supports livelihoods and development</strong>
+            <div className="premium-map-chips">
+              {['Agriculture', 'Food security', 'Rural livelihoods', 'Ecosystem services', 'Carbon markets', 'Real estate'].map(x => <span key={x}>{x}</span>)}
+            </div>
+          </div>
+        </div>
+        <div className="premium-map-outcome">
+          <span>SUSTAINABLE LAND MANAGEMENT</span>
+          <ArrowRight size={17} aria-hidden="true" />
+          <strong>Ecological balance + long-term prosperity</strong>
+        </div>
+      </div>
+      <p className="premium-diagram-note">Original study schematic based on the Q1(a) evaluation-scheme headings. It is not a numbered figure reproduced from the source PDF.</p>
+    </section>
+  );
+}
+
+export default function PremiumDecJan2026() {
+  return (
+    <main className="premium-decjan-page mx-auto max-w-6xl px-4 py-7 sm:px-8 sm:py-10">
+      <a href="#/dec-jan-2026" className="premium-back-link"><ArrowLeft size={16}/> Back to original Dec/Jan 2026 paper</a>
+      <header className="premium-hero">
+        <div className="premium-hero-orb premium-orb-one" aria-hidden="true" />
+        <div className="premium-hero-orb premium-orb-two" aria-hidden="true" />
+        <div className="premium-hero-content">
+          <div className="premium-hero-tags"><span><Sparkles size={13}/> PREMIUM SOLVED SERIES</span><span>VTU · 2022 SCHEME</span></div>
+          <p className="premium-hero-course">BCV755B · CONSERVATION OF NATURAL RESOURCES</p>
+          <h1>Premium Dec/Jan 2026 <em>Solved</em></h1>
+          <p className="premium-hero-subtitle">A visual-first, exam-ready study experience for the December 2025 / January 2026 question paper.</p>
+          <div className="premium-hero-meta">
+            <span><BookOpen size={15}/> Question 1(a)</span>
+            <span><CheckCircle2 size={15}/> 10 marks</span>
+            <span><Leaf size={15}/> Module 1 · Land</span>
+          </div>
+        </div>
+        <div className="premium-hero-score" aria-label="Evaluation scheme split: 5 marks ecological and 5 marks economic">
+          <div><strong>05</strong><span>ECOLOGICAL</span></div>
+          <i aria-hidden="true" />
+          <div><strong>05</strong><span>ECONOMIC</span></div>
+          <small>SCHEME SPLIT · 10 MARKS</small>
+        </div>
+      </header>
+
+      <section className="premium-question-card">
+        <span className="premium-question-label">ORIGINAL QUESTION · 1(a)</span>
+        <h2>Discuss the ecological and economic importance of land as a natural resource.</h2>
+        <div className="premium-question-footer"><span>December 2025 / January 2026</span><span>Module 1 — Land</span><span>10 Marks</span></div>
+      </section>
+
+      <section className="premium-intro-card">
+        <div className="premium-intro-icon"><Landmark size={22}/></div>
+        <div>
+          <span className="premium-kicker">INTRODUCTION</span>
+          <p>Land is a finite and indispensable natural resource. It is more than physical space: it supports terrestrial ecosystems and provides the foundation for human activities. Its value can be understood through its ecological and economic importance. Since the total land area is fixed on a human timescale, its sustainable use and conservation are essential.</p>
+        </div>
+      </section>
+
+      <div className="premium-evaluation-strip">
+        <span>ANSWER STRUCTURE FROM THE VTU SCHEME</span>
+        <div><strong>5 marks</strong> Ecological importance</div>
+        <div><strong>5 marks</strong> Economic importance</div>
+      </div>
+
+      <MarkSection title="Ecological importance of land" markLabel="5 MARKS" tone="eco" items={ecological}/>
+      <MarkSection title="Economic importance of land" markLabel="5 MARKS" tone="econ" items={economic}/>
+      <LandImportanceDiagram/>
+
+      <section className="premium-conclusion">
+        <span className="premium-kicker">EXAM-READY CONCLUSION</span>
+        <h2>Conserve land today. Sustain life and livelihoods tomorrow.</h2>
+        <p>Land maintains ecological balance by supporting biodiversity, nutrient cycling, water regulation, carbon storage and plant growth. At the same time, it sustains agriculture, food security, livelihoods, ecosystem services, carbon-market opportunities and infrastructure development. Therefore, sustainable land management is necessary to protect this finite resource for present and future generations.</p>
+      </section>
+
+      <section className="premium-source-card">
+        <h2>Source references and figure guidance</h2>
+        <ul>
+          <li><strong>VTU Scheme &amp; Solutions — SCH_BCV755B DEC.2025-JAN.2026.pdf, viewer page 2:</strong> Q1(a) topic checklist. The ecological and economic sections are allocated 5 marks each.</li>
+          <li><strong>BCV755B Full Notes.pdf — Module 1: Land, PDF pages 1–13:</strong> Land as a resource, ecological value, economic value and supporting land/soil concepts.</li>
+        </ul>
+        <div className="premium-source-note"><strong>Figure number:</strong> The supplied scheme does not specify a compulsory numbered figure for Q1(a). The neon concept map above is an original study schematic (Study Figure 1), not a copied or officially numbered PDF figure.</div>
+      </section>
+
+      <footer className="premium-footer">
+        <span>PREMIUM STUDY PAGE · CNR-IA-2</span>
+        <a href="#/dec-jan-2026">Return to complete question paper <ArrowRight size={15}/></a>
+      </footer>
+    </main>
+  );
+}
