@@ -72,7 +72,7 @@ export default function PremiumDecJan2026Q2b() {
       <div className="landform-score"><div><strong>05</strong><span>CAUSES</span></div><i/><div><strong>06</strong><span>IMPACTS</span></div><small>SCHEME TOPICS · 10 MARKS</small></div>
     </header>
 
-    <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Land importance <ArrowLeft size={14}/></a><a href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <ArrowLeft size={14}/></a><a href="#/premium-dec-jan-2026-q2a">Q2(a) · Soil health <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q2b">Q2(b) · Deforestation <CheckCircle2 size={14}/></a></nav>
+    <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Land importance <ArrowLeft size={14}/></a><a href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <ArrowLeft size={14}/></a><a href="#/premium-dec-jan-2026-q2a">Q2(a) · Soil health <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q2b">Q2(b) · Deforestation <CheckCircle2 size={14}/></a><a href="#/premium-dec-jan-2026-q3a">Q3(a) · Global water <ArrowRight size={14}/></a></nav>
 
     <section className="landform-question-card"><span>ORIGINAL VTU QUESTION · 2(b) · 10 MARKS</span><h2>Brief the causes and impact of deforestation on land resource.</h2><div><span>December 2025 / January 2026</span><span>Module 1 — Land</span><span>10 Marks</span></div></section>
 
