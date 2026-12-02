@@ -126,7 +126,7 @@ export default function PremiumDecJan2026Q3b(){
         <li><strong>BCV755B Full Notes, Module 2, PDF pages 17–18/57:</strong> examples of water-surplus and water-deficit basins and the NWDA estimates transcribed in the existing answer.</li>
         <li><strong>BCV755B Full Notes, PDF page 19/57:</strong> proposed Godavari (Inchampalli)–Krishna (Pulichintala) link and National River Linking Project.</li>
         <li><strong>BCV755B Full Notes, PDF page 20/57:</strong> environmental, displacement, financial and inter-state issues to consider.</li>
-        <li><strong>Figure numbers:</strong> the notes do not assign a numbered figure specifically to this IBWT schematic; neither diagram is a numbered PDF figure. Both are original study schematics (Study Figures 1 and 2), not copied official figures.</li>
+        <li><strong>Figure numbers:</strong> the notes do not assign a numbered figure specifically to this IBWT schematic; each diagram is original and is not a numbered PDF figure. Both are original study schematics (Study Figures 1 and 2), not copied official figures.</li>
       </ul>
       <div className="ibwt-source-note"><strong>Academic note:</strong> The scheme's 2 + 4 + 4 allocation is followed exactly. Basin labels and the Godavari–Krishna example are retained from the existing repository answer based on the supplied notes. No claim is made that every proposed transfer is feasible or environmentally acceptable without project-specific assessment.</div>
     </section>
