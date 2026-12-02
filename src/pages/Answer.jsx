@@ -4,6 +4,7 @@ import {
   Eye, FileText, LayoutDashboard, Maximize2, Printer, Settings2, Clock, Minus, Plus,
 } from 'lucide-react';
 import { QUESTIONS, byId, SUBJECT, MODULES } from '../data/questions';
+import { getAdditionalTenMarkQuestion } from '../data/additionalTenMarkQuestions';
 import { FIVE_MARK_ANSWERS } from '../data/fiveMarkAnswers';
 import { TWO_MARK_ANSWERS, TWO_MARK_QUESTIONS } from '../data/twoMarkAnswers';
 import { answerToText, diagramsOf, readMinutes } from '../lib/content';
@@ -74,7 +75,7 @@ function StructuredSection({ s, number, open, toggle }) {
 }
 
 export default function Answer({ id }) {
-  const q = byId(id);
+  const q = byId(id) || getAdditionalTenMarkQuestion(id);
   const st = useStudy();
   const { isDone, isMarked, toggleDone, toggleBookmark, visit, notify, focus, setFocus, settings, setSetting, examChecks = {}, toggleExamCheck, readingChecks = {}, toggleReading } = st;
   const [answerMode, setAnswerMode] = useState('ten');
@@ -103,7 +104,7 @@ export default function Answer({ id }) {
   if (!q) return <div className="mx-auto max-w-xl px-4 py-16"><Empty icon={FileText} title="Question not found" text="This question does not exist. Return to the library to choose one." action={<a className="btn-primary" href="#/questions">Browse questions</a>} /></div>;
 
   const idx = QUESTIONS.findIndex((x) => x.id === q.id);
-  const prev = QUESTIONS[idx - 1], next = QUESTIONS[idx + 1];
+  const prev = idx > 0 ? QUESTIONS[idx - 1] : null, next = idx >= 0 ? QUESTIONS[idx + 1] : null;
   const done = isDone(q.id), marked = isMarked(q.id), readDone = !!readingChecks[q.id];
   const Icon = iconFor(q.icon);
   const allOpen = sections.every((s) => open[s.id]);
