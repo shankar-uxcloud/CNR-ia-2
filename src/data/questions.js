@@ -1,6 +1,6 @@
 import { q01, q02, q03, q04 } from './answers/module5.js';
 import { q05, q06, q07, q08 } from './answers/module4.js';
-import { q09, q10, q11 } from './answers/module3.js';
+import { q09, q10 } from './answers/module3.js';
 
 export const SUBJECT = {
   code: 'BCV755B',
@@ -38,8 +38,6 @@ export const QUESTIONS = [
     question: 'Explain the principle, working mechanism and applications of air-pollution-control equipment. Discuss ESP, baghouse filter, cyclone separator and wet scrubber.' },
   { id: 'q10', no: 10, module: 3, icon: 'Sun', title: 'Ozone Depletion', answer: q10,
     question: 'What is ozone depletion? Explain its causes, effects and international measures for controlling ozone depletion.' },
-  { id: 'q11', no: 11, module: 3, icon: 'Wind', title: 'Sources and Classification of Air Pollution', answer: q11,
-    question: 'Explain the sources and classification of air pollution.' },
 ].map((q) => ({ ...q, code: `Q${String(q.no).padStart(2, '0')}`, marks: 10 }));
 
 export const byId = (id) => QUESTIONS.find((q) => q.id === id);
