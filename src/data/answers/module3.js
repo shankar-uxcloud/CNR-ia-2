@@ -235,7 +235,7 @@ export const q11 = {
       id: 'introduction', title: 'Introduction',
       blocks: [
         { type: 'p', text: '**Air pollution** is the contamination of the atmosphere by unwanted or harmful substances called **air pollutants**, which adversely affect living organisms and the environment. Air pollutants originate from **natural sources** and **human (anthropogenic) activities**.' },
-        { type: 'note', kind: 'info', text: 'VTU evaluation pattern: Sources – 6 marks; classification into primary and secondary pollutants – 4 marks.' },
+        { type: 'note', kind: 'tip', text: 'VTU evaluation pattern: Sources – 6 marks; classification into primary and secondary pollutants – 4 marks.' },
       ],
     },
     {
@@ -254,7 +254,7 @@ export const q11 = {
       id: 'classification', title: '2. Classification of Air Pollutants (4 Marks)',
       blocks: [
         { type: 'p', text: 'Based on their **origin and formation**, air pollutants are classified into two main types:' },
-        { type: 'h', text: 'A. Primary Pollutants' },
+        { type: 'p', text: '**A. Primary Pollutants**' },
         { type: 'p', text: '**Primary pollutants** are those emitted **directly into the atmosphere from an identifiable source** without being formed by atmospheric chemical reactions.' },
         { type: 'list', items: [
           '**Carbon monoxide (CO):** released from incomplete combustion of fuels, especially vehicle engines.',
@@ -263,7 +263,7 @@ export const q11 = {
           '**Nitrogen oxides (NOₓ):** emitted from vehicles, power plants and other high-temperature combustion processes.',
           '**Particulate matter (PM):** dust, smoke, soot, ash and other particles released from combustion and industrial activities.',
         ] },
-        { type: 'h', text: 'B. Secondary Pollutants' },
+        { type: 'p', text: '**B. Secondary Pollutants**' },
         { type: 'p', text: '**Secondary pollutants** are not emitted directly. They are **formed in the atmosphere by chemical reactions** between primary pollutants and atmospheric components, often in the presence of sunlight.' },
         { type: 'list', items: [
           '**Ground-level ozone (O₃):** formed when nitrogen oxides (NOₓ) react with volatile organic compounds (VOCs) in the presence of sunlight.',
