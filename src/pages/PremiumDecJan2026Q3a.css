@@ -1,0 +1,43 @@
+/* Premium neon styling for Dec/Jan 2026 Q3(a) — global water resources. */
+.water-hero{background:radial-gradient(ellipse at 8% 0%,rgba(34,211,238,.22),transparent 42%),radial-gradient(ellipse at 95% 90%,rgba(59,130,246,.2),transparent 38%),linear-gradient(135deg,#061b2c,#10223e 55%,#101b35)}
+.water-exam-list{border-color:rgba(34,211,238,.24)}
+.water-exam-list .landform-exam-list-heading span{color:#0891b2}
+.water-panel .landform-point{border-color:rgba(34,211,238,.22);background:linear-gradient(155deg,rgba(8,47,73,.5),rgba(15,23,42,.94))}
+.water-panel .landform-point-meta svg{color:#67e8f9}
+.water-ratio-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.water-ratio-cards article{display:grid;justify-items:center;gap:7px;padding:20px;border:1px solid rgba(103,232,249,.28);border-radius:15px;background:linear-gradient(150deg,rgba(8,145,178,.14),rgba(15,23,42,.92));text-align:center}
+.water-ratio-cards article:first-child{border-color:rgba(96,165,250,.32);background:linear-gradient(150deg,rgba(30,64,175,.2),rgba(15,23,42,.92))}
+.water-ratio-cards svg{color:#67e8f9}.water-ratio-cards article:first-child svg{color:#93c5fd}
+.water-ratio-cards strong{font-size:clamp(28px,5vw,42px);font-weight:950;letter-spacing:-.04em;color:#cffafe;text-shadow:0 0 20px rgba(34,211,238,.25)}
+.water-ratio-cards article:first-child strong{color:#dbeafe}
+.water-ratio-cards h3{font-size:15px;font-weight:900;color:#f8fafc}.water-ratio-cards p{max-width:280px;font-size:11px;line-height:1.6;color:#cbd5e1}
+.water-diagram-panel{margin-top:18px}
+.water-total-map,.water-issues-map{padding:clamp(14px,3vw,24px);border:1px solid rgba(103,232,249,.24);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.11),transparent 48%),#081629;color:#e2e8f0}
+.water-total-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.water-orb{display:grid;justify-items:center;gap:5px;padding:20px 12px;border:1px solid rgba(96,165,250,.34);border-radius:14px;background:linear-gradient(145deg,rgba(30,64,175,.2),rgba(15,23,42,.9));text-align:center}
+.water-orb svg{color:#93c5fd}.water-orb strong{font-size:clamp(28px,5vw,40px);font-weight:950;color:#dbeafe;text-shadow:0 0 18px rgba(96,165,250,.25)}
+.water-orb span{font-size:10px;font-weight:950;letter-spacing:.13em;color:#bfdbfe}.water-orb small{font-size:10px;color:#cbd5e1}
+.water-orb.fresh{border-color:rgba(45,212,191,.4);background:linear-gradient(145deg,rgba(13,148,136,.18),rgba(15,23,42,.9))}
+.water-orb.fresh svg,.water-orb.fresh span{color:#5eead4}.water-orb.fresh strong{color:#ccfbf1;text-shadow:0 0 18px rgba(45,212,191,.22)}
+.water-flow-down{display:flex;justify-content:center;align-items:center;gap:10px;margin:15px auto;color:#67e8f9;font-size:9px;font-weight:900;letter-spacing:.14em;text-align:center}
+.water-flow-down i{height:1px;max-width:80px;flex:1;background:linear-gradient(90deg,transparent,rgba(103,232,249,.6))}
+.water-store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.water-store{display:grid;justify-items:center;align-content:start;gap:7px;padding:14px 11px;border:1px solid rgba(103,232,249,.25);border-radius:12px;background:rgba(8,47,73,.3);text-align:center}
+.water-store svg{color:#67e8f9}.water-store strong{font-size:24px;font-weight:950;color:#a5f3fc}.water-store b{font-size:11px;line-height:1.4;color:#f0fdfa}.water-store small{font-size:10px;line-height:1.55;color:#cbd5e1}
+.water-store.s2{border-color:rgba(167,139,250,.3)}.water-store.s2 svg{color:#c4b5fd}.water-store.s2 strong{color:#ddd6fe}
+.water-store.s3{border-color:rgba(52,211,153,.3)}.water-store.s3 svg{color:#6ee7b7}.water-store.s3 strong{color:#a7f3d0}
+.water-issues-map{border-color:rgba(167,139,250,.27);background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.12),transparent 45%),#081629}
+.water-issues-core{display:flex;justify-content:center;align-items:center;gap:12px;padding:16px;border:1px solid rgba(167,139,250,.4);border-radius:13px;background:rgba(76,29,149,.18);text-align:center}
+.water-issues-core svg{color:#c4b5fd}.water-issues-core strong{font-size:13px;line-height:1.4;letter-spacing:.1em;color:#f5f3ff}
+.water-issue-connectors{height:24px;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}.water-issue-connectors i{height:24px;width:1px;background:linear-gradient(rgba(196,181,253,.2),#c4b5fd)}
+.water-issue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.water-issue{padding:14px;border:1px solid rgba(251,191,36,.3);border-radius:12px;background:rgba(69,26,3,.23)}
+.water-issue svg{color:#fcd34d}.water-issue h3{margin:8px 0 5px;font-size:13px;font-weight:900;color:#fef3c7}.water-issue p{font-size:10px;line-height:1.6;color:#e2e8f0}
+.water-issue.i2{border-color:rgba(251,113,133,.3);background:rgba(76,5,25,.2)}.water-issue.i2 svg{color:#fda4af}.water-issue.i2 h3{color:#ffe4e6}
+.water-issue.i3{border-color:rgba(103,232,249,.3);background:rgba(8,47,73,.24)}.water-issue.i3 svg{color:#67e8f9}.water-issue.i3 h3{color:#cffafe}
+.water-protect{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:12px;padding:12px;border:1px solid rgba(52,211,153,.3);border-radius:11px;background:rgba(6,78,59,.18);color:#a7f3d0;text-align:center;font-size:10px;font-weight:850;line-height:1.5}
+.water-protect svg{flex:none;color:#6ee7b7}
+.water-memory .landform-memory-grid>div:first-child{border-color:rgba(34,211,238,.3)}.water-memory .landform-memory-grid>div:last-child{border-color:rgba(167,139,250,.3)}
+@media(max-width:720px){.water-store-grid{grid-template-columns:1fr}.water-issue-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.water-ratio-cards{grid-template-columns:1fr}.water-total-row{gap:8px}.water-orb{padding:16px 8px}.water-issue-connectors{height:18px}.water-issue-connectors i{height:18px}}
+@media(prefers-reduced-motion:reduce){.premium-landform-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
