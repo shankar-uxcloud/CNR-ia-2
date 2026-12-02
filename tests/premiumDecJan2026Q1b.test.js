@@ -17,8 +17,8 @@ test('Q1(b) premium answer is independently routed and linked without replacing 
 });
 
 test('official answer follows the supplied 5-mark objectives and 5-mark strategies scheme', () => {
-  for (const term of ['Preservation of biodiversity', 'Sustainable land use', 'Protection of ecosystem services', 'Mitigation of climate change', 'Cultural &amp; historical preservation']) assert.ok(page.includes(term), 'missing objective: ' + term);
-  for (const term of ['Sustainable land management', 'Habitat restoration', 'Community engagement', 'Policy &amp; legal framework', 'Making protected area', 'International co-operation']) assert.ok(page.includes(term), 'missing strategy: ' + term);
+  for (const term of ['Preservation of biodiversity', 'Sustainable land use', 'Protection of ecosystem services', 'Mitigation of climate change', 'Cultural & historical preservation']) assert.ok(page.includes(term), 'missing objective: ' + term);
+  for (const term of ['Sustainable land management', 'Habitat restoration', 'Community engagement', 'Policy & legal framework', 'Making protected area', 'International co-operation']) assert.ok(page.includes(term), 'missing strategy: ' + term);
   assert.match(page, /OBJECTIVES <b>5 MARKS<\/b>/);
   assert.match(page, /STRATEGIES <b>5 MARKS<\/b>/);
   assert.match(page, /PART A · OFFICIAL SCHEME-OF-EVALUATION ANSWER/);
