@@ -1,0 +1,34 @@
+/* Question-specific neon diagrams for Dec/Jan 2026 Q2(a). Shared premium answer styling is reused from Q1(b). */
+.soil-hero{background:radial-gradient(ellipse at 8% 0%,rgba(52,211,153,.19),transparent 42%),radial-gradient(ellipse at 95% 90%,rgba(34,211,238,.18),transparent 38%),linear-gradient(135deg,#061b25,#101b35 55%,#17122d)}
+.soil-exam-list{border-color:rgba(52,211,153,.22)}
+.soil-exam-list .landform-exam-list-heading span{color:#059669}
+.soil-health-map{padding:clamp(14px,3vw,25px);border:1px solid rgba(103,232,249,.22);border-radius:19px;background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.12),transparent 45%),#071629;color:#e2e8f0}
+.soil-map-core{display:flex;align-items:center;justify-content:center;gap:13px;padding:17px;border:1px solid rgba(103,232,249,.4);border-radius:15px;background:linear-gradient(110deg,rgba(8,145,178,.18),rgba(15,23,42,.92));box-shadow:0 0 26px rgba(34,211,238,.1)}
+.soil-map-core>svg{flex:none;color:#67e8f9}
+.soil-map-core div{display:grid;gap:3px}
+.soil-map-core span{color:#67e8f9;font-size:9px;font-weight:900;letter-spacing:.15em}
+.soil-map-core strong{font-size:19px;font-weight:950;letter-spacing:.06em;color:#f8fafc}
+.soil-map-core small{font-size:10px;color:#cbd5e1}
+.soil-map-stems{height:25px;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+.soil-map-stems i{height:25px;width:1px;background:linear-gradient(#67e8f9,rgba(103,232,249,.15))}
+.soil-map-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.soil-map-group{display:grid;align-content:start;gap:7px;padding:13px 11px;border:1px solid;border-radius:14px;background:rgba(15,23,42,.84)}
+.soil-map-group h3{text-align:center;font-size:11px;font-weight:950;letter-spacing:.12em;margin-bottom:3px}
+.soil-map-group span{padding:7px 8px;border-radius:8px;background:rgba(255,255,255,.045);font-size:10px;line-height:1.4;text-align:center;color:#e2e8f0}
+.soil-map-group.physical{border-color:rgba(103,232,249,.4)}.soil-map-group.physical h3{color:#67e8f9}
+.soil-map-group.chemical{border-color:rgba(196,181,253,.42)}.soil-map-group.chemical h3{color:#c4b5fd}
+.soil-map-group.biological{border-color:rgba(110,231,183,.42)}.soil-map-group.biological h3{color:#6ee7b7}
+.soil-map-down{height:26px;display:flex;justify-content:center}.soil-map-down i{height:26px;width:1px;background:linear-gradient(rgba(103,232,249,.2),#6ee7b7)}
+.soil-map-outcome{display:flex;justify-content:center;align-items:center;gap:11px;padding:14px;border:1px solid rgba(110,231,183,.4);border-radius:13px;background:rgba(6,78,59,.2);color:#a7f3d0}
+.soil-map-outcome>svg{flex:none;color:#6ee7b7}.soil-map-outcome div{display:grid;gap:3px}.soil-map-outcome strong{font-size:11px;letter-spacing:.1em}.soil-map-outcome span{font-size:10px;line-height:1.5;color:#d1fae5}
+.soil-strategy-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+.soil-strategy-flow>div{position:relative;display:grid;justify-items:start;align-content:start;gap:9px;min-height:150px;padding:14px;border:1px solid rgba(103,232,249,.25);border-radius:14px;background:linear-gradient(155deg,rgba(8,47,73,.55),rgba(15,23,42,.95));color:#e2e8f0}
+.soil-strategy-flow>div:nth-child(2){border-color:rgba(110,231,183,.3)}.soil-strategy-flow>div:nth-child(3){border-color:rgba(196,181,253,.32)}.soil-strategy-flow>div:nth-child(4){border-color:rgba(244,114,182,.28)}
+.soil-strategy-flow>div>span{position:absolute;right:11px;top:10px;color:#94a3b8;font-size:9px;font-weight:950}
+.soil-strategy-flow svg{color:#67e8f9}.soil-strategy-flow>div:nth-child(2) svg{color:#6ee7b7}.soil-strategy-flow>div:nth-child(3) svg{color:#c4b5fd}.soil-strategy-flow>div:nth-child(4) svg{color:#f9a8d4}
+.soil-strategy-flow strong{font-size:12px;line-height:1.4;color:#f8fafc}.soil-strategy-flow small{font-size:10px;line-height:1.5;color:#cbd5e1}
+.soil-strategy-result{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:13px;padding:13px;border:1px solid rgba(110,231,183,.3);border-radius:12px;background:rgba(6,78,59,.16);color:#a7f3d0;text-align:center;font-size:11px;font-weight:800;line-height:1.6}
+.soil-strategy-result svg{flex:none}
+@media(max-width:680px){.soil-map-groups{grid-template-columns:1fr}.soil-map-stems{display:none}.soil-map-group{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-map-group h3{grid-column:1/-1}.soil-map-down{height:20px}.soil-map-down i{height:20px}.soil-strategy-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-strategy-flow>div{min-height:130px}.soil-map-core small{max-width:220px}}
+@media(max-width:380px){.soil-strategy-flow{grid-template-columns:1fr}.soil-map-group{grid-template-columns:1fr}.soil-map-core strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.premium-landform-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
