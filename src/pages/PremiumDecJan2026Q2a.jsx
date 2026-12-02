@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Droplets, FlaskConical, Leaf, Microscope, Mountain, Recycle, Ruler, Sprout, Sparkles, Waves, Wind, Bug, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FlaskConical, Leaf, Mountain, Recycle, Sprout, Sparkles, Waves, Wind, Bug, ShieldCheck } from 'lucide-react';
 import './PremiumDecJan2026Q1b.css';
 import './PremiumDecJan2026Q2a.css';
 
@@ -69,7 +69,7 @@ export default function PremiumDecJan2026Q2a() {
         <p className="landform-hero-sub">Q2(a) · Understand the five indicators of soil health and four practical strategies to improve it.</p>
         <div className="landform-hero-meta"><span><BookOpen size={15}/> Question 2(a)</span><span><CheckCircle2 size={15}/> 10 marks</span><span><Mountain size={15}/> Module 1 · Land & Soil</span></div>
       </div>
-      <div className="landform-score"><div><strong>05</strong><span>INDICATORS</span></div><i/><div><strong>05</strong><span>STRATEGIES</span></div><small>STUDY STRUCTURE · 10 MARKS</small></div>
+      <div className="landform-score"><div><strong>05</strong><span>INDICATORS</span></div><i/><div><strong>04</strong><span>STRATEGIES</span></div><small>STUDY STRUCTURE · 10 MARKS</small></div>
     </header>
 
     <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Land importance <ArrowLeft size={14}/></a><a href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q2a">Q2(a) · Soil health indicators & improvement <CheckCircle2 size={14}/></a></nav>
