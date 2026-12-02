@@ -202,7 +202,7 @@ export default function PremiumDecJan2026() {
         <a href="#/premium-dec-jan-2026-q3a" className="rounded-xl border border-cyan-400/30 bg-cyan-400/5 px-3 py-3 text-sm font-bold text-cyan-700">Q3(a) · Global water resources <span aria-hidden="true">→</span></a>
         <a href="#/premium-dec-jan-2026-q4a" className="rounded-xl border border-violet-400/30 bg-violet-400/5 px-3 py-3 text-sm font-bold text-violet-700">Q4(a) · Water deficit &amp; surplus basins <span aria-hidden="true">→</span></a>
         <a href="#/premium-dec-jan-2026-q4b" className="rounded-xl border border-sky-400/30 bg-sky-400/5 px-3 py-3 text-sm font-bold text-sky-700">Q4(b) · Seawater ingress <span aria-hidden="true">→</span></a>
-        <a href="#/premium-dec-jan-2026-q3b" className="rounded-xl border border-sky-400/30 bg-sky-400/5 px-3 py-3 text-sm font-bold text-sky-700">Q3(b) · Inter-basin water transfer <span aria-hidden="true">→</span></a>
+        <a href="#/premium-dec-jan-2026-q3b" className="rounded-xl border border-sky-400/30 bg-sky-400/5 px-3 py-3 text-sm font-bold text-sky-700">Q3(b) · Inter-basin water transfer <span aria-hidden="true">→</span></a>\n        <a href="#/premium-dec-jan-2026-q5a" className="rounded-xl border border-cyan-400/30 bg-cyan-400/5 px-3 py-3 text-sm font-bold text-cyan-700">Q5(a) · Sources &amp; classification of air pollution <span aria-hidden="true">→</span></a>
       </nav>
       <section className="premium-question-card">
         <span className="premium-question-label">ORIGINAL QUESTION · 1(a)</span>
