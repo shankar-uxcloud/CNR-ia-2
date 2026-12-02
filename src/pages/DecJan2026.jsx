@@ -114,6 +114,7 @@ export default function DecJan2026() {
       <span aria-hidden="true">✦</span> Open Premium Q2(a) · Soil Health <span aria-hidden="true">→</span>
     </a>
     <a href="#/premium-dec-jan-2026-q4a" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-violet-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-violet-200 shadow-[0_0_22px_rgba(167,139,250,.14)] transition hover:border-cyan-300/70 hover:text-cyan-100"><span aria-hidden="true">✦</span> Open Premium Q4(a) · Water Deficit &amp; Surplus Basins <span aria-hidden="true">→</span></a>
+    <a href="#/premium-dec-jan-2026-q4b" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-sky-200 shadow-[0_0_22px_rgba(56,189,248,.14)] transition hover:border-cyan-300/70 hover:text-cyan-100"><span aria-hidden="true">✦</span> Open Premium Q4(b) · Seawater Ingress <span aria-hidden="true">→</span></a>
     <a href="#/premium-dec-jan-2026-q3b" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-sky-200 shadow-[0_0_22px_rgba(56,189,248,.14)] transition hover:border-cyan-300/70 hover:text-cyan-100">
       <span aria-hidden="true">✦</span> Open Premium Q3(b) · Inter-Basin Water Transfer <span aria-hidden="true">→</span>
     </a>
