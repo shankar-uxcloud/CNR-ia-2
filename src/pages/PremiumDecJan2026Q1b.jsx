@@ -87,7 +87,7 @@ export default function PremiumDecJan2026Q1b() {
       <div className="landform-score"><div><strong>05</strong><span>OBJECTIVES</span></div><i/><div><strong>05</strong><span>STRATEGIES</span></div><small>OFFICIAL SCHEME SPLIT · 10 MARKS</small></div>
     </header>
 
-    <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Ecological & economic importance <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <CheckCircle2 size={14}/></a></nav>
+    <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Ecological & economic importance <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <CheckCircle2 size={14}/></a><a href="#/premium-dec-jan-2026-q2a">Q2(a) · Soil health indicators & improvement <ArrowRight size={14}/></a></nav>
 
     <section className="landform-question-card">
       <span>ORIGINAL VTU QUESTION · 1(b) · 10 MARKS</span>
