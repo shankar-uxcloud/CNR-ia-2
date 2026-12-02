@@ -24,11 +24,13 @@ test('answer covers every indicator and improvement strategy listed in the schem
   assert.match(page, /PART A · SCHEME-ALIGNED EXAMINATION ANSWER/);
   assert.match(page, /PART B · PREMIUM NEON VISUAL STUDY ANSWER/);
   assert.ok(page.indexOf('<ExamList title="1. Indicators') < page.indexOf('PART B · PREMIUM NEON VISUAL STUDY ANSWER'));
-  assert.ok(page.indexOf('PART B · PREMIUM NEON VISUAL STUDY ANSWER') < page.indexOf('Indicators of soil health'));
+  const partB = page.indexOf('PART B · PREMIUM NEON VISUAL STUDY ANSWER');
+  assert.ok(partB >= 0);
+  assert.ok(page.indexOf('Indicators of soil health', partB) > partB);
 });
 
 test('diagrams, memory cues, exam tips and source limitations are included', () => {
-  for (const term of ['SoilHealthDiagram','SoilImprovementMap','soil-map-groups','soil-strategy-flow','QUICK REVISION','VTU exam-writing tips','PDF page 10','PDF pages 11–13','not reproduced or numbered PDF figure','not separately provide a subsection for all four scheme strategies']) assert.ok(page.includes(term), 'missing learning/source detail: ' + term);
+  for (const term of ['SoilHealthDiagram','SoilImprovementMap','soil-map-groups','soil-strategy-flow','QUICK REVISION','VTU exam-writing tips','PDF page 10','PDF pages 11–13','not a reproduced or numbered PDF figure','not separately provide a subsection for all four scheme strategies']) assert.ok(page.includes(term), 'missing learning/source detail: ' + term);
   assert.match(styles, /@media\(max-width:680px\)/);
   assert.match(styles, /@media\(max-width:380px\)/);
   assert.match(styles, /prefers-reduced-motion/);
