@@ -112,6 +112,9 @@ export default function DecJan2026() {
     <a href="#/premium-dec-jan-2026-q2a" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-emerald-200 shadow-[0_0_22px_rgba(52,211,153,.12)] transition hover:border-cyan-400/60 hover:text-cyan-200">
       <span aria-hidden="true">✦</span> Open Premium Q2(a) · Soil Health <span aria-hidden="true">→</span>
     </a>
+    <a href="#/premium-dec-jan-2026-q3b" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-sky-200 shadow-[0_0_22px_rgba(56,189,248,.14)] transition hover:border-cyan-300/70 hover:text-cyan-100">
+      <span aria-hidden="true">✦</span> Open Premium Q3(b) · Inter-Basin Water Transfer <span aria-hidden="true">→</span>
+    </a>
     <p className="mt-3 max-w-3xl leading-7 text-mute">Conservation of Natural Resources — exam-oriented answers with module mapping and source references. Answers are being added question by question.</p>
     <div className="mt-6 grid gap-3 sm:grid-cols-3">
       <div className="card p-4"><GraduationCap className="text-brand" size={20}/><p className="mt-2 text-xs text-mute">Course</p><strong>BCV755B</strong></div>

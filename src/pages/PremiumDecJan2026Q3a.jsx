@@ -73,6 +73,7 @@ export default function PremiumDecJan2026Q3a() {
       <a href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <ArrowLeft size={14}/></a>
       <a href="#/premium-dec-jan-2026-q2a">Q2(a) · Soil health <ArrowLeft size={14}/></a>
       <a className="active" href="#/premium-dec-jan-2026-q3a">Q3(a) · Global water resources <CheckCircle2 size={14}/></a>
+      <a href="#/premium-dec-jan-2026-q3b">Q3(b) · Inter-basin water transfer <ArrowRight size={14}/></a>
     </nav>
 
     <section className="landform-question-card"><span>ORIGINAL VTU QUESTION · 3(a) · 10 MARKS</span><h2>Discuss briefly on global water resource.</h2><div><span>December 2025 / January 2026</span><span>Module 2 — Water</span><span>10 Marks</span></div></section>
