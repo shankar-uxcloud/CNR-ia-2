@@ -1,11 +1,6 @@
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CloudRain, Droplets, Factory, Fish, Globe2, Mountain, Waves, AlertTriangle, Sparkles, ShieldCheck, Snowflake, Trees } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CloudRain, Droplets, Factory, Globe2, Mountain, Waves, AlertTriangle, Sparkles, ShieldCheck, Snowflake } from 'lucide-react';
 import './PremiumDecJan2026Q1b.css';
 import './PremiumDecJan2026Q3a.css';
-
-const distribution = [
-  { title:'Oceans and seas (saline water)', value:'≈ 97%', detail:'According to the supplied evaluation scheme, approximately 97% of the Earth’s total water is saline and occurs mainly in oceans and seas. It is not directly suitable for drinking or most irrigation uses without desalination.', tone:'salt' },
-  { title:'Freshwater', value:'≈ 3%', detail:'The scheme records approximately 3% of the Earth’s total water as freshwater. Most of this limited share is stored in glaciers and groundwater; only a very small proportion is present in accessible surface sources.', tone:'fresh' }
-];
 
 const freshwater = [
   { title:'Glaciers and ice caps', value:'68.7% of freshwater', icon:Snowflake, detail:'Glaciers and ice caps store the largest share of the world’s freshwater in frozen form. This is an important long-term freshwater reserve, but it is not readily available for everyday direct use.' },
@@ -129,12 +124,12 @@ export default function PremiumDecJan2026Q3a() {
       <li>For the 3-mark distribution section, write the scheme figures first: approximately 97% oceans and 3% freshwater. You may add the notes’ precise values (97.5% and 2.5%) in brackets.</li>
       <li>For the 3-mark freshwater section, explain glaciers, groundwater, lakes and rivers. Mention that lakes and rivers are part of the 1.2% surface-freshwater share in the notes.</li>
       <li>For the 4-mark issues section, explain scarcity, pollution and climate change with one or two effects each.</li>
-      <li>Draw Figure 1 for water distribution and Figure 2 for the three global issues. Both are original study schematics; do not assign them a PDF figure number.</li>
+      <li>Draw a neat water-distribution diagram using the textual values in the notes, and Figure 2 for the three global issues. Both page figures are original study schematics; do not assign them a PDF figure number.</li>
     </ul></section>
 
     <section className="landform-sources"><h2>Source references & academic accuracy</h2><ul>
       <li><strong>Repository scheme transcription, Dec/Jan 2026 Q3(a), mapped source PDF page 3:</strong> global water distribution — oceans approximately 97%, freshwater approximately 3%; freshwater resources — glaciers, groundwater, lakes and rivers; global issues — scarcity, pollution and climate change. The supplied evaluation allocation is 3 + 3 + 4 = 10 marks.</li>
-      <li><strong>BCV755B Full Notes.pdf, Module 2, PDF page 14:</strong> introduces global water resources and gives saline water as approximately 97.5% of the planet’s total water. The page contains the printed diagram titled “Distribution of Water on Earth”; no numbered figure label is visible.</li>
+      <li><strong>BCV755B Full Notes.pdf, Module 2, PDF page 14:</strong> introduces global water resources and gives saline water as approximately 97.5% of the planet’s total water. The page contains an unnumbered printed illustration titled “Distribution of Water on Earth”. Its small embedded labels appear inconsistent with the surrounding prose; use the clearly stated textual values rather than copying uncertain chart labels.</li>
       <li><strong>BCV755B Full Notes.pdf, Module 2, PDF page 15:</strong> gives freshwater as 2.5% of total water; glaciers and ice caps 68.7%, groundwater 30.1%, and surface freshwater 1.2%. The text identifies rivers, lakes and swamps as surface freshwater.</li>
       <li><strong>Water pollution support — BCV755B Full Notes.pdf, Module 2, PDF pages 17 and 20–22:</strong> industrial effluents and water-quality concerns (p.17); groundwater vulnerability and seawater ingress into coastal freshwater aquifers (pp.20–22). Domestic sewage, agricultural chemicals and urban runoff are concise academic elaborations of common pollution sources, not quoted as a list from the global-water paragraph.</li>
       <li><strong>Climate-change support — BCV755B Full Notes.pdf, Module 5, PDF pages 47–51:</strong> melting glaciers, changing precipitation patterns, droughts, floods and impacts on freshwater systems and water scarcity. These Module 5 explanations support the scheme’s climate-change issue.</li>
