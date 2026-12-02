@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const page=fs.readFileSync(new URL('../src/pages/PremiumDecJan2026Q4a.jsx',import.meta.url),'utf8');
+const app=fs.readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+const paper=fs.readFileSync(new URL('../src/pages/DecJan2026.jsx',import.meta.url),'utf8');
+const scheme=fs.readFileSync(new URL('../src/data/decJanVisualScheme.js',import.meta.url),'utf8');
+test('Q4(a) premium route is registered and linked from paper',()=>{assert.match(app,/premium-dec-jan-2026-q4a/);assert.match(paper,/4\)a\)/);assert.match(paper,/premium-dec-jan-2026-q4a/);});
+test('Q4(a) preserves exact question and 3+3+4 scheme',()=>{assert.match(page,/Discuss about water deficit and water surplus basins of India\./);assert.match(page,/03 MARKS/);assert.match(page,/04 MARKS/);for(const name of ['Cauvery','Krishna','Pennar','Brahmaputra','Ganga','Mahanadi'])assert.ok(page.includes(name));});
+test('Part A and Part B remain separate with two labelled study diagrams',()=>{assert.match(page,/PART A · OFFICIAL SCHEME-ALIGNED EXAMINATION ANSWER/);assert.match(page,/PART B · PREMIUM NEON VISUAL STUDY ANSWER/);assert.match(page,/STUDY FIGURE 1/);assert.match(page,/STUDY FIGURE 2/);});
+test('source limitations do not invent PDF page or figure numbers',()=>{assert.match(page,/have not been independently verified/);assert.match(page,/No PDF page number or official figure number is claimed/);});
+test('scheme transcription records Q4(a) basin groups',()=>{assert.match(scheme,/'q4-a'/);assert.match(scheme,/Brahmaputra/);});
+test('responsive and reduced-motion styles exist',()=>{const css=fs.readFileSync(new URL('../src/pages/PremiumDecJan2026Q4a.css',import.meta.url),'utf8');assert.match(css,/@media\(max-width:680px\)/);assert.match(css,/@media\(prefers-reduced-motion/);});

@@ -17,6 +17,7 @@ const coreQuestionNavItems = [
   { id: 'q2-b', label: '2)b)', question: 'Brief the causes and impact of deforestation on land resource.', module: 'Module 1 · Land' },
   { id: 'q3-a', label: '3)a)', question: 'Discuss briefly on global water resource.', module: 'Module 2 · Water' },
   { id: 'q3-b', label: '3)b)', question: 'Inter-basin water transfer in India', module: 'Module 2 · Water' },
+  { id: 'q4-a', label: '4)a)', question: 'Discuss about water deficit and water surplus basins of India.', module: 'Module 2 · Water' },
 ];
 const questionNavItems = [...coreQuestionNavItems, ...additionalDecJanAnswers.map((answer) => {
   const [, questionNumber, subQuestion] = answer.id.match(/^(\d+)([a-z])$/);
@@ -112,6 +113,7 @@ export default function DecJan2026() {
     <a href="#/premium-dec-jan-2026-q2a" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-emerald-200 shadow-[0_0_22px_rgba(52,211,153,.12)] transition hover:border-cyan-400/60 hover:text-cyan-200">
       <span aria-hidden="true">✦</span> Open Premium Q2(a) · Soil Health <span aria-hidden="true">→</span>
     </a>
+    <a href="#/premium-dec-jan-2026-q4a" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-violet-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-violet-200 shadow-[0_0_22px_rgba(167,139,250,.14)] transition hover:border-cyan-300/70 hover:text-cyan-100"><span aria-hidden="true">✦</span> Open Premium Q4(a) · Water Deficit &amp; Surplus Basins <span aria-hidden="true">→</span></a>
     <a href="#/premium-dec-jan-2026-q3b" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-sky-200 shadow-[0_0_22px_rgba(56,189,248,.14)] transition hover:border-cyan-300/70 hover:text-cyan-100">
       <span aria-hidden="true">✦</span> Open Premium Q3(b) · Inter-Basin Water Transfer <span aria-hidden="true">→</span>
     </a>
