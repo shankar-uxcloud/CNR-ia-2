@@ -194,6 +194,10 @@ export default function PremiumDecJan2026() {
         </div>
       </header>
 
+      <nav className="mt-5 grid gap-2 rounded-2xl border border-cyan-400/20 bg-slate-950/5 p-4 sm:grid-cols-2" aria-label="Premium solved questions">
+        <a href="#/premium-dec-jan-2026-solved" className="rounded-xl border border-cyan-400/30 bg-cyan-400/5 px-3 py-3 text-sm font-bold text-cyan-700">Q1(a) · Ecological &amp; economic importance <span aria-hidden="true">✓</span></a>
+        <a href="#/premium-dec-jan-2026-q1b" className="rounded-xl border border-violet-400/30 bg-violet-400/5 px-3 py-3 text-sm font-bold text-violet-700">Q1(b) · Conservation of landforms <span aria-hidden="true">→</span></a>
+      </nav>
       <section className="premium-question-card">
         <span className="premium-question-label">ORIGINAL QUESTION · 1(a)</span>
         <h2>Discuss the ecological and economic importance of land as a natural resource.</h2>
