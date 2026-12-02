@@ -115,3 +115,12 @@
 @media(max-width:640px){.landform-points,.landform-map-columns,.landform-memory-grid{grid-template-columns:1fr}.landform-map{padding:12px}.landform-map-root{justify-content:flex-start}.landform-map-root small{font-size:9px}.landform-map-connect{height:18px}.landform-map-node{font-size:11px}.landform-map-outcome{align-items:flex-start}.landform-question-nav a{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.landform-point{transition:none}.landform-point:hover{transform:none}}
 @media print{.landform-back,.landform-question-nav,.landform-footer{display:none!important}.premium-landform-page{max-width:none;padding:0!important}.landform-hero,.landform-map{print-color-adjust:exact;-webkit-print-color-adjust:exact}.landform-point{break-inside:avoid;box-shadow:none}}
+
+.landform-exam-list{margin-top:15px;padding:20px 22px;border:1px solid var(--border-color);border-radius:17px;background:var(--surface-primary)}
+.landform-exam-list-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px}
+.landform-exam-list-heading h3{font-size:16px;font-weight:900}
+.landform-exam-list-heading span{padding:6px 10px;border-radius:999px;background:var(--surface-secondary);color:var(--text-secondary);font-size:9px;font-weight:950;letter-spacing:.12em}
+.landform-exam-list ol{display:grid;gap:11px;margin-top:13px;padding-left:23px;list-style:decimal}
+.landform-exam-list li{padding-left:3px;color:var(--text-secondary);font-size:13px;line-height:1.85}
+.landform-exam-list li::marker{color:#0891b2;font-weight:900}
+.landform-exam-list li strong{color:var(--text-primary)}
