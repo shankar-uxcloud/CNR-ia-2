@@ -103,6 +103,9 @@ export default function DecJan2026() {
       <span className="chip">Module {activeModule} · {({1: "Land", 2: "Water", 3: "Air", 4: "Biodiversity", 5: "Global Warming and EIA"})[activeModule]}</span>
     </div>
     <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">VTU Question Paper with Answers</h1>
+    <a href="#/premium-dec-jan-2026-solved" className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-cyan-200 shadow-[0_0_22px_rgba(34,211,238,.12)] transition hover:border-fuchsia-400/60 hover:text-fuchsia-200">
+      <span aria-hidden="true">✦</span> Open Premium Dec/Jan 2026 Solved <span aria-hidden="true">→</span>
+    </a>
     <p className="mt-3 max-w-3xl leading-7 text-mute">Conservation of Natural Resources — exam-oriented answers with module mapping and source references. Answers are being added question by question.</p>
     <div className="mt-6 grid gap-3 sm:grid-cols-3">
       <div className="card p-4"><GraduationCap className="text-brand" size={20}/><p className="mt-2 text-xs text-mute">Course</p><strong>BCV755B</strong></div>
