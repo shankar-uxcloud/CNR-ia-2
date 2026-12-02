@@ -237,6 +237,8 @@ export default function DecJan2026() {
       <p className="mt-3 text-xs leading-5 text-mute">Page references above are PDF viewer page numbers. The uploaded full-notes PDF does not provide a numbered figure for this answer. Carbon markets are retained from the supplied evaluation points; this topic is not separately detailed in the uploaded notes.</p>
     </section>
 
+      <a href="#/premium-dec-jan-2026-q2b" className="inline-flex items-center gap-2 rounded-xl border border-rose-400/40 bg-slate-950 px-4 py-3 text-sm font-bold text-rose-200 shadow-[0_0_22px_rgba(251,113,133,.12)] transition hover:border-orange-400/60 hover:text-orange-200"><span aria-hidden="true">✦</span> Open Premium Q2(b) · Deforestation <span aria-hidden="true">→</span></a>
+
     <section id="q3-a" data-question-anchor data-module="2" data-answer-presentation={presentationFor('q3-a')} className="mt-10 border-t border-line pt-8 space-y-5 question-answer-anchor">
       <div className="flex items-start gap-3" data-answer-nav-ignore><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 font-bold text-brand">3)a)</span><div><p className="eyebrow">10 MARKS · MODULE 2: WATER</p><h2 className="mt-1 text-xl font-bold">Discuss briefly on global water resource.</h2></div></div>
       <AnswerPresentationSwitch value={presentationFor('q3-a')} onChange={(mode) => setPresentationFor('q3-a', mode)} className="mb-4" />

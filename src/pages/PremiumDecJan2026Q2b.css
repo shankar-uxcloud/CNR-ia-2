@@ -1,0 +1,44 @@
+/* Neon cause-and-impact visual system for Dec/Jan 2026 Q2(b). */
+.deforest-hero{background:radial-gradient(ellipse at 10% 0%,rgba(251,146,60,.2),transparent 42%),radial-gradient(ellipse at 94% 88%,rgba(244,63,94,.16),transparent 38%),linear-gradient(135deg,#21101b,#101b35 58%,#17122d)}
+.deforest-exam-list{border-color:rgba(251,146,60,.22)}
+.deforest-exam-list .landform-exam-list-heading span{color:#ea580c}
+.deforest-impacts-list{border-color:rgba(244,63,94,.25)}
+.deforest-impacts-list .landform-exam-list-heading span{color:#e11d48}
+.deforest-panel .landform-point{border-color:rgba(251,146,60,.22);background:linear-gradient(155deg,rgba(67,30,22,.46),rgba(15,23,42,.94))}
+.deforest-panel .landform-point-meta svg{color:#fdba74}
+.deforest-impact-panel .landform-point{border-color:rgba(244,63,94,.22);background:linear-gradient(155deg,rgba(69,10,35,.4),rgba(15,23,42,.94))}
+.deforest-impact-panel .landform-point-meta svg{color:#fda4af}
+.deforest-diagram-panel{margin-top:18px}
+.deforest-flow{padding:clamp(14px,3vw,24px);border:1px solid rgba(251,146,60,.24);border-radius:19px;background:radial-gradient(ellipse at 50% 0%,rgba(251,146,60,.12),transparent 45%),#091426;color:#e2e8f0}
+.deforest-flow-head{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;border:1px solid rgba(251,146,60,.35);border-radius:13px;background:rgba(124,45,18,.18)}
+.deforest-flow-head>svg{color:#fdba74;flex:none}.deforest-flow-head div{display:grid;gap:3px}.deforest-flow-head span{font-size:9px;font-weight:900;letter-spacing:.16em;color:#fdba74}.deforest-flow-head strong{font-size:13px;color:#fff7ed}
+.deforest-causes-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.deforest-cause{display:grid;justify-items:center;align-content:center;gap:8px;min-height:94px;padding:10px 7px;border:1px solid rgba(251,146,60,.26);border-radius:11px;background:rgba(67,30,22,.36);text-align:center}
+.deforest-cause svg{color:#fdba74}.deforest-cause span{font-size:10px;line-height:1.35;font-weight:750;color:#ffedd5}
+.deforest-cause.c2{border-color:rgba(251,191,36,.3)}.deforest-cause.c3{border-color:rgba(244,114,182,.3)}.deforest-cause.c4{border-color:rgba(196,181,253,.3)}.deforest-cause.c5{border-color:rgba(103,232,249,.3)}
+.deforest-arrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;color:#fdba74;font-size:9px;font-weight:900;letter-spacing:.13em;text-align:center}
+.deforest-arrow i{height:1px;max-width:90px;flex:1;background:linear-gradient(90deg,transparent,rgba(251,146,60,.6))}
+.deforest-core{display:flex;justify-content:center;align-items:center;gap:12px;padding:16px;border:1px solid rgba(251,113,133,.5);border-radius:14px;background:linear-gradient(100deg,rgba(159,18,57,.2),rgba(67,20,40,.35));box-shadow:0 0 25px rgba(244,63,94,.1)}
+.deforest-core>svg{color:#fda4af;flex:none}.deforest-core div{display:grid;gap:3px}.deforest-core span{font-size:9px;letter-spacing:.15em;font-weight:900;color:#fda4af}.deforest-core strong{font-size:19px;letter-spacing:.08em;color:#fff1f2}.deforest-core small{font-size:10px;color:#fecdd3}
+.deforest-branch{height:25px;display:flex;justify-content:center}.deforest-branch i{height:25px;width:1px;background:linear-gradient(rgba(251,113,133,.2),#fda4af)}
+.deforest-impacts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.deforest-impact{display:flex;align-items:center;gap:9px;min-height:62px;padding:11px;border:1px solid rgba(244,114,182,.27);border-radius:11px;background:rgba(76,5,25,.24)}
+.deforest-impact svg{color:#fda4af;flex:none}.deforest-impact span{font-size:10px;font-weight:800;line-height:1.4;color:#ffe4e6}
+.deforest-impact.i2{border-color:rgba(251,191,36,.3)}.deforest-impact.i2 svg{color:#fcd34d}.deforest-impact.i3{border-color:rgba(251,146,60,.3)}.deforest-impact.i3 svg{color:#fdba74}.deforest-impact.i4{border-color:rgba(103,232,249,.3)}.deforest-impact.i4 svg{color:#67e8f9}.deforest-impact.i5{border-color:rgba(110,231,183,.3)}.deforest-impact.i5 svg{color:#6ee7b7}.deforest-impact.i6{border-color:rgba(196,181,253,.3)}.deforest-impact.i6 svg{color:#c4b5fd}
+.deforest-land-map{padding:clamp(14px,3vw,24px);border:1px solid rgba(196,181,253,.25);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,.12),transparent 48%),#091426;color:#e2e8f0}
+.deforest-land-centre{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;border:1px solid rgba(196,181,253,.4);border-radius:12px;background:rgba(76,29,149,.16);text-align:center}
+.deforest-land-centre svg{color:#c4b5fd}.deforest-land-centre strong{font-size:13px;line-height:1.4;letter-spacing:.1em;color:#f5f3ff}
+.deforest-land-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.deforest-land-columns article{padding:14px;border:1px solid rgba(196,181,253,.26);border-radius:12px;background:rgba(30,27,75,.38)}
+.deforest-land-columns article:nth-child(2){border-color:rgba(103,232,249,.27)}.deforest-land-columns article:nth-child(3){border-color:rgba(110,231,183,.27)}
+.deforest-land-columns article>span{font-size:9px;font-weight:900;letter-spacing:.12em;color:#c4b5fd}.deforest-land-columns article:nth-child(2)>span{color:#67e8f9}.deforest-land-columns article:nth-child(3)>span{color:#6ee7b7}
+.deforest-land-columns h3{margin:6px 0 9px;font-size:14px;font-weight:900;color:#fff}
+.deforest-land-columns p{margin:5px 0;padding:7px 8px;border-radius:7px;background:rgba(255,255,255,.045);font-size:10px;color:#e2e8f0}
+.deforest-land-outcome{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:12px;padding:12px;border:1px solid rgba(251,113,133,.32);border-radius:11px;background:rgba(136,19,55,.16);color:#fecdd3;text-align:center;font-size:10px;font-weight:850;line-height:1.5}
+.deforest-land-outcome svg{flex:none;color:#fda4af}
+.deforest-memory .landform-memory-grid>div:first-child{border-color:rgba(251,146,60,.28)}
+.deforest-memory .landform-memory-grid>div:last-child{border-color:rgba(244,114,182,.28)}
+@media(max-width:720px){.deforest-causes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deforest-cause:last-child{grid-column:1/-1}.deforest-impacts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.deforest-land-columns{grid-template-columns:1fr}.deforest-land-columns article{padding:12px}.deforest-core strong{font-size:16px}}
+@media(max-width:380px){.deforest-impacts-grid{grid-template-columns:1fr}.deforest-causes-grid{grid-template-columns:1fr}.deforest-cause:last-child{grid-column:auto}.deforest-flow-head strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.premium-landform-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
