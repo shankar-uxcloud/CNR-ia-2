@@ -23,6 +23,11 @@ test('official answer follows the supplied 5-mark objectives and 5-mark strategi
   assert.match(page, /STRATEGIES <b>5 MARKS<\/b>/);
   assert.match(page, /PART A · OFFICIAL SCHEME-OF-EVALUATION ANSWER/);
   assert.match(page, /PART B · PREMIUM NEON VISUAL STUDY ANSWER/);
+  assert.match(page, /function ExamList/);
+  assert.match(page, /function PointGrid/);
+  assert.ok(page.indexOf('<ExamList title="1. Objectives') < page.indexOf('PART B · PREMIUM NEON VISUAL STUDY ANSWER'));
+  assert.ok(page.indexOf('PART B · PREMIUM NEON VISUAL STUDY ANSWER') < page.indexOf('<PointGrid title="Objectives'));
+  assert.match(page, /landform-exam-list/);
 });
 
 test('diagram, memory cues, exam tips and source limitations are included', () => {
