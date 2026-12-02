@@ -6,14 +6,14 @@ const objectives = [
   { title: 'Sustainable land use', icon: Sprout, detail: 'Land should be used according to its capability and ecological limits. Appropriate planning, controlled development and soil- and water-conservation practices help prevent overuse, erosion and long-term degradation.' },
   { title: 'Protection of ecosystem services', icon: Recycle, detail: 'Healthy landforms and their ecosystems support services such as water regulation, soil formation, nutrient cycling, carbon storage and habitat provision. Conservation maintains these benefits for people and nature.' },
   { title: 'Mitigation of climate change', icon: Globe2, detail: 'Protecting forests, vegetation, soils and other carbon-rich landscapes helps retain stored carbon and avoids emissions caused by land degradation or destructive land-use change. Restoration can also increase carbon uptake.' },
-  { title: 'Cultural &amp; historical preservation', icon: Landmark, detail: 'Distinctive landscapes may contain sacred places, archaeological remains, historic routes and locations connected with community identity. Conservation safeguards these natural and cultural values for future generations.' }
+  { title: 'Cultural & historical preservation', icon: Landmark, detail: 'Distinctive landscapes may contain sacred places, archaeological remains, historic routes and locations connected with community identity. Conservation safeguards these natural and cultural values for future generations.' }
 ];
 
 const strategies = [
   { title: 'Sustainable land management', icon: Sprout, detail: 'Plan land use according to land capability; prevent soil erosion and degradation; maintain vegetation; and integrate soil, water and ecosystem management. Measures in the notes include terracing, contour ploughing, afforestation/reforestation and watershed management.' },
   { title: 'Habitat restoration', icon: Leaf, detail: 'Repair degraded ecosystems by restoring native vegetation, rehabilitating damaged slopes and riverbanks, reconnecting fragmented habitats and allowing natural ecological processes to recover. Restoration should use locally suitable native species.' },
   { title: 'Community engagement', icon: Users, detail: 'Involve local and indigenous communities in identifying important landscapes, planning conservation activities, monitoring changes and managing resources. Awareness, participation and recognition of local knowledge improve long-term stewardship.' },
-  { title: 'Policy &amp; legal framework', icon: Scale, detail: 'Establish and enforce land-use plans, environmental safeguards, zoning rules and laws that prevent destructive encroachment, unregulated extraction and damaging development. Clear responsibilities and monitoring support compliance.' },
+  { title: 'Policy & legal framework', icon: Scale, detail: 'Establish and enforce land-use plans, environmental safeguards, zoning rules and laws that prevent destructive encroachment, unregulated extraction and damaging development. Clear responsibilities and monitoring support compliance.' },
   { title: 'Making protected area', icon: ShieldCheck, detail: 'Designate ecologically or geologically important areas as national parks, nature reserves, conservation reserves or other suitable protected areas. Define boundaries, prepare management plans and regulate activities that threaten their values.' },
   { title: 'International co-operation', icon: Globe2, detail: 'Countries and organisations can share scientific knowledge, technology, funding and best practices to conserve transboundary landscapes and address shared challenges such as biodiversity loss, desertification and climate change.' }
 ];
@@ -78,7 +78,7 @@ export default function PremiumDecJan2026Q1b() {
       <div className="landform-score"><div><strong>05</strong><span>OBJECTIVES</span></div><i/><div><strong>05</strong><span>STRATEGIES</span></div><small>OFFICIAL SCHEME SPLIT · 10 MARKS</small></div>
     </header>
 
-    <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Ecological &amp; economic importance <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <CheckCircle2 size={14}/></a></nav>
+    <nav className="landform-question-nav" aria-label="Premium solved questions"><span>PREMIUM QUESTION NAVIGATION</span><a href="#/premium-dec-jan-2026-solved">Q1(a) · Ecological & economic importance <ArrowLeft size={14}/></a><a className="active" href="#/premium-dec-jan-2026-q1b">Q1(b) · Conservation of landforms <CheckCircle2 size={14}/></a></nav>
 
     <section className="landform-question-card">
       <span>ORIGINAL VTU QUESTION · 1(b) · 10 MARKS</span>
@@ -105,14 +105,14 @@ export default function PremiumDecJan2026Q1b() {
       <span className="landform-eyebrow">QUICK REVISION · MEMORY CUES</span>
       <h2>Five objectives. Six strategies.</h2>
       <div className="landform-memory-grid">
-        <div><b>Objectives · P S E C C</b><p><strong>P</strong>reserve biodiversity · <strong>S</strong>ustainable land use · <strong>E</strong>cosystem services · <strong>C</strong>limate mitigation · <strong>C</strong>ultural &amp; historical preservation</p></div>
-        <div><b>Strategies · S H C P P I</b><p><strong>S</strong>ustainable management · <strong>H</strong>abitat restoration · <strong>C</strong>ommunity engagement · <strong>P</strong>olicy &amp; legal framework · <strong>P</strong>rotected areas · <strong>I</strong>nternational co-operation</p></div>
+        <div><b>Objectives · P S E C C</b><p><strong>P</strong>reserve biodiversity · <strong>S</strong>ustainable land use · <strong>E</strong>cosystem services · <strong>C</strong>limate mitigation · <strong>C</strong>ultural & historical preservation</p></div>
+        <div><b>Strategies · S H C P P I</b><p><strong>S</strong>ustainable management · <strong>H</strong>abitat restoration · <strong>C</strong>ommunity engagement · <strong>P</strong>olicy & legal framework · <strong>P</strong>rotected areas · <strong>I</strong>nternational co-operation</p></div>
       </div>
     </section>
 
     <section className="landform-exam-tips"><h2><BookOpen size={18}/> VTU exam-writing tips</h2><ul><li>Write the answer under two main headings exactly as in the scheme: Objectives (5 marks) and Strategies (5 marks).</li><li>List and briefly explain all five objectives and all six strategies. The scheme gives marks to each complete section; it does not state an individual mark for every bullet.</li><li>Underline the key terms and add one practical phrase or example to clarify each point.</li><li>Draw the original Figure 1 concept map if time permits; label it clearly as a conservation strategy map.</li></ul></section>
 
-    <section className="landform-sources"><h2>Source references &amp; academic accuracy</h2><ul>
+    <section className="landform-sources"><h2>Source references & academic accuracy</h2><ul>
       <li><strong>Supplied VTU Scheme of Evaluation for Dec/Jan 2026, Q1(b):</strong> objectives (5 marks) and strategies (5 marks), with the exact five and six headings reproduced above. The scheme text was supplied in the request; its PDF page number was not available for independent verification.</li>
       <li><strong>BCV755B Full Notes.pdf, Module 1 — “Conservation of Landforms”, PDF page 3:</strong> definition/examples of landforms and the notes' three broad conservation strategy groups: soil erosion control, river and coastal protection, and watershed management.</li>
       <li><strong>Coverage note:</strong> The notes' page 3 does not separately explain all five objectives or all six strategy headings in the supplied scheme. The scheme controls the answer structure. Explanations for habitat restoration, community engagement, policy/legal framework, protected areas and international co-operation are concise academic elaborations of the supplied scheme headings, not claims quoted from that notes page.</li>
