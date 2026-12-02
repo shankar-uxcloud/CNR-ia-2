@@ -107,6 +107,14 @@ export const DEC_JAN_VISUAL_SCHEME = {
       ] },
     ],
   },
+  'q4-a': {
+    title: 'Water deficit and water surplus basins of India',
+    sections: [
+      { title: 'Deficit basins', points: ['Cauvery', 'Krishna', 'Pennar'] },
+      { title: 'Surplus basins', points: ['Brahmaputra', 'Ganga', 'Mahanadi'] },
+      { title: 'Significance for inter-basin water transfer', points: ['Planning based on identified deficit and surplus basins'] },
+    ],
+  },
   'q3-b': {
     title: 'Inter-basin water transfer and its importance in India',
     sourcePage: 3,
