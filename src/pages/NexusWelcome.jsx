@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { CNR_MODULES, COURSE_OBJECTIVES, COURSE_OUTCOMES, SYLLABUS_SOURCE, QUESTION_PAPER_RESOURCES, SYLLABUS_RESOURCES, getModuleCatalogStats, getModuleDiagrams, getModuleQuestions, getModuleResources } from '../data/cnrAcademic';
 import { QUESTIONS } from '../data/questions';
+import { ADDITIONAL_TEN_MARK_QUESTIONS } from '../data/additionalTenMarkQuestions';
 import { DRIVE_RESOURCES } from '../data/resourceCatalog';
 import { useStudy } from '../lib/study';
 import { ModulePhotography } from '../components/ModulePhotography';
@@ -76,7 +77,7 @@ export default function NexusWelcome() {
 
   const activeModule = CNR_MODULES.find((module) => module.number === selectedModule) || CNR_MODULES[0];
   const activeResources = getModuleResources(activeModule.number);
-  const activeQuestions = getModuleQuestions(activeModule.number);
+  const activeQuestions = [...getModuleQuestions(activeModule.number), ...ADDITIONAL_TEN_MARK_QUESTIONS.filter((question) => question.module === activeModule.number)];
   const activeDiagrams = getModuleDiagrams(activeModule.number);
   const stats = getModuleCatalogStats(activeModule.number);
   const visibleTopics = activeModule.topics.filter((topic) => !search || topic.toLowerCase().includes(search.toLowerCase()));
