@@ -214,6 +214,45 @@ export default function PremiumDecJan2026() {
         </div>
       </section>
 
+
+      <section className="premium-scheme-answer" aria-labelledby="premium-scheme-title">
+        <div className="premium-scheme-heading">
+          <span className="premium-kicker">PART 01 · OFFICIAL MARKING STRUCTURE</span>
+          <h2 id="premium-scheme-title">Scheme of Evaluation Answer</h2>
+          <p>This is the detailed written answer organised exactly around the supplied scheme split. Prepare five clear points under each heading and explain each point in the examination.</p>
+          <div className="premium-scheme-total"><strong>10 MARKS</strong><span>5 marks ecological importance</span><span>5 marks economic importance</span></div>
+        </div>
+        <div className="premium-scheme-columns">
+          <section className="premium-scheme-group eco">
+            <div className="premium-scheme-group-title"><span>01</span><div><h3>Ecological importance of land</h3><small>5 marks · Five key points</small></div></div>
+            <ol>
+              <li><strong>Habitat for biodiversity</strong><p>Land provides habitats for plants, animals and microorganisms. Forests, grasslands and other terrestrial ecosystems provide food, shelter and breeding places for different species.</p></li>
+              <li><strong>Nutrient cycling</strong><p>Dead plants and animals decompose on land. Decomposers return nutrients to the soil, where plants absorb and reuse them for growth.</p></li>
+              <li><strong>Water regulation</strong><p>Land and healthy soil allow rainwater to infiltrate and recharge groundwater. Vegetation reduces surface runoff and helps control floods.</p></li>
+              <li><strong>Carbon sequestration</strong><p>Forests, vegetation and soils absorb and store carbon dioxide. This helps regulate climate and reduce the concentration of greenhouse gases in the atmosphere.</p></li>
+              <li><strong>Erosion control</strong><p>Plant roots bind soil particles and reduce erosion caused by wind and water. This protects fertile topsoil and maintains land stability.</p></li>
+            </ol>
+          </section>
+          <section className="premium-scheme-group econ">
+            <div className="premium-scheme-group-title"><span>02</span><div><h3>Economic importance of land</h3><small>5 marks · Five key points</small></div></div>
+            <ol>
+              <li><strong>Agricultural productivity</strong><p>Fertile land is essential for crop cultivation and livestock activities. It provides the basic resource for agricultural production.</p></li>
+              <li><strong>Food security</strong><p>Productive agricultural land supports a sufficient and dependable food supply for the population and helps maintain long-term food availability.</p></li>
+              <li><strong>Livelihoods and rural economies</strong><p>Agriculture, forestry, grazing and other land-based activities provide employment and income to farmers and rural communities.</p></li>
+              <li><strong>Ecosystem services and carbon markets</strong><p>Land provides pollination, clean water, soil fertility and carbon storage. Verified carbon-sequestration activities can also support carbon-credit mechanisms.</p></li>
+              <li><strong>Land value and real estate</strong><p>Land is an economic asset used for houses, commercial buildings, industries, roads and infrastructure. Its location and permitted use influence its real-estate value.</p></li>
+            </ol>
+          </section>
+        </div>
+        <div className="premium-scheme-conclusion"><strong>Conclusion:</strong> Land is essential for ecological stability and economic development. Its sustainable use and conservation protect biodiversity, natural processes, food production and livelihoods for present and future generations.</div>
+      </section>
+
+      <section className="premium-neon-answer" aria-labelledby="premium-neon-title">
+        <div className="premium-neon-heading">
+          <span className="premium-kicker">PART 02 · VISUAL LEARNING EXPERIENCE</span>
+          <h2 id="premium-neon-title">Premium Neon Study Answer</h2>
+          <p>Explore the same topic through luminous topic cards, colour-coded concepts and a visual revision map. Use this section to understand, connect and recall the points.</p>
+        </div>
       <div className="premium-evaluation-strip">
         <span>ANSWER STRUCTURE FROM THE VTU SCHEME</span>
         <div><strong>5 marks</strong> Ecological importance</div>
@@ -223,6 +262,7 @@ export default function PremiumDecJan2026() {
       <MarkSection title="Ecological importance of land" markLabel="5 MARKS" tone="eco" items={ecological}/>
       <MarkSection title="Economic importance of land" markLabel="5 MARKS" tone="econ" items={economic}/>
       <LandImportanceDiagram/>
+      </section>
 
       <section className="premium-conclusion">
         <span className="premium-kicker">EXAM-READY CONCLUSION</span>
