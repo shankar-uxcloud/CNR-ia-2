@@ -37,6 +37,15 @@ function PointGrid({ title, eyebrow, points, tone, marks }) {
   </section>;
 }
 
+function ExamList({ title, points, marks }) {
+  return <section className="landform-exam-list" aria-label={title}>
+    <div className="landform-exam-list-heading"><h3>{title}</h3><span>{marks}</span></div>
+    <ol>
+      {points.map((point) => <li key={point.title}><strong>{point.title}:</strong> {point.detail}</li>)}
+    </ol>
+  </section>;
+}
+
 function LandformStrategyDiagram() {
   return <section className="landform-diagram-panel" aria-labelledby="landform-diagram-title">
     <div className="landform-panel-head">
@@ -93,12 +102,14 @@ export default function PremiumDecJan2026Q1b() {
       <div className="landform-scheme-strip"><span>OBJECTIVES <b>5 MARKS</b></span><span>STRATEGIES <b>5 MARKS</b></span></div>
     </section>
 
-    <PointGrid title="Objectives of conservation of landforms" eyebrow="WHY CONSERVE? · LISTING & EXPLAINING" points={objectives} tone="objectives" marks="5 MARKS"/>
-    <PointGrid title="Strategies to conserve landforms" eyebrow="HOW TO CONSERVE? · LISTING & EXPLAINING" points={strategies} tone="strategies" marks="5 MARKS"/>
+    <ExamList title="1. Objectives of conservation of landforms" points={objectives} marks="5 MARKS"/>
+    <ExamList title="2. Strategies to conserve landforms" points={strategies} marks="5 MARKS"/>
 
     <section className="landform-official-conclusion"><span>CONCLUSION · PART A</span><p>Thus, conservation of landforms aims to preserve biodiversity, promote sustainable land use, protect ecosystem services, mitigate climate change and safeguard cultural and historical values. These objectives can be achieved through sustainable land management, habitat restoration, community participation, effective laws, protected areas and international co-operation.</p></section>
 
     <section className="landform-visual-intro"><span className="landform-section-label">PART B · PREMIUM NEON VISUAL STUDY ANSWER</span><h2>Remember the logic: WHY + HOW = CONSERVATION</h2><p>The same scheme points are reorganised into a visual learning path. Part B is a study aid; Part A above remains the examination answer.</p></section>
+    <PointGrid title="Objectives · WHY conserve landforms?" eyebrow="FIVE CONSERVATION GOALS" points={objectives} tone="objectives" marks="5 SCHEME POINTS"/>
+    <PointGrid title="Strategies · HOW to conserve landforms?" eyebrow="SIX CONSERVATION ACTIONS" points={strategies} tone="strategies" marks="6 SCHEME POINTS"/>
     <LandformStrategyDiagram/>
 
     <section className="landform-memory">
