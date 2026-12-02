@@ -115,6 +115,23 @@ export const DEC_JAN_VISUAL_SCHEME = {
       { title: 'Significance for inter-basin water transfer', points: ['Planning based on identified deficit and surplus basins'] },
     ],
   },
+  'q4-b': {
+    title: 'Seawater ingress and methods to reduce it',
+    sections: [
+      { title: 'Seawater ingress', points: [
+        'Movement of saline water into freshwater aquifers',
+        'Excessive groundwater utilisation',
+      ] },
+      { title: 'Methods to reduce seawater ingress', points: [
+        'Engineering and structural solutions: sea walls, coastal barriers, floodgates, sluice gates, elevate land, dikes and levees',
+        'Groundwater protection: water injection into bore wells, aquifer recharge, reduce groundwater pumping',
+        'Natural and eco-based solutions',
+        'Zoning regulation',
+        'Regular inspection and repair',
+        'Early warning systems',
+      ] },
+    ],
+  },
   'q3-b': {
     title: 'Inter-basin water transfer and its importance in India',
     sourcePage: 3,
