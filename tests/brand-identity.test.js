@@ -17,8 +17,22 @@ test('CNR-IA-2 identity is used by the shared logo and visible app metadata', ()
   assert.match(html, /<title>CNR-IA-2/);
   assert.match(manifest, /"name": "CNR-IA-2/);
   assert.match(manifest, /"short_name": "CNR-IA-2"/);
-  assert.match(icon, /CNR/);
-  assert.match(icon, /IA-2/);
+  assert.match(icon, /CNR-IA-2/);
+});
+
+test('browser and PWA branding use an animated eco globe with reduced-motion support', () => {
+  const html = read('index.html');
+  const manifest = read('public/manifest.webmanifest');
+  const icon = read('public/pwa-icon.svg');
+
+  assert.match(html, /rel="icon"[^>]+pwa-icon\.svg/);
+  assert.match(manifest, /\.\/pwa-icon\.svg/);
+  assert.match(icon, /globeClip/);
+  assert.match(icon, /leaf-sway/);
+  assert.match(icon, /orbitFlow/);
+  assert.match(icon, /prefers-reduced-motion:\s*reduce/);
+  assert.match(icon, /@keyframes float/);
+  assert.match(icon, /@keyframes spark/);
 });
 
 test('branding updates preserve existing study progress and legacy backup compatibility', () => {
