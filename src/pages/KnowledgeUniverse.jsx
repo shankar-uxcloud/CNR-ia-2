@@ -60,7 +60,7 @@ function EarthSystemsDiagram() {
 }
 
 export default function KnowledgeUniverse() {
- const [module,setModule]=useState(0),[query,setQuery]=useState(''),[selected,setSelected]=useState(CONCEPTS[0]),[view,setView]=useState('explore'),[experiment,setExperiment]=useState('soil'),[soilCover,setSoilCover]=useState(35),[rain,setRain]=useState(65),[habitat,setHabitat]=useState(70),[cardIndex,setCardIndex]=useState(0),[revealed,setRevealed]=useState(false),[answers,setAnswers]=useState({}),[submitted,setSubmitted]=useState(false);
+ const [module,setModule]=useState(0),[query,setQuery]=useState(''),[selected,setSelected]=useState(CONCEPTS[0]),[view,setView]=useState('explore'),[experiment,setExperiment]=useState('soil'),[soilCover,setSoilCover]=useState(35),[rain,setRain]=useState(65),[habitat,setHabitat]=useState(70),[cardIndex,setCardIndex]=useState(0),[revealed,setRevealed]=useState(false),[answers,setAnswers]=useState({}),[submitted,setSubmitted]=useState(false),[scenarioChoice,setScenarioChoice]=useState(-1),[scenarioChecked,setScenarioChecked]=useState(false);
  const filtered=useMemo(()=>CONCEPTS.filter(c=>(!module||c.module===module)&&(!query||[c.term,c.simple,...c.related].join(' ').toLowerCase().includes(query.toLowerCase()))),[module,query]);
  const current=filtered.find(c=>c.id===selected.id)||filtered[0]||null;
  const cards=useMemo(()=>CONCEPTS.filter(c=>!module||c.module===module),[module]);
