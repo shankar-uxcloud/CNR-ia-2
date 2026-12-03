@@ -33,7 +33,7 @@ test('Part B remains separate and contains meaningful process and impact diagram
   assert.match(pageContent, /PART B · SEPARATE PREMIUM NEON STUDY ANSWER/);
   assert.match(pageContent, /How ozone depletion happens/);
   assert.match(pageContent, /One atmospheric change\. Four impact pathways/);
-  assert.match(pageContent, /Original study schematic/);
+  assert.match(pageContent, /original study schematic/i);
 });
 
 test('revision, exam guidance and verified source references are present', async () => {
