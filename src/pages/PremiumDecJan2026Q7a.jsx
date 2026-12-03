@@ -55,7 +55,7 @@ export default function PremiumDecJan2026Q7a(){
    <div className="q7a-meta"><span><BookOpen/> Question 7(a)</span><span><CheckCircle2/> 10 marks</span><span><Leaf/> Module 4 · Biodiversity</span></div>
   </div><div className="q7a-score"><strong>02 <small>MARKS</small></strong><i/><strong>08 <small>MARKS</small></strong><label>SCHEME SPLIT · 10 MARKS</label></div></header>
 
-  <nav className="q7a-nav" aria-label="Premium solved questions"><a href="#/premium-dec-jan-2026-q6a">Q6(a) · Ozone depletion</a><a href="#/premium-dec-jan-2026-q6b">Q6(b) · NAAQS</a><a className="active" href="#/premium-dec-jan-2026-q7a" aria-current="page">Q7(a) · Biodiversity</a><a href="#/premium-dec-jan-2026-solved">Solved series home</a></nav>
+  <nav className="q7a-nav" aria-label="Premium solved questions"><a href="#/premium-dec-jan-2026-q6a">Q6(a) · Ozone depletion</a><a href="#/premium-dec-jan-2026-q6b">Q6(b) · NAAQS</a><a className="active" href="#/premium-dec-jan-2026-q7a" aria-current="page">Q7(a) · Biodiversity</a><a href="#/premium-dec-jan-2026-q7b">Q7(b) · Habitat loss &amp; conservation</a><a href="#/premium-dec-jan-2026-solved">Solved series home</a></nav>
 
   <section className="q7a-question"><span>ORIGINAL VTU QUESTION · 7(a) · 10 MARKS</span><h2>Define Biodiversity . Explain the importance of biodiversity .</h2><div><span>December 2025 / January 2026</span><span>Module 4 — Biodiversity</span><span>10 Marks</span></div></section>
 
