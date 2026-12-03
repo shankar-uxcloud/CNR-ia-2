@@ -12,7 +12,7 @@ test('Q6(a) ozone depletion route and lazy page are registered', async () => {
 
 test('Q6(a) preserves the supplied original wording, module and 10-mark split', async () => {
   const pageContent = await read('../src/pages/PremiumDecJan2026Q6a.jsx');
-  assert.match(pageContent, /What is Ozone Depletion'\\? Write its impact on human and nature\\./);
+  assert.match(pageContent, /What is Ozone Depletion'\? Write its impact on human and nature\./);
   assert.match(pageContent, /Module 3 · Air/);
   assert.match(pageContent, /04 <small>MARKS<\/small>/);
   assert.match(pageContent, /06 <small>MARKS<\/small>/);
