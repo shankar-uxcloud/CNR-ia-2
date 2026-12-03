@@ -8,6 +8,7 @@ test('Q7(b) route and both navigation entry points are registered', async () => 
  const app = await read('../src/App.jsx');
  const premium = await read('../src/pages/PremiumDecJan2026.jsx');
  const paper = await read('../src/pages/DecJan2026.jsx');
+ const q7a = await read('../src/pages/PremiumDecJan2026Q7a.jsx');
  assert.match(app, /PremiumDecJan2026Q7b/);
  assert.match(app, /premium-dec-jan-2026-q7b/);
  assert.match(premium, /Q7\(b\) · Habitat loss &amp; biodiversity conservation/);
