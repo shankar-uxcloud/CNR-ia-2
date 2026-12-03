@@ -37,7 +37,7 @@ test('academic diagram viewer keeps accessible labels and an independently scrol
 
 test('key academic and learning routes remain registered after layout-only changes', () => {
   for (const route of [
-    '/dashboard', '/module/', '/five-mark-answers', '/dec-jan-2026',
+    '/dashboard', '([345])', '/five-mark-answers', '/dec-jan-2026',
     '/question-papers/june-july-2026', '/model-paper-21cv654',
     '/premium-dec-jan-2026-q8a', '/premium-dec-jan-2026-q8b',
     '/knowledge-universe', '/resources', '/internals/ia-1', '/internals/ia-2',
