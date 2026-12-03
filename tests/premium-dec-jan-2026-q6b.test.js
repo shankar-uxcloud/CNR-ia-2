@@ -28,15 +28,19 @@ test('Q6(b) includes all twelve notified pollutant limits and averaging periods'
   for (const pollutant of ['SO₂','NO₂','PM₁₀','PM₂.₅','O₃','Pb','CO','NH₃','C₆H₆','BaP','As','Ni']) {
     assert.ok(page.includes(pollutant), 'Missing pollutant: ' + pollutant);
   }
+  for (const value of ['50 / 80','20 / 80','40 / 80','30 / 80','60 / 100','40 / 60','100 / 180','0.50 / 1.0','2 / 4','100 / 400']) {
+    assert.ok(page.includes(value), 'Missing notified limit pair: ' + value);
+  }
   assert.match(page, /Annual \/ 24 hours/);
   assert.match(page, /8 hours \/ 1 hour/);
   assert.match(page, /98%/);
   assert.match(page, /104 measurements/);
 });
 
-test('Q6(b) documents the missing Module 3 notes excerpt and labels original study diagrams', () => {
+test('Q6(b) discloses source limitations and labels the concept map as an original study schematic', () => {
   const page = read('src/pages/PremiumDecJan2026Q6b.jsx');
   assert.match(page, /pasted source excerpt available with this task ends in Module 1/);
+  assert.match(page, /Original study schematic prepared for revision/);
   assert.match(page, /not an official CPCB diagram/);
-  assert.match(page, /not an official VTU figure/);
+  assert.match(page, /not official CPCB or VTU figures/);
 });
