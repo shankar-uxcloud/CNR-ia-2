@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Leaf, Sparkles, ShieldCheck, Trees, Sprout, Waves, Building2, Dna, Users, Scale, Microscope, RefreshCw, MapPinned, Bird, Seedling } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Leaf, Sparkles, ShieldCheck, Trees, Sprout, Waves, Dna, Users } from 'lucide-react';
 import './PremiumDecJan2026Q7b.css';
 
 const inSitu = [
