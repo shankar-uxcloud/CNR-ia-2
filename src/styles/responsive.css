@@ -18,7 +18,6 @@ html {
 
 body {
   min-width: 320px;
-  overflow-x: clip;
 }
 
 #root,
@@ -346,7 +345,6 @@ body {
 #root {
   width: 100%;
   min-height: 100%;
-  overflow-x: clip;
 }
 
 .page-enter {
