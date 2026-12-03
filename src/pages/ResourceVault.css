@@ -5,7 +5,6 @@
 }
 .resource-vault-page {
   width: 100%;
-  overflow-x: clip;
 }
 .resource-vault-card h2,
 .resource-vault-card p {
