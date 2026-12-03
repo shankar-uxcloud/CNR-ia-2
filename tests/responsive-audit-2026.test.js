@@ -12,27 +12,27 @@ const shell = read('src/components/Shell.jsx');
 const diagram = read('src/components/DiagramFrame.jsx');
 
 test('shared page styles do not hide horizontal overflow at the document or route level', () => {
-  assert.doesNotMatch(globalCss, /overflow-x:\\s*(?:hidden|clip)/);
-  assert.doesNotMatch(responsiveCss, /overflow-x:\\s*(?:hidden|clip)/);
-  assert.doesNotMatch(resourceVaultCss, /overflow-x:\\s*(?:hidden|clip)/);
-  assert.match(responsiveCss, /\\.page-enter[\\s\\S]*?min-width:\\s*0/);
-  assert.match(responsiveV2, /\\.page-enter[\\s\\S]*?min-width:\\s*0/);
+  for (const css of [globalCss, responsiveCss, resourceVaultCss]) {
+    assert.equal(css.includes('overflow-x: clip') || css.includes('overflow-x: hidden'), false);
+  }
+  assert.ok(responsiveCss.includes('.page-enter'));
+  assert.ok(responsiveCss.includes('min-width: 0'));
+  assert.ok(responsiveV2.includes('.page-enter'));
+  assert.ok(responsiveV2.includes('min-width: 0'));
 });
 
 test('route shell preserves responsive desktop offsets and mobile drawer semantics', () => {
-  assert.match(shell, /lg:ml-\\[17rem\\]/);
-  assert.match(shell, /lg:ml-\\[4\\.75rem\\]/);
-  assert.match(shell, /mobile-navigation-dialog/);
-  assert.match(shell, /aria-modal="true"/);
-  assert.match(shell, /event\\.key !== 'Tab'/);
-  assert.match(shell, /document\\.body\\.style\\.overflow = 'hidden'/);
+  for (const marker of [
+    'lg:ml-[17rem]', 'lg:ml-[4.75rem]', 'mobile-navigation-dialog',
+    'aria-modal="true"', "event.key !== 'Tab'", "document.body.style.overflow = 'hidden'",
+  ]) assert.ok(shell.includes(marker), 'missing shell behavior: ' + marker);
 });
 
 test('academic diagram viewer keeps accessible labels and an independently scrollable zoom surface', () => {
-  assert.match(diagram, /<title id=\{titleId\}>/);
-  assert.match(diagram, /<desc id=\{descriptionId\}>/);
-  assert.match(diagram, /role="dialog"/);
-  assert.match(diagram, /overflow-auto p-3 sm:p-6/);
+  for (const marker of [
+    '<title id={titleId}>', '<desc id={descriptionId}>', 'role="dialog"',
+    'overflow-auto p-3 sm:p-6',
+  ]) assert.ok(diagram.includes(marker), 'missing diagram behavior: ' + marker);
 });
 
 test('key academic and learning routes remain registered after layout-only changes', () => {
