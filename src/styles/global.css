@@ -4,8 +4,7 @@ html { min-width: 320px; }
 body {
   @apply font-sans antialiased;
   min-width: 320px;
-  overflow-x: clip;
-  font-feature-settings: 'cv11', 'ss01';
+font-feature-settings: 'cv11', 'ss01';
 }
 :focus-visible {
   outline: 2px solid var(--border-active);
