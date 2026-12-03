@@ -43,7 +43,7 @@ function SettingFlow() {
       <i aria-hidden="true">↓</i>
       <div><span>05</span><b>Review and revise</b><small>Update standards when new evidence, monitoring data and policy needs justify revision.</small></div>
     </div>
-    <p className="p6b-figure-note">This is an explanatory study schematic, not a verbatim statutory procedure or an official CPCB diagram.</p>
+    <p className="p6b-figure-note">This is an original explanatory study schematic, not a verbatim statutory procedure or an official CPCB diagram.</p>
   </section>;
 }
 
