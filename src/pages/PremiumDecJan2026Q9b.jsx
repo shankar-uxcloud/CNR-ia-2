@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Building2, Factory, Fuel, Mountain, Zap, Atom, FlaskConical, Ship, Plane, Route, Recycle, Droplets, Trees, Landmark, ShieldCheck, Sparkles, ClipboardCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Building2, Factory, Mountain, FlaskConical, Route, Recycle, ShieldCheck, Sparkles, ClipboardCheck } from 'lucide-react';
 import './PremiumDecJan2026Q9b.css';
 
 const groups = [
@@ -141,7 +141,7 @@ export default function PremiumDecJan2026Q9b() {
       </section>
 
       <section className="q9b-panel q9b-official" id="q9b-official" aria-labelledby="q9b-official-title">
-        <div className="q9b-section-heading"><span>02 · OFFICIAL SCHEME-OF-EVALUATION ANSWER</span><h2 id="q9b-official-title">Projects requiring prior environmental clearance</h2><p>Scheme instruction: list at least 20 projects in the middle column. The supplied scheme shows 10 marks for the listing and a 10-mark total; it does not specify marks per project.</p></div>
+        <div className="q9b-section-heading"><span>02 · OFFICIAL SCHEME-OF-EVALUATION ANSWER</span><h2 id="q9b-official-title">Projects requiring prior environmental clearance</h2><p>Middle Column: listing all projects that need Clearance from EIA — at least 20 listings (10 marks). Right Column: 10 marks total. The supplied scheme does not specify marks per individual project.</p></div>
         <div className="q9b-mark-strip"><article><strong>10</strong><span>Maximum marks</span></article><article><strong>≥20</strong><span>Minimum listings</span></article><article><strong>30</strong><span>Explained entries below</span></article></div>
         <div className="q9b-official-intro">
           <h3>Introduction</h3>
@@ -153,7 +153,7 @@ export default function PremiumDecJan2026Q9b() {
           {allProjects.map((project, index) => <li key={project.id}><div><strong>{project.title}</strong><p>{project.detail}</p><small>Sector: {project.group}</small></div></li>)}
         </ol>
         <div className="q9b-official-conclusion"><strong>Conclusion:</strong> The EIA Notification brings environmentally significant mining, energy, industrial, infrastructure, waste-management and urban-development activities under prior environmental appraisal. This helps identify potential impacts and prescribe safeguards before development proceeds.</div>
-        <div className="q9b-scheme-note"><ShieldCheck size={18}/><p><strong>Marking-scheme fidelity:</strong> The supplied scheme says “atleast 20 listing → (10 m)” and shows “(10) m” in the right column. No separate mark per item or additional subheading allocation has been invented.</p></div>
+        <div className="q9b-scheme-note"><ShieldCheck size={18}/><p><strong>Marking-scheme fidelity:</strong> The supplied scheme states: “Middle Column: listing all projects that need Clearance from EIA — atleast 20 listing → (10 m)” and “Right Column: (10) m”. No separate mark per item or additional subheading allocation has been invented.</p></div>
       </section>
 
       <section className="q9b-neon" id="q9b-neon" aria-labelledby="q9b-neon-title">
