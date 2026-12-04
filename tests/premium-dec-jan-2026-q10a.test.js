@@ -37,7 +37,7 @@ test('EIA explanation distinguishes assessment from clearance and explains its s
 test('thermal power importance covers the principal impact pathways', () => {
   assert.match(page, /air quality and public health/);
   assert.match(page, /water use and water pollution/);
-  assert.match(page, /fly ash and solid-waste management/);
+  assert.match(page, /fly-ash and solid-waste management/);
   assert.match(page, /land, soil and biodiversity/);
   assert.match(page, /local communities/);
   assert.match(page, /Environmental Management Plan/);
