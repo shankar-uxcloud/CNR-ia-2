@@ -44,6 +44,8 @@ test('official answer, neon learning section, diagram, revision and sources are 
   assert.match(page, /OFFICIAL SCHEME-OF-EVALUATION ANSWER/);
   assert.match(page, /PREMIUM NEON VISUAL STUDY ANSWER/);
   assert.match(page, /ORIGINAL STUDY SCHEMATIC/);
+  assert.match(page, /<svg viewBox="0 0 960 390"/);
+  assert.match(page, /aria-labelledby="q9b-svg-title q9b-svg-desc"/);
   assert.match(page, /QUICK REVISION \/ MEMORY CUES/);
   assert.match(page, /EXAM-WRITING TIPS/);
   assert.match(page, /SOURCE REFERENCES & ACADEMIC ACCURACY/);
@@ -54,5 +56,6 @@ test('official answer, neon learning section, diagram, revision and sources are 
 test('page styles provide responsive layouts and reduced-motion support', () => {
   assert.match(styles, /@media\(max-width:760px\)/);
   assert.match(styles, /@media\(max-width:460px\)/);
+  assert.match(styles, /\.q9b-svg-scroll/);
   assert.match(styles, /prefers-reduced-motion/);
 });
