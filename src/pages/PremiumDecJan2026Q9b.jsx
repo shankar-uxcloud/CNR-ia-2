@@ -205,7 +205,7 @@ export default function PremiumDecJan2026Q9b() {
         <span className="q9b-kicker">07 · SOURCE REFERENCES & ACADEMIC ACCURACY</span><h2 id="q9b-sources-title">What is verified — and what is not</h2>
         <ul>
           <li><strong>Official regulatory source:</strong> Ministry of Environment and Forests, EIA Notification S.O. 1533(E), 14 September 2006, Schedule — “List of projects or activities requiring prior environmental clearance.” The linked official consolidated copy identifies amendments through 6 July 2015.</li>
-          <li><strong>Verified schedule pages in that PDF:</strong> PDF pages 12–21 cover the beginning of the Schedule and many of the project groups listed above. The source itself labels these as Schedule pages 12 onward.</li>
+          <li><strong>Verified schedule pages in that PDF:</strong> PDF pages 12–22 of this consolidated copy cover the Schedule entries used for the project groups listed above. The source itself labels these as Schedule pages 12 onward.</li>
           <li><strong>Regulatory categories:</strong> The notification distinguishes Category A (Central Government appraisal) and Category B (SEIAA appraisal), subject to General Conditions and Schedule-specific provisions.</li>
           <li><strong>BCV755B Full Notes:</strong> The excerpt supplied with this request contains Module 1 material only. No Module 5 page number or example from the missing Module 5 notes is claimed.</li>
           <li><strong>VTU paper:</strong> The exact question text and 10-mark allocation are preserved from the user-provided transcription; the original question-paper PDF page was not supplied.</li>
