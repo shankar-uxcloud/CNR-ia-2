@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Activity, BookOpen, ClipboardCheck, Droplets, Factory, Flame, Leaf, Recycle, ShieldCheck, Sparkles, Users, Wind } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Activity, BookOpen, ClipboardCheck, Droplets, Factory, Leaf, Recycle, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import './PremiumDecJan2026Q10a.css';
 
 const stages = [
