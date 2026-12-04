@@ -212,6 +212,7 @@ export default function PremiumDecJan2026() {
         <a href="#/premium-dec-jan-2026-q9a" className="rounded-xl border border-violet-400/30 bg-violet-400/5 px-3 py-3 text-sm font-bold text-violet-700">Q9(a) · Global warming — causes &amp; effects <span aria-hidden="true">→</span></a>
         <a href="#/premium-dec-jan-2026-q9b" className="rounded-xl border border-cyan-400/30 bg-cyan-400/5 px-3 py-3 text-sm font-bold text-cyan-700">Q9(b) · EIA projects requiring clearance <span aria-hidden="true">→</span></a>
         <a href="#/premium-dec-jan-2026-q10a" className="rounded-xl border border-violet-400/30 bg-violet-400/5 px-3 py-3 text-sm font-bold text-violet-700">Q10(a) · Importance of EIA in thermal power projects <span aria-hidden="true">→</span></a>
+        <a href="#/premium-dec-jan-2026-q10b" className="rounded-xl border border-emerald-400/30 bg-emerald-400/5 px-3 py-3 text-sm font-bold text-emerald-700">Q10(b) · Global efforts in biodiversity conservation <span aria-hidden="true">→</span></a>
       </nav>
       <section className="premium-question-card">
         <span className="premium-question-label">ORIGINAL QUESTION · 1(a)</span>
