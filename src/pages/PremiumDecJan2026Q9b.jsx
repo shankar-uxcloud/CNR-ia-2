@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Building2, Factory, Mountain, FlaskConical, Route, Recycle, ShieldCheck, Sparkles, ClipboardCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Building2, Factory, Mountain, FlaskConical, Route, Recycle, ShieldCheck, Sparkles, ClipboardCheck, Zap } from 'lucide-react';
 import './PremiumDecJan2026Q9b.css';
 
 const groups = [
