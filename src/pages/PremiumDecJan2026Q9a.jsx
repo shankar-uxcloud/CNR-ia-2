@@ -7,19 +7,19 @@ const causes = [
 ['CFCs',CloudSun,'violet','Chlorofluorocarbons are synthetic gases formerly used in refrigeration and aerosols. They are powerful, long-lived greenhouse gases and also deplete stratospheric ozone.'],
 ['Industrial development',Factory,'pink','Industries and power plants often burn coal, petroleum and natural gas, releasing carbon dioxide. Some industrial processes emit other greenhouse gases.'],
 ['Agriculture',Sprout,'emerald','Livestock digestion and flooded rice fields can release methane; nitrogen fertilisers and managed soils can release nitrous oxide.'],
-['Overpopulation',Users,'amber','Population growth can increase demand for energy, transport, food, housing and goods. Unsustainable, fossil-fuel-based supply systems raise emissions.'],
-['Volcanoes',Flame,'rose','Volcanic eruptions naturally release gases, including carbon dioxide, and particles. Large aerosol emissions can also cause temporary cooling; volcanoes are not the main driver of modern warming.'],
+['Over population',Users,'amber','Population growth can increase demand for energy, transport, food, housing and goods. Unsustainable, fossil-fuel-based supply systems raise emissions.'],
+['Volcanos',Flame,'rose','Volcanic eruptions naturally release gases, including carbon dioxide, and particles. Large aerosol emissions can also cause temporary cooling; volcanoes are not the main driver of modern warming.'],
 ['Water vapour',Droplets,'cyan','Water vapour is a greenhouse gas. As air warms, it can hold more water vapour, amplifying warming as a feedback rather than acting as the primary long-term human forcing.'],
 ['Wildfires',Flame,'rose','Vegetation fires release carbon dioxide, carbon monoxide, methane and smoke. They also destroy vegetation that would otherwise store carbon.']
 ].map((x,i)=>({id:'cause-'+i,n:String(i+1).padStart(2,'0'),title:x[0],icon:x[1],tone:x[2],detail:x[3]}));
 
 const effects = [
-['Rise in temperature',ThermometerSun,'rose','An increase in Earth’s average surface and lower-atmosphere temperature changes heat conditions on land and in oceans. Heat waves and unusually hot periods can become more frequent or intense.'],
-['Threats to ecosystems',Leaf,'emerald','Rapid changes in temperature and rainfall disturb ecosystem functions. Species may shift their ranges or seasonal behaviour; species unable to adapt or move face greater risk.'],
+['Raise in temperature',ThermometerSun,'rose','An increase in Earth’s average surface and lower-atmosphere temperature changes heat conditions on land and in oceans. Heat waves and unusually hot periods can become more frequent or intense.'],
+['Threats to ecosystem',Leaf,'emerald','Rapid changes in temperature and rainfall disturb ecosystem functions. Species may shift their ranges or seasonal behaviour; species unable to adapt or move face greater risk.'],
 ['Climate change',CloudSun,'violet','Global warming contributes to broader climate change, including altered rainfall patterns, shifts in seasons, some extreme events and changes in ocean conditions.'],
 ['High mortality rates',HeartPulse,'pink','Extreme heat can cause heat exhaustion and heatstroke and worsen cardiovascular or respiratory illness. Climate-related disasters can also cause deaths and injuries.'],
 ['Spread of diseases',Activity,'amber','Temperature and rainfall changes can alter the geographic range and seasonal activity of some disease vectors, such as mosquitoes and ticks. Outcomes depend on local ecology and public health.'],
-['Loss of natural habitat',PawPrint,'cyan','Changes in temperature, water availability, sea level and extreme events can damage or shift habitats. Coastal, mountain, polar, forest and freshwater ecosystems may be vulnerable.']
+['loss of natural habitat',PawPrint,'cyan','Changes in temperature, water availability, sea level and extreme events can damage or shift habitats. Coastal, mountain, polar, forest and freshwater ecosystems may be vulnerable.']
 ].map((x,i)=>({id:'effect-'+i,n:String(i+1).padStart(2,'0'),title:x[0],icon:x[1],tone:x[2],detail:x[3]}));
 
 function TopicCard({item,label}){const Icon=item.icon;return <article className={'q9a-topic-card '+item.tone}><div className="q9a-topic-top"><span>{item.n}</span><Icon aria-hidden="true"/></div><h3>{item.title}</h3><p>{item.detail}</p><small>{label}</small></article>}
