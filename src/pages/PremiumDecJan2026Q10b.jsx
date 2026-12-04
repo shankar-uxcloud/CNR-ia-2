@@ -20,7 +20,7 @@ function TimelineDiagram(){
   <div className="q10b-timeline-track" role="list" aria-label="Timeline of the eight international biodiversity efforts">
    {timelineEfforts.map((item,i)=>{const Icon=item.icon;return <article role="listitem" key={item.short} className={`q10b-timeline-node tone-${item.color}`}><span className="q10b-timeline-dot"/><b>{item.year}</b><Icon aria-hidden="true"/><strong>{item.short}</strong><small>{item.domain.split(' · ')[0]}</small></article>;})}
   </div>
-  <p className="q10b-figure-note">The years shown follow the question’s list. For treaties with different adoption and entry-into-force dates, both milestones are clarified in the answer below.</p>
+  <p className="q10b-figure-note">This visual is sorted chronologically by the headline milestone year. For treaties with different adoption and entry-into-force dates, both milestones are clarified in the answer below.</p>
  </section>;
 }
 
