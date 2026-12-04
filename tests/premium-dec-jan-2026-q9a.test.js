@@ -13,7 +13,7 @@ test('Q9(a) has an independent lazy route and solved-series navigation entry', (
 });
 test('Q9(a) preserves the original question and all official scheme points', () => {
  assert.ok(page.includes('Define Global Warming. Explain the causes and effects of lobal warming.10m'));
- for(const x of ['Deforestation','Vehicle use','CFCs','Industrial development','Agriculture','Overpopulation','Volcanoes','Water vapour','Wildfires','Raise in temperature','Threats to ecosystem','Climate change','High mortality rates','Spread of diseases','loss of natural habitat']) assert.ok(page.includes(x),x);
+ for(const x of ['Deforestation','Vehicle use','CFCs','Industrial development','Agriculture','Over population','Volcanos','Water vapour','Wildfires','Raise in temperature','Threats to ecosystem','Climate change','High mortality rates','Spread of diseases','loss of natural habitat']) assert.ok(page.includes(x),x);
  assert.match(page,/02[\s\S]*DEFINITION/); assert.match(page,/04[\s\S]*CAUSES/); assert.match(page,/04[\s\S]*EFFECTS/);
 });
 test('official answer and neon answer remain separate and diagrams are labelled', () => {
