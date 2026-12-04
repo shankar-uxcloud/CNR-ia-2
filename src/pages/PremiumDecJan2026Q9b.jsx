@@ -97,18 +97,37 @@ function ProjectCards() {
 }
 
 function SectorMap() {
+  const colors = ['#22d3ee', '#a78bfa', '#f472b6', '#60a5fa', '#34d399', '#fbbf24'];
   return (
     <section className="q9b-panel q9b-map" aria-labelledby="q9b-map-title">
-      <div className="q9b-section-heading"><span>ORIGINAL STUDY SCHEMATIC · 01</span><h2 id="q9b-map-title">EIA Schedule — project classification map</h2><p>Use the six sector families to organise the project list in memory. This is a study schematic, not an official government figure.</p></div>
-      <div className="q9b-map-root"><ShieldCheck aria-hidden="true"/><strong>PRIOR ENVIRONMENTAL CLEARANCE</strong><small>Projects / activities listed in the EIA Schedule, subject to applicable thresholds and conditions</small></div>
-      <div className="q9b-map-connect" aria-hidden="true">↓</div>
-      <div className="q9b-sector-grid">
-        {groups.map((group, index) => {
-          const Icon = group.icon;
-          return <article className={'q9b-sector q9b-' + group.tone} key={group.id}><span>{String(index + 1).padStart(2, '0')}</span><Icon aria-hidden="true"/><h3>{group.title}</h3><p>{group.projects.length} examples</p></article>;
-        })}
+      <div className="q9b-section-heading"><span>ORIGINAL STUDY SCHEMATIC · 01</span><h2 id="q9b-map-title">EIA Schedule — project classification map</h2><p>Trace the prior-clearance requirement into six project families. On a narrow screen, swipe horizontally to inspect the complete labelled diagram.</p></div>
+      <div className="q9b-svg-scroll" role="region" aria-label="Scrollable EIA project classification diagram" tabIndex="0">
+        <svg viewBox="0 0 960 390" role="img" aria-labelledby="q9b-svg-title q9b-svg-desc">
+          <title id="q9b-svg-title">EIA prior environmental clearance project classification</title>
+          <desc id="q9b-svg-desc">A central prior environmental clearance node branches into six groups: mining and power; primary processing and materials; chemical and manufacturing; infrastructure and transport; waste management; and urban development.</desc>
+          <rect x="330" y="12" width="300" height="65" rx="14" fill="#08172c" stroke="#67e8f9" strokeWidth="2"/>
+          <text x="480" y="39" textAnchor="middle" fill="#67e8f9" fontSize="16" fontWeight="900">PRIOR ENVIRONMENTAL</text>
+          <text x="480" y="59" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontWeight="800">CLEARANCE · EIA SCHEDULE</text>
+          <path d="M480 77 V104 M168 104 H792 M168 104 V140 M480 104 V140 M792 104 V140 M480 104 V235 M168 235 H792 M168 235 V270 M480 235 V270 M792 235 V270" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round"/>
+          {groups.map((group, index) => {
+            const x = 28 + (index % 3) * 312;
+            const y = 140 + Math.floor(index / 3) * 130;
+            const center = x + 140;
+            const color = colors[index];
+            return (
+              <g key={group.id}>
+                <rect x={x} y={y} width="280" height="94" rx="13" fill="#0b1b32" stroke={color} strokeWidth="2"/>
+                <circle cx={x + 23} cy={y + 23} r="12" fill={color} fillOpacity=".16" stroke={color}/>
+                <text x={x + 23} y={y + 27} textAnchor="middle" fill={color} fontSize="11" fontWeight="900">{index + 1}</text>
+                <text x={center} y={y + 45} textAnchor="middle" fill="#f8fafc" fontSize="13" fontWeight="800">{group.title}</text>
+                <text x={center} y={y + 69} textAnchor="middle" fill="#cbd5e1" fontSize="12">{group.projects.length} listed project types</text>
+              </g>
+            );
+          })}
+          <text x="480" y="386" textAnchor="middle" fill="#94a3b8" fontSize="10">ORIGINAL STUDY SCHEMATIC · NOT AN OFFICIAL GOVERNMENT FIGURE</text>
+        </svg>
       </div>
-      <div className="q9b-map-foot"><ClipboardCheck aria-hidden="true"/><span>Screen the project against its Schedule entry, threshold, location and applicable conditions before deciding whether prior EC is required.</span></div>
+      <div className="q9b-map-foot"><ClipboardCheck aria-hidden="true"/><span>Screen each project against its Schedule entry, threshold, location and applicable conditions before deciding whether prior EC is required.</span></div>
     </section>
   );
 }
