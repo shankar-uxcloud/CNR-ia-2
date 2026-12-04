@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Globe2, Leaf, Bird, ShieldCheck, Waves, Landmark, Sprout, Bug, Fish, CalendarDays, Sparkles, Network, TreePine } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Globe2, Leaf, Bird, ShieldCheck, Waves, Landmark, Sprout, Bug, Fish, CalendarDays, Sparkles, TreePine } from 'lucide-react';
 import './PremiumDecJan2026Q10b.css';
 
 const efforts = [
@@ -12,11 +12,13 @@ const efforts = [
   { year:'1946', name:'International Whaling Commission (IWC)', short:'IWC', icon:Fish, focus:'International cooperation for the conservation and management of whale populations.', detail:'Established under the International Convention for the Regulation of Whaling, the IWC provides a forum for international cooperation on whale conservation and the regulation of whaling. Its work includes scientific research, population monitoring, conservation initiatives and management measures.', date:'Convention signed in 1946; entered into force in 1948.', domain:'Whales · Marine biodiversity', color:'amber' }
 ];
 
+const timelineEfforts = [...efforts].sort((a, b) => Number(a.year) - Number(b.year));
+
 function TimelineDiagram(){
  return <section className="q10b-panel q10b-timeline" aria-labelledby="q10b-timeline-title">
   <div className="q10b-section-heading"><span>ORIGINAL STUDY DIAGRAM · 01</span><h2 id="q10b-timeline-title">Global biodiversity milestones</h2><p>Eight international instruments connect conservation efforts across species, habitats, trade and genetic resources.</p></div>
   <div className="q10b-timeline-track" role="list" aria-label="Timeline of the eight international biodiversity efforts">
-   {efforts.map((item,i)=>{const Icon=item.icon;return <article role="listitem" key={item.short} className={`q10b-timeline-node tone-${item.color}`}><span className="q10b-timeline-dot"/><b>{item.year}</b><Icon aria-hidden="true"/><strong>{item.short}</strong><small>{item.domain.split(' · ')[0]}</small></article>;})}
+   {timelineEfforts.map((item,i)=>{const Icon=item.icon;return <article role="listitem" key={item.short} className={`q10b-timeline-node tone-${item.color}`}><span className="q10b-timeline-dot"/><b>{item.year}</b><Icon aria-hidden="true"/><strong>{item.short}</strong><small>{item.domain.split(' · ')[0]}</small></article>;})}
   </div>
   <p className="q10b-figure-note">The years shown follow the question’s list. For treaties with different adoption and entry-into-force dates, both milestones are clarified in the answer below.</p>
  </section>;
@@ -26,7 +28,7 @@ function CoverageDiagram(){
  const groups=[
   {label:'SPECIES',items:'Migratory wildlife · Endangered species trade · Whales',icon:Bird},
   {label:'HABITATS',items:'Wetlands · Natural World Heritage sites',icon:TreePine},
-  {label:'GENETIC RESOURCES',items:'Crop diversity · Plant genetic resources',icon:Sprout},
+  {label:'BIODIVERSITY & CROPS',items:'CBD: all biodiversity · Plant Treaty: crop genetic resources',icon:Sprout},
   {label:'PLANT HEALTH',items:'Plant pests · Phytosanitary cooperation',icon:Bug}
  ];
  return <section className="q10b-panel q10b-coverage" aria-labelledby="q10b-coverage-title">
