@@ -6,6 +6,7 @@ const read = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const page = read('../src/pages/PremiumDecJan2026Q10a.jsx');
 const styles = read('../src/pages/PremiumDecJan2026Q10a.css');
 const app = read('../src/App.jsx');
+// Keep the official 4 + 6 split explicit; the source scheme gives no finer point allocation.
 const index = read('../src/pages/PremiumDecJan2026.jsx');
 
 test('Q10(a) has an independent route and appears in the premium solved navigation', () => {
