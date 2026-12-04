@@ -50,7 +50,7 @@ test('official answer, neon learning section, diagram, revision and sources are 
   assert.match(page, /EXAM-WRITING TIPS/);
   assert.match(page, /SOURCE REFERENCES & ACADEMIC ACCURACY/);
   assert.match(page, /Module 1 material only/);
-  assert.match(page, /14th September 2006/);
+  assert.match(page, /14 September 2006/);
 });
 
 test('page styles provide responsive layouts and reduced-motion support', () => {
