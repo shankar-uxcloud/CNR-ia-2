@@ -2034,6 +2034,17 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   border-radius: 14px;
 }
 .appearance-mode-card .appearance-choice-copy { width: 100%; }
+/* With five modes, the final option spans the row instead of looking orphaned. */
+.appearance-mode-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  min-height: 88px;
+  flex-direction: row;
+  align-items: center;
+}
+.appearance-mode-card:last-child:nth-child(odd) .appearance-choice-copy {
+  width: auto;
+  flex: 1 1 auto;
+}
 .appearance-mode-card .appearance-choice-copy strong { font-size: 12px; line-height: 1.25; }
 .appearance-mode-card .appearance-choice-copy small { font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .appearance-palette-grid {
