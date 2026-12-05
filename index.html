@@ -18,14 +18,17 @@
       try {
         var state = JSON.parse(localStorage.getItem('vtu-examprep-v1') || '{}');
         var settings = state.settings || {};
-        var mode = ['dark', 'light'].includes(settings.theme) ? settings.theme : 'dark';
+        var preference = ['dark', 'light', 'system'].includes(settings.theme) ? settings.theme : 'dark';
+        var mode = preference === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
         var palette = ['default', 'ultra-cyber', 'arctic', 'purple', 'eco'].includes(settings.cyberTheme) ? settings.cyberTheme : 'ultra-cyber';
         var root = document.documentElement;
         root.setAttribute('data-theme', mode);
+        root.setAttribute('data-theme-preference', preference);
         root.setAttribute('data-neon-theme', palette);
         root.setAttribute('data-visual-theme', mode === 'dark' ? 'neon' : 'light');
       } catch (error) {
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme-preference', 'dark');
         document.documentElement.setAttribute('data-neon-theme', 'ultra-cyber');
         document.documentElement.setAttribute('data-visual-theme', 'neon');
       }
