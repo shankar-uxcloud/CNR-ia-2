@@ -1,23 +1,22 @@
-# CNR-IA-2 Mobile-First Responsive Overhaul
+# Mobile-first responsive optimization — implementation notes
 
-## Scope
-This change strengthens the existing responsive foundation without replacing the React/Vite architecture, route model, theme system, resource data, or PWA lifecycle.
+## Architecture audit
 
-## Implemented
-- Added shared responsive layout tokens for page width, gutters, section rhythm, card spacing and bottom safe-area spacing.
-- Improved narrow-screen typography, academic reading line-height, table scrolling and diagram containment.
-- Added safe-area-aware header, navigation drawer, floating action and dialog sizing.
-- Enabled `viewport-fit=cover` for modern notched devices.
-- Converted the mobile navigation backdrop from a click-only `div` into a labelled button, preserving the existing Escape handling, focus trap and body scroll lock.
-- Added touch-target refinements, dynamic viewport sizing, reduced-motion, reduced-transparency and forced-colour handling.
-- Kept the existing responsive Resource Vault, PDF reader, themes, connectivity toast and PWA components intact.
+The existing React/Vite application was retained. The route registry in \`src/App.jsx\`, shared \`Shell\`, Tailwind/Lucide component system, page-specific CSS, theme system, academic datasets, and PWA service worker remain the source of truth. The shared shell already provided a keyboard-operable mobile drawer; this change preserves it and adds responsive safeguards around its viewport and touch behavior.
 
-## Routes covered by the shared shell
-The shared shell wraps dashboard, question library, bookmarks, revision, practice, quiz, exam simulator, analytics, visual studio, environmental lab, smart revision, additional notes, study coach, backup/restore, EcoWeb, planner, learning hub, resource vault, model question papers, Dec/Jan 2026 answers, module routes and individual answer routes. The landing and welcome experiences retain their dedicated layouts and styles.
+Reviewed the shared CSS layers, app entry, shell/navigation, route registry, reading/diagram/table primitives, question-paper navigation, IA-2 page styles, June/July page styles, standalone study-access landing surface, Resource Vault styles, Knowledge Universe styles, loading experience styles, connectivity toast, manifest, and service worker. The route inventory includes dashboard, library/bookmarks, modules and individual answers, Dec/Jan 2026, June/July 2026, 21CV654, IA-1/IA-2, five-mark answers, Knowledge Universe, Resource Vault, practice/revision/quiz/exam, analytics, visual/environment labs, planning, study coach, backup, and learning hub.
+
+## Changes
+
+- Added \`src/styles/responsive-v3.css\` after the existing responsive layers. It is an additive finishing layer and does not replace page composition.
+- Added intrinsic sizing rules for grid/flex children, cards, answer containers, long text, media, SVG diagrams, tables, code blocks, and scroll regions.
+- Added explicit compact-phone, phone, tablet, landscape, safe-area, coarse-pointer, reduced-motion, reduced-transparency, forced-colour, and print refinements.
+- Tightened the mobile shell header and drawer sizing, appearance dropdown bounds, dialog scrolling, FAB/toast safe-area placement, and minimum touch target sizing.
+- Added mobile layouts for the standalone Study Access Hub, IA-2 filters/question pairs/answer controls, June/July paper choices and answer actions, horizontal paper/module navigation, and universal answer TOC.
+- Kept academic content, wording, marks, diagrams, datasets, routes, themes, manifest, service worker, and offline caching unchanged.
 
 ## Verification
-- Added regression tests for viewport breakpoints, safe-area support, academic content, mobile navigation semantics, dialogs and accessibility preferences.
-- CI is configured to run the full existing Node test suite and production Vite build.
 
-## Manual browser verification still required
-No real-browser viewport automation or physical-device session is available in this implementation environment. After CI, visually inspect 320, 360, 375, 390, 414, 430, 600, 768, 1024, 1280, 1440 and 1920 CSS-pixel widths, including light/dark and all existing UI modes. Verify iOS Safari safe areas, Android Chrome drawer scrolling, PDF pinch zoom, offline/online toast placement, keyboard focus and landscape dialogs. Do not treat these manual checks as completed until tested on devices or browser automation.
+The new source-level regression suite checks CSS loading order, 320px minimum sizing, responsive breakpoints, safe-area handling, local table/diagram/navigation scrolling, 44px targets, dialog accessibility, route preservation, and service-worker offline code paths.
+
+A true visual viewport sweep at 320, 360, 375, 390, 414, 430, 768, and desktop widths, on physical Android/iOS devices, and installed-PWA portrait/landscape/offline behavior must be run in browser/device tooling. This repository editing session does not provide a rendered browser/device emulator, so these checks are explicitly not claimed as completed. GitHub Actions remains the authoritative test/build verification after the branch is pushed.
