@@ -13,6 +13,7 @@ import './styles/responsive-v3.css';
 import './styles/module-photos.css';
 import './styles/question-discovery.css';
 import './pages/KnowledgeUniverse.css';
+import './styles/google-ai-design-system.css';
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   // When a new deployment activates, immediately leave any document still running
