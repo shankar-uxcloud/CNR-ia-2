@@ -9,6 +9,7 @@ import './styles/utilities.css';
 import './styles/responsive.css';
 import './styles/premium-sitewide.css';
 import './styles/responsive-v2.css';
+import './styles/responsive-v3.css';
 import './styles/module-photos.css';
 import './styles/question-discovery.css';
 import './pages/KnowledgeUniverse.css';
