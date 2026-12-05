@@ -20,7 +20,7 @@ function load() {
       smartRevision: { ...DEFAULTS.smartRevision, ...(s.smartRevision || {}), tasks: Array.isArray(s.smartRevision?.tasks) ? s.smartRevision.tasks : [], reviews: s.smartRevision?.reviews || {} },
       settings: (() => {
         const settings = { ...DEFAULTS.settings, ...(s.settings || {}) };
-        settings.theme = ['dark', 'light'].includes(settings.theme) ? settings.theme : DEFAULTS.settings.theme;
+        settings.theme = ['dark', 'light', 'system'].includes(settings.theme) ? settings.theme : DEFAULTS.settings.theme;
         settings.cyberTheme = ['default', 'ultra-cyber', 'arctic', 'purple', 'eco'].includes(settings.cyberTheme) ? settings.cyberTheme : DEFAULTS.settings.cyberTheme;
         settings.uiMode = ['standard', 'glass', 'nebula', 'holographic', 'comfort'].includes(settings.uiMode) ? settings.uiMode : DEFAULTS.settings.uiMode;
         settings.fontIdx = Number.isInteger(settings.fontIdx) && settings.fontIdx >= 0 && settings.fontIdx < FONT_SIZES.length ? settings.fontIdx : DEFAULTS.settings.fontIdx;
@@ -38,7 +38,10 @@ export function StudyProvider({ children }) {
   const [focus, setFocus] = useState(false);
   const [query, setQuery] = useState('');
   const [toasts, setToasts] = useState([]);
-  const theme = state.settings.theme || 'dark';
+  const themePreference = state.settings.theme || 'dark';
+  const [systemTheme, setSystemTheme] = useState(() => { try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch { return 'light'; } });
+  useEffect(() => { const media = window.matchMedia('(prefers-color-scheme: dark)'); const update = () => setSystemTheme(media.matches ? 'dark' : 'light'); update(); media.addEventListener?.('change', update); return () => media.removeEventListener?.('change', update); }, []);
+  const theme = themePreference === 'system' ? systemTheme : themePreference;
   const cyberTheme = state.settings.cyberTheme || 'ultra-cyber';
   const uiMode = state.settings.uiMode || 'standard';
 
@@ -46,6 +49,7 @@ export function StudyProvider({ children }) {
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme-preference', themePreference);
     root.setAttribute('data-neon-theme', cyberTheme);
     root.setAttribute('data-visual-theme', theme === 'dark' ? 'neon' : 'light');
     root.setAttribute('data-ui-mode', uiMode);
@@ -55,7 +59,7 @@ export function StudyProvider({ children }) {
       const pageColor = getComputedStyle(root).getPropertyValue('--bg-primary').trim();
       themeColor.setAttribute('content', pageColor || (theme === 'dark' ? '#050816' : '#f7f8f6'));
     }
-  }, [theme, cyberTheme, uiMode]);
+  }, [theme, themePreference, cyberTheme, uiMode]);
   useEffect(() => {
     const r = document.documentElement.style;
     r.setProperty('--read-size', FONT_SIZES[state.settings.fontIdx] + 'px');
@@ -125,7 +129,7 @@ export function StudyProvider({ children }) {
         const smartRevision = record(data.smartRevision);
         const incomingSettings = record(data.settings);
         const restoredSettings = { ...DEFAULTS.settings, ...incomingSettings };
-        restoredSettings.theme = ['dark', 'light'].includes(restoredSettings.theme) ? restoredSettings.theme : DEFAULTS.settings.theme;
+        restoredSettings.theme = ['dark', 'light', 'system'].includes(restoredSettings.theme) ? restoredSettings.theme : DEFAULTS.settings.theme;
         restoredSettings.cyberTheme = ['default', 'ultra-cyber', 'arctic', 'purple', 'eco'].includes(restoredSettings.cyberTheme) ? restoredSettings.cyberTheme : DEFAULTS.settings.cyberTheme;
         restoredSettings.uiMode = ['standard', 'glass', 'nebula', 'holographic', 'comfort'].includes(restoredSettings.uiMode) ? restoredSettings.uiMode : DEFAULTS.settings.uiMode;
         restoredSettings.fontIdx = Number.isInteger(restoredSettings.fontIdx) && restoredSettings.fontIdx >= 0 && restoredSettings.fontIdx < FONT_SIZES.length ? restoredSettings.fontIdx : DEFAULTS.settings.fontIdx;
@@ -176,7 +180,7 @@ export function StudyProvider({ children }) {
       }
       setState((s) => ({ ...s, settings: { ...s.settings, [k]: v } }));
     },
-    toggleTheme: () => setState((s) => ({ ...s, settings: { ...s.settings, theme: s.settings.theme === 'dark' ? 'light' : 'dark' } })),
+    toggleTheme: () => setState((s) => ({ ...s, settings: { ...s.settings, theme: (s.settings.theme === 'system' ? theme : s.settings.theme) === 'dark' ? 'light' : 'dark' } })),
     resetAll: () => setState((s) => ({ ...DEFAULTS, settings: s.settings })),
   }), [state, theme, focus, query, toasts, notify]);
 
