@@ -43,3 +43,15 @@ test('appearance panel reserves viewport height so the theme switch stays visibl
   assert.match(css, /\.appearance-panel-footer\s+\.appearance-scheme-toggle\s*\{[^}]*white-space:\s*nowrap/s);
   assert.match(shell, /<ThemeBtn\s*\/>/);
 });
+
+
+test('Eye Comfort is available as a fifth selectable interface mode', () => {
+  assert.match(shell, /value: 'comfort', label: 'Eye Comfort'/);
+  assert.match(shell, /description: 'Soft contrast for relaxed reading'/);
+  assert.match(shell, /import \{[^}]*Eye[^}]*\} from 'lucide-react'/);
+  assert.match(css, /:root\[data-theme='dark'\]\[data-ui-mode='comfort'\]/);
+  assert.match(css, /:root\[data-theme='light'\]\[data-ui-mode='comfort'\]/);
+  assert.match(css, /:root\[data-ui-mode='comfort'\] \.reading/);
+  assert.match(css, /:root\[data-ui-mode='comfort'\] \.card:hover\s*\{[^}]*transform:\s*none/s);
+  assert.match(css, /\.appearance-mode-card:last-child:nth-child\(odd\)/);
+});
