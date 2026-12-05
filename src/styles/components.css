@@ -2000,7 +2000,9 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   flex-direction: column;
   width: min(370px, calc(100dvw - 24px));
   max-width: calc(100dvw - 24px);
-  max-height: calc(100dvh - var(--mobile-header-height, 72px) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
+  height: min(690px, calc(100dvh - var(--mobile-header-height, 72px) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px));
+  min-height: 0;
+  max-height: none;
   padding: 16px;
   overflow: hidden;
   overscroll-behavior: contain;
@@ -2068,8 +2070,16 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
 }
-.appearance-panel-footer > span { flex: 1 1 120px; max-width: none; }
-.appearance-panel-footer .appearance-scheme-toggle { flex: 0 0 auto; min-height: 40px; }
+.appearance-panel-footer > span { flex: 1 1 120px; min-width: 0; max-width: none; }
+.appearance-panel-footer .appearance-scheme-toggle {
+  flex: 0 0 auto;
+  min-width: max-content;
+  min-height: 44px;
+  justify-content: center;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
 .appearance-mode-card[aria-pressed='true'],
 .appearance-palette-option[aria-pressed='true'] {
   border-width: 1.5px;
@@ -2089,7 +2099,8 @@ aside.sidebar-shell nav .sidebar-link.is-active {
     inset-inline: 8px;
     width: auto;
     max-width: none;
-    max-height: calc(100dvh - var(--mobile-header-height, 56px) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+    height: calc(100dvh - var(--mobile-header-height, 56px) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+    max-height: none;
     padding: 14px;
     border-radius: 18px;
   }

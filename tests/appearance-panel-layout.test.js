@@ -34,3 +34,12 @@ test('active appearance choices and keyboard focus have visible accessible state
   assert.match(shell, /aria-pressed=\{settings\.uiMode === value\}/);
   assert.match(shell, /aria-pressed=\{cyberTheme === item\.value\}/);
 });
+
+
+test('appearance panel reserves viewport height so the theme switch stays visible', () => {
+  assert.match(css, /\.appearance-dropdown-panel\s*\{[^}]*height:\s*min\(690px,\s*calc\(100dvh/s);
+  assert.match(css, /@media\s*\(max-width:\s*767px\)\s*\{[^}]*\.appearance-dropdown-panel\s*\{[^}]*height:\s*calc\(100dvh/s);
+  assert.match(css, /\.appearance-panel-footer\s+\.appearance-scheme-toggle\s*\{[^}]*min-width:\s*max-content/s);
+  assert.match(css, /\.appearance-panel-footer\s+\.appearance-scheme-toggle\s*\{[^}]*white-space:\s*nowrap/s);
+  assert.match(shell, /<ThemeBtn\s*\/>/);
+});
