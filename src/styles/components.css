@@ -2121,3 +2121,133 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   .appearance-mode-card[aria-pressed='true'],
   .appearance-palette-option[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: 1px; }
 }
+
+
+/* Eye Comfort: a calm, low-glare reading workspace that keeps the selected accent palette. */
+:root[data-theme='dark'][data-ui-mode='comfort'] {
+  --bg-primary: #111419;
+  --bg-secondary: #181d24;
+  --surface-primary: #1d232b;
+  --surface-secondary: #252d37;
+  --surface-elevated: #303a46;
+  --text-primary: #edf1f5;
+  --text-secondary: #c5ced8;
+  --text-muted: #9eabb9;
+  --border-color: rgb(180 196 212 / .18);
+  --border-active: color-mix(in srgb, var(--cyber-accent) 62%, #c7d3df);
+  --focus-ring: color-mix(in srgb, var(--cyber-accent) 24%, transparent);
+}
+:root[data-theme='light'][data-ui-mode='comfort'] {
+  --bg-primary: #f5f3ee;
+  --bg-secondary: #eeece5;
+  --surface-primary: #fbfaf6;
+  --surface-secondary: #f0eee8;
+  --surface-elevated: #e8e5dc;
+  --text-primary: #252a30;
+  --text-secondary: #48515b;
+  --text-muted: #697581;
+  --border-color: rgb(74 83 92 / .17);
+  --border-active: color-mix(in srgb, var(--cyber-accent) 70%, #596775);
+  --focus-ring: color-mix(in srgb, var(--cyber-accent) 22%, transparent);
+}
+:root[data-ui-mode='comfort'] body {
+  background-color: var(--bg-primary);
+  background-image: none;
+  text-shadow: none;
+}
+:root[data-ui-mode='comfort'] .card,
+:root[data-ui-mode='comfort'] .cyber-hud-cell,
+:root[data-ui-mode='comfort'] .diagram-frame,
+:root[data-ui-mode='comfort'] aside,
+:root[data-ui-mode='comfort'] header.topbar,
+:root[data-ui-mode='comfort'] .sidebar-shell {
+  color: var(--text-primary);
+  background: var(--surface-primary);
+  border-color: var(--border-color);
+  box-shadow: 0 3px 14px rgb(25 35 45 / .045);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-ui-mode='comfort'] .card::before,
+:root[data-ui-mode='comfort'] .card::after,
+:root[data-ui-mode='comfort'] .cyber-hud-cell::before,
+:root[data-ui-mode='comfort'] .diagram-frame::before {
+  content: none;
+  animation: none;
+}
+:root[data-ui-mode='comfort'] .card:hover {
+  transform: none;
+  border-color: color-mix(in srgb, var(--cyber-accent) 42%, var(--border-color));
+  box-shadow: 0 5px 18px rgb(25 35 45 / .07);
+}
+:root[data-ui-mode='comfort'] .reading {
+  color: var(--text-primary);
+  line-height: 1.75;
+  letter-spacing: .005em;
+  text-shadow: none;
+}
+:root[data-ui-mode='comfort'] .reading :where(h1, h2, h3, h4, p, li) {
+  text-shadow: none;
+}
+:root[data-ui-mode='comfort'] .reading p + p { margin-top: 1em; }
+:root[data-ui-mode='comfort'] :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea, [contenteditable='true']) {
+  color: var(--text-primary);
+  background: var(--surface-secondary);
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+:root[data-ui-mode='comfort'] .btn-ghost,
+:root[data-ui-mode='comfort'] .chip {
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+:root[data-ui-mode='comfort'] aside nav a[aria-current='page'] {
+  color: var(--cyber-accent);
+  background: color-mix(in srgb, var(--cyber-accent) 10%, var(--surface-secondary));
+  border-color: color-mix(in srgb, var(--cyber-accent) 34%, var(--border-color));
+  box-shadow: inset 3px 0 var(--cyber-accent);
+}
+:root[data-ui-mode='comfort'] :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--cyber-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+:root[data-ui-mode='comfort'] .appearance-mode-card,
+:root[data-ui-mode='comfort'] .appearance-palette-option {
+  background: var(--surface-secondary);
+  box-shadow: none;
+}
+:root[data-ui-mode='comfort'] .appearance-mode-card[aria-pressed='true'],
+:root[data-ui-mode='comfort'] .appearance-palette-option[aria-pressed='true'] {
+  border-color: var(--cyber-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyber-accent) 28%, transparent);
+}
+:root[data-ui-mode='comfort'] .sidebar-shell { background: var(--surface-primary); }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui-mode='comfort'] .card,
+  :root[data-ui-mode='comfort'] .btn-ghost,
+  :root[data-ui-mode='comfort'] .chip {
+    transition-duration: 120ms;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-ui-mode='comfort'] .card,
+  :root[data-ui-mode='comfort'] aside,
+  :root[data-ui-mode='comfort'] header.topbar {
+    background: var(--surface-primary);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-ui-mode='comfort'] .card,
+  :root[data-ui-mode='comfort'] aside,
+  :root[data-ui-mode='comfort'] header.topbar {
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
