@@ -6,8 +6,8 @@ const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), '
 
 test('Holographic OS is a persisted, validated appearance mode', () => {
   const study = read('src/lib/study.jsx');
-  assert.match(study, /settings\.uiMode = \['standard', 'glass', 'nebula', 'holographic'\]/);
-  assert.match(study, /restoredSettings\.uiMode = \['standard', 'glass', 'nebula', 'holographic'\]/);
+  assert.match(study, /settings\.uiMode = \['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/);
+  assert.match(study, /restoredSettings\.uiMode = \['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/);
   assert.match(study, /root\.setAttribute\('data-ui-mode', uiMode\)/);
   assert.match(study, /\[theme, cyberTheme, uiMode\]/);
 });
