@@ -1920,12 +1920,51 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   background: color-mix(in srgb, var(--surface-secondary) 82%, transparent);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
-.sidebar-command-search:focus-within { border-color: var(--border-active); box-shadow: 0 0 0 3px var(--focus-ring); background: var(--surface-primary); }
-.sidebar-command-search input { flex: 1 1 0%; width: auto; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; color: var(--text-primary); background: transparent; font: inherit; font-size: 11px; }
-/* The wrapper owns the single focus treatment; suppress the global input ring here. */
-.sidebar-command-search input:focus,
-.sidebar-command-search input:focus-visible { outline: none; box-shadow: none; border-color: transparent; }
-.sidebar-command-search:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sidebar-command-search:focus-within {
+  border-color: var(--border-active);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: none;
+  background: var(--surface-primary);
+}
+/* Explicit shrink sizing for the composite destination-search input. */
+.sidebar-command-search input {
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+/* Override the global, dark-theme and interface-mode input treatments inside this
+   composite control. The wrapper is the only visible border/focus surface. */
+:root .sidebar-command-search input,
+:root .sidebar-command-search input:hover,
+:root .sidebar-command-search input:focus,
+:root .sidebar-command-search input:focus-visible {
+  display: block;
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.sidebar-command-search input::placeholder { color: var(--text-muted); opacity: 1; }
+.sidebar-command-search button { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 7px; }
+.sidebar-command-search kbd { flex: 0 0 auto; }
 .sidebar-command-search input::placeholder { color: var(--text-muted); }
 .sidebar-command-search button { display: grid; width: 22px; height: 22px; flex: 0 0 auto; place-items: center; border-radius: 6px; }
 .sidebar-command-search button:hover { color: var(--text-primary); background: var(--surface-elevated); }
