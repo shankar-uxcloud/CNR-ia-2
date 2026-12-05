@@ -79,3 +79,13 @@ test('appearance picker uses a viewport-safe mobile panel and balanced choice gr
   assert.match(responsive, /inset-inline-end:\s*max\(\.5rem,\s*var\(--cnr-safe-right\)\)/);
   assert.match(responsive, /max-block-size:\s*calc\(100dvh\s*-\s*var\(--mobile-header-height/);
 });
+
+
+test('appearance dialog is portalled outside transformed header ancestors', () => {
+  assert.match(shell, /import \{ createPortal \} from 'react-dom'/);
+  assert.match(shell, /panelRef = useRef\(null\)/);
+  assert.match(shell, /panelRef\.current\?\.contains\(event\.target\)/);
+  assert.match(shell, /document\.body/);
+  assert.match(responsive, /\.appearance-dropdown-panel\s*\{[^}]*position:\s*fixed/s);
+  assert.match(responsive, /inset-inline-end:\s*max\(1rem,\s*var\(--cnr-safe-right\)\)/);
+});
