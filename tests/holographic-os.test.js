@@ -9,7 +9,7 @@ test('Holographic OS is a persisted, validated appearance mode', () => {
   assert.match(study, /settings\.uiMode = \['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/);
   assert.match(study, /restoredSettings\.uiMode = \['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/);
   assert.match(study, /root\.setAttribute\('data-ui-mode', uiMode\)/);
-  assert.match(study, /\[theme, cyberTheme, uiMode\]/);
+  assert.match(study, /\[theme, themePreference, cyberTheme, uiMode\]/);
 });
 
 test('Appearance dropdown exposes Holographic OS through the existing settings action', () => {
