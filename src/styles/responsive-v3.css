@@ -374,6 +374,11 @@ main, .page-enter { box-sizing: border-box; }
 /* Appearance picker: give the mobile dialog real room instead of squeezing
    four interface choices into a narrow anchored popover. */
 .appearance-dropdown-panel {
+  position: fixed;
+  z-index: 140;
+  inset-block-start: calc(var(--shell-header-height, 4rem) + .5rem);
+  inset-inline-end: max(1rem, var(--cnr-safe-right));
+  box-sizing: border-box;
   inline-size: min(25rem, calc(100vw - 1rem));
   min-inline-size: 0;
   padding: clamp(1rem, 3.5vw, 1.4rem);
@@ -436,8 +441,8 @@ main, .page-enter { box-sizing: border-box; }
     inset-block-start: calc(var(--mobile-header-height, 56px) + var(--cnr-safe-top) + .35rem);
     inset-inline-end: max(.5rem, var(--cnr-safe-right));
     inset-inline-start: auto;
-    inline-size: min(25rem, calc(100vw - 1rem));
-    max-inline-size: calc(100vw - 1rem);
+    inline-size: min(25rem, calc(100dvw - 1rem));
+    max-inline-size: calc(100dvw - 1rem);
     max-block-size: calc(100dvh - var(--mobile-header-height, 56px) - var(--cnr-safe-top) - var(--cnr-safe-bottom) - .75rem);
     overflow-x: hidden;
     overflow-y: auto;
@@ -464,7 +469,7 @@ main, .page-enter { box-sizing: border-box; }
 
 @media (max-width: 374px) {
   .appearance-dropdown-panel {
-    inline-size: calc(100vw - 1rem);
+    inline-size: calc(100dvw - 1rem);
     padding: .85rem;
   }
   .appearance-mode-grid,
