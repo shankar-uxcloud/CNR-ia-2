@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
 import { useStudy } from '../lib/study';
 import { go } from '../lib/router';
@@ -62,6 +63,7 @@ function AppearanceDropdown({ className = '' }) {
   const { settings, cyberTheme, setSetting } = useStudy();
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef(null);
+  const panelRef = useRef(null);
   const triggerRef = useRef(null);
   const activeMode = UI_MODES.find((mode) => mode.value === settings.uiMode) || UI_MODES[0];
   const activePalette = CYBER_THEMES.find((item) => item.value === cyberTheme) || CYBER_THEMES[0];
@@ -69,7 +71,7 @@ function AppearanceDropdown({ className = '' }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     const onPointerDown = (event) => {
-      if (!rootRef.current?.contains(event.target)) setIsOpen(false);
+      if (!rootRef.current?.contains(event.target) && !panelRef.current?.contains(event.target)) setIsOpen(false);
     };
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -101,8 +103,8 @@ function AppearanceDropdown({ className = '' }) {
         <ChevronDown size={16} aria-hidden="true" className={isOpen ? 'appearance-chevron is-open' : 'appearance-chevron'} />
       </button>
 
-      {isOpen && (
-        <section id="appearance-dropdown-panel" className="appearance-dropdown-panel"
+      {isOpen && createPortal(
+        <section ref={panelRef} id="appearance-dropdown-panel" className="appearance-dropdown-panel"
           role="dialog" aria-label="Appearance settings">
           <div className="appearance-panel-heading">
             <div><span className="appearance-panel-kicker">PERSONALIZE WORKSPACE</span><h2>Appearance</h2></div>
@@ -143,7 +145,8 @@ function AppearanceDropdown({ className = '' }) {
             <span>Changes apply instantly and are saved automatically.</span>
             <ThemeBtn />
           </div>
-        </section>
+        </section>,
+        document.body
       )}
     </div>
   );
