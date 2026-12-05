@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Eye, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Monitor, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Eye, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
 import { useStudy } from '../lib/study';
 import { go } from '../lib/router';
 import { QUESTIONS, SUBJECT } from '../data/questions';
@@ -113,6 +113,23 @@ function AppearanceDropdown({ className = '' }) {
           </div>
 
           <div className="appearance-panel-content">
+            <section className="appearance-section" aria-labelledby="appearance-scheme-heading">
+              <div className="appearance-section-heading"><h3 id="appearance-scheme-heading">Color scheme</h3><span>Choose your preference</span></div>
+              <div className="appearance-scheme-grid" role="group" aria-label="Color scheme">
+                { [
+                  { value: 'light', label: 'Light', description: 'Always use light appearance', icon: Sun },
+                  { value: 'dark', label: 'Dark', description: 'Always use dark appearance', icon: Moon },
+                  { value: 'system', label: 'System default', description: 'Follow your device setting', icon: Monitor },
+                ].map(({ value, label, description, icon: Icon }) => (
+                  <button key={value} type="button" className="appearance-scheme-card" aria-pressed={(settings.theme || "dark") === value}
+                    onClick={() => { setSetting('theme', value); closeAfterSelection(); }}>
+                    <span className="appearance-mode-icon"><Icon size={17} aria-hidden="true" /></span>
+                    <span className="appearance-choice-copy"><strong>{label}</strong><small>{description}</small></span>
+                    <span className="appearance-choice-check" aria-hidden="true">{(settings.theme || "dark") === value && <Check size={14} />}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
             <section className="appearance-section" aria-labelledby="appearance-mode-heading">
               <div className="appearance-section-heading"><h3 id="appearance-mode-heading">Interface mode</h3><span>01 / 02</span></div>
               <div className="appearance-mode-grid">
