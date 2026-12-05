@@ -70,3 +70,12 @@ test('existing routes and offline service-worker behavior are retained', () => {
   assert.match(sw, /self\.addEventListener\('fetch'/);
   assert.match(sw, /cache\.match\(request\)/);
 });
+
+test('appearance picker uses a viewport-safe mobile panel and balanced choice grids', () => {
+  assert.match(responsive, /\.appearance-dropdown-panel\s*\{[^}]*inline-size:\s*min\(25rem,\s*calc\(100vw\s*-\s*1rem\)\)/s);
+  assert.match(responsive, /\.appearance-mode-grid,[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(responsive, /\.appearance-palette-grid/);
+  assert.match(responsive, /position:\s*fixed/);
+  assert.match(responsive, /inset-inline-end:\s*max\(\.5rem,\s*var\(--cnr-safe-right\)\)/);
+  assert.match(responsive, /max-block-size:\s*calc\(100dvh\s*-\s*var\(--mobile-header-height/);
+});
