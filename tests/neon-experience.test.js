@@ -8,9 +8,11 @@ const store = read('src/lib/study.jsx');
 
 test('Neon dark mode is the first-visit default before and after React hydration', () => {
   assert.ok(store.includes("settings: { theme: 'dark'"));
-  assert.ok(store.includes("const theme = state.settings.theme || 'dark'"));
+  assert.ok(store.includes("const themePreference = state.settings.theme || 'dark'"));
+  assert.ok(store.includes("const theme = themePreference === 'system' ? systemTheme : themePreference"));
   const html = read('index.html');
-  assert.ok(html.includes("var mode = ['dark', 'light'].includes(settings.theme) ? settings.theme : 'dark'"));
+  assert.ok(html.includes("var preference = ['dark', 'light', 'system'].includes(settings.theme) ? settings.theme : 'dark'"));
+  assert.ok(html.includes("var mode = preference === 'system' ? (window.matchMedia"));
   assert.ok(html.includes("setAttribute('data-visual-theme', mode === 'dark' ? 'neon' : 'light')"));
 });
 
