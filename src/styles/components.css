@@ -1927,6 +1927,13 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   box-shadow: none;
   background: var(--surface-primary);
 }
+/* Explicit shrink sizing for the composite destination-search input. */
+.sidebar-command-search input {
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
 /* Override the global, dark-theme and interface-mode input treatments inside this
    composite control. The wrapper is the only visible border/focus surface. */
 :root .sidebar-command-search input,
@@ -1944,11 +1951,11 @@ aside.sidebar-shell nav .sidebar-link.is-active {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 0 !important;
+  border: 0;
   border-radius: 0;
-  outline: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
   color: var(--text-primary);
   font: inherit;
   font-size: 13px;
