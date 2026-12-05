@@ -123,10 +123,9 @@ main, .page-enter { box-sizing: border-box; }
   -webkit-overflow-scrolling: touch;
 }
 .connectivity-toast {
-  inset-inline-start: max(.75rem, var(--cnr-safe-left));
   inset-inline-end: max(.75rem, var(--cnr-safe-right));
-  inline-size: max-content;
-  max-inline-size: min(24rem, calc(100dvw - 1.5rem));
+  inline-size: min(24rem, calc(100dvw - 1.5rem));
+  max-inline-size: calc(100dvw - 1.5rem);
 }
 .no-print[role="status"] {
   padding-inline: max(.5rem, var(--cnr-safe-left));
@@ -203,7 +202,6 @@ main, .page-enter { box-sizing: border-box; }
   max-inline-size: 100%;
 }
 .page-enter :where(.card > *, article > *, .panel > *) { min-inline-size: 0; }
-.page-enter :where(.card img, article img, .panel img) { object-fit: contain; }
 .page-enter :where(.flex > .shrink-0) { max-inline-size: 100%; }
 
 @media (max-width: 767px) {
