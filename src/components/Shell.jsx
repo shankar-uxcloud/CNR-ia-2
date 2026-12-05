@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Eye, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
 import { useStudy } from '../lib/study';
 import { go } from '../lib/router';
 import { QUESTIONS, SUBJECT } from '../data/questions';
@@ -44,6 +44,7 @@ const UI_MODES = [
   { value: 'glass', label: 'Glass', description: 'Layered translucent surfaces', icon: Layers3 },
   { value: 'nebula', label: 'Nebula OS', description: 'Cosmic spatial interface', icon: Orbit },
   { value: 'holographic', label: 'Holographic OS', description: 'Holographic learning workspace', icon: Sparkles },
+  { value: 'comfort', label: 'Eye Comfort', description: 'Soft contrast for relaxed reading', icon: Eye },
 ];
 
 export function ThemeBtn({ className = '' }) {

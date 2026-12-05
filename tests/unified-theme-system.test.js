@@ -57,3 +57,10 @@ test('theme transitions are limited to colour properties and respect reduced mot
   assert.match(themes, /transition-property:\s*background-color, background, color, border-color, box-shadow, fill, stroke/);
   assert.match(themes, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?transition-duration:\s*0ms/);
 });
+
+
+test('Eye Comfort mode persists through settings load and backup restore', () => {
+  assert.match(study, /\['standard', 'glass', 'nebula', 'holographic', 'comfort'\]\.includes\(settings\.uiMode\)/);
+  assert.match(study, /\['standard', 'glass', 'nebula', 'holographic', 'comfort'\]\.includes\(restoredSettings\.uiMode\)/);
+  assert.match(study, /root\.setAttribute\('data-ui-mode', uiMode\)/);
+});

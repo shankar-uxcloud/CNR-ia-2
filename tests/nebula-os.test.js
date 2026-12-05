@@ -8,13 +8,13 @@ const shell = read('../src/components/Shell.jsx');
 const css = read('../src/styles/components.css');
 
 test('Nebula is a supported persisted UI mode and invalid modes still fall back safely', () => {
-  assert.equal((study.match(/\['standard', 'glass', 'nebula', 'holographic'\]/g) || []).length, 2);
-  assert.match(study, /settings\.uiMode = \['standard', 'glass', 'nebula', 'holographic'\]/);
-  assert.match(study, /restoredSettings\.uiMode = \['standard', 'glass', 'nebula', 'holographic'\]/);
+  assert.equal((study.match(/\['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/g) || []).length, 2);
+  assert.match(study, /settings\.uiMode = \['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/);
+  assert.match(study, /restoredSettings\.uiMode = \['standard', 'glass', 'nebula', 'holographic', 'comfort'\]/);
 });
 
 test('Appearance selector exposes all implemented modes and uses the existing settings action', () => {
-  for (const mode of ['standard', 'glass', 'nebula', 'holographic']) assert.ok(shell.includes(`value: '${mode}'`));
+  for (const mode of ['standard', 'glass', 'nebula', 'holographic', 'comfort']) assert.ok(shell.includes(`value: '${mode}'`));
   assert.match(shell, /setSetting\('uiMode', value\)/);
   assert.match(shell, /aria-pressed=\{settings\.uiMode === value\}/);
 });
