@@ -16,7 +16,7 @@ test('glass and nebula are independently supported persisted appearance settings
 test('the top navigation exposes one responsive, accessible appearance dropdown', () => {
   const shell = read('src/components/Shell.jsx');
   assert.match(shell, /const UI_MODES = \[/);
-  for (const mode of ['standard', 'glass', 'nebula', 'holographic']) {
+  for (const mode of ['standard', 'glass', 'nebula', 'holographic', 'comfort']) {
     assert.ok(shell.includes(`value: '${mode}'`), `missing ${mode} appearance mode`);
   }
   assert.match(shell, /setSetting\('uiMode', value\)/);
