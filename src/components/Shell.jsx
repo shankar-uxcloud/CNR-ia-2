@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { LayoutDashboard, ListChecks, Bookmark, Zap, ClipboardCheck, Brain, CalendarDays, ChartNoAxesCombined, Network, BookOpenText, Orbit, Moon, Sun, Menu, X, Search, ArrowUp, Minimize2, FileText, Sparkles, Database, Layers3, Palette, ChevronDown, Check, Wind, Leaf, Globe2, FolderOpen, GraduationCap } from 'lucide-react';
 import { useStudy } from '../lib/study';
 import { go } from '../lib/router';
@@ -62,6 +63,7 @@ function AppearanceDropdown({ className = '' }) {
   const { settings, cyberTheme, setSetting } = useStudy();
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef(null);
+  const panelRef = useRef(null);
   const triggerRef = useRef(null);
   const activeMode = UI_MODES.find((mode) => mode.value === settings.uiMode) || UI_MODES[0];
   const activePalette = CYBER_THEMES.find((item) => item.value === cyberTheme) || CYBER_THEMES[0];
@@ -69,7 +71,7 @@ function AppearanceDropdown({ className = '' }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     const onPointerDown = (event) => {
-      if (!rootRef.current?.contains(event.target)) setIsOpen(false);
+      if (!rootRef.current?.contains(event.target) && !panelRef.current?.contains(event.target)) setIsOpen(false);
     };
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -101,49 +103,52 @@ function AppearanceDropdown({ className = '' }) {
         <ChevronDown size={16} aria-hidden="true" className={isOpen ? 'appearance-chevron is-open' : 'appearance-chevron'} />
       </button>
 
-      {isOpen && (
-        <section id="appearance-dropdown-panel" className="appearance-dropdown-panel"
-          role="dialog" aria-label="Appearance settings">
+      {isOpen && createPortal(
+        <section id="appearance-dropdown-panel" ref={panelRef} className="appearance-dropdown-panel"
+          role="dialog" aria-label="Appearance settings" aria-modal="false">
           <div className="appearance-panel-heading">
             <div><span className="appearance-panel-kicker">PERSONALIZE WORKSPACE</span><h2>Appearance</h2></div>
             <span className="appearance-live-indicator"><span /> Live</span>
           </div>
 
-          <section className="appearance-section" aria-labelledby="appearance-mode-heading">
-            <div className="appearance-section-heading"><h3 id="appearance-mode-heading">Interface mode</h3><span>01 / 02</span></div>
-            <div className="appearance-mode-grid">
-              {UI_MODES.map(({ value, label, description, icon: Icon }) => (
-                <button key={value} type="button" className="appearance-mode-card"
-                  aria-pressed={settings.uiMode === value}
-                  onClick={() => { setSetting('uiMode', value); closeAfterSelection(); }}>
-                  <span className="appearance-mode-icon"><Icon size={17} aria-hidden="true" /></span>
-                  <span className="appearance-choice-copy"><strong>{label}</strong><small>{description}</small></span>
-                  <span className="appearance-choice-check" aria-hidden="true">{settings.uiMode === value && <Check size={14} />}</span>
-                </button>
-              ))}
-            </div>
-          </section>
+          <div className="appearance-panel-content">
+            <section className="appearance-section" aria-labelledby="appearance-mode-heading">
+              <div className="appearance-section-heading"><h3 id="appearance-mode-heading">Interface mode</h3><span>01 / 02</span></div>
+              <div className="appearance-mode-grid">
+                {UI_MODES.map(({ value, label, description, icon: Icon }) => (
+                  <button key={value} type="button" className="appearance-mode-card"
+                    aria-pressed={settings.uiMode === value}
+                    onClick={() => { setSetting('uiMode', value); closeAfterSelection(); }}>
+                    <span className="appearance-mode-icon"><Icon size={17} aria-hidden="true" /></span>
+                    <span className="appearance-choice-copy"><strong>{label}</strong><small>{description}</small></span>
+                    <span className="appearance-choice-check" aria-hidden="true">{settings.uiMode === value && <Check size={14} />}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
 
-          <section className="appearance-section" aria-labelledby="appearance-palette-heading">
-            <div className="appearance-section-heading"><h3 id="appearance-palette-heading">Neon colour palette</h3><span>02 / 02</span></div>
-            <div className="appearance-palette-grid" role="group" aria-label="Neon colour themes">
-              {CYBER_THEMES.map((item) => (
-                <button key={item.value} type="button" className="appearance-palette-option"
-                  aria-pressed={cyberTheme === item.value}
-                  onClick={() => { setSetting('cyberTheme', item.value); closeAfterSelection(); }}>
-                  <span className="appearance-palette-swatch theme-picker-swatch" style={{ background: `linear-gradient(135deg, ${item.colors[0]}, ${item.colors[1]})` }} aria-hidden="true" />
-                  <span>{item.label}</span>
-                  <span className="appearance-choice-check theme-picker-check" aria-hidden="true">{cyberTheme === item.value && <Check size={14} />}</span>
-                </button>
-              ))}
-            </div>
-          </section>
+            <section className="appearance-section" aria-labelledby="appearance-palette-heading">
+              <div className="appearance-section-heading"><h3 id="appearance-palette-heading">Neon colour palette</h3><span>02 / 02</span></div>
+              <div className="appearance-palette-grid" role="group" aria-label="Neon colour themes">
+                {CYBER_THEMES.map((item) => (
+                  <button key={item.value} type="button" className="appearance-palette-option"
+                    aria-pressed={cyberTheme === item.value}
+                    onClick={() => { setSetting('cyberTheme', item.value); closeAfterSelection(); }}>
+                    <span className="appearance-palette-swatch theme-picker-swatch" style={{ background: `linear-gradient(135deg, ${item.colors[0]}, ${item.colors[1]})` }} aria-hidden="true" />
+                    <span>{item.label}</span>
+                    <span className="appearance-choice-check theme-picker-check" aria-hidden="true">{cyberTheme === item.value && <Check size={14} />}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
 
           <div className="appearance-panel-footer">
             <span>Changes apply instantly and are saved automatically.</span>
             <ThemeBtn />
           </div>
-        </section>
+        </section>,
+        document.body
       )}
     </div>
   );
