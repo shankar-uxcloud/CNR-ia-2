@@ -34,4 +34,4 @@ The scheme chooser uses three columns where space allows and becomes a single co
 No browser screenshots are attached because a browser/device automation session was not available during implementation. Representative dashboard, learning hub, question-paper, IA, five-mark answer and diagram screenshots in both schemes are still required for visual sign-off.
 
 ## Test and build results
-The added Node test suite checks stored preference validation, OS preference updates, pre-paint resolution, chooser semantics and WCAG contrast for core text tokens. CI test/build status is recorded after the workflow completes.
+The added Node test suite checks stored preference validation, OS preference updates, pre-paint resolution, chooser semantics and WCAG contrast for core text tokens. The first CI attempt exposed three pre-existing source-contract tests that assumed only explicit light/dark preferences; those assertions were updated to include the new resolved system preference. The updated commit is awaiting a fresh CI run.
