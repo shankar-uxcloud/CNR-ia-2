@@ -143,7 +143,7 @@ export default function AnswerLineFillers() {
                       {openCategories[item.id + category.id] !== false && <ul className="space-y-2 px-3 pb-3">
                         {category.lines.map((line) => <li key={line.id} className="flex items-start gap-2 rounded-lg bg-sunk/70 p-3">
                           <p className="min-w-0 flex-1 text-sm leading-6 text-ink">{line.text}</p>
-                          <button type="button" onClick={() => doCopy(line.text, 'Sentence copied')} aria-label="Copy sentence" className="shrink-0 rounded-lg p-2 text-mute hover:bg-brand/10 hover:text-brand"><Copy size={15} /></button>
+                          <div className="flex shrink-0 items-center gap-1"><button type="button" onClick={() => toggleMap('bookmarks', item.id + '::' + line.id)} aria-pressed={!!local.bookmarks[item.id + '::' + line.id]} aria-label={local.bookmarks[item.id + '::' + line.id] ? 'Remove sentence bookmark' : 'Bookmark sentence'} className="rounded-lg p-2 text-mute hover:bg-brand/10 hover:text-brand"><Bookmark size={15} fill={local.bookmarks[item.id + '::' + line.id] ? 'currentColor' : 'none'} /></button><button type="button" onClick={() => doCopy(line.text, 'Sentence copied')} aria-label="Copy sentence" className="rounded-lg p-2 text-mute hover:bg-brand/10 hover:text-brand"><Copy size={15} /></button></div>
                         </li>)}
                       </ul>}
                     </section>)}
