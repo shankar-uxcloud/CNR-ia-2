@@ -54,8 +54,11 @@ test('maps core answers to their catalogued module PDF without inventing a page'
     module: 3,
     answer: { source: { doc: 'Module 3 notes (original DOCX)', refs: ['Module 3 – Q7'] } },
   });
-  assert.equal(refs.length, 1);
+  assert.equal(refs.length, 2);
   assert.equal(refs[0].repositoryPath, 'resources/notes/module-3/BCV755B Module 3.pdf');
+  assert.equal(refs[1].repositoryPath, 'resources/notes/BCV755B Full Notes.pdf');
+  assert.equal(refs[1].page, 23);
+  assert.match(refs[1].description, /pages 23–31/);
   assert.equal(refs[0].module, 3);
   assert.equal(refs[0].page, null);
   assert.match(refs[0].description, /exact PDF page have not been independently verified/);
@@ -68,12 +71,14 @@ test('maps recorded solved-bank source pages to the original question-bank PDF',
     sourceQuestionId: 'studocu-m2-q01',
     examRefs: ['MQP 2021'],
   });
-  assert.equal(refs.length, 3);
+  assert.equal(refs.length, 4);
   assert.equal(refs[0].repositoryPath, 'resources/notes/module-2/BCV755B Module 2.pdf');
   assert.equal(refs[0].page, null);
-  assert.equal(refs[1].repositoryPath, 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf');
-  assert.equal(refs[1].page, 1);
-  assert.equal(refs[2].page, 2);
+  assert.equal(refs[1].repositoryPath, 'resources/notes/BCV755B Full Notes.pdf');
+  assert.equal(refs[1].page, 14);
+  assert.equal(refs[2].repositoryPath, 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf');
+  assert.equal(refs[2].page, 1);
+  assert.equal(refs[3].page, 2);
 });
 
 test('links paper-derived answers to their original paper without borrowing notes pages', () => {
@@ -86,11 +91,11 @@ test('links paper-derived answers to their original paper without borrowing note
     sourceQuestionId: 'Q7(a)',
     sourcePages: [8],
   });
-  assert.equal(refs.length, 3);
-  assert.equal(refs[1].repositoryPath, 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf');
-  assert.equal(refs[1].page, 8);
-  assert.equal(refs[2].repositoryPath, 'resources/question-papers/June-July 2026.pdf');
-  assert.equal(refs[2].page, null);
+  assert.equal(refs.length, 4);
+  assert.equal(refs[2].repositoryPath, 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf');
+  assert.equal(refs[2].page, 8);
+  assert.equal(refs[3].repositoryPath, 'resources/question-papers/June-July 2026.pdf');
+  assert.equal(refs[3].page, null);
 });
 
 test('wires source comparison into core, five-mark and solved-question answer pages', async () => {

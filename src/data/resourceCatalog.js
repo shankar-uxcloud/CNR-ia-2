@@ -12,6 +12,17 @@ export const RESOURCE_CATEGORIES = [
 
 export const DRIVE_RESOURCES = [
   {
+    id: 'cnr-full-notes',
+    title: 'BCV755B Full Notes (All 5 Modules)',
+    description: 'Combined 57-page study-notes PDF. Module sections: M1 pp. 1–13, M2 pp. 14–22, M3 pp. 23–31, M4 pp. 32–46, M5 pp. 47–57.',
+    module: 'All',
+    category: 'notes',
+    repositoryPath: 'resources/notes/BCV755B Full Notes.pdf',
+    year: '',
+    tags: ['all modules', 'full notes', 'BCV755B', '57 pages'],
+    sourceLabel: 'CNR resource repository',
+  },
+  {
     id: 'cnr-m1-notes-copy-1',
     title: 'BCV755B Module 1 Notes (Copy 1)',
     description: 'Additional Module 1 study notes.',

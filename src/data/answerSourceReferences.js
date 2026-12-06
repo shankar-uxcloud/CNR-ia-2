@@ -2,6 +2,31 @@ import { DRIVE_RESOURCES } from './resourceCatalog.js';
 
 const QUESTION_BANK_PDF = 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf';
 
+const FULL_NOTES_PATH = 'resources/notes/BCV755B Full Notes.pdf';
+const FULL_NOTES_MODULE_PAGES = {
+  1: { start: 1, end: 13 },
+  2: { start: 14, end: 22 },
+  3: { start: 23, end: 31 },
+  4: { start: 32, end: 46 },
+  5: { start: 47, end: 57 },
+};
+
+function fullNotesModuleReference(module, source = {}) {
+  const section = FULL_NOTES_MODULE_PAGES[module];
+  if (!section) return null;
+  const originalDocument = source.doc || source.document;
+  return {
+    id: 'full-notes-module-' + module,
+    title: 'BCV755B Full Notes — Module ' + module,
+    repositoryPath: FULL_NOTES_PATH,
+    module,
+    page: section.start,
+    questionReference: (source.refs || source.references || []).join('; '),
+    description: 'Verified Module ' + module + ' section range: pages ' + section.start + '–' + section.end + ' of the combined 57-page PDF. The viewer opens at the module section start; this is not an answer-specific page mapping.' +
+      (originalDocument ? ' Original answer metadata: ' + originalDocument + '.' : ''),
+  };
+}
+
 function moduleNumbersFromSource(source = {}, fallbackModule) {
   const text = [
     source.doc,
@@ -48,7 +73,7 @@ export function getAnswerSourceReferences({
   examRefs = [],
 } = {}) {
   const modules = moduleNumbersFromSource(source, module);
-  const notes = modules.map((number) => moduleNotesReference(number, source)).filter(Boolean);
+  const notes = modules.flatMap((number) => [moduleNotesReference(number, source), fullNotesModuleReference(number, source)]).filter(Boolean);
 
   const questionBankPages = [...new Set((sourcePages || [])
     .map(Number)
