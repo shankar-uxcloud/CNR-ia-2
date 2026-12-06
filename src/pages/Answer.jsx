@@ -15,6 +15,7 @@ import { AnswerPresentationSwitch } from '../components/AnswerPresentation';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import { createStructuredSections } from '../lib/answerPresentation';
 import ModulePhoto from '../components/ModulePhoto';
+import SourceReferenceViewer from '../components/SourceReferenceViewer';
 import { IconBtn, ModuleBadge, StatusChip, Empty, modColor } from '../components/ui';
 
 function Section({ s, open, toggle }) {
@@ -235,21 +236,23 @@ export default function Answer({ id }) {
           {showAnswer && (
             <>
             <UniversalAnswerNavigation contentId={`core-answer-${id}`} />
-            <div className="reading mt-8">
-              <div id={`core-answer-${id}`}>
-              {presentationMode === 'original'
-                ? sections.map((s) => <Section key={s.id} s={s} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)
-                : structuredSections.map((s) => <StructuredSection key={s.id} s={s} number={s.structuredNumber} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)}
-
-              <aside className="avoid-break mt-10 break-words rounded-2xl border border-line bg-sunk p-5 font-sans text-sm leading-relaxed [overflow-wrap:anywhere]">
-                <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold"><FileText size={15} />Source and references</h2>
-                <p><b>Source document:</b> {q.answer.source.doc}</p>
-                <p className="mt-1"><b>Reference in source:</b> {q.answer.source.refs.join(' · ')}</p>
-                {q.answer.source.extra && <p className="mt-1"><b>Also used:</b> {q.answer.source.extra.join(' · ')}</p>}
-                <p className="mt-2 text-mute">The 2-mark and 5-mark versions are concise study formats based on the corresponding topic notes; the detailed source references shown here belong to the full answer for this question. Diagrams in the full answer are drawn from the notes’ descriptions. This is exam preparation material and does not guarantee marks.</p>
-              </aside>
-              </div>
-            </div>
+            <SourceReferenceViewer
+              references={q.answer.source.pdfReferences || (q.answer.source.repositoryPath ? [q.answer.source] : [])}
+              sourceInfo={q.answer.source}
+            >
+              <div className="reading mt-8"><div id={`core-answer-${id}`}>
+                {presentationMode === 'original'
+                  ? sections.map((s) => <Section key={s.id} s={s} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)
+                  : structuredSections.map((s) => <StructuredSection key={s.id} s={s} number={s.structuredNumber} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)}
+                <aside className="avoid-break mt-10 break-words rounded-2xl border border-line bg-sunk p-5 font-sans text-sm leading-relaxed [overflow-wrap:anywhere]">
+                  <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold"><FileText size={15} />Source and references</h2>
+                  <p><b>Source document:</b> {q.answer.source.doc}</p>
+                  <p className="mt-1"><b>Reference in source:</b> {q.answer.source.refs.join(' · ')}</p>
+                  {q.answer.source.extra && <p className="mt-1"><b>Also used:</b> {q.answer.source.extra.join(' · ')}</p>}
+                  <p className="mt-2 text-mute">The 2-mark and 5-mark versions are concise study formats based on the corresponding topic notes; the detailed source references shown here belong to the full answer for this question. Diagrams in the full answer are drawn from the notes’ descriptions. This is exam preparation material and does not guarantee marks.</p>
+                </aside>
+              </div></div>
+            </SourceReferenceViewer>
             </>
           )}
 
