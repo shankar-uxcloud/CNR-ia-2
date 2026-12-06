@@ -60,7 +60,7 @@ export function getAnswerSourceReferences({
     module: module || null,
     page,
     questionReference: [sourceQuestionId, ...(examRefs || [])].filter(Boolean).join(' · '),
-    description: 'Original question-bank page. Page number is taken from the question record explicit sourcePages field.',
+    description: 'Recorded module/source page from the existing sourcePages metadata. The exact question location within that page has not been independently audited.',
   }));
 
   const paperPath = source.repositoryPath || source.file;
