@@ -198,6 +198,7 @@ const NAV_GROUPS = [
   { id: 'exam', title: 'Exam Preparation', icon: ClipboardCheck, defaultOpen: true, items: [
     { to: '/practice', label: 'Practice Centre', icon: ClipboardCheck },
     { to: '/five-mark-answers', label: '5-Mark Answers', icon: BookOpenText, count: FIVE_MARK_TOTAL_COUNT },
+    { to: '/answer-line-fillers', label: 'Answer Line Fillers', icon: FileText, shortLabel: 'Line Fillers', count: 70 },
     { to: '/solved-question-bank', label: 'Premium Solved Question Bank', icon: GraduationCap, count: 70 },
     { to: '/additional-questions', label: 'Additional Questions · 10 Marks', icon: BookOpenText, shortLabel: 'Additional Questions' },
     { to: '/visual-structural-answers', label: 'Visual Structural Answers', icon: Network },
