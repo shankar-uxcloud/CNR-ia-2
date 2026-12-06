@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { getPdfViewerUrl, normalizePdfReferences } from '../src/lib/sourceReference.js';
 
 test('normalizes one verified repository PDF and retains its page', () => {
@@ -38,4 +39,11 @@ test('rejects unsafe PDF paths and clamps zoom', () => {
   assert.equal(getPdfViewerUrl({ repositoryPath: '../secret.pdf' }), null);
   const [ref] = normalizePdfReferences([{ repositoryPath: 'resources/source.pdf' }]);
   assert.match(getPdfViewerUrl(ref, { zoom: 999 }), /zoom=200$/);
+});
+
+test('service worker caches iframe PDF navigations as runtime assets for offline use', async () => {
+  const worker = await readFile(new URL('../src/pwa/sw.js', import.meta.url), 'utf8');
+  assert.match(worker, /request\.mode === 'navigate' && request\.destination !== 'iframe'/);
+  assert.match(worker, /const cached = await cache\.match\(request\)/);
+  assert.match(worker, /await cache\.put\(request, response\.clone\(\)\)/);
 });
