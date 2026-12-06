@@ -14,6 +14,8 @@ import FiveMarkHeading from '../components/FiveMarkHeading';
 import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import { useStudy } from '../lib/study';
 import { formatFiveMarkQuestionNumber } from '../lib/fiveMarkPresentation';
+import SourceReferenceViewer from '../components/SourceReferenceViewer';
+import { getAnswerSourceReferences } from '../data/answerSourceReferences';
 
 const CORE_ITEMS = QUESTIONS.map((question) => {
   const source = question.answer?.source || null;
@@ -235,7 +237,25 @@ function QuestionCard({ item, expanded, onToggle, isDone, isMarked, toggleDone, 
       {expanded && (
         <div id={item.id + '-answer'} className="mt-4" aria-label={hasAnswer ? 'Five-mark answer' : 'Review status'}>
           {hasAnswer
-            ? <><FiveMarkPresentationSwitch value={presentationMode} onChange={setPresentationMode} />{presentationMode === 'diagrammatic' ? <FiveMarkConceptMap question={item.question} sections={item.answer} /> : <AnswerSections item={item} presentationMode={presentationMode} />}</>
+            ? <><FiveMarkPresentationSwitch value={presentationMode} onChange={setPresentationMode} />
+                <SourceReferenceViewer
+                  references={getAnswerSourceReferences({
+                    module: item.module,
+                    source: item.source || {},
+                    sourceQuestionId: item.sourceQuestionId || '',
+                    examRefs: item.examRefs || [],
+                  })}
+                  sourceInfo={{
+                    doc: item.source?.document || item.source?.title || ('Module ' + item.module + ' source notes'),
+                    refs: item.source?.references || (item.sourceQuestionId ? [item.sourceQuestionId] : []),
+                    extra: item.source?.additionalReferences || [],
+                  }}
+                >
+                  {presentationMode === 'diagrammatic'
+                    ? <FiveMarkConceptMap question={item.question} sections={item.answer} />
+                    : <AnswerSections item={item} presentationMode={presentationMode} />}
+                </SourceReferenceViewer>
+              </>
             : <div className="rounded-xl border border-line bg-sunk p-4 text-sm text-mute">
                 No answer has been authored for this source question. The review note above records what must be checked or supplied before it can be answered accurately.
               </div>}
