@@ -48,7 +48,7 @@ export default function PremiumDecJan2026Q10b(){
   <header className="q10b-hero">
    <div className="q10b-hero-glow" aria-hidden="true"/>
    <div className="q10b-hero-copy"><div className="q10b-tags"><span>VTU · 2022 SCHEME</span><span>MODULE 05 · BIODIVERSITY</span><span>DEC / JAN 2026</span></div><p>PREMIUM SOLVED ANSWER · QUESTION 10(b)</p><h1>Global Efforts in <em>Biodiversity Conservation</em></h1><h2>International conventions and treaties protecting life on Earth</h2><div className="q10b-meta"><span><BookOpen size={15}/> BCV755B · Conservation of Natural Resources</span><span><Globe2 size={15}/> Eight global instruments</span></div></div>
-   <div className="q10b-score"><strong>08</strong><span>GLOBAL EFFORTS</span><i/><strong>10</strong><span>MARKS</span><label>LIST + YEAR + PURPOSE</label></div>
+   <div className="q10b-score"><strong>08</strong><span>GLOBAL EFFORTS</span><i/><strong>10</strong><span>MARKS</span><label>10 MARKS · LIST + YEAR + PURPOSE</label></div>
   </header>
   <nav className="q10b-anchor-nav" aria-label="Question sections"><a href="#q10b-question">Question</a><a href="#q10b-official">Official answer</a><a href="#q10b-neon">Neon study</a><a href="#q10b-timeline">Timeline</a><a href="#q10b-coverage">Coverage map</a><a href="#q10b-revision">Revision</a><a href="#q10b-sources">Sources</a></nav>
 
