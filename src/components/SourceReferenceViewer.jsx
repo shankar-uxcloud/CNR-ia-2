@@ -66,12 +66,12 @@ export default function SourceReferenceViewer({ references = [], sourceInfo = {}
       </div>
 
       <div className="grid grid-cols-2 gap-1 border-b border-line bg-sunk p-1 md:hidden" role="tablist" aria-label="Comparison panels">
-        <button type="button" role="tab" aria-selected={mobileTab === 'answer'} onClick={() => setMobileTab('answer')} className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${mobileTab === 'answer' ? 'bg-panel text-brand shadow-soft' : 'text-mute'}`}>Answer</button>
-        <button type="button" role="tab" aria-selected={mobileTab === 'source'} onClick={() => setMobileTab('source')} className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${mobileTab === 'source' ? 'bg-panel text-brand shadow-soft' : 'text-mute'}`}>Source PDF {sources.length > 0 ? `(${sources.length})` : ''}</button>
+        <button type="button" role="tab" id="source-answer-tab" aria-controls="source-answer-panel" aria-selected={mobileTab === 'answer'} onClick={() => setMobileTab('answer')} className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${mobileTab === 'answer' ? 'bg-panel text-brand shadow-soft' : 'text-mute'}`}>Answer</button>
+        <button type="button" role="tab" id="source-pdf-tab" aria-controls="source-pdf-panel" aria-selected={mobileTab === 'source'} onClick={() => setMobileTab('source')} className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${mobileTab === 'source' ? 'bg-panel text-brand shadow-soft' : 'text-mute'}`}>Source PDF {sources.length > 0 ? `(${sources.length})` : ''}</button>
       </div>
 
       <div className="grid min-w-0 md:grid-cols-2">
-        <div className={`min-w-0 border-b border-line p-4 sm:p-5 md:border-b-0 md:border-r ${mobileTab === 'answer' ? '' : 'hidden md:block'}`}>
+        <div id="source-answer-panel" role="tabpanel" className={`min-w-0 border-b border-line p-4 sm:p-5 md:border-b-0 md:border-r ${mobileTab === 'answer' ? '' : 'hidden md:block'}`}>
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-ink">Study answer</h3>
             <span className="rounded-md bg-brand/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-brand">Current answer</span>
@@ -81,13 +81,20 @@ export default function SourceReferenceViewer({ references = [], sourceInfo = {}
           </div>
         </div>
 
-        <div className={`min-w-0 p-4 sm:p-5 ${mobileTab === 'source' ? '' : 'hidden md:block'}`}>
+        <div id="source-pdf-panel" role="tabpanel" className={`min-w-0 p-4 sm:p-5 ${mobileTab === 'source' ? '' : 'hidden md:block'}`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="min-w-0 truncate text-sm font-bold text-ink">Original source {activeSource?.title ? `· ${activeSource.title}` : ''}</h3>
             {activeSource && <a href={viewerUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand hover:underline">Open separately <ArrowUpRight size={13}/></a>}
           </div>
           {activeSource ? (
             <>
+              {(activeSource.description || activeSource.questionReference || activeSource.module) && (
+                <p className="mb-2 text-xs leading-relaxed text-mute">
+                  {activeSource.module ? `Module ${activeSource.module} · ` : ''}
+                  {activeSource.questionReference ? `Reference: ${activeSource.questionReference}. ` : ''}
+                  {activeSource.description}
+                </p>
+              )}
               <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-sunk p-2">
                 <label className="flex items-center gap-2 text-xs font-semibold text-mute">
                   Page
