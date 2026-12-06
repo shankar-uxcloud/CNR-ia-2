@@ -152,12 +152,12 @@ export default function AnswerLineFillers() {
                     <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-bold text-ink">Ready-to-write paragraphs</h3><button type="button" onClick={() => doCopy(expansion.paragraphs.join('\n\n'), 'Ready-to-write paragraphs copied')} className="btn-secondary inline-flex items-center gap-2 text-xs"><Copy size={13} />Copy paragraphs</button></div>
                     {expansion.paragraphs.map((paragraph, index) => <p key={index} className="mt-3 text-sm leading-7 text-ink">{paragraph}</p>)}
                   </section>}
-                  {item.diagramRefs.length > 0 && <div className="mt-4 rounded-xl border border-line bg-panel p-3 text-sm"><p className="font-semibold text-ink">Diagram support is recorded for this answer.</p><button type="button" onClick={() => go('/visual-structural-answers')} className="mt-2 text-brand underline underline-offset-4">Open Visual Structural Answers to review the mapped diagram and structure</button></div>}
+                  {item.diagramRefs.length > 0 && <div className="mt-4 rounded-xl border border-line bg-panel p-3 text-sm"><p className="font-semibold text-ink">Mapped diagram support: {item.diagramRefs.join(', ')}</p><button type="button" onClick={() => go('/visual-structural-answers')} className="mt-2 text-brand underline underline-offset-4">Open Visual Structural Answers to review the mapped diagram and structure</button></div>}
                 </>}
                 <div className="mt-4 rounded-xl border border-line bg-panel p-3 text-xs leading-5 text-mute">
                   <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-ink">Academic source and review</strong><SourceStatus item={item} /></div>
                   <p className="mt-1">{item.sourceTitle}</p>
-                  <p>Paper question: {item.questionRef || 'Not recorded'} · Original marks: {item.originalMarks ?? 'Not recorded'}</p>
+                  <p>Paper question: {item.questionRef || 'Not recorded'} · Original marks: {item.originalMarks ?? 'Not recorded'}</p><p>Question-text check: {item.sourceVerificationStatus.replace(/-/g, ' ')} · Answer review: {item.reviewStatus.replace(/-/g, ' ')}</p>
                   {item.notesPageRefs.length > 0 && <p>Notes PDF viewer pages: {item.notesPageRefs.join(', ')}</p>}
                   {item.sourceSupportStatus === 'gap' && <p className="mt-1 text-amber-600 dark:text-amber-300">This topic is not explained in the body of the supplied notes. The existing answer is supplementary and must not be attributed to the notes.</p>}
                   {item.sourceSupportStatus === 'partial' && <p className="mt-1">The supplied notes provide partial coverage; supplementary detail is not presented as notes-derived.</p>}
