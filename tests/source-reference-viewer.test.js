@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { getPdfViewerUrl, normalizePdfReferences } from '../src/lib/sourceReference.js';
+import { getAnswerSourceReferences, getCoreAnswerSourceReferences } from '../src/data/answerSourceReferences.js';
 
 test('normalizes one verified repository PDF and retains its page', () => {
   const refs = normalizePdfReferences([{ title: 'Module 2', repositoryPath: 'resources/notes/module-2/Module 2.pdf', page: 12 }]);
@@ -46,4 +47,60 @@ test('service worker caches iframe PDF navigations as runtime assets for offline
   assert.match(worker, /request\.mode === 'navigate' && request\.destination !== 'iframe'/);
   assert.match(worker, /const cached = await cache\.match\(request\)/);
   assert.match(worker, /await cache\.put\(request, response\.clone\(\)\)/);
+});
+
+test('maps core answers to their catalogued module PDF without inventing a page', () => {
+  const refs = getCoreAnswerSourceReferences({
+    module: 3,
+    answer: { source: { doc: 'Module 3 notes (original DOCX)', refs: ['Module 3 – Q7'] } },
+  });
+  assert.equal(refs.length, 1);
+  assert.equal(refs[0].repositoryPath, 'resources/notes/module-3/BCV755B Module 3.pdf');
+  assert.equal(refs[0].module, 3);
+  assert.equal(refs[0].page, null);
+  assert.match(refs[0].description, /exact PDF page have not been independently verified/);
+});
+
+test('maps recorded solved-bank source pages to the original question-bank PDF', () => {
+  const refs = getAnswerSourceReferences({
+    module: 2,
+    sourcePages: [1, 2],
+    sourceQuestionId: 'studocu-m2-q01',
+    examRefs: ['MQP 2021'],
+  });
+  assert.equal(refs.length, 3);
+  assert.equal(refs[0].repositoryPath, 'resources/notes/module-2/BCV755B Module 2.pdf');
+  assert.equal(refs[0].page, null);
+  assert.equal(refs[1].repositoryPath, 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf');
+  assert.equal(refs[1].page, 1);
+  assert.equal(refs[2].page, 2);
+});
+
+test('links paper-derived answers to their original paper without borrowing notes pages', () => {
+  const refs = getAnswerSourceReferences({
+    module: 4,
+    source: {
+      title: 'June / July 2026 paper',
+      file: 'resources/question-papers/June-July 2026.pdf',
+    },
+    sourceQuestionId: 'Q7(a)',
+    sourcePages: [8],
+  });
+  assert.equal(refs.length, 3);
+  assert.equal(refs[1].repositoryPath, 'resources/[studocu.com] - CNR BCV755B Question Bank.pdf');
+  assert.equal(refs[1].page, 8);
+  assert.equal(refs[2].repositoryPath, 'resources/question-papers/June-July 2026.pdf');
+  assert.equal(refs[2].page, null);
+});
+
+test('wires source comparison into core, five-mark and solved-question answer pages', async () => {
+  const [core, five, solved] = await Promise.all([
+    readFile(new URL('../src/pages/Answer.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/FiveMarkAnswers.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/SolvedQuestionBank.jsx', import.meta.url), 'utf8'),
+  ]);
+  assert.match(core, /getCoreAnswerSourceReferences\(q\)/);
+  assert.match(five, /getAnswerSourceReferences\(/);
+  assert.match(solved, /sourcePages:\s*question\.sourcePages/);
+  assert.equal([core, five, solved].every((source) => source.includes('SourceReferenceViewer')), true);
 });

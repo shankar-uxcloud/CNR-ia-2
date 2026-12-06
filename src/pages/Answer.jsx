@@ -16,6 +16,7 @@ import UniversalAnswerNavigation from '../components/UniversalAnswerNavigation';
 import { createStructuredSections } from '../lib/answerPresentation';
 import ModulePhoto from '../components/ModulePhoto';
 import SourceReferenceViewer from '../components/SourceReferenceViewer';
+import { getCoreAnswerSourceReferences } from '../data/answerSourceReferences';
 import { IconBtn, ModuleBadge, StatusChip, Empty, modColor } from '../components/ui';
 
 function Section({ s, open, toggle }) {
@@ -237,7 +238,7 @@ export default function Answer({ id }) {
             <>
             <UniversalAnswerNavigation contentId={`core-answer-${id}`} />
             <SourceReferenceViewer
-              references={q.answer.source.pdfReferences || (q.answer.source.repositoryPath ? [q.answer.source] : [])}
+              references={getCoreAnswerSourceReferences(q)}
               sourceInfo={q.answer.source}
             >
               <div className="reading mt-8"><div id={`core-answer-${id}`}>
