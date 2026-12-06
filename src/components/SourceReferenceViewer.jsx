@@ -17,7 +17,7 @@ function SourceUnavailable({ sourceInfo }) {
   );
 }
 
-export default function SourceReferenceViewer({ references = [], sourceInfo = {}, module }) {
+export default function SourceReferenceViewer({ references = [], sourceInfo = {}, children }) {
   const sources = useMemo(() => normalizePdfReferences(references), [references]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [page, setPage] = useState(1);
@@ -76,11 +76,8 @@ export default function SourceReferenceViewer({ references = [], sourceInfo = {}
             <h3 className="text-sm font-bold text-ink">Study answer</h3>
             <span className="rounded-md bg-brand/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-brand">Current answer</span>
           </div>
-          <div className="max-h-[72vh] min-h-[260px] overflow-y-auto rounded-xl border border-line bg-sunk p-4 text-sm leading-relaxed text-ink">
-            <p className="font-semibold">{sourceInfo.doc || 'Source details'}</p>
-            {(sourceInfo.refs || []).map((reference) => <p key={reference} className="mt-2 text-mute">{reference}</p>)}
-            {(sourceInfo.extra || []).map((reference) => <p key={reference} className="mt-2 text-mute">{reference}</p>)}
-            <p className="mt-4 text-xs text-mute">The complete answer remains in the page above. Use this panel to keep source details visible while reviewing the PDF.</p>
+          <div className="max-h-[78vh] min-h-[320px] overflow-y-auto rounded-xl border border-line bg-sunk p-4 text-sm leading-relaxed text-ink">
+            {children}
           </div>
         </div>
 
