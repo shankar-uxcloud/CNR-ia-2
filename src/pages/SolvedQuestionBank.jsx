@@ -11,6 +11,8 @@ import { StructuredSectionCard } from '../components/AnswerPresentation';
 import QuestionConceptMap from '../components/QuestionConceptMap';
 import { Blocks } from '../components/Blocks';
 import { useStudy } from '../lib/study';
+import SourceReferenceViewer from '../components/SourceReferenceViewer';
+import { getAnswerSourceReferences } from '../data/answerSourceReferences';
 
 
 const EXISTING_ANSWERS = new Map(FIVE_MARK_PAPER_ANSWERS.map((item) => [item.id, item]));
@@ -60,6 +62,20 @@ function SolvedBankPresentationSwitch({ value, onChange }) {
 function AnswerBody({ question, presentation }) {
   const data = useMemo(() => makeSections(question), [question]);
   return (
+    <SourceReferenceViewer
+      references={getAnswerSourceReferences({
+        module: question.module,
+        source: {},
+        sourceQuestionId: question.id,
+        sourcePages: question.sourcePages || [],
+        examRefs: question.examRefs || [],
+      })}
+      sourceInfo={{
+        doc: 'Module ' + question.module + ' study notes',
+        refs: question.examRefs || [],
+        extra: ['Original question-bank source pages: ' + (question.sourcePages || []).join(', ')],
+      }}
+    >
     <div className="space-y-4">
       {presentation !== 'diagrammatic' && data.intro && <p className="text-[15px] leading-8 text-ink">{data.intro}</p>}
       {presentation === 'original' && data.sections.map((section) => (
@@ -88,6 +104,7 @@ function AnswerBody({ question, presentation }) {
           'Answer content: requires additional academic review.'}
       </div>
     </div>
+    </SourceReferenceViewer>
   );
 }
 
