@@ -9,9 +9,9 @@ const MODULES = {
 };
 
 const clean = (value = '') => String(value)
-  .replace(/\\*\\*/g, '')
+  .replace(/\*\*/g, '')
   .replace(/\\`/g, '')
-  .replace(/\\s+/g, ' ')
+  .replace(/\s+/g, ' ')
   .trim();
 
 function blockLines(block) {
@@ -26,7 +26,7 @@ function blockLines(block) {
   if (block.type === 'diagram') return [];
   if (block.type === 'note' || block.type === 'p' || block.type === 'paragraph') {
     const text = clean(block.text || block.caption);
-    return text ? text.match(/[^.!?]+[.!?]?(?:\\s|$)/g)?.map((line) => line.trim()).filter(Boolean) || [text] : [];
+    return text ? text.match(/[^.!?]+[.!?]?(?:\s|$)/g)?.map((line) => line.trim()).filter(Boolean) || [text] : [];
   }
   return [clean(block.text || block.caption)].filter(Boolean);
 }
