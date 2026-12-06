@@ -113,7 +113,7 @@ export default function SourceReferenceViewer({ references = [], sourceInfo = {}
                 <iframe key={viewerUrl} title={`PDF source: ${activeSource.title}`} src={viewerUrl} loading="lazy" className="h-full w-full border-0" />
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-mute">
-                {activeSource.page ? `Verified source page: ${activeSource.page}.` : 'No exact source page is recorded; use the page control to inspect the document.'}
+                {activeSource.page ? `Recorded source page: ${activeSource.page}.` : 'No exact source page is recorded; use the page control to inspect the document.'}
                 {' '}Page highlighting depends on the browser PDF viewer and is not available consistently across browsers.
               </p>
             </>
