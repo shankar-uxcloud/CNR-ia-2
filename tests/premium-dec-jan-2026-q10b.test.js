@@ -18,6 +18,8 @@ test('Q10(b) has a dedicated route and solved-answer navigation entry', () => {
 test('Q10(b) preserves the exact question, numbering and 10-mark total', () => {
   assert.ok(page.includes('What are the global efforts in conservation of biodiversity? 10m'));
   assert.match(page, /Question 10\(b\)/);
+  assert.match(page, /MODULE 05 · BIODIVERSITY/);
+  assert.match(page, /Module 5 — Biodiversity/);
   assert.match(page, /10 MARKS/);
   assert.match(page, /listing these global efforts with years/);
 });
@@ -56,7 +58,7 @@ test('official source links and source limitations are disclosed', () => {
   for (const domain of ['cbd.int','cms.int','cites.org','fao.org/plant-treaty','ramsar.org','whc.unesco.org','ippc.int','iwc.int']) {
     assert.ok(page.includes(domain), `Missing source: ${domain}`);
   }
-  assert.match(page, /Module 4 notes were not attached/);
+  assert.match(page, /Module 5 notes were not attached/);
 });
 
 test('styles include responsive grids and reduced-motion support', () => {
