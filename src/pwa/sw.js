@@ -55,7 +55,9 @@ self.addEventListener('fetch', (event) => {
 
   // HTML and executable assets must prefer the network so a deployment cannot
   // leave users running a stale application bundle from an older release.
-  const isAppShell = request.mode === 'navigate';
+  // PDF documents opened in an iframe must use the normal runtime asset cache,
+  // not the app-shell cache key (index.html), so they remain available offline.
+  const isAppShell = request.mode === 'navigate' && request.destination !== 'iframe';
   const isExecutableAsset = request.destination === 'script' || request.destination === 'style';
 
   if (isAppShell || isExecutableAsset) {
