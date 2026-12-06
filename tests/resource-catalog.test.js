@@ -5,10 +5,10 @@ import { resolve } from 'node:path';
 import { DRIVE_RESOURCES, RESOURCE_CATEGORIES } from '../src/data/resourceCatalog.js';
 
 test('catalogue registers every supported repository resource', () => {
-  assert.equal(DRIVE_RESOURCES.length, 22);
+  assert.equal(DRIVE_RESOURCES.length, 23);
   assert.equal(DRIVE_RESOURCES.filter((item) => item.fileType === 'pptx').length, 5);
   assert.equal(DRIVE_RESOURCES.filter((item) => item.fileType === 'docx').length, 1);
-  assert.equal(DRIVE_RESOURCES.filter((item) => !item.fileType || item.fileType === 'pdf').length, 16);
+  assert.equal(DRIVE_RESOURCES.filter((item) => !item.fileType || item.fileType === 'pdf').length, 17);
   assert.ok(RESOURCE_CATEGORIES.some((category) => category.id === 'presentations'));
 });
 
