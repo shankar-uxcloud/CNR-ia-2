@@ -24,7 +24,7 @@ test('supports multiple references and ignores invalid or external paths', () =>
 test('handles missing page metadata without inventing a page', () => {
   const [ref] = normalizePdfReferences([{ repositoryPath: 'resources/notes/module-1/one.pdf' }]);
   assert.equal(ref.page, null);
-  assert.match(getPdfViewerUrl(ref, { baseUrl: '/CNR-ia-2/', baseURI: 'https://example.test/' }), /#page=1&zoom=page-width$/);
+  assert.match(getPdfViewerUrl(ref, { fitWidth: true, baseUrl: '/CNR-ia-2/', baseURI: 'https://example.test/' }), /#page=1&zoom=page-width$/);
 });
 
 test('builds GitHub Pages-safe page, zoom and fit-width URLs', () => {
