@@ -240,7 +240,7 @@ export default function Answer({ id }) {
               references={q.answer.source.pdfReferences || (q.answer.source.repositoryPath ? [q.answer.source] : [])}
               sourceInfo={q.answer.source}
             >
-              <div className="reading mt-8" id={`core-answer-${id}`}>
+              <div className="reading mt-8"><div id={`core-answer-${id}`}>
                 {presentationMode === 'original'
                   ? sections.map((s) => <Section key={s.id} s={s} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)
                   : structuredSections.map((s) => <StructuredSection key={s.id} s={s} number={s.structuredNumber} open={!!open[s.id]} toggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />)}
@@ -251,7 +251,7 @@ export default function Answer({ id }) {
                   {q.answer.source.extra && <p className="mt-1"><b>Also used:</b> {q.answer.source.extra.join(' · ')}</p>}
                   <p className="mt-2 text-mute">The 2-mark and 5-mark versions are concise study formats based on the corresponding topic notes; the detailed source references shown here belong to the full answer for this question. Diagrams in the full answer are drawn from the notes’ descriptions. This is exam preparation material and does not guarantee marks.</p>
                 </aside>
-              </div>
+              </div></div>
             </SourceReferenceViewer>
             </>
           )}
