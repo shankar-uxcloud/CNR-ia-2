@@ -16,6 +16,7 @@ const Answer = lazy(() => import('./pages/Answer'));
 const Revision = lazy(() => import('./pages/Revision'));
 const Practice = lazy(() => import('./pages/Practice'));
 const FiveMarkAnswers = lazy(() => import('./pages/FiveMarkAnswers'));
+const AnswerLineFillers = lazy(() => import('./pages/AnswerLineFillers'));
 const Internals = lazy(() => import('./pages/Internals'));
 const IA1 = lazy(() => import('./pages/IA1'));
 const Quiz = lazy(() => import('./pages/Quiz'));
@@ -104,6 +105,7 @@ function Router({ path }) {
   if (path === '/revision') return <Revision />;
   if (path === '/practice') return <Practice />;
   if (path === '/five-mark-answers') return <FiveMarkAnswers />;
+  if (path === '/answer-line-fillers') return <AnswerLineFillers />;
   if (path === '/internals') return <Internals />;
   if (path === '/internals/ia-1') return <IA1 />;
   if (path === '/quiz') return <Quiz />;
