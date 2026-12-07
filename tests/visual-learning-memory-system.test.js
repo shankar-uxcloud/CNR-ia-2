@@ -167,5 +167,5 @@ test('mind map zoom state is declared and referenced consistently', () => {
   assert.match(page, /const \[mapZoom, setMapZoom\] = useState\(1\)/);
   assert.match(page, /zoom=\{mapZoom\}/);
   assert.match(page, /setMapZoom\(\.75\)/);
-  assert.doesNotMatch(page, /\bmapZoom\b(?![\s\S]*const \[mapZoom, setMapZoom\])/);
+  assert.equal((page.match(/const \[mapZoom, setMapZoom\] = useState\(1\)/g) || []).length, 1);
 });
