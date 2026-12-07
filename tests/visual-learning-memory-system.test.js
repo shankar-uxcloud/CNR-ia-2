@@ -150,3 +150,22 @@ test('Visual Learning Studio exposes the same complete 180-entry question collec
   assert.match(visualStudio, /<Blocks blocks=/);
   assert.match(visualStudio, /70 five-mark paper-derived records intentionally repeat/);
 });
+
+test('diagram viewer and drawing practice stay bounded by their responsive cards', () => {
+  assert.match(page, /grid min-w-0 gap-4 lg:grid-cols-\[minmax\(0,260px\)_minmax\(0,1fr\)\]/);
+  assert.match(page, /overflow-x-hidden overflow-y-auto/);
+  assert.match(page, /max-h-\[min\(72vh,760px\)\].*overflow-auto/);
+  assert.match(page, /width:\`\$\{diagramZoom\*100\}%\`/);
+  assert.match(page, /max-w-full rounded-xl border border-dashed border-line bg-white touch-none/);
+  assert.match(page, /aspectRatio: '24 \/ 13'/);
+  assert.match(page, /getBoundingClientRect\(\)/);
+  assert.match(page, /canvasRef\.current\.width \/ rect\.width/);
+  assert.match(page, /localStorage\.setItem\(key/);
+});
+
+test('mind map zoom state is declared and referenced consistently', () => {
+  assert.match(page, /const \[mapZoom, setMapZoom\] = useState\(1\)/);
+  assert.match(page, /zoom=\{mapZoom\}/);
+  assert.match(page, /setMapZoom\(\.75\)/);
+  assert.equal((page.match(/const \[mapZoom, setMapZoom\] = useState\(1\)/g) || []).length, 1);
+});
