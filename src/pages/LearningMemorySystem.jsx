@@ -6,6 +6,64 @@ import { FIVE_MARK_MODULE_1_ANSWERS, FIVE_MARK_MODULE_2_ANSWERS, FIVE_MARK_MODUL
 import { DIAGRAMS } from '../diagrams';
 import DiagramFrame from '../components/DiagramFrame';
 import { Blocks } from '../components/Blocks';
+import { FIVE_MARK_SOURCE_QUESTIONS } from '../data/fiveMarkQuestionSources';
+import { IA1_META, IA1_QUESTIONS } from '../data/internals/ia1';
+import { IA2_METADATA, IA2_QUESTIONS } from '../data/internals/ia2';
+
+const QUESTION_LIBRARY_GROUPS = [
+  {
+    id: 'dec-jan-2026',
+    title: 'December 2025 / January 2026',
+    description: 'Original BCV755B university question paper · Q1–Q10 in paper order',
+    route: '/dec-jan-2026',
+    records: FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('December 2025 / January 2026')),
+  },
+  {
+    id: 'june-july-2026',
+    title: 'June / July 2026',
+    description: 'Original BCV755B university question paper · Q1–Q10 in paper order',
+    route: '/question-papers/june-july-2026-solved',
+    records: FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('June / July 2026')),
+  },
+  {
+    id: '21cv654',
+    title: '21CV654 Model Question Paper',
+    description: 'Supplementary model paper · Q1–Q10, all original subparts and marks retained',
+    route: '/model-paper-21cv654',
+    records: FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('21CV654')),
+  },
+  {
+    id: 'core-study-bank',
+    title: 'Core Module Answer Bank',
+    description: 'Existing ten-mark core answers, kept in their registered bank order',
+    route: '/questions',
+    records: QUESTIONS.map((item) => ({
+      id: item.id, sourceQuestionId: item.code, question: item.question, module: item.module,
+      originalMarks: item.marks, title: item.title, route: '/q/' + item.id, kind: 'core',
+    })),
+  },
+  {
+    id: 'ia-1',
+    title: IA1_META.assessment + ' · BCV755B',
+    description: 'Internal Assessment 1 · original question grouping and subpart order',
+    route: '/internals/ia-1',
+    records: IA1_QUESTIONS.map((item) => ({
+      id: item.id, sourceQuestionId: item.label, question: item.question, module: item.module,
+      originalMarks: item.marks, title: item.topic, route: '/internals/ia-1', kind: 'ia',
+    })),
+  },
+  {
+    id: 'ia-2',
+    title: 'Internal Assessment 2 · BCV755B',
+    description: IA2_METADATA.dateLabel + ' · original question and subpart order',
+    route: '/internals/ia-2',
+    records: IA2_QUESTIONS.map((item) => ({
+      id: item.id, sourceQuestionId: 'Q' + item.questionNo + '(' + item.subquestion + ')',
+      question: item.text, module: item.module, originalMarks: item.originalMarks,
+      title: item.topicTags.join(' · '), route: '/internals/ia-2', kind: 'ia',
+    })),
+  },
+];
 
 const MEMORY_KEY = 'cnr-learning-memory-v1';
 const INTERVALS = [1, 3, 7, 14];
@@ -216,6 +274,9 @@ export default function LearningMemorySystem() {
   const [revealed, setRevealed] = useState(false);
   const [memory, setMemory] = useState(safeRead);
   const [answerSearch, setAnswerSearch] = useState('');
+  const [librarySearch, setLibrarySearch] = useState('');
+  const [librarySource, setLibrarySource] = useState('all');
+  const [libraryModule, setLibraryModule] = useState('all');
   const activeModule = CNR_MODULES.find((item) => item.number === moduleNo) || CNR_MODULES[0];
   const activeQuestion = QUESTIONS.find((item) => item.id === answerId) || QUESTIONS[0];
   const outline = useMemo(() => answerOutline(activeQuestion), [activeQuestion]);
@@ -250,7 +311,7 @@ export default function LearningMemorySystem() {
     const url = URL.createObjectURL(blob); const anchor = document.createElement('a');
     anchor.href = url; anchor.download = `cnr-${diagramId}.svg`; anchor.click(); URL.revokeObjectURL(url);
   };
-  const tabItems = [['mindmaps','Visual Mind Maps'],['diagrams','Diagram Learning Studio'],['relationships','Question Relationship Explorer'],['memory','Answer Memory Builder'],['queue','Revision Queue']];
+  const tabItems = [['mindmaps','Visual Mind Maps'],['diagrams','Diagram Learning Studio'],['relationships','Question Relationship Explorer'],['library','Complete Q&A Library'],['memory','Answer Memory Builder'],['queue','Revision Queue']];
   return <main className="mx-auto max-w-7xl px-4 py-7 sm:px-7 sm:py-9">
     <p className="eyebrow">BCV755B · visual learning and retrieval practice</p>
     <div className="flex flex-wrap items-end justify-between gap-3"><div><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Visual Learning & Memory</h1><p className="mt-2 max-w-3xl text-sm text-mute">Four connected study tools built from the existing syllabus, answer banks and registered SVG diagrams. Progress is stored locally on this device.</p></div><span className="chip">No login · Offline-ready assets</span></div>
@@ -290,6 +351,32 @@ export default function LearningMemorySystem() {
       {graphView==='list'&&<div className="grid gap-3 md:grid-cols-2">{graphEdges.map((edge,index)=><article key={edge.a+edge.b} className={selectedRelationship===index?'card border-brand p-4':'card p-4'}><div className="flex items-center justify-between gap-2"><span className="eyebrow">Module {edge.module} · {edge.type.replaceAll('-',' ')}</span><button className="text-xs text-brand" onClick={()=>setSelectedRelationship(index)} aria-pressed={selectedRelationship===index}>Highlight</button></div><div className="mt-3 flex items-center gap-2"><span className="rounded-lg bg-sunk p-2 text-sm font-semibold">{edge.a}</span><ArrowRight size={16} className="shrink-0 text-brand"/><span className="rounded-lg bg-sunk p-2 text-sm font-semibold">{edge.b}</span></div><p className="mt-3 text-sm leading-6 text-mute">{edge.reason}</p><div className="mt-3 flex flex-wrap gap-2">{QUESTIONS.filter((question)=>question.module===edge.module).map((question)=><a key={question.id} href={`#/q/${question.id}`} className="text-xs font-semibold text-brand hover:underline">{question.code} · {question.title}</a>)}</div></article>)}</div>}
       {!graphEdges.length&&<div className="card p-8 text-center text-sm text-mute">No verified relationships match these filters.</div>}
       {graphView==='graph'&&<p className="text-xs text-mute">Select a concept to highlight its connection. Question nodes open the existing answer page. Switch to Accessible list for the full keyboard and screen-reader friendly relationship details.</p>}
+    </section>}
+
+    {tab==='library' && <section className="mt-5 space-y-4">
+      <div className="card p-4 sm:p-5">
+        <p className="eyebrow">Complete source-ordered question index</p>
+        <h2 className="mt-1 text-xl font-bold">Every question. Its original paper. Its existing answer.</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-mute">Browse the existing website collections without changing their wording, marks, answer content or source identity. Paper subquestions stay in their original Q-number order; IA alternatives and repeated model-paper questions remain separate.</p>
+        <div className="mt-4 grid gap-3 md:grid-cols-[1fr_220px_170px]">
+          <label className="relative"><Search size={16} className="absolute left-3 top-3 text-mute"/><input value={librarySearch} onChange={(e)=>setLibrarySearch(e.target.value)} placeholder="Search every question or topic…" className="h-11 w-full rounded-xl border border-line bg-sunk pl-9 pr-3 text-sm"/></label>
+          <select aria-label="Filter question collection" value={librarySource} onChange={(e)=>setLibrarySource(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All collections</option>{QUESTION_LIBRARY_GROUPS.map((group)=><option key={group.id} value={group.id}>{group.title}</option>)}</select>
+          <select aria-label="Filter questions by module" value={libraryModule} onChange={(e)=>setLibraryModule(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All modules</option>{CNR_MODULES.map((item)=><option key={item.number} value={item.number}>Module {item.number}</option>)}</select>
+        </div>
+      </div>
+      {QUESTION_LIBRARY_GROUPS.filter((group)=>librarySource==='all'||group.id===librarySource).map((group)=>{
+        const records=group.records.filter((record)=>(libraryModule==='all'||String(record.module)===libraryModule)&&(!librarySearch||[record.sourceQuestionId,record.question,record.title,record.topic,record.id].filter(Boolean).join(' ').toLowerCase().includes(librarySearch.toLowerCase())));
+        if(!records.length)return null;
+        return <section key={group.id} className="card overflow-hidden">
+          <div className="border-b border-line p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="text-lg font-bold">{group.title}</h3><p className="mt-1 text-sm text-mute">{group.description}</p></div><span className="chip">{records.length} questions shown</span></div><a href={'#'+group.route} className="mt-3 inline-flex text-sm font-semibold text-brand hover:underline">Open original collection and full answers <ArrowRight size={14}/></a></div>
+          <ol className="divide-y divide-line">
+            {records.map((record,index)=><li key={record.id} className="p-4 sm:px-5">
+              <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className="eyebrow">{record.sourceQuestionId || record.id}</span><span className="text-xs text-mute">Module {record.module}</span>{record.originalMarks!=null&&<span className="text-xs text-mute">{record.originalMarks} original marks</span>}{record.conceptGroup&&<span className="text-xs text-mute">Related topic group</span>}</div><p className="mt-2 text-sm font-medium leading-6">{record.question}</p>{record.source?.category==='supplementary-model-paper'&&<p className="mt-1 text-xs text-mute">Supplementary model-paper source · not an official university-paper collection</p>}{record.repeatGroup&&<p className="mt-1 text-xs font-semibold text-brand">Repeated in the original paper · retained as a separate record</p>}</div><a href={'#'+(record.route||group.route)} className="btn-ghost shrink-0">Open answer <ArrowRight size={14}/></a></div>
+            </li>)}
+          </ol>
+        </section>;
+      })}
+      <div className="card p-4"><p className="text-sm text-mute">Coverage is drawn from the repository's structured source register: 70 paper-derived subquestions across the three paper collections, plus the separately maintained core answer bank and IA-1 / IA-2 records. The five-mark answer bank remains available through its original page and source-specific answer records.</p><a href="#/five-mark-answers" className="mt-2 inline-flex text-sm font-semibold text-brand hover:underline">Open complete five-mark answer bank <ArrowRight size={14}/></a></div>
     </section>}
 
     {tab==='memory' && <section className="mt-5 space-y-4">
