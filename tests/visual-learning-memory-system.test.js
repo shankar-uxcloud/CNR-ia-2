@@ -120,3 +120,33 @@ test('complete question library preserves all source collections and original se
   assert.match(page, /Open answer/);
   assert.match(page, /Open complete five-mark answer bank/);
 });
+
+test('Visual Learning Studio exposes the same complete 180-entry question collection', () => {
+  const visualStudio = read('src/pages/VisualStudio.jsx');
+  for (const source of [
+    'FIVE_MARK_SOURCE_QUESTIONS',
+    'FIVE_MARK_PAPER_BANK',
+    'FIVE_MARK_BANK',
+    'IA1_QUESTIONS',
+    'IA2_QUESTIONS',
+    'QUESTIONS',
+  ]) assert.match(visualStudio, new RegExp(source));
+  for (const group of [
+    'dec-jan-2026',
+    'june-july-2026',
+    '21cv654',
+    'core',
+    'ia-1',
+    'ia-2',
+    'five-mark-bank',
+  ]) assert.match(visualStudio, new RegExp("id: '" + group + "'"));
+  assert.match(visualStudio, /VISUAL_STUDIO_QUESTION_RECORDS = VISUAL_STUDIO_QUESTION_GROUPS\.flatMap/);
+  assert.match(visualStudio, /All 180 Questions & Answers/);
+  assert.match(visualStudio, /librarySearch/);
+  assert.match(visualStudio, /libraryGroup/);
+  assert.match(visualStudio, /Open answer \/ source/);
+  assert.match(visualStudio, /answerSections: item\.answer/);
+  assert.match(visualStudio, /Read existing answer/);
+  assert.match(visualStudio, /<Blocks blocks=/);
+  assert.match(visualStudio, /70 five-mark paper-derived records intentionally repeat/);
+});
