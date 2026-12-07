@@ -1,0 +1,297 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, Brain, Check, ChevronDown, ChevronRight, CircleHelp, Download, Eye, EyeOff, Maximize2, Minus, Plus, Printer, RotateCcw, Search, Undo2, Redo2, X } from 'lucide-react';
+import { CNR_MODULES, getModuleDiagrams } from '../data/cnrAcademic';
+import { QUESTIONS } from '../data/questions';
+import { FIVE_MARK_MODULE_1_ANSWERS, FIVE_MARK_MODULE_2_ANSWERS, FIVE_MARK_MODULE_3_ANSWERS, FIVE_MARK_MODULE_4_ANSWERS, FIVE_MARK_MODULE_5_ANSWERS } from '../data/answers5';
+import { DIAGRAMS } from '../diagrams';
+import DiagramFrame from '../components/DiagramFrame';
+import { Blocks } from '../components/Blocks';
+
+const MEMORY_KEY = 'cnr-learning-memory-v1';
+const INTERVALS = [1, 3, 7, 14];
+const RELATIONSHIPS = [
+  { a: 'Deforestation', b: 'Impact of soil degradation on agriculture and food security', type: 'cause-effect', reason: 'The Module 1 syllabus places deforestation and land-use change alongside soil degradation and its effects on agriculture and food security.', module: 1 },
+  { a: 'Effect of land use changes', b: 'Soil health', type: 'related-concept', reason: 'Both are explicitly grouped in the Module 1 land and soil syllabus.', module: 1 },
+  { a: 'Need for soil conservation', b: 'Sustainable land use planning', type: 'problem-solution', reason: 'The Module 1 syllabus connects the need for soil conservation with sustainable land-use planning.', module: 1 },
+  { a: 'Ground water and its potential in India', b: 'Sea water ingress, problems and solutions', type: 'cause-effect', reason: 'Both topics are explicitly included in the Module 2 groundwater syllabus.', module: 2 },
+  { a: 'Water deficit and water surplus basins in India', b: 'Equitable distribution', type: 'problem-solution', reason: 'The Module 2 syllabus places basin imbalance and equitable distribution in the same water-resource planning unit.', module: 2 },
+  { a: 'Inter-basin water transfers', b: 'Interlinking of rivers: Himalayan component', type: 'related-process', reason: 'The Module 2 syllabus identifies inter-basin transfers and the Himalayan and peninsular river-linking components.', module: 2 },
+  { a: 'Sources and classification of air pollutants', b: 'Control of air pollution by equipment', type: 'problem-solution', reason: 'The Module 3 syllabus covers pollutant sources and classification together with pollution-control equipment.', module: 3 },
+  { a: 'Effects of air pollution on human health', b: 'Air Quality Index', type: 'related-concept', reason: 'Both are explicit Module 3 air-quality and pollution topics.', module: 3 },
+  { a: 'Threats to biodiversity', b: 'Conservation of biodiversity', type: 'problem-solution', reason: 'The Module 4 syllabus covers biodiversity threats and conservation approaches as connected syllabus topics.', module: 4 },
+  { a: 'Habitat loss', b: 'Ecological restoration', type: 'problem-solution', reason: 'The Module 4 syllabus includes habitat loss and ecological restoration in the biodiversity unit.', module: 4 },
+  { a: 'Concept of global warming', b: 'Effects on biodiversity', type: 'cause-effect', reason: 'The Module 5 syllabus explicitly includes global warming and climate-change effects on biodiversity.', module: 5 },
+  { a: 'EIA regulations in India', b: 'Projects needing environmental clearance under EIA notifications', type: 'related-process', reason: 'Both topics are explicitly listed in the Module 5 EIA syllabus.', module: 5 },
+];
+
+const safeRead = () => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(MEMORY_KEY) || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch { return {}; }
+};
+const dateKey = (date = new Date()) => {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const addDays = (date, days) => {
+  const d = new Date(`${date}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return dateKey(d);
+};
+const collectBlocks = (sections = []) => sections.flatMap((section) => [
+  ...(section.blocks || []),
+  ...(section.subsections || []).flatMap((sub) => sub.blocks || []),
+]);
+const blockText = (block) => {
+  if (!block) return '';
+  if (block.type === 'p') return block.text || '';
+  if (block.type === 'list') return (block.items || []).join(' ');
+  if (block.type === 'table') return [...(block.head || []), ...(block.rows || []).flat()].join(' ');
+  if (block.type === 'diagram') return block.caption || DIAGRAMS[block.id]?.title || '';
+  return [block.title, block.text, ...(block.lines || [])].filter(Boolean).join(' ');
+};
+const answerOutline = (question) => (question?.answer?.sections || []).map((section) => ({
+  title: section.title,
+  points: collectBlocks([section]).map(blockText).filter(Boolean),
+  diagrams: collectBlocks([section]).filter((block) => block.type === 'diagram').map((block) => block.id),
+}));
+const getFiveMarkDiagramEntries = () => {
+  const groups = [FIVE_MARK_MODULE_1_ANSWERS, FIVE_MARK_MODULE_2_ANSWERS, FIVE_MARK_MODULE_3_ANSWERS, FIVE_MARK_MODULE_4_ANSWERS, FIVE_MARK_MODULE_5_ANSWERS];
+  return groups.flatMap((answers, index) => answers.flatMap((answer) => (answer.answer || []).flatMap((section) =>
+    collectBlocks([section]).filter((block) => block.type === 'diagram').map((block) => ({
+      id: block.id, caption: block.caption, module: index + 1, answerId: answer.id, title: DIAGRAMS[block.id]?.title || block.id,
+    })),
+  )));
+};
+const DIAGRAM_ENTRIES = (() => {
+  const core = CNR_MODULES.flatMap((module) => getModuleDiagrams(module.number).map((diagram) => ({
+    id: diagram.id, caption: diagram.caption, module: module.number, questionId: diagram.questionId,
+    title: DIAGRAMS[diagram.id]?.title || diagram.id, questionTitle: diagram.questionTitle,
+  })));
+  const seen = new Set(core.map((item) => `${item.module}:${item.id}`));
+  const extras = getFiveMarkDiagramEntries().filter((item) => {
+    const key = `${item.module}:${item.id}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...core, ...extras].filter((item) => DIAGRAMS[item.id]);
+})();
+
+function SyllabusMap({ module, selected, onSelect, expanded, setExpanded, quick, zoom }) {
+  const topics = module.topics;
+  const visible = quick ? topics.slice(0, 6) : expanded ? topics : topics.slice(0, 8);
+  const height = Math.max(470, 190 + Math.ceil(visible.length / 2) * 112);
+  return <div className="overflow-auto rounded-2xl border border-line bg-sunk p-2 sm:p-4">
+    <svg style={{ transform: "scale(" + zoom + ")", transformOrigin: "top left" }} viewBox={`0 0 1000 ${height}`} role="img" aria-label={`Syllabus mind map for Module ${module.number}: ${module.title}`} className="h-auto min-w-[700px] w-full">
+      <path d={`M500 105 V145 H250 V170 M500 145 H750 V170 M250 145 V${height - 28} M750 145 V${height - 28}`} fill="none" stroke="currentColor" strokeOpacity=".28" strokeWidth="2"/>
+      <rect x="310" y="18" width="380" height="88" rx="20" fill="var(--panel, #10243b)" stroke="#22c5d9" strokeWidth="2"/>
+      <text x="500" y="49" textAnchor="middle" fill="#22c5d9" fontSize="13" fontWeight="700">MODULE {module.number} · BCV755B</text>
+      <text x="500" y="77" textAnchor="middle" fill="currentColor" fontSize="21" fontWeight="800">{module.title}</text>
+      {visible.map((topic, index) => {
+        const col = index % 2;
+        const row = Math.floor(index / 2);
+        const x = col === 0 ? 42 : 542;
+        const y = 170 + row * 112;
+        const active = selected === topic;
+        return <g key={topic} role="button" tabIndex="0" aria-label={`Explore ${topic}`} onClick={() => onSelect(topic)}
+          onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(topic); } }}>
+          <path d={`M${col === 0 ? 250 : 750} ${145 + row * 0} V${y + 36} H${x + 205}`} fill="none" stroke={active ? '#22c5d9' : 'currentColor'} strokeOpacity=".35" strokeWidth="1.5"/>
+          <rect x={x} y={y} width="416" height="72" rx="13" fill={active ? 'rgba(34,197,217,.16)' : 'var(--panel, #10243b)'} stroke={active ? '#22c5d9' : 'currentColor'} strokeOpacity={active ? 1 : .22} strokeWidth={active ? 2.5 : 1.2}/>
+          <circle cx={x + 25} cy={y + 36} r="13" fill={active ? '#22c5d9' : '#64748b'}/>
+          <text x={x + 25} y={y + 40} textAnchor="middle" fill="white" fontSize="11" fontWeight="700">{index + 1}</text>
+          <foreignObject x={x + 48} y={y + 8} width="354" height="58"><div xmlns="http://www.w3.org/1999/xhtml" style={{display:'flex',alignItems:'center',height:'100%',fontSize:'14px',fontWeight:650,color:'var(--ink, currentColor)'}}>{topic}</div></foreignObject>
+        </g>;
+      })}
+    </svg>
+    {!quick && <div className="flex justify-center gap-2">
+      <button type="button" className="btn-ghost" onClick={() => setExpanded((value) => !value)}>{expanded ? 'Collapse topics' : `Expand all (${topics.length})`}</button>
+    </div>}
+  </div>;
+}
+
+function DrawingPad({ diagramId }) {
+  const canvasRef = useRef(null);
+  const history = useRef([]);
+  const future = useRef([]);
+  const drawing = useRef(false);
+  const [color, setColor] = useState('#0ea5e9');
+  const [size, setSize] = useState(4);
+  const [saved, setSaved] = useState(false);
+  const key = 'cnr-diagram-practice-v1';
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const context = canvas.getContext('2d');
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    try {
+      const record = JSON.parse(localStorage.getItem(key) || 'null');
+      if (record?.diagramId === diagramId && record?.image) {
+        const image = new Image();
+        image.onload = () => context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        image.src = record.image;
+      }
+    } catch { /* malformed practice data is ignored */ }
+    history.current = [];
+    future.current = [];
+    setSaved(false);
+  }, [diagramId]);
+  const point = (event) => {
+    const rect = canvasRef.current.getBoundingClientRect();
+    return { x: (event.clientX - rect.left) * canvasRef.current.width / rect.width, y: (event.clientY - rect.top) * canvasRef.current.height / rect.height };
+  };
+  const start = (event) => {
+    const canvas = canvasRef.current;
+    canvas.setPointerCapture(event.pointerId);
+    drawing.current = true;
+    const ctx = canvas.getContext('2d');
+    const p = point(event);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = color; ctx.lineWidth = size;
+    history.current.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    if (history.current.length > 12) history.current.shift();
+    future.current = [];
+  };
+  const move = (event) => {
+    if (!drawing.current) return;
+    const p = point(event); const ctx = canvasRef.current.getContext('2d');
+    ctx.lineTo(p.x, p.y); ctx.stroke();
+  };
+  const stop = () => { drawing.current = false; };
+  const restore = (stack, other) => {
+    const canvas = canvasRef.current;
+    if (!stack.length) return;
+    other.push(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height));
+    canvas.getContext('2d').putImageData(stack.pop(), 0, 0);
+  };
+  const clear = () => { const canvas = canvasRef.current; history.current.push(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height)); canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); };
+  const save = () => {
+    try {
+      const image = canvasRef.current.toDataURL('image/jpeg', .48);
+      localStorage.setItem(key, JSON.stringify({ diagramId, image, savedAt: Date.now() }));
+      setSaved(true);
+    } catch { setSaved(false); }
+  };
+  const download = () => {
+    const a = document.createElement('a'); a.href = canvasRef.current.toDataURL('image/png'); a.download = `cnr-practice-${diagramId}.png`; a.click();
+  };
+  return <section className="mt-4 rounded-2xl border border-line bg-panel p-3 sm:p-4" aria-label="Diagram drawing practice">
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold">Practice drawing</h3><p className="text-xs text-mute">Use a mouse, stylus or touch. This is a practice aid, not an examination score.</p></div><span className="text-xs text-mute">{saved ? 'Saved on this device' : 'Not saved yet'}</span></div>
+    <div className="my-3 flex flex-wrap items-center gap-2">
+      <label className="text-xs">Colour <input aria-label="Drawing colour" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="ml-1 h-8 w-10 align-middle"/></label>
+      <label className="text-xs">Brush <input aria-label="Brush size" type="range" min="1" max="16" value={size} onChange={(e) => setSize(Number(e.target.value))} className="ml-1 w-24 align-middle"/></label>
+      <button type="button" className="btn-ghost" onClick={() => restore(history.current, future.current)} aria-label="Undo drawing"><Undo2 size={15}/>Undo</button>
+      <button type="button" className="btn-ghost" onClick={() => restore(future.current, history.current)} aria-label="Redo drawing"><Redo2 size={15}/>Redo</button>
+      <button type="button" className="btn-ghost" onClick={clear}><RotateCcw size={15}/>Clear</button>
+      <button type="button" className="btn-ghost" onClick={save}>Save locally</button>
+      <button type="button" className="btn-ghost" onClick={download}><Download size={15}/>Download</button>
+    </div>
+    <canvas ref={canvasRef} width="960" height="520" onPointerDown={start} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop}
+      className="block w-full rounded-xl border border-dashed border-line bg-white touch-none" aria-label="Blank drawing canvas. Draw the selected reference diagram here."/>
+  </section>;
+}
+
+export default function LearningMemorySystem() {
+  const [tab, setTab] = useState('mindmaps');
+  const [moduleNo, setModuleNo] = useState(1);
+  const [topic, setTopic] = useState('');
+  const [quick, setQuick] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [diagramQuery, setDiagramQuery] = useState('');
+  const [diagramModule, setDiagramModule] = useState('all');
+  const [diagramId, setDiagramId] = useState('');
+  const [referenceVisible, setReferenceVisible] = useState(true);
+  const [diagramZoom, setDiagramZoom] = useState(1);
+  const [graphModule, setGraphModule] = useState('all');
+  const [relationshipType, setRelationshipType] = useState('all');
+  const [graphSearch, setGraphSearch] = useState('');
+  const [graphView, setGraphView] = useState('graph');
+  const [selectedRelationship, setSelectedRelationship] = useState(null);
+  const [answerId, setAnswerId] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('answer') || QUESTIONS[0]?.id || '');
+  const [memoryMode, setMemoryMode] = useState('understand');
+  const [recallText, setRecallText] = useState('');
+  const [revealed, setRevealed] = useState(false);
+  const [memory, setMemory] = useState(safeRead);
+  const [answerSearch, setAnswerSearch] = useState('');
+  const activeModule = CNR_MODULES.find((item) => item.number === moduleNo) || CNR_MODULES[0];
+  const activeQuestion = QUESTIONS.find((item) => item.id === answerId) || QUESTIONS[0];
+  const outline = useMemo(() => answerOutline(activeQuestion), [activeQuestion]);
+  const activeDiagram = DIAGRAM_ENTRIES.find((item) => item.id === diagramId) || DIAGRAM_ENTRIES[0];
+  const topicMatches = activeModule.topics.filter((item) => item.toLowerCase().includes(topic.toLowerCase()));
+  const diagrams = DIAGRAM_ENTRIES.filter((item) => (diagramModule === 'all' || String(item.module) === diagramModule) && (!diagramQuery || `${item.title} ${item.caption || ''} ${item.questionTitle || ''}`.toLowerCase().includes(diagramQuery.toLowerCase())));
+  const graphEdges = RELATIONSHIPS.filter((edge) => (graphModule === 'all' || String(edge.module) === graphModule) && (relationshipType === 'all' || edge.type === relationshipType) && (!graphSearch || `${edge.a} ${edge.b} ${edge.reason}`.toLowerCase().includes(graphSearch.toLowerCase())));
+  const progress = memory[answerId] || {};
+  const queue = Object.entries(memory).filter(([id, item]) => item?.nextReview && item.nextReview <= dateKey() && QUESTIONS.some((question) => question.id === id)).map(([id, item]) => ({ question: QUESTIONS.find((question) => question.id === id), ...item })).filter((item) => item.question);
+  useEffect(() => {
+    try { localStorage.setItem(MEMORY_KEY, JSON.stringify(memory)); } catch { /* storage can be full or disabled */ }
+  }, [memory]);
+  useEffect(() => { if (activeModule.topics.length && !activeModule.topics.includes(topic)) setTopic(activeModule.topics[0]); }, [moduleNo]);
+  useEffect(() => { if (!diagramId && DIAGRAM_ENTRIES.length) setDiagramId(DIAGRAM_ENTRIES[0].id); }, [diagramId]);
+  const relatedQuestions = QUESTIONS.filter((question) => question.module === moduleNo);
+  const relatedDiagrams = DIAGRAM_ENTRIES.filter((item) => item.module === moduleNo);
+  const selectModule = (number) => { setModuleNo(number); setExpanded(false); setQuick(false); };
+  const assessment = (status) => {
+    const now = Date.now();
+    const old = memory[answerId] || {};
+    const attempt = (old.attempts || 0) + 1;
+    const days = status === 'remembered' ? INTERVALS[Math.min(attempt - 1, INTERVALS.length - 1)] : status === 'partial' ? 1 : 0;
+    setMemory((current) => ({ ...current, [answerId]: { ...old, status, studiedAt: now, lastStudied: dateKey(now), attempts: attempt, recallText, nextReview: addDays(dateKey(now), days), history: [...(old.history || []).slice(-9), { at: now, status }] } }));
+    setRevealed(false);
+    setRecallText('');
+  };
+  const openQuestion = (id) => { window.location.hash = `/q/${id}`; };
+  const downloadDiagram = () => {
+    const root = document.querySelector('[data-learning-diagram] svg');
+    if (!root) return;
+    const blob = new Blob([root.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = `cnr-${diagramId}.svg`; anchor.click(); URL.revokeObjectURL(url);
+  };
+  const tabItems = [['mindmaps','Visual Mind Maps'],['diagrams','Diagram Learning Studio'],['relationships','Question Relationship Explorer'],['memory','Answer Memory Builder'],['queue','Revision Queue']];
+  return <main className="mx-auto max-w-7xl px-4 py-7 sm:px-7 sm:py-9">
+    <p className="eyebrow">BCV755B · visual learning and retrieval practice</p>
+    <div className="flex flex-wrap items-end justify-between gap-3"><div><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Visual Learning & Memory</h1><p className="mt-2 max-w-3xl text-sm text-mute">Four connected study tools built from the existing syllabus, answer banks and registered SVG diagrams. Progress is stored locally on this device.</p></div><span className="chip">No login · Offline-ready assets</span></div>
+    <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Learning tools">{tabItems.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)} className={tab===id?'rounded-xl bg-brand px-3 py-2 text-sm font-semibold text-white':'rounded-xl border border-line bg-panel px-3 py-2 text-sm font-semibold text-mute hover:text-ink'}>{label}</button>)}</div>
+
+    {tab==='mindmaps' && <section className="mt-5 space-y-4">
+      <div className="flex flex-wrap gap-2">{CNR_MODULES.map((item)=><button key={item.number} onClick={()=>selectModule(item.number)} aria-pressed={moduleNo===item.number} className={moduleNo===item.number?'rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white':'rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold'}>M{item.number} · {item.title}</button>)}</div>
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
+        <section className="card min-w-0 p-3 sm:p-5"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">Module {moduleNo} · {activeModule.title}</h2><p className="text-xs text-mute">Exact topic labels from the BCV755B syllabus register</p></div><div className="flex flex-wrap gap-2"><button className="btn-ghost" onClick={()=>setQuick((value)=>!value)}>{quick?'Full view':'Quick revision'}</button><button className="btn-ghost" onClick={()=>setExpanded((value)=>!value)}>{expanded?'Collapse all':'Expand all'}</button><button className="btn-ghost" aria-label="Zoom in" onClick={()=>setMapZoom((value)=>Math.min(2,+(value+.15).toFixed(2)))}><Plus size={14}/>Zoom in</button><button className="btn-ghost" aria-label="Zoom out" onClick={()=>setMapZoom((value)=>Math.max(.55,+(value-.15).toFixed(2)))}><Minus size={14}/>Zoom out</button><button className="btn-ghost" onClick={()=>setMapZoom(.75)}>Fit to screen</button><button className="btn-ghost" onClick={()=>setMapZoom(1)}>Reset view</button></div></div><SyllabusMap module={activeModule} selected={topic} onSelect={setTopic} expanded={expanded} setExpanded={setExpanded} quick={quick} zoom={mapZoom}/></section>
+        <aside className="card p-4"><p className="eyebrow">Topic details</p><h3 className="mt-1 text-lg font-bold">{topic || activeModule.topics[0]}</h3><p className="mt-2 text-sm leading-6 text-mute">{activeModule.description}</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-mute">Syllabus context</p><p className="mt-1 text-sm leading-6">{activeModule.syllabus}</p><div className="mt-4 border-t border-line pt-3"><p className="text-xs font-semibold text-mute">Related existing questions</p>{relatedQuestions.length?relatedQuestions.map((question)=><a key={question.id} href={`#/q/${question.id}`} className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-sunk p-2.5 text-sm hover:text-brand"><span>{question.code} · {question.title}</span><ArrowRight size={14}/></a>):<p className="mt-2 text-xs text-mute">No ten-mark question is currently registered for this module. See its existing five-mark answer bank.</p>}</div><div className="mt-3"><p className="text-xs font-semibold text-mute">Related diagrams</p>{relatedDiagrams.slice(0,5).map((item)=><button key={item.id+item.module} onClick={()=>{setDiagramId(item.id);setTab('diagrams');}} className="mt-1 block text-left text-sm text-brand hover:underline">{item.title}</button>)}</div></aside>
+      </div>
+      <div className="sr-only" aria-live="polite">{topicMatches.length} matching syllabus topics</div>
+    </section>}
+
+    {tab==='diagrams' && <section className="mt-5 space-y-4">
+      <div className="card grid gap-3 p-4 sm:grid-cols-[1fr_190px]"><label className="relative"><Search size={16} className="absolute left-3 top-3 text-mute"/><input value={diagramQuery} onChange={(e)=>setDiagramQuery(e.target.value)} placeholder="Search diagram, topic or question…" className="h-11 w-full rounded-xl border border-line bg-sunk pl-9 pr-3 text-sm"/></label><select aria-label="Filter diagrams by module" value={diagramModule} onChange={(e)=>setDiagramModule(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All modules</option>{CNR_MODULES.map((item)=><option key={item.number} value={item.number}>Module {item.number}</option>)}</select></div>
+      <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]"><aside className="card max-h-[620px] overflow-auto p-3"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-mute">{diagrams.length} registered diagram entries</p>{diagrams.map((item,index)=><button key={item.module+item.id+index} onClick={()=>{setDiagramId(item.id);setDiagramZoom(1);}} className={activeDiagram?.id===item.id&&activeDiagram?.module===item.module?'mb-1 w-full rounded-lg bg-brand/10 p-3 text-left text-sm text-brand':'mb-1 w-full rounded-lg p-3 text-left text-sm hover:bg-sunk'}><b className="block">M{item.module} · {item.title}</b><span className="mt-1 block text-xs text-mute">{item.questionTitle || item.answerId || 'Registered academic diagram'}</span></button>)}</aside>
+      <div className="card min-w-0 p-3 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="eyebrow">Module {activeDiagram?.module || '—'} · verified existing asset</p><h2 className="text-xl font-bold">{activeDiagram?.title || 'Select a diagram'}</h2></div><div className="flex flex-wrap gap-1"><button className="btn-ghost" onClick={()=>setDiagramZoom((v)=>Math.max(.65,v-.15))} aria-label="Zoom out"><Minus size={15}/></button><span className="px-2 py-2 text-xs tabular-nums">{Math.round(diagramZoom*100)}%</span><button className="btn-ghost" onClick={()=>setDiagramZoom((v)=>Math.min(2.5,v+.15))} aria-label="Zoom in"><Plus size={15}/></button><button className="btn-ghost" onClick={()=>setDiagramZoom(1)} aria-label="Reset zoom"><RotateCcw size={15}/></button><button className="btn-ghost" onClick={downloadDiagram}><Download size={15}/></button><button className="btn-ghost" onClick={()=>window.print()}><Printer size={15}/></button></div></div>
+        <div className="mt-3 overflow-auto rounded-xl border border-line bg-sunk p-2" data-learning-diagram>{referenceVisible&&activeDiagram&&<div style={{transform:`scale(${diagramZoom})`,transformOrigin:'top left'}}><DiagramFrame id={activeDiagram.id} caption={activeDiagram.caption || activeDiagram.title}/></div>}</div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-sunk p-3"><p className="text-xs font-bold uppercase text-mute">Purpose and explanation</p><p className="mt-1 text-sm">{activeDiagram?.caption || activeDiagram?.title || 'Choose a diagram to see its explanation.'}</p><p className="mt-2 text-xs text-mute">The original registered SVG is reused. No labels are invented or redrawn.</p></div><div className="rounded-xl bg-sunk p-3"><p className="text-xs font-bold uppercase text-mute">Question and source reference</p>{activeDiagram?.questionId?<a href={`#/q/${activeDiagram.questionId}`} className="mt-1 block text-sm text-brand">{activeDiagram.questionTitle || activeDiagram.questionId} →</a>:<p className="mt-1 text-sm">{activeDiagram?.answerId || 'Related five-mark answer bank'}</p>}<p className="mt-2 text-xs text-mute">Module {activeDiagram?.module} · BCV755B academic resource collection. A page number is shown only when the source data provides one.</p></div></div>
+        <div className="mt-3 flex flex-wrap items-center gap-2"><button className="btn-ghost" onClick={()=>setReferenceVisible((v)=>!v)}>{referenceVisible?<EyeOff size={15}/>:<Eye size={15} />}{referenceVisible?'Hide reference':'Reveal reference'}</button><button className="btn-ghost" onClick={()=>setReferenceVisible(true)}><Maximize2 size={15}/>Show reference</button></div>{activeDiagram&&<DrawingPad diagramId={activeDiagram.id} />}
+      </div></div>
+    </section>}
+
+    {tab==='relationships' && <section className="mt-5 space-y-4">
+      <div className="card grid gap-3 p-4 md:grid-cols-[1fr_170px_190px_auto]"><label className="relative"><Search size={16} className="absolute left-3 top-3 text-mute"/><input value={graphSearch} onChange={(e)=>setGraphSearch(e.target.value)} placeholder="Search connected concepts…" className="h-11 w-full rounded-xl border border-line bg-sunk pl-9 pr-3 text-sm"/></label><select aria-label="Filter relationship module" value={graphModule} onChange={(e)=>setGraphModule(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All modules</option>{CNR_MODULES.map((item)=><option key={item.number} value={item.number}>Module {item.number}</option>)}</select><select aria-label="Filter relationship type" value={relationshipType} onChange={(e)=>setRelationshipType(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All relationship types</option>{[...new Set(RELATIONSHIPS.map((edge)=>edge.type))].map((type)=><option key={type} value={type}>{type.replaceAll('-',' ')}</option>)}</select><button className="btn-ghost" onClick={()=>{setGraphSearch('');setGraphModule('all');setRelationshipType('all');setSelectedRelationship(null);}}>Reset</button></div>
+      <div className="flex gap-2" role="group" aria-label="Graph presentation"><button className={graphView==='graph'?'btn-primary':'btn-ghost'} onClick={()=>setGraphView('graph')}>Relationship graph</button><button className={graphView==='list'?'btn-primary':'btn-ghost'} onClick={()=>setGraphView('list')}>Accessible list</button></div>
+      <div className="grid gap-3 md:grid-cols-2">{graphEdges.map((edge,index)=><article key={edge.a+edge.b} className={selectedRelationship===index?'card border-brand p-4':'card p-4'}><div className="flex items-center justify-between gap-2"><span className="eyebrow">Module {edge.module} · {edge.type.replaceAll('-',' ')}</span><button className="text-xs text-brand" onClick={()=>setSelectedRelationship(index)} aria-pressed={selectedRelationship===index}>Highlight</button></div><div className="mt-3 flex items-center gap-2"><span className="rounded-lg bg-sunk p-2 text-sm font-semibold">{edge.a}</span><ArrowRight size={16} className="shrink-0 text-brand"/><span className="rounded-lg bg-sunk p-2 text-sm font-semibold">{edge.b}</span></div><p className="mt-3 text-sm leading-6 text-mute">{edge.reason}</p><div className="mt-3 flex flex-wrap gap-2">{QUESTIONS.filter((question)=>question.module===edge.module).map((question)=><a key={question.id} href={`#/q/${question.id}`} className="text-xs font-semibold text-brand hover:underline">{question.code} · {question.title}</a>)}</div></article>)}</div>
+      {!graphEdges.length&&<div className="card p-8 text-center text-sm text-mute">No verified relationships match these filters.</div>}
+      {graphView==='graph'&&<p className="text-xs text-mute">Each connector is a curated academic relationship with its justification displayed. Switch to Accessible list for a linear keyboard and screen-reader friendly reading order.</p>}
+    </section>}
+
+    {tab==='memory' && <section className="mt-5 space-y-4">
+      <div className="card grid gap-3 p-4 sm:grid-cols-[1fr_280px]"><div><p className="eyebrow">Answer memory builder</p><h2 className="text-lg font-bold">Understand · Remember · Recall</h2><p className="mt-1 text-sm text-mute">Original ten-mark answer content remains the source of truth. The memory outline is derived from its existing headings and answer blocks.</p></div><label className="relative"><Search size={16} className="absolute left-3 top-3 text-mute"/><input value={answerSearch} onChange={(e)=>setAnswerSearch(e.target.value)} placeholder="Find an existing answer…" className="h-11 w-full rounded-xl border border-line bg-sunk pl-9 pr-3 text-sm"/></label></div>
+      <div className="card p-3"><div className="flex flex-wrap gap-2">{QUESTIONS.filter((question)=>!answerSearch||`${question.code} ${question.title} ${question.question}`.toLowerCase().includes(answerSearch.toLowerCase())).map((question)=><button key={question.id} onClick={()=>{setAnswerId(question.id);setRevealed(false);setRecallText('');}} className={answerId===question.id?'rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white':'rounded-lg border border-line px-3 py-2 text-xs'}>{question.code} · {question.title}</button>)}</div></div>
+      {activeQuestion&&<div className="card p-4 sm:p-6"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="eyebrow">Module {activeQuestion.module} · {activeQuestion.marks} marks</p><h3 className="mt-1 text-lg font-bold">{activeQuestion.question}</h3></div><span className="chip">{progress.attempts||0} recall attempts</span></div>
+        <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Answer memory mode">{[['understand','Understand'],['remember','Remember'],['recall','Recall']].map(([id,label])=><button key={id} role="tab" aria-selected={memoryMode===id} onClick={()=>{setMemoryMode(id);setRevealed(false);}} className={memoryMode===id?'btn-primary':'btn-ghost'}>{label}</button>)}</div>
+        {memoryMode==='understand'&&<div className="reading mt-5 space-y-4">{activeQuestion.answer.sections.map((section)=><section key={section.id}><h4 className="mb-2 text-base font-bold">{section.title}</h4><Blocks blocks={section.blocks||[]}/>{(section.subsections||[]).map((sub)=><div key={sub.title} className="mt-4 border-l-2 border-brand/30 pl-4"><h5 className="mb-2 font-semibold">{sub.title}</h5><Blocks blocks={sub.blocks||[]}/></div>)}</section>)}<p className="border-t border-line pt-3 text-xs text-mute">Source: {activeQuestion.answer.source?.doc || 'Existing answer dataset'} · {activeQuestion.answer.source?.refs?.join(' · ') || 'See answer source metadata'}</p></div>}
+        {memoryMode==='remember'&&<div className="mt-5 space-y-3">{outline.map((section,index)=><article key={section.title} className="rounded-xl bg-sunk p-3"><h4 className="font-semibold">{index+1}. {section.title}</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{section.points.map((point,i)=><li key={i}>{point}</li>)}</ul>{section.diagrams.length>0&&<p className="mt-2 text-xs font-semibold text-brand">Diagrams: {section.diagrams.map((id)=>DIAGRAMS[id]?.title||id).join(' · ')}</p>}</article>)}</div>}
+        {memoryMode==='recall'&&<div className="mt-5"><p className="text-sm text-mute">Without opening the original answer, reproduce its headings, essential terms, lists and diagram names below.</p><textarea value={recallText} onChange={(e)=>setRecallText(e.target.value)} rows={9} placeholder="Write your recalled answer outline here…" className="mt-3 w-full rounded-xl border border-line bg-sunk p-3 text-sm"/><div className="mt-3 flex flex-wrap gap-2"><button className="btn-primary" onClick={()=>setRevealed(true)} disabled={!recallText.trim()}>Reveal verified outline</button><button className="btn-ghost" onClick={()=>{setRecallText('');setRevealed(false);}}>Clear attempt</button></div>{revealed&&<div className="mt-4 rounded-xl border border-line p-3"><h4 className="font-semibold">Verified memory outline</h4>{outline.map((section)=><p key={section.title} className="mt-2 text-sm"><b>{section.title}</b> — {section.points.slice(0,3).join(' ')}</p>)}<div className="mt-4 flex flex-wrap gap-2"><button className="btn-primary" onClick={()=>assessment('remembered')}><Check size={15}/>Remembered completely</button><button className="btn-ghost" onClick={()=>assessment('partial')}>Remembered partially</button><button className="btn-ghost" onClick={()=>assessment('review')}>Need more revision</button></div></div>}</div>}
+        <div className="mt-5 border-t border-line pt-3 text-xs text-mute">Status: {progress.status||'Not studied'} · Last studied: {progress.lastStudied||'—'} · Next revision: {progress.nextReview||'—'} · Attempts: {progress.attempts||0}</div>
+      </div>}
+    </section>}
+
+    {tab==='queue'&&<section className="mt-5"><div className="card p-5"><p className="eyebrow">Local revision queue</p><h2 className="text-xl font-bold">Answers due for revision</h2><p className="mt-1 text-sm text-mute">Intervals: 1, 3, 7 and 14 days after a complete recall. Partial recall and difficult answers are scheduled for the next day or today.</p>{queue.length?queue.map((item)=><div key={item.question.id} className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3"><div><p className="font-semibold">{item.question.code} · {item.question.title}</p><p className="text-xs text-mute">Due {item.nextReview} · {item.attempts||0} attempts · {item.status}</p></div><button className="btn-primary" onClick={()=>{setAnswerId(item.question.id);setMemoryMode('recall');setTab('memory');setRevealed(false);}}><Brain size={15}/>Recall now</button></div>):<div className="mt-4 rounded-xl bg-sunk p-5 text-center"><CircleHelp size={24} className="mx-auto text-mute"/><p className="mt-2 font-semibold">No answers due right now</p><p className="mt-1 text-sm text-mute">Complete a recall attempt and assess it to schedule revision.</p></div>}</div></section>}
+  </main>;
+}

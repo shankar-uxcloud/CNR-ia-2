@@ -1,0 +1,152 @@
+# Visual Learning & Memory System — Execution Checklist
+
+Branch: `feat/visual-learning-memory-system`
+Pull request: #242 (draft)
+Base: `main`
+
+Status meanings: NOT STARTED · IN PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED
+
+This checklist is deliberately conservative. A rendered interface or a passing build does not prove an interaction requirement.
+
+## Phase 0 — Repository audit
+
+- [x] IN PROGRESS — Inspect repository structure (413 tracked paths; source, data, diagrams, pages, tests, resources and workflows identified).
+- [x] IMPLEMENTED — Identify existing routing architecture (`src/lib/router.js`, `src/App.jsx`).
+- [x] IMPLEMENTED — Inspect sidebar/navigation architecture (`src/components/Shell.jsx`, grouped navigation).
+- [x] IMPLEMENTED — Inspect five-module syllabus data (`src/data/cnrAcademic.js`, `CNR_MODULES`).
+- [x] IN PROGRESS — Inspect question and answer datasets (main 10-mark bank and five-mark module banks inspected; complete 2/5/10-mark inventory still required).
+- [x] IMPLEMENTED — Inspect registered diagram architecture (`src/diagrams/index.js`, `DiagramFrame.jsx`).
+- [ ] IN PROGRESS — Complete audit of all question IDs, module mappings, source references and answer metadata across every bank.
+- [x] IMPLEMENTED — Inspect existing persistence and theme infrastructure (`src/lib/study.jsx`, existing local keys).
+- [ ] IN PROGRESS — Complete viewport-by-viewport responsive and PWA/offline audit.
+- [x] IMPLEMENTED — Inspect package scripts, dependencies and CI workflow (`npm test`, `npm run build`).
+
+## Phase 1 — Visual Mind Maps
+
+- [x] IMPLEMENTED — Five module selector entries sourced from `CNR_MODULES`.
+- [x] IMPLEMENTED — Module topic labels use the syllabus topic arrays rather than a duplicate topic dataset.
+- [x] IMPLEMENTED — Central module node and topic-node SVG layout.
+- [x] IMPLEMENTED — Topic selection and contextual topic panel.
+- [ ] NOT STARTED — Distinct main-branch and secondary-subtopic hierarchy based on verified academic relationships.
+- [ ] NOT STARTED — Explicit related existing answer and question matching at individual-topic level.
+- [x] IMPLEMENTED — Module-level related-question and related-diagram links where the existing data exposes them.
+- [ ] NOT STARTED — Smooth pan and drag.
+- [x] IMPLEMENTED — Zoom in/out controls and fit-to-screen control.
+- [x] IMPLEMENTED — Dedicated reset-view control.
+- [ ] IN PROGRESS — Expand/collapse and quick revision modes (topic visibility works; interaction completeness needs verification).
+- [ ] IN PROGRESS — Dark/light theme verification.
+- [ ] NOT STARTED — Desktop/tablet/mobile interaction verification.
+- [ ] NOT STARTED — Full module/topic-by-topic learning progress persistence.
+
+## Phase 2 — Diagram Learning Studio
+
+- [x] IMPLEMENTED — Reuse existing `DIAGRAMS` registry and `DiagramFrame`; no replacement of original assets.
+- [x] IMPLEMENTED — Discover module-associated diagrams from core answers and five-mark banks.
+- [x] IMPLEMENTED — Search and module filters.
+- [x] IMPLEMENTED — Diagram title, module, caption and related question/answer metadata where available.
+- [ ] IN PROGRESS — Source document and page-number display only where exact source metadata exists.
+- [x] IMPLEMENTED — Existing viewer's zoom/fullscreen-modal and print controls are reused.
+- [x] IMPLEMENTED — Additional zoom controls and SVG download action.
+- [ ] NOT STARTED — Diagram viewport pan/drag and control-level verification.
+- [ ] IN PROGRESS — Hide/reveal reference while retaining practice workspace.
+- [x] IMPLEMENTED — Pointer-based drawing canvas for mouse, stylus and touch.
+- [x] IMPLEMENTED — Colour and brush-size controls.
+- [x] IMPLEMENTED — Undo, redo and clear controls.
+- [x] IMPLEMENTED — Local practice save and PNG download.
+- [ ] NOT STARTED — Visual comparison layout between student drawing and reference diagram.
+- [ ] NOT STARTED — Drawing persistence quota/migration tests and multi-device constraints.
+- [ ] NOT STARTED — Diagram-to-question/answer deep links for every diagram entry.
+- [ ] NOT STARTED — Back-links from all existing answer diagrams into the studio.
+- [ ] NOT STARTED — Fullscreen, print, download and mobile drawing interaction verification.
+
+## Phase 3 — Question Relationship Explorer
+
+- [x] IMPLEMENTED — Curated relationships with written academic justifications based on the module syllabus.
+- [x] IMPLEMENTED — Module, relationship-type and text filters.
+- [x] IMPLEMENTED — Keyboard-accessible connected-topic list.
+- [x] IMPLEMENTED — Links to real question IDs from the existing `QUESTIONS` dataset.
+- [ ] NOT STARTED — Actual SVG/canvas knowledge graph with topic, question and answer nodes.
+- [ ] NOT STARTED — Relationship connector rendering and module grouping in graph layout.
+- [ ] NOT STARTED — Graph zoom, pan and fit-to-screen.
+- [ ] NOT STARTED — Node dragging.
+- [ ] IN PROGRESS — Highlight directly connected nodes (relationship selection currently highlights its list entry only).
+- [ ] NOT STARTED — Topic-node detail panel with exact related diagrams and answers.
+- [ ] NOT STARTED — Question-node selection navigating to a corresponding existing answer.
+- [ ] NOT STARTED — Validation of every graph reference against every answer-bank route.
+- [ ] NOT STARTED — Responsive graph and alternative-list interaction testing.
+
+## Phase 4 — Answer Memory Builder
+
+- [x] IMPLEMENTED — Understand mode renders the complete existing main-bank answer sections and diagrams using existing `Blocks`.
+- [x] IMPLEMENTED — Remember outline derives section headings, answer block content and diagram IDs from the original answer data.
+- [x] IMPLEMENTED — Recall workspace with blank writing area and reveal action.
+- [x] IMPLEMENTED — Self-assessment options: complete, partial and needs revision.
+- [x] IMPLEMENTED — Local recall attempt count, last-studied date, status, history and next-review date.
+- [x] IMPLEMENTED — Revision queue with 1/3/7/14-day intervals for successful recall and earlier scheduling for difficult recall.
+- [x] IMPLEMENTED — Existing answer pages have a deep link into the builder.
+- [ ] IN PROGRESS — Extend support beyond the ten main-bank ten-mark answers to all supported 2-mark, 5-mark, additional and internal-assessment answers.
+- [ ] NOT STARTED — Explicit answers-studied, remembered and requiring-revision aggregate dashboard.
+- [ ] NOT STARTED — Last-studied progress indicators across all supported answer pages.
+- [ ] NOT STARTED — Per-answer difficulty override and sooner-revision scheduling controls.
+- [ ] NOT STARTED — Robust malformed/outdated memory record migration and storage-quota handling.
+- [ ] NOT STARTED — Regression verification for every existing answer mode, citation, bookmark and reading-progress state.
+
+## Phase 5 — Integration and UX
+
+- [x] IMPLEMENTED — Dedicated route `/learning-memory`.
+- [x] IMPLEMENTED — Grouped sidebar entry without replacing existing navigation.
+- [x] IMPLEMENTED — Answer-page deep link preserves the selected main-bank question ID.
+- [ ] NOT STARTED — Complete 11-step learning journey verification from mind map through recall queue.
+- [ ] NOT STARTED — Cross-navigation from every diagram and every answer bank.
+- [ ] IN PROGRESS — Avoid sidebar clutter; verify both mobile and desktop navigation.
+- [ ] NOT STARTED — Consistent deep-link handling for all answer types and browser back navigation.
+
+## Phase 6 — Design and accessibility
+
+- [ ] IN PROGRESS — Align all workspace surfaces with existing design tokens and components.
+- [ ] NOT STARTED — Full keyboard navigation and focus management audit.
+- [ ] NOT STARTED — Screen-reader semantics and SVG accessible descriptions audit.
+- [ ] NOT STARTED — Reduced-motion verification.
+- [ ] NOT STARTED — Empty, loading and error states for every workspace.
+- [ ] NOT STARTED — Desktop, tablet and mobile visual QA.
+- [ ] NOT STARTED — Contrast and light/dark theme verification.
+- [ ] NOT STARTED — Performance and large-diagram usability checks.
+
+## Phase 7 — Persistence, PWA and performance
+
+- [x] IMPLEMENTED — No authentication, paid API, external AI or backend dependency added.
+- [x] IMPLEMENTED — Answer memory uses a separate namespaced localStorage key; existing study key is not overwritten.
+- [x] IMPLEMENTED — Drawing practice is saved locally.
+- [ ] IN PROGRESS — Validate malformed/outdated storage handling and quota failures.
+- [ ] NOT STARTED — Bounded storage policy for multiple drawings and recall history.
+- [ ] NOT STARTED — Offline route and asset verification for the new page.
+- [ ] NOT STARTED — Lazy-loading and bundle-size impact audit.
+- [ ] NOT STARTED — PWA install/update regression test.
+- [ ] NOT STARTED — Confirm existing bookmarks, reading progress, themes and backups remain intact.
+
+## Phase 8 — Testing
+
+- [x] IMPLEMENTED — Add focused static regression tests in `tests/visual-learning-memory-system.test.js`.
+- [x] VERIFIED — Existing CI run #881 completed successfully on commit `42bda7a`: `npm test` and `npm run build` both passed.
+- [x] VERIFIED — CI run #882 for head commit `21db3c8`: install, `npm test`, and `npm run build` all completed successfully.
+- [ ] NOT STARTED — Runtime tests for topic selection, route deep links, canvas drawing, undo/redo and persistence.
+- [ ] NOT STARTED — Graph interaction and filter tests.
+- [ ] NOT STARTED — Answer memory persistence and revision scheduling tests.
+- [ ] NOT STARTED — Full responsive/mobile verification.
+- [ ] NOT STARTED — Existing-route, PYQ, 2/5/10-mark, bookmarks, reading progress, themes, PWA and offline regression audit.
+
+## Phase 9 — Git and delivery
+
+- [x] VERIFIED — Dedicated feature branch created: `feat/visual-learning-memory-system`.
+- [x] IMPLEMENTED — Draft pull request created: #242.
+- [x] IMPLEMENTED — Changes are isolated from `main`.
+- [ ] NOT STARTED — Complete all outstanding requirements and tests.
+- [ ] NOT STARTED — Update PR body with final verified evidence.
+- [ ] NOT STARTED — Convert draft PR to ready only after all required checks and interaction audits pass.
+- [ ] NOT STARTED — Merge only after review and verified completion.
+
+## Current delivery decision
+
+**PARTIALLY COMPLETED — ITEMS REMAIN.**
+
+Do not merge or deploy this PR as a completed implementation until all remaining requirements above are addressed and verified.
