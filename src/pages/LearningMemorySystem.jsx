@@ -7,6 +7,8 @@ import { DIAGRAMS } from '../diagrams';
 import DiagramFrame from '../components/DiagramFrame';
 import { Blocks } from '../components/Blocks';
 import { FIVE_MARK_SOURCE_QUESTIONS } from '../data/fiveMarkQuestionSources';
+import { FIVE_MARK_PAPER_BANK } from '../data/fiveMarkPaperBank';
+import { FIVE_MARK_BANK } from '../data/fiveMarkBank';
 import { IA1_META, IA1_QUESTIONS } from '../data/internals/ia1';
 import { IA2_METADATA, IA2_QUESTIONS } from '../data/internals/ia2';
 
@@ -31,6 +33,16 @@ const QUESTION_LIBRARY_GROUPS = [
     description: 'Supplementary model paper · Q1–Q10, all original subparts and marks retained',
     route: '/model-paper-21cv654',
     records: FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('21CV654')),
+  },
+  {
+    id: 'five-mark-answer-bank',
+    title: 'Complete Five-Mark Answer Bank',
+    description: '80 existing five-mark answer records · 70 paper-derived records plus 10 core companion answers, with original answer content',
+    route: '/five-mark-answers',
+    records: [
+      ...FIVE_MARK_PAPER_BANK.map((item) => ({ ...item, sourceQuestionId: item.sourceQuestionId, originalMarks: item.originalMarks, title: item.topicTags.join(' · '), route: '/five-mark-answers', kind: 'five-mark-paper', answerSections: item.answer, reviewStatus: item.reviewStatus })),
+      ...FIVE_MARK_BANK.map((item) => ({ ...item, sourceQuestionId: item.id.toUpperCase(), originalMarks: 5, title: item.topicTags.join(' · '), route: '/five-mark-answers', kind: 'five-mark-core', answerSections: item.answer, reviewStatus: item.verificationStatus })),
+    ],
   },
   {
     id: 'core-study-bank',
@@ -371,12 +383,12 @@ export default function LearningMemorySystem() {
           <div className="border-b border-line p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="text-lg font-bold">{group.title}</h3><p className="mt-1 text-sm text-mute">{group.description}</p></div><span className="chip">{records.length} questions shown</span></div><a href={'#'+group.route} className="mt-3 inline-flex text-sm font-semibold text-brand hover:underline">Open original collection and full answers <ArrowRight size={14}/></a></div>
           <ol className="divide-y divide-line">
             {records.map((record,index)=><li key={record.id} className="p-4 sm:px-5">
-              <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className="eyebrow">{record.sourceQuestionId || record.id}</span><span className="text-xs text-mute">Module {record.module}</span>{record.originalMarks!=null&&<span className="text-xs text-mute">{record.originalMarks} original marks</span>}{record.conceptGroup&&<span className="text-xs text-mute">Related topic group</span>}</div><p className="mt-2 text-sm font-medium leading-6">{record.question}</p>{record.source?.category==='supplementary-model-paper'&&<p className="mt-1 text-xs text-mute">Supplementary model-paper source · not an official university-paper collection</p>}{record.repeatGroup&&<p className="mt-1 text-xs font-semibold text-brand">Repeated in the original paper · retained as a separate record</p>}</div><a href={'#'+(record.route||group.route)} className="btn-ghost shrink-0">Open answer <ArrowRight size={14}/></a></div>
+              <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className="eyebrow">{record.sourceQuestionId || record.id}</span><span className="text-xs text-mute">Module {record.module}</span>{record.originalMarks!=null&&<span className="text-xs text-mute">{record.originalMarks} original marks</span>}{record.conceptGroup&&<span className="text-xs text-mute">Related topic group</span>}</div><p className="mt-2 text-sm font-medium leading-6">{record.question}</p>{record.answerSections?.length>0&&<details className="mt-3 rounded-xl border border-line bg-sunk p-3"><summary className="cursor-pointer text-sm font-semibold">Read existing answer ({record.answerSections.length} sections)</summary><div className="mt-3 space-y-4 text-sm leading-6">{record.answerSections.map((section)=><section key={section.id}><h4 className="font-bold">{section.title}</h4><div className="mt-2 space-y-2">{section.blocks?.length>0?<Blocks blocks={section.blocks}/>:null}</div></section>)}</div>{record.reviewReason&&<p className="mt-3 text-xs text-mute">{record.reviewReason}</p>}</details>}{record.answerSections?.length===0&&record.kind==="five-mark-paper"&&<p className="mt-2 text-xs text-mute">No authored answer body is registered yet; open the source bank to see its review status.</p>}{record.source?.category==='supplementary-model-paper'&&<p className="mt-1 text-xs text-mute">Supplementary model-paper source · not an official university-paper collection</p>}{record.repeatGroup&&<p className="mt-1 text-xs font-semibold text-brand">Repeated in the original paper · retained as a separate record</p>}</div><a href={'#'+(record.route||group.route)} className="btn-ghost shrink-0">Open answer <ArrowRight size={14}/></a></div>
             </li>)}
           </ol>
         </section>;
       })}
-      <div className="card p-4"><p className="text-sm text-mute">Coverage is drawn from the repository's structured source register: 70 paper-derived subquestions across the three paper collections, plus the separately maintained core answer bank and IA-1 / IA-2 records. The five-mark answer bank remains available through its original page and source-specific answer records.</p><a href="#/five-mark-answers" className="mt-2 inline-flex text-sm font-semibold text-brand hover:underline">Open complete five-mark answer bank <ArrowRight size={14}/></a></div>
+      <div className="card p-4"><p className="text-sm text-mute">Coverage shows the 70 paper-derived subquestions, 10 core ten-mark answers, IA-1 and IA-2, and the separate 80-record five-mark answer bank (70 paper-derived + 10 core companion answers). The five-mark bank intentionally repeats its 70 source-paper records as a distinct marks-specific learning collection; these are not 70 additional unique questions.</p><a href="#/five-mark-answers" className="mt-2 inline-flex text-sm font-semibold text-brand hover:underline">Open complete five-mark answer bank <ArrowRight size={14}/></a></div>
     </section>}
 
     {tab==='memory' && <section className="mt-5 space-y-4">
