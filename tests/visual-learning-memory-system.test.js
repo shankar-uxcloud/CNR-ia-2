@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { FIVE_MARK_SOURCE_QUESTIONS } from '../src/data/fiveMarkQuestionSources.js';
+import { FIVE_MARK_BANK } from '../src/data/fiveMarkBank.js';
+import { FIVE_MARK_PAPER_BANK } from '../src/data/fiveMarkPaperBank.js';
+import { QUESTIONS } from '../src/data/questions.js';
 import { IA1_QUESTIONS } from '../src/data/internals/ia1.js';
 import { IA2_QUESTIONS } from '../src/data/internals/ia2/index.js';
 
@@ -97,6 +100,11 @@ test('relationship explorer renders an interactive SVG concept-to-question graph
 
 test('complete question library preserves all source collections and original sequence', () => {
   assert.equal(FIVE_MARK_SOURCE_QUESTIONS.length, 70);
+  assert.equal(FIVE_MARK_PAPER_BANK.length, 70);
+  assert.equal(FIVE_MARK_BANK.length, 10);
+  assert.equal(FIVE_MARK_PAPER_BANK.length + FIVE_MARK_BANK.length, 80);
+  assert.equal(QUESTIONS.length, 10);
+  assert.equal(QUESTIONS.length + IA1_QUESTIONS.length + IA2_QUESTIONS.length + FIVE_MARK_SOURCE_QUESTIONS.length + FIVE_MARK_PAPER_BANK.length + FIVE_MARK_BANK.length, 180);
   assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('December 2025 / January 2026')).length, 20);
   assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('June / July 2026')).length, 20);
   assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('21CV654')).length, 30);
@@ -104,8 +112,11 @@ test('complete question library preserves all source collections and original se
   assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.repeatGroup === '21cv654-zoological-garden-repeat').length, 2);
   assert.ok(IA1_QUESTIONS.length > 0);
   assert.equal(IA2_QUESTIONS.length, 10);
-  for (const source of ['dec-jan-2026','june-july-2026','21cv654','core-study-bank','ia-1','ia-2']) assert.match(page, new RegExp("id: '" + source + "'"));
+  for (const source of ['dec-jan-2026','june-july-2026','21cv654','five-mark-answer-bank','core-study-bank','ia-1','ia-2']) assert.match(page, new RegExp("id: '" + source + "'"));
   assert.match(page, /Complete Q&A Library/);
+  assert.match(page, /FIVE_MARK_PAPER_BANK/);
+  assert.match(page, /FIVE_MARK_BANK/);
+  assert.match(page, /Read existing answer/);
   assert.match(page, /Open answer/);
   assert.match(page, /Open complete five-mark answer bank/);
 });
