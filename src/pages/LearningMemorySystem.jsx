@@ -207,7 +207,7 @@ export default function LearningMemorySystem() {
   const [graphSearch, setGraphSearch] = useState('');
   const [graphView, setGraphView] = useState('graph');
   const [selectedRelationship, setSelectedRelationship] = useState(null);
-  const [answerId, setAnswerId] = useState(QUESTIONS[0]?.id || '');
+  const [answerId, setAnswerId] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('answer') || QUESTIONS[0]?.id || '');
   const [memoryMode, setMemoryMode] = useState('understand');
   const [recallText, setRecallText] = useState('');
   const [revealed, setRevealed] = useState(false);
