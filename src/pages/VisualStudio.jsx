@@ -244,7 +244,7 @@ export default function VisualStudio() {
 
     {tab==='revision'&&<section className="card mt-4 p-5"><h2 className="font-semibold">Visual quick revision</h2><p className="mt-1 text-sm text-mute">A compact sweep of the current module’s central ideas and important relationships.</p><div className="mt-4 space-y-3">{topic.nodes.map((n,i)=><label key={n[0]} className="flex items-start gap-3 rounded-xl border border-line p-3"><input type="checkbox" checked={!!revisionDone[topic.id+'-'+i]} onChange={e=>{setRevisionDone(s=>({...s,[topic.id+'-'+i]:e.target.checked}));toggleVisualRevision(topic.id+'-'+i,e.target.checked);}} className="mt-1 h-4 w-4"/><span className="flex-1"><b className="text-sm">{n[0]}</b><span className="mt-1 block text-sm text-mute">{n[1]}</span></span></label>)}</div><button onClick={()=>{completeVisualExercise(topic.id+'-revision');notify('Visual revision completed');}} className="btn-primary mt-4"><CheckCircle2 size={15}/>Complete visual revision</button></section>}
 
-    {tab==='quiz'&&<VisualKnowledgeLab topics={TOPICS} />
+    {tab==='quiz'&&<VisualKnowledgeLab topics={TOPICS} />}
 
     {tab==='library'&&<section className="card mt-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
