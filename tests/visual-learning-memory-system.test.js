@@ -145,5 +145,8 @@ test('Visual Learning Studio exposes the same complete 180-entry question collec
   assert.match(visualStudio, /librarySearch/);
   assert.match(visualStudio, /libraryGroup/);
   assert.match(visualStudio, /Open answer \/ source/);
+  assert.match(visualStudio, /answerSections: item\.answer/);
+  assert.match(visualStudio, /Read existing answer/);
+  assert.match(visualStudio, /<Blocks blocks=/);
   assert.match(visualStudio, /70 five-mark paper-derived records intentionally repeat/);
 });
