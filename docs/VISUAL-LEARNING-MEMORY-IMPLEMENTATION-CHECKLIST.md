@@ -31,8 +31,8 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [ ] NOT STARTED — Explicit related existing answer and question matching at individual-topic level.
 - [x] IMPLEMENTED — Module-level related-question and related-diagram links where the existing data exposes them.
 - [ ] NOT STARTED — Smooth pan and drag.
-- [ ] NOT STARTED — Zoom controls and fit-to-screen.
-- [ ] NOT STARTED — Dedicated reset-view control.
+- [x] IMPLEMENTED — Zoom in/out controls and fit-to-screen control.
+- [x] IMPLEMENTED — Dedicated reset-view control.
 - [ ] IN PROGRESS — Expand/collapse and quick revision modes (topic visibility works; interaction completeness needs verification).
 - [ ] IN PROGRESS — Dark/light theme verification.
 - [ ] NOT STARTED — Desktop/tablet/mobile interaction verification.
