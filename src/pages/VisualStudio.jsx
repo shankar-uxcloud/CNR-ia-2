@@ -171,7 +171,9 @@ export default function VisualStudio() {
   const [diagramQuizIndex,setDiagramQuizIndex]=useState(0);
   const [compareLeft,setCompareLeft]=useState('m4-biodiversity');
   const [compareRight,setCompareRight]=useState('m4-conservation');
-  const [revisionDone,setRevisionDone]=useState(visualStudio.revision||{});\n  const [librarySearch,setLibrarySearch]=useState('');\n  const [libraryGroup,setLibraryGroup]=useState('all');
+  const [revisionDone,setRevisionDone]=useState(visualStudio.revision||{});
+  const [librarySearch,setLibrarySearch]=useState('');
+  const [libraryGroup,setLibraryGroup]=useState('all');
   const topic=TOPICS.find(t=>t.id===topicId)||TOPICS[0];
   const filtered=useMemo(()=>TOPICS.filter(t=>(module==='all'||String(t.module)===module)&&(kind==='all'||t.kind===kind)&&(!search||[t.title,t.description,t.module,...t.nodes.flat().join(' '),...t.cards.flat().join(' ')].join(' ').toLowerCase().includes(search.toLowerCase()))),[module,kind,search]);
   const setTopic=(id)=>{const next=TOPICS.find(t=>t.id===id);if(!next)return;setTopicId(id);setSelectedNode(0);setExpanded(null);setCardIndex(0);setFlipped(false);setDiagramId(next.diagram||next.diagrams?.[0]||'');markVisualViewed(id);};
@@ -194,7 +196,7 @@ export default function VisualStudio() {
   return <div className="visual-studio mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
     <p className="eyebrow">Visual understanding · interactive learning</p>
     <h1 className="mt-1 text-3xl font-bold tracking-tight">Visual Learning Studio</h1>
-    <p className="mt-2 max-w-3xl text-mute">Explore verified BCV755B concepts through connected maps, process flows, visual cards and existing labelled diagrams. The current studio covers topics represented in the website’s 10-question bank; it is not a claim of complete syllabus coverage.</p>
+    <p className="mt-2 max-w-3xl text-mute">Explore verified BCV755B concepts through connected maps, process flows, visual cards and labelled diagrams. The complete 180-entry question and answer collection is also available in the Q&A Library tab.</p>
 
     <div className="mt-5 grid gap-3 sm:grid-cols-4">
       <div className="card p-4"><p className="text-xs text-mute">Topics viewed</p><p className="mt-1 text-2xl font-bold">{Object.keys(visualStudio.viewed||{}).length}</p></div>
@@ -270,6 +272,6 @@ export default function VisualStudio() {
       <p className="mt-4 text-xs text-mute">Count note: the 180 total is the collection-entry count. The 70 five-mark paper-derived records intentionally repeat the corresponding 70 original paper questions as a separate marks-specific answer-bank collection; they are not 180 unique question wordings.</p>
     </section>}}
 
-    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line p-4 text-xs text-mute"><span>Content basis: current BCV755B Module 3, 4 and 5 model answers and registered SVG diagrams.</span><span>Learning progress is saved in this browser.</span></div>
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line p-4 text-xs text-mute"><span>Content basis: registered BCV755B answers, question papers, internal assessments and SVG diagrams.</span><span>Learning progress is saved in this browser.</span></div>
   </div>;
 }
