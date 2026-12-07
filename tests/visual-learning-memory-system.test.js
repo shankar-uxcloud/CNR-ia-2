@@ -80,3 +80,14 @@ test('mind map zoom controls use a declared component state', () => {
   assert.match(page, /zoom=\{mapZoom\}/);
   assert.match(page, /setMapZoom\(\.75\)/);
 });
+
+test('relationship explorer renders an interactive SVG concept-to-question graph', () => {
+  assert.match(page, /aria-label="Interactive question relationship graph"/);
+  assert.match(page, /Knowledge graph connecting syllabus concepts/);
+  assert.match(page, /Select concept/);
+  assert.match(page, /Zoom in graph/);
+  assert.match(page, /Fit graph/);
+  assert.match(page, /RELATED QUESTION/);
+  assert.match(page, /graphView==='list'/);
+  assert.match(page, /href={`#\/q\/\$\{question\.id\}`}/);
+});
