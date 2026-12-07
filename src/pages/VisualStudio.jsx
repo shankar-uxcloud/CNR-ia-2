@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import VisualKnowledgeLab from '../components/VisualKnowledgeLab';
+import { Blocks } from '../components/Blocks';
 import {
   Search, Network, Workflow, Layers, GitCompareArrows, Image as ImageIcon, Trophy,
   ChevronRight, ChevronDown, Star, BookOpen, CheckCircle2, ZoomIn, ZoomOut,
@@ -55,7 +56,7 @@ const VISUAL_STUDIO_QUESTION_GROUPS = [
     records: QUESTIONS.map((item) => ({
       id: item.id, question: item.question, module: item.module, marks: item.marks,
       sourceQuestionId: item.code, title: item.title, category: 'Core answer',
-      route: '/q/' + item.id,
+      answerSections: item.answer?.sections || [], route: '/q/' + item.id,
     })),
   },
   {
@@ -83,12 +84,12 @@ const VISUAL_STUDIO_QUESTION_GROUPS = [
     records: [
       ...FIVE_MARK_PAPER_BANK.map((item) => ({
         ...item, sourceQuestionId: item.sourceQuestionId, marks: 5,
-        title: (item.topicTags || []).join(' · '), category: 'Five-mark answer',
+        answerSections: item.answer || [], title: (item.topicTags || []).join(' · '), category: 'Five-mark answer',
         route: '/five-mark-answers',
       })),
       ...FIVE_MARK_BANK.map((item) => ({
         ...item, sourceQuestionId: item.id.toUpperCase(), marks: 5,
-        title: (item.topicTags || []).join(' · '), category: 'Five-mark answer',
+        answerSections: item.answer || [], title: (item.topicTags || []).join(' · '), category: 'Five-mark answer',
         route: '/five-mark-answers',
       })),
     ],
@@ -262,7 +263,7 @@ export default function VisualStudio() {
           return <section key={group.id} className="overflow-hidden rounded-2xl border border-line">
             <div className="border-b border-line bg-sunk px-4 py-3"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{group.title}</h3><span className="text-xs text-mute">{records.length} / {group.records.length} entries</span></div><p className="mt-1 text-xs text-mute">{group.description}</p></div>
             <ol className="divide-y divide-line">{records.map(record=><li key={group.id+'-'+record.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2 text-[11px] text-mute"><span className="font-bold text-brand">{record.sourceQuestionId||record.id}</span>{record.module&&<span>Module {record.module}</span>}{record.marks&&<span>{record.marks} marks</span>}<span>{record.category}</span></div><p className="mt-1 text-sm leading-6">{record.question}</p>{record.title&&<p className="mt-1 text-xs text-mute">{record.title}</p>}</div>
+              <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2 text-[11px] text-mute"><span className="font-bold text-brand">{record.sourceQuestionId||record.id}</span>{record.module&&<span>Module {record.module}</span>}{record.marks&&<span>{record.marks} marks</span>}<span>{record.category}</span></div><p className="mt-1 text-sm leading-6">{record.question}</p>{record.answerSections?.length>0&&<details className="mt-3 rounded-xl border border-line bg-sunk p-3"><summary className="cursor-pointer text-sm font-semibold">Read existing answer ({record.answerSections.length} sections)</summary><div className="mt-3 space-y-4 text-sm leading-6">{record.answerSections.map((section,index)=><section key={section.id||section.title||index}><h4 className="font-bold">{section.title}</h4><div className="mt-2 space-y-2">{section.blocks?.length>0?<Blocks blocks={section.blocks}/>:null}{(section.subsections||[]).map((sub,subIndex)=><div key={sub.id||sub.title||subIndex} className="mt-3 border-l-2 border-brand/30 pl-3"><h5 className="font-semibold">{sub.title}</h5><Blocks blocks={sub.blocks||[]}/></div>)}</div></section>)}</div>{record.reviewReason&&<p className="mt-3 text-xs text-mute">{record.reviewReason}</p>}</details>}{record.answerSections?.length===0&&record.category==='Five-mark answer'&&<p className="mt-2 text-xs text-mute">No authored answer body is registered yet; open the answer bank to check its review status.</p>}{record.title&&<p className="mt-1 text-xs text-mute">{record.title}</p>}</div>
               <a href={'#'+record.route} className="btn-ghost shrink-0 self-start"><BookOpen size={14}/>Open answer / source <ArrowRight size={14}/></a>
             </li>)}</ol>
           </section>;
