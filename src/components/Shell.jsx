@@ -212,6 +212,10 @@ const NAV_GROUPS = [
       { to: '/model-paper-21cv654', label: '21CV654 Complete Model Answers', shortLabel: '21CV654 Solved' },
     ]},
   ]},
+  { id: 'visual-learning', title: 'Visual Learning & Memory', icon: Network, defaultOpen: false, items: [
+    { to: '/learning-memory', label: 'Visual Learning & Memory', icon: Brain },
+    { to: '/visual-studio', label: 'Visual Learning Studio', icon: Network },
+  ]},
   { id: 'tools', title: 'Learning Tools', icon: Sparkles, defaultOpen: false, items: [
     { to: '/study-coach', label: 'AI Study Coach', icon: Brain },
     { to: '/visual-studio', label: 'Visual Learning Studio', icon: Network },
