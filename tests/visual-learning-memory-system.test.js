@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { FIVE_MARK_SOURCE_QUESTIONS } from '../src/data/fiveMarkQuestionSources.js';
+import { IA1_QUESTIONS } from '../src/data/internals/ia1.js';
+import { IA2_QUESTIONS } from '../src/data/internals/ia2/index.js';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const page = read('src/pages/LearningMemorySystem.jsx');
@@ -90,4 +93,19 @@ test('relationship explorer renders an interactive SVG concept-to-question graph
   assert.match(page, /RELATED QUESTION/);
   assert.match(page, /graphView==='list'/);
   assert.match(page, /href={`#\/q\/\$\{question\.id\}`}/);
+});
+
+test('complete question library preserves all source collections and original sequence', () => {
+  assert.equal(FIVE_MARK_SOURCE_QUESTIONS.length, 70);
+  assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('December 2025 / January 2026')).length, 20);
+  assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('June / July 2026')).length, 20);
+  assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.source.title.includes('21CV654')).length, 30);
+  assert.deepEqual(FIVE_MARK_SOURCE_QUESTIONS.slice(0, 6).map((item) => item.sourceQuestionId), ['Q1(a)', 'Q1(b)', 'Q2(a)', 'Q2(b)', 'Q3(a)', 'Q3(b)']);
+  assert.equal(FIVE_MARK_SOURCE_QUESTIONS.filter((item) => item.repeatGroup === '21cv654-zoological-garden-repeat').length, 2);
+  assert.ok(IA1_QUESTIONS.length > 0);
+  assert.equal(IA2_QUESTIONS.length, 10);
+  for (const source of ['dec-jan-2026','june-july-2026','21cv654','core-study-bank','ia-1','ia-2']) assert.match(page, new RegExp("id: '" + source + "'"));
+  assert.match(page, /Complete Q&A Library/);
+  assert.match(page, /Open answer/);
+  assert.match(page, /Open complete five-mark answer bank/);
 });
