@@ -199,6 +199,9 @@ export default function Answer({ id }) {
             </div>
           </header>
 
+          <div className="no-print mt-3 flex justify-end">
+            <a href={`#/learning-memory?answer=${q.id}`} className="btn-ghost">Open Answer Memory Builder <span aria-hidden="true">→</span></a>
+          </div>
 
           <section className="no-print card mt-6 p-5" aria-label="VTU answer writing checklist">
             <div className="flex flex-wrap items-center justify-between gap-2">
