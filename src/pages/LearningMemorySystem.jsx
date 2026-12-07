@@ -197,6 +197,7 @@ export default function LearningMemorySystem() {
   const [topic, setTopic] = useState('');
   const [quick, setQuick] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [mapZoom, setMapZoom] = useState(1);
   const [diagramQuery, setDiagramQuery] = useState('');
   const [diagramModule, setDiagramModule] = useState('all');
   const [diagramId, setDiagramId] = useState('');

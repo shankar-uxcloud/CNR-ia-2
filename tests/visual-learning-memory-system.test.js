@@ -74,3 +74,9 @@ test('memory data uses a separate versioned local key and leaves existing study 
   const study = read('src/lib/study.jsx');
   assert.match(study, /const KEY = 'vtu-examprep-v1'/);
 });
+
+test('mind map zoom controls use a declared component state', () => {
+  assert.match(page, /const \[mapZoom, setMapZoom\] = useState\(1\)/);
+  assert.match(page, /zoom=\{mapZoom\}/);
+  assert.match(page, /setMapZoom\(\.75\)/);
+});
