@@ -24,6 +24,7 @@ const Planner = lazy(() => import('./pages/Planner'));
 const ExamSimulator = lazy(() => import('./pages/ExamSimulator'));
 const Analytics = lazy(() => import('./pages/Analytics'));
 const VisualStudio = lazy(() => import('./pages/VisualStudio'));
+const LearningMemorySystem = lazy(() => import('./pages/LearningMemorySystem'));
 const EnvironmentalScienceLab = lazy(() => import('./components/EnvironmentalScienceLab'));
 const KnowledgeUniverse = lazy(() => import('./pages/KnowledgeUniverse'));
 const SmartRevision = lazy(() => import('./pages/SmartRevision'));
@@ -116,6 +117,7 @@ function Router({ path }) {
   if (path === '/exam') return <ExamSimulator />;
   if (path === '/analytics') return <Analytics />;
   if (path === '/visual-studio') return <VisualStudio />;
+  if (path === '/learning-memory') return <LearningMemorySystem />;
   if (path === '/environment-lab') return <EnvironmentalScienceLab />;
   if (path === '/smart-revision') return <SmartRevision />;
   if (path === '/additional-notes') return <AdditionalNotes />;
