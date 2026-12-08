@@ -79,6 +79,7 @@ const QUESTION_LIBRARY_GROUPS = [
 ];
 
 const MEMORY_KEY = 'cnr-learning-memory-v1';
+const TOPIC_PROGRESS_KEY = 'cnr-learning-topic-progress-v1';
 const INTERVALS = [1, 3, 7, 14];
 const RELATIONSHIPS = [
   { a: 'Deforestation', b: 'Impact of soil degradation on agriculture and food security', type: 'cause-effect', reason: 'The Module 1 syllabus places deforestation and land-use change alongside soil degradation and its effects on agriculture and food security.', module: 1 },
@@ -169,10 +170,25 @@ const DIAGRAM_ENTRIES = (() => {
 })();
 
 function SyllabusMap({ module, selected, onSelect, expanded, setExpanded, quick, zoom }) {
+  const viewportRef = useRef(null);
+  const dragRef = useRef(null);
+  const startPan = (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('[role="button"]')) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    dragRef.current = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+    viewport.setPointerCapture(event.pointerId);
+  };
+  const movePan = (event) => {
+    if (!dragRef.current || !viewportRef.current) return;
+    viewportRef.current.scrollLeft = dragRef.current.left - (event.clientX - dragRef.current.x);
+    viewportRef.current.scrollTop = dragRef.current.top - (event.clientY - dragRef.current.y);
+  };
+  const stopPan = () => { dragRef.current = null; };
   const topics = module.topics;
   const visible = quick ? topics.slice(0, 6) : expanded ? topics : topics.slice(0, 8);
   const height = Math.max(470, 190 + Math.ceil(visible.length / 2) * 112);
-  return <div className="overflow-auto rounded-2xl border border-line bg-sunk p-2 sm:p-4">
+  return <div ref={viewportRef} onPointerDown={startPan} onPointerMove={movePan} onPointerUp={stopPan} onPointerCancel={stopPan} onLostPointerCapture={stopPan} className="overflow-auto rounded-2xl border border-line bg-sunk p-2 sm:p-4 cursor-grab active:cursor-grabbing">
     <svg style={{ transform: "scale(" + zoom + ")", transformOrigin: "top left" }} viewBox={`0 0 1000 ${height}`} role="img" aria-label={`Syllabus mind map for Module ${module.number}: ${module.title}`} className="h-auto min-w-[700px] w-full">
       <path d={`M500 105 V145 H250 V170 M500 145 H750 V170 M250 145 V${height - 28} M750 145 V${height - 28}`} fill="none" stroke="currentColor" strokeOpacity=".28" strokeWidth="2"/>
       <rect x="310" y="18" width="380" height="88" rx="20" fill="var(--panel, #10243b)" stroke="#22c5d9" strokeWidth="2"/>
@@ -285,6 +301,10 @@ function DrawingPad({ diagramId }) {
 export default function LearningMemorySystem() {
   const [tab, setTab] = useState('mindmaps');
   const [moduleNo, setModuleNo] = useState(1);
+  const [topicProgress, setTopicProgress] = useState(() => {
+    try { const value = JSON.parse(localStorage.getItem(TOPIC_PROGRESS_KEY) || '{}'); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
+    catch { return {}; }
+  });
   const [topic, setTopic] = useState('');
   const [quick, setQuick] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -325,9 +345,16 @@ export default function LearningMemorySystem() {
   useEffect(() => {
     try { localStorage.setItem(MEMORY_KEY, JSON.stringify(memory)); } catch { /* storage can be full or disabled */ }
   }, [memory]);
+  useEffect(() => {
+    try { localStorage.setItem(TOPIC_PROGRESS_KEY, JSON.stringify(topicProgress)); } catch { /* storage may be unavailable or full */ }
+  }, [topicProgress]);
   useEffect(() => { if (activeModule.topics.length && !activeModule.topics.includes(topic)) setTopic(activeModule.topics[0]); }, [moduleNo]);
   useEffect(() => { if (!diagramId && DIAGRAM_ENTRIES.length) setDiagramId(DIAGRAM_ENTRIES[0].id); }, [diagramId]);
   const relatedQuestions = QUESTIONS.filter((question) => question.module === moduleNo);
+  const topicProgressId = `${moduleNo}:${topic || activeModule.topics[0]}`;
+  const topicCompleted = Boolean(topicProgress[topicProgressId]);
+  const completedTopics = activeModule.topics.filter((item) => topicProgress[`${moduleNo}:${item}`]).length;
+  const toggleTopicComplete = () => setTopicProgress((current) => ({ ...current, [topicProgressId]: !current[topicProgressId] }));
   const relatedDiagrams = DIAGRAM_ENTRIES.filter((item) => item.module === moduleNo);
   const selectModule = (number) => { setModuleNo(number); setExpanded(false); setQuick(false); };
   const scheduleRevision = (days) => {
@@ -360,10 +387,10 @@ export default function LearningMemorySystem() {
     <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Learning tools">{tabItems.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)} className={tab===id?'rounded-xl bg-brand px-3 py-2 text-sm font-semibold text-white':'rounded-xl border border-line bg-panel px-3 py-2 text-sm font-semibold text-mute hover:text-ink'}>{label}</button>)}</div>
 
     {tab==='mindmaps' && <section className="mt-5 space-y-4">
-      <div className="flex flex-wrap gap-2">{CNR_MODULES.map((item)=><button key={item.number} onClick={()=>selectModule(item.number)} aria-pressed={moduleNo===item.number} className={moduleNo===item.number?'rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white':'rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold'}>M{item.number} · {item.title}</button>)}</div>
+      <div className="flex flex-wrap gap-2">{CNR_MODULES.map((item)=><button key={item.number} onClick={()=>selectModule(item.number)} aria-pressed={moduleNo===item.number} className={moduleNo===item.number?'rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white':'rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold'}>M{item.number} · {item.title} <span className="ml-1 opacity-75">{CNR_MODULES.find((entry)=>entry.number===item.number).topics.filter((entry)=>topicProgress[`${item.number}:${entry}`]).length}/{item.topics.length}</span></button>)}</div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
         <section className="card min-w-0 p-3 sm:p-5"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">Module {moduleNo} · {activeModule.title}</h2><p className="text-xs text-mute">Exact topic labels from the BCV755B syllabus register</p></div><div className="flex flex-wrap gap-2"><button className="btn-ghost" onClick={()=>setQuick((value)=>!value)}>{quick?'Full view':'Quick revision'}</button><button className="btn-ghost" onClick={()=>setExpanded((value)=>!value)}>{expanded?'Collapse all':'Expand all'}</button><button className="btn-ghost" aria-label="Zoom in" onClick={()=>setMapZoom((value)=>Math.min(2,+(value+.15).toFixed(2)))}><Plus size={14}/>Zoom in</button><button className="btn-ghost" aria-label="Zoom out" onClick={()=>setMapZoom((value)=>Math.max(.55,+(value-.15).toFixed(2)))}><Minus size={14}/>Zoom out</button><button className="btn-ghost" onClick={()=>setMapZoom(.75)}>Fit to screen</button><button className="btn-ghost" onClick={()=>setMapZoom(1)}>Reset view</button></div></div><SyllabusMap module={activeModule} selected={topic} onSelect={setTopic} expanded={expanded} setExpanded={setExpanded} quick={quick} zoom={mapZoom}/></section>
-        <aside className="card p-4"><p className="eyebrow">Topic details</p><h3 className="mt-1 text-lg font-bold">{topic || activeModule.topics[0]}</h3><p className="mt-2 text-sm leading-6 text-mute">{activeModule.description}</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-mute">Syllabus context</p><p className="mt-1 text-sm leading-6">{activeModule.syllabus}</p><div className="mt-4 border-t border-line pt-3"><p className="text-xs font-semibold text-mute">Related existing questions</p>{relatedQuestions.length?relatedQuestions.map((question)=><a key={question.id} href={`#/q/${question.id}`} className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-sunk p-2.5 text-sm hover:text-brand"><span>{question.code} · {question.title}</span><ArrowRight size={14}/></a>):<p className="mt-2 text-xs text-mute">No ten-mark question is currently registered for this module. See its existing five-mark answer bank.</p>}</div><div className="mt-3"><p className="text-xs font-semibold text-mute">Related diagrams</p>{relatedDiagrams.slice(0,5).map((item)=><button key={item.id+item.module} onClick={()=>{setDiagramId(item.id);setTab('diagrams');}} className="mt-1 block text-left text-sm text-brand hover:underline">{item.title}</button>)}</div></aside>
+        <aside className="card p-4"><p className="eyebrow">Topic details</p><h3 className="mt-1 text-lg font-bold">{topic || activeModule.topics[0]}</h3><p className="mt-2 text-sm leading-6 text-mute">{activeModule.description}</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-mute">Syllabus context</p><p className="mt-1 text-sm leading-6">{activeModule.syllabus}</p><div className="mt-3 rounded-xl bg-sunk p-3"><div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold">Topic revision status</span><span className="text-xs text-mute">{completedTopics}/{activeModule.topics.length} completed</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-brand" style={{width:`${activeModule.topics.length ? completedTopics / activeModule.topics.length * 100 : 0}%`}}/></div><button type="button" onClick={toggleTopicComplete} aria-pressed={topicCompleted} className="btn-ghost mt-3 w-full">{topicCompleted?'Mark topic as not completed':'Mark topic as revised'}</button></div><div className="mt-4 border-t border-line pt-3"><p className="text-xs font-semibold text-mute">Related existing questions</p>{relatedQuestions.length?relatedQuestions.map((question)=><a key={question.id} href={`#/q/${question.id}`} className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-sunk p-2.5 text-sm hover:text-brand"><span>{question.code} · {question.title}</span><ArrowRight size={14}/></a>):<p className="mt-2 text-xs text-mute">No ten-mark question is currently registered for this module. See its existing five-mark answer bank.</p>}</div><div className="mt-3"><p className="text-xs font-semibold text-mute">Related diagrams</p>{relatedDiagrams.slice(0,5).map((item)=><button key={item.id+item.module} onClick={()=>{setDiagramId(item.id);setTab('diagrams');}} className="mt-1 block text-left text-sm text-brand hover:underline">{item.title}</button>)}</div></aside>
       </div>
       <div className="sr-only" aria-live="polite">{topicMatches.length} matching syllabus topics</div>
     </section>}
