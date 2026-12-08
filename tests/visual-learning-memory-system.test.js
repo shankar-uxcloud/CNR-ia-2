@@ -248,3 +248,14 @@ test('selected graph concepts connect to matching answer records and registered 
   assert.match(page, /learning-memory\?answer=\$\{encodeURIComponent\(answer\.id\)\}/);
   assert.match(page, /topicRelatedDiagrams/);
 });
+
+test('diagram viewport supports pointer drag-pan', () => {
+  assert.match(page, /startDiagramPan/);
+  assert.match(page, /moveDiagramPan/);
+  assert.match(page, /diagramViewportRef/);
+  assert.match(page, /Diagram pan and zoom viewport/);
+});
+test('answer memory picker shows last-studied status for each answer record', () => {
+  assert.match(page, /Last studied \$\{memory\[answer\.id\]\.lastStudied\}/);
+  assert.match(page, /Not studied yet/);
+});

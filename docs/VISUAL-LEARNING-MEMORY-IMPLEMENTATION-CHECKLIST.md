@@ -28,7 +28,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Central module node and topic-node SVG layout.
 - [x] IMPLEMENTED — Topic selection and contextual topic panel.
 - [x] IMPLEMENTED — Topic nodes show secondary branches only when an explicitly curated syllabus relationship exists; no unverified subtopics are generated.
-- [ ] NOT STARTED — Explicit related existing answer and question matching at individual-topic level.
+- [x] IMPLEMENTED — Individual topics surface only exact question/answer matches from curated syllabus relationships; unrelated module questions are not substituted.
 - [x] IMPLEMENTED — Module-level related-question and related-diagram links where the existing data exposes them.
 - [x] IMPLEMENTED — Mouse drag-pan and scroll navigation are available; touch uses native viewport scrolling.
 - [x] IMPLEMENTED — Zoom in/out controls and fit-to-screen control.
@@ -36,7 +36,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [ ] IN PROGRESS — Expand/collapse and quick revision modes (topic visibility works; interaction completeness needs verification).
 - [ ] IN PROGRESS — Dark/light theme verification.
 - [ ] NOT STARTED — Desktop/tablet/mobile interaction verification.
-- [ ] NOT STARTED — Full module/topic-by-topic learning progress persistence.
+- [x] IMPLEMENTED — Topic completion is persisted per module/topic in a separate local key and reflected in module completion counts.
 
 ## Phase 2 — Diagram Learning Studio
 
@@ -47,7 +47,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [ ] IN PROGRESS — Source document and page-number display only where exact source metadata exists.
 - [x] IMPLEMENTED — Existing viewer's zoom/fullscreen-modal and print controls are reused.
 - [x] IMPLEMENTED — Additional zoom controls and SVG download action.
-- [ ] IN PROGRESS — Diagram viewport pan/drag and control-level verification (zoom/scroll are present; direct pointer-drag behaviour still needs browser QA).
+- [x] IMPLEMENTED — Diagram viewport supports mouse drag-pan, scroll navigation and zoom; pointer behaviour still requires browser QA.
 - [ ] IN PROGRESS — Hide/reveal reference while retaining practice workspace.
 - [x] IMPLEMENTED — Pointer-based drawing canvas for mouse, stylus and touch.
 - [x] IMPLEMENTED — Colour and brush-size controls.
@@ -67,12 +67,12 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Keyboard-accessible connected-topic list.
 - [x] IMPLEMENTED — Links to real question IDs from the existing `QUESTIONS` dataset.
 - [x] IMPLEMENTED — Interactive SVG graph links curated concept nodes to exact matching existing question records.
-- [ ] NOT STARTED — Relationship connector rendering and module grouping in graph layout.
+- [x] IMPLEMENTED — SVG connector paths link concept nodes; module labels/grouping are shown on each relationship row.
 - [x] IMPLEMENTED — Graph zoom, scroll-pan and fit-to-screen controls.
 - [x] IMPLEMENTED — Individual concept nodes can be dragged within bounded offsets; connectors follow moved nodes and Fit graph resets their positions.
 - [ ] IN PROGRESS — Highlight directly connected nodes (relationship selection currently highlights its list entry only).
 - [x] IMPLEMENTED — Selected relationship detail panel links exact matched questions, authored answer records and registered diagrams; topic-level panels use the same curated matches.
-- [ ] NOT STARTED — Question-node selection navigating to a corresponding existing answer.
+- [x] IMPLEMENTED — Question nodes open their existing answer route; selected relationships also expose matching authored-answer deep links.
 - [ ] NOT STARTED — Validation of every graph reference against every answer-bank route.
 - [ ] NOT STARTED — Responsive graph and alternative-list interaction testing.
 
@@ -85,9 +85,9 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Local recall attempt count, last-studied date, status, history and next-review date.
 - [x] IMPLEMENTED — Revision queue with 1/3/7/14-day intervals for successful recall and earlier scheduling for difficult recall.
 - [x] IMPLEMENTED — Existing answer pages have a deep link into the builder.
-- [ ] IN PROGRESS — Extend support beyond the ten main-bank ten-mark answers to all supported 2-mark, 5-mark, additional and internal-assessment answers.
-- [ ] NOT STARTED — Explicit answers-studied, remembered and requiring-revision aggregate dashboard.
-- [ ] NOT STARTED — Last-studied progress indicators across all supported answer pages.
+- [x] IMPLEMENTED — Unified namespaced answer catalogue includes core/additional 10-mark, 2-mark, five-mark paper/core, IA-1 and IA-2 records.
+- [x] IMPLEMENTED — Memory dashboard shows available, studied, remembered and needs-revision totals.
+- [x] IMPLEMENTED — Every supported answer entry in the memory catalogue displays its last-studied date/status or Not studied yet.
 - [x] IMPLEMENTED — Per-answer difficulty override and manual today/tomorrow/3/7/14-day revision scheduling.
 - [ ] NOT STARTED — Robust malformed/outdated memory record migration and storage-quota handling.
 - [ ] NOT STARTED — Regression verification for every existing answer mode, citation, bookmark and reading-progress state.
@@ -98,9 +98,9 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Grouped sidebar entry without replacing existing navigation.
 - [x] IMPLEMENTED — Answer-page deep link preserves the selected main-bank question ID.
 - [ ] NOT STARTED — Complete 11-step learning journey verification from mind map through recall queue.
-- [ ] NOT STARTED — Cross-navigation from every diagram and every answer bank.
+- [x] IMPLEMENTED — Shared diagram frames link into the studio; the unified memory catalogue and graph detail panels link back to existing answer records.
 - [ ] IN PROGRESS — Avoid sidebar clutter; verify both mobile and desktop navigation.
-- [ ] NOT STARTED — Consistent deep-link handling for all answer types and browser back navigation.
+- [ ] IN PROGRESS — Namespaced answer and diagram query deep links are supported; browser-back behavior across tab changes still needs runtime verification.
 
 ## Phase 6 — Design and accessibility
 
@@ -132,7 +132,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] VERIFIED — CI run #882 for head commit `21db3c8`: install, `npm test`, and `npm run build` all completed successfully.
 - [ ] IN PROGRESS — Runtime tests for topic selection, route deep links, canvas drawing, undo/redo and persistence (storage unit coverage added; browser interaction still required).
 - [ ] IN PROGRESS — Graph interaction and filter tests (static and storage coverage added; pointer interaction still requires browser verification).
-- [ ] NOT STARTED — Answer memory persistence and revision scheduling tests.
+- [x] IMPLEMENTED — Catalogue and persistence tests cover namespaced records, legacy migration, bounded history and review scheduling controls.
 - [ ] NOT STARTED — Full responsive/mobile verification.
 - [ ] NOT STARTED — Existing-route, PYQ, 2/5/10-mark, bookmarks, reading progress, themes, PWA and offline regression audit.
 
