@@ -12,6 +12,7 @@ import { FIVE_MARK_BANK } from '../data/fiveMarkBank';
 import { IA1_META, IA1_QUESTIONS } from '../data/internals/ia1';
 import { IA2_METADATA, IA2_QUESTIONS } from '../data/internals/ia2';
 import { LEARNING_MEMORY_ANSWERS } from '../lib/learningMemoryCatalog';
+import { readDrawingRecords, writeDrawingRecord, serializeMemoryWithFallback } from '../lib/learningMemoryStorage';
 
 const QUESTION_LIBRARY_GROUPS = [
   {
@@ -234,16 +235,16 @@ function DrawingPad({ diagramId }) {
   const [color, setColor] = useState('#0ea5e9');
   const [size, setSize] = useState(4);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [compare, setCompare] = useState(false);
-  const key = 'cnr-diagram-practice-v1';
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const context = canvas.getContext('2d');
     context.clearRect(0, 0, canvas.width, canvas.height);
     try {
-      const record = JSON.parse(localStorage.getItem(key) || 'null');
-      if (record?.diagramId === diagramId && record?.image) {
+      const record = readDrawingRecords(window.localStorage)[diagramId];
+      if (record?.image) {
         const image = new Image();
         image.onload = () => context.drawImage(image, 0, 0, canvas.width, canvas.height);
         image.src = record.image;
@@ -251,7 +252,8 @@ function DrawingPad({ diagramId }) {
     } catch { /* malformed practice data is ignored */ }
     history.current = [];
     future.current = [];
-    setSaved(false);
+    setSaved(Boolean(readDrawingRecords(window.localStorage)[diagramId]?.image));
+    setSaveError('');
   }, [diagramId]);
   const point = (event) => {
     const rect = canvasRef.current.getBoundingClientRect();
@@ -284,15 +286,19 @@ function DrawingPad({ diagramId }) {
   const save = () => {
     try {
       const image = canvasRef.current.toDataURL('image/jpeg', .48);
-      localStorage.setItem(key, JSON.stringify({ diagramId, image, savedAt: Date.now() }));
+      writeDrawingRecord(window.localStorage, diagramId, image);
       setSaved(true);
-    } catch { setSaved(false); }
+      setSaveError('');
+    } catch {
+      setSaved(false);
+      setSaveError('Device storage is unavailable or full. Download this drawing to keep a copy.');
+    }
   };
   const download = () => {
     const a = document.createElement('a'); a.href = canvasRef.current.toDataURL('image/png'); a.download = `cnr-practice-${diagramId}.png`; a.click();
   };
   return <section className="mt-4 rounded-2xl border border-line bg-panel p-3 sm:p-4" aria-label="Diagram drawing practice">
-    <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold">Practice drawing</h3><p className="text-xs text-mute">Use a mouse, stylus or touch. This is a practice aid, not an examination score.</p></div><span className="text-xs text-mute">{saved ? 'Saved on this device' : 'Not saved yet'}</span></div>
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold">Practice drawing</h3><p className="text-xs text-mute">Use a mouse, stylus or touch. This is a practice aid, not an examination score.</p></div><span className="text-xs text-mute" role="status">{saved ? 'Saved on this device' : 'Not saved yet'}</span></div>{saveError&&<p role="alert" className="mt-2 text-xs text-rose-500">{saveError}</p>}
     <div className="my-3 flex flex-wrap items-center gap-2">
       <label className="text-xs">Colour <input aria-label="Drawing colour" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="ml-1 h-8 w-10 align-middle"/></label>
       <label className="text-xs">Brush <input aria-label="Brush size" type="range" min="1" max="16" value={size} onChange={(e) => setSize(Number(e.target.value))} className="ml-1 w-24 align-middle"/></label>
@@ -336,6 +342,9 @@ export default function LearningMemorySystem() {
   const [graphZoom, setGraphZoom] = useState(1);
   const [selectedGraphNode, setSelectedGraphNode] = useState('');
   const [selectedRelationship, setSelectedRelationship] = useState(null);
+  const graphViewportRef = useRef(null);
+  const graphPanRef = useRef(null);
+  const [memoryStorageStatus, setMemoryStorageStatus] = useState('Progress saves on this device');
   const [answerId, setAnswerId] = useState(() => `core10:${new URLSearchParams(window.location.hash.split('?')[1] || '').get('answer') || QUESTIONS[0]?.id || ''}`);
   const [memoryMode, setMemoryMode] = useState('understand');
   const [recallText, setRecallText] = useState('');
@@ -352,13 +361,22 @@ export default function LearningMemorySystem() {
   const topicMatches = activeModule.topics.filter((item) => item.toLowerCase().includes(topic.toLowerCase()));
   const diagrams = DIAGRAM_ENTRIES.filter((item) => (diagramModule === 'all' || String(item.module) === diagramModule) && (!diagramQuery || `${item.title} ${item.caption || ''} ${item.questionTitle || ''}`.toLowerCase().includes(diagramQuery.toLowerCase())));
   const graphEdges = RELATIONSHIPS.filter((edge) => (graphModule === 'all' || String(edge.module) === graphModule) && (relationshipType === 'all' || edge.type === relationshipType) && (!graphSearch || `${edge.a} ${edge.b} ${edge.reason}`.toLowerCase().includes(graphSearch.toLowerCase())));
+  const selectedGraphEdge = graphEdges.find((edge) => selectedGraphNode === edge.a || selectedGraphNode === edge.b);
+  const selectedGraphQuestions = selectedGraphEdge ? findRelationshipQuestions(selectedGraphEdge) : [];
+  const topicRelationships = RELATIONSHIPS.filter((edge) => edge.module === moduleNo && [edge.a, edge.b].some((label) => label.toLowerCase() === (topic || '').toLowerCase() || label.toLowerCase().includes((topic || '').toLowerCase()) || (topic || '').toLowerCase().includes(label.toLowerCase())));
+  const topicRelatedQuestions = [...new Map(topicRelationships.flatMap(findRelationshipQuestions).map((question) => [question.graphNodeId, question])).values()];
   const progress = memory[answerId] || {};
   const queue = Object.entries(memory).filter(([id, item]) => item?.nextReview && item.nextReview <= dateKey() && LEARNING_MEMORY_ANSWERS.some((answer) => answer.id === id)).map(([id, item]) => ({ question: LEARNING_MEMORY_ANSWERS.find((answer) => answer.id === id), ...item })).filter((item) => item.question);
   const studiedCount = LEARNING_MEMORY_ANSWERS.filter((answer) => memory[answer.id]?.attempts > 0).length;
   const rememberedCount = LEARNING_MEMORY_ANSWERS.filter((answer) => memory[answer.id]?.status === 'remembered').length;
   const needsRevisionCount = LEARNING_MEMORY_ANSWERS.filter((answer) => ['partial', 'review'].includes(memory[answer.id]?.status)).length;
   useEffect(() => {
-    try { localStorage.setItem(MEMORY_KEY, JSON.stringify(memory)); } catch { /* storage can be full or disabled */ }
+    try {
+      localStorage.setItem(MEMORY_KEY, serializeMemoryWithFallback(memory));
+      setMemoryStorageStatus('Progress saved on this device');
+    } catch {
+      setMemoryStorageStatus('Progress could not be saved. Export or free device storage before closing this page.');
+    }
   }, [memory]);
   useEffect(() => {
     try { localStorage.setItem(TOPIC_PROGRESS_KEY, JSON.stringify(topicProgress)); } catch { /* storage may be unavailable or full */ }
@@ -372,6 +390,19 @@ export default function LearningMemorySystem() {
   const toggleTopicComplete = () => setTopicProgress((current) => ({ ...current, [topicProgressId]: !current[topicProgressId] }));
   const relatedDiagrams = DIAGRAM_ENTRIES.filter((item) => item.module === moduleNo);
   const selectModule = (number) => { setModuleNo(number); setExpanded(false); setQuick(false); };
+  const startGraphPan = (event) => {
+    if (event.button !== 0 || event.target.closest('[role="button"], a')) return;
+    const viewport = graphViewportRef.current;
+    if (!viewport) return;
+    graphPanRef.current = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+    viewport.setPointerCapture(event.pointerId);
+  };
+  const moveGraphPan = (event) => {
+    if (!graphPanRef.current || !graphViewportRef.current) return;
+    graphViewportRef.current.scrollLeft = graphPanRef.current.left - (event.clientX - graphPanRef.current.x);
+    graphViewportRef.current.scrollTop = graphPanRef.current.top - (event.clientY - graphPanRef.current.y);
+  };
+  const stopGraphPan = () => { graphPanRef.current = null; };
   const scheduleRevision = (days) => {
     setMemory((current) => {
       const previous = current[answerId] || {};
@@ -405,7 +436,7 @@ export default function LearningMemorySystem() {
       <div className="flex flex-wrap gap-2">{CNR_MODULES.map((item)=><button key={item.number} onClick={()=>selectModule(item.number)} aria-pressed={moduleNo===item.number} className={moduleNo===item.number?'rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white':'rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold'}>M{item.number} · {item.title} <span className="ml-1 opacity-75">{CNR_MODULES.find((entry)=>entry.number===item.number).topics.filter((entry)=>topicProgress[`${item.number}:${entry}`]).length}/{item.topics.length}</span></button>)}</div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
         <section className="card min-w-0 p-3 sm:p-5"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">Module {moduleNo} · {activeModule.title}</h2><p className="text-xs text-mute">Exact topic labels from the BCV755B syllabus register</p></div><div className="flex flex-wrap gap-2"><button className="btn-ghost" onClick={()=>setQuick((value)=>!value)}>{quick?'Full view':'Quick revision'}</button><button className="btn-ghost" onClick={()=>setExpanded((value)=>!value)}>{expanded?'Collapse all':'Expand all'}</button><button className="btn-ghost" aria-label="Zoom in" onClick={()=>setMapZoom((value)=>Math.min(2,+(value+.15).toFixed(2)))}><Plus size={14}/>Zoom in</button><button className="btn-ghost" aria-label="Zoom out" onClick={()=>setMapZoom((value)=>Math.max(.55,+(value-.15).toFixed(2)))}><Minus size={14}/>Zoom out</button><button className="btn-ghost" onClick={()=>setMapZoom(.75)}>Fit to screen</button><button className="btn-ghost" onClick={()=>setMapZoom(1)}>Reset view</button></div></div><SyllabusMap module={activeModule} selected={topic} onSelect={setTopic} expanded={expanded} setExpanded={setExpanded} quick={quick} zoom={mapZoom}/></section>
-        <aside className="card p-4"><p className="eyebrow">Topic details</p><h3 className="mt-1 text-lg font-bold">{topic || activeModule.topics[0]}</h3><p className="mt-2 text-sm leading-6 text-mute">{activeModule.description}</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-mute">Syllabus context</p><p className="mt-1 text-sm leading-6">{activeModule.syllabus}</p><div className="mt-3 rounded-xl bg-sunk p-3"><div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold">Topic revision status</span><span className="text-xs text-mute">{completedTopics}/{activeModule.topics.length} completed</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-brand" style={{width:`${activeModule.topics.length ? completedTopics / activeModule.topics.length * 100 : 0}%`}}/></div><button type="button" onClick={toggleTopicComplete} aria-pressed={topicCompleted} className="btn-ghost mt-3 w-full">{topicCompleted?'Mark topic as not completed':'Mark topic as revised'}</button></div><div className="mt-4 border-t border-line pt-3"><p className="text-xs font-semibold text-mute">Related existing questions</p>{relatedQuestions.length?relatedQuestions.map((question)=><a key={question.graphNodeId} href={'#'+question.graphRoute} className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-sunk p-2.5 text-sm hover:text-brand"><span>{question.code} · {question.title}</span><ArrowRight size={14}/></a>):<p className="mt-2 text-xs text-mute">No ten-mark question is currently registered for this module. See its existing five-mark answer bank.</p>}</div><div className="mt-3"><p className="text-xs font-semibold text-mute">Related diagrams</p>{relatedDiagrams.slice(0,5).map((item)=><button key={item.id+item.module} onClick={()=>{setDiagramId(item.id);setTab('diagrams');}} className="mt-1 block text-left text-sm text-brand hover:underline">{item.title}</button>)}</div></aside>
+        <aside className="card p-4"><p className="eyebrow">Topic details</p><h3 className="mt-1 text-lg font-bold">{topic || activeModule.topics[0]}</h3><p className="mt-2 text-sm leading-6 text-mute">{activeModule.description}</p><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-mute">Syllabus context</p><p className="mt-1 text-sm leading-6">{activeModule.syllabus}</p><div className="mt-3 rounded-xl bg-sunk p-3"><div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold">Topic revision status</span><span className="text-xs text-mute">{completedTopics}/{activeModule.topics.length} completed</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-brand" style={{width:`${activeModule.topics.length ? completedTopics / activeModule.topics.length * 100 : 0}%`}}/></div><button type="button" onClick={toggleTopicComplete} aria-pressed={topicCompleted} className="btn-ghost mt-3 w-full">{topicCompleted?'Mark topic as not completed':'Mark topic as revised'}</button></div><div className="mt-4 border-t border-line pt-3"><p className="text-xs font-semibold text-mute">Related existing questions</p>{relatedQuestions.length?relatedQuestions.map((question)=><a key={question.graphNodeId} href={'#'+question.graphRoute} className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-sunk p-2.5 text-sm hover:text-brand"><span>{question.code} · {question.title}</span><ArrowRight size={14}/></a>):<p className="mt-2 text-xs text-mute">No ten-mark question is currently registered for this module. See its existing five-mark answer bank.</p>}</div><div className="mt-3"><p className="text-xs font-semibold text-mute">Related diagrams</p>{relatedDiagrams.slice(0,5).map((item)=><button key={item.id+item.module} onClick={()=>{setDiagramId(item.id);setTab('diagrams');}} className="mt-1 block text-left text-sm text-brand hover:underline">{item.title}</button>)}</div><div className="mt-4 border-t border-line pt-3"><p className="text-xs font-semibold text-mute">Verified topic relationships</p>{topicRelationships.length ? topicRelationships.map((edge)=><div key={edge.a+edge.b} className="mt-2 rounded-lg bg-sunk p-2.5"><p className="text-xs font-semibold">{edge.a} ↔ {edge.b}</p><p className="mt-1 text-xs text-mute">{edge.reason}</p></div>) : <p className="mt-2 text-xs text-mute">No separately curated relationship is registered for this exact topic yet; no question is guessed from the module alone.</p>}{topicRelatedQuestions.length>0&&<div className="mt-2"><p className="text-xs font-semibold text-mute">Questions matched to these relationships</p>{topicRelatedQuestions.map((question)=><a key={question.graphNodeId} href={'#'+question.graphRoute} className="mt-1 block text-xs font-semibold text-brand hover:underline">{question.graphCode} · {question.graphTitle}</a>)}</div>}</div></aside>
       </div>
       <div className="sr-only" aria-live="polite">{topicMatches.length} matching syllabus topics</div>
     </section>}
@@ -422,8 +453,8 @@ export default function LearningMemorySystem() {
 
     {tab==='relationships' && <section className="mt-5 space-y-4">
       <div className="card grid gap-3 p-4 md:grid-cols-[1fr_170px_190px_auto]"><label className="relative"><Search size={16} className="absolute left-3 top-3 text-mute"/><input value={graphSearch} onChange={(e)=>setGraphSearch(e.target.value)} placeholder="Search connected concepts…" className="h-11 w-full rounded-xl border border-line bg-sunk pl-9 pr-3 text-sm"/></label><select aria-label="Filter relationship module" value={graphModule} onChange={(e)=>setGraphModule(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All modules</option>{CNR_MODULES.map((item)=><option key={item.number} value={item.number}>Module {item.number}</option>)}</select><select aria-label="Filter relationship type" value={relationshipType} onChange={(e)=>setRelationshipType(e.target.value)} className="h-11 rounded-xl border border-line bg-sunk px-3 text-sm"><option value="all">All relationship types</option>{[...new Set(RELATIONSHIPS.map((edge)=>edge.type))].map((type)=><option key={type} value={type}>{type.replaceAll('-',' ')}</option>)}</select><button className="btn-ghost" onClick={()=>{setGraphSearch('');setGraphModule('all');setRelationshipType('all');setSelectedRelationship(null);}}>Reset</button></div>
-      <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex gap-2" role="group" aria-label="Graph presentation"><button className={graphView==='graph'?'btn-primary':'btn-ghost'} onClick={()=>setGraphView('graph')}>Relationship graph</button><button className={graphView==='list'?'btn-primary':'btn-ghost'} onClick={()=>setGraphView('list')}>Accessible list</button></div>{graphView==='graph'&&<div className="flex gap-2" role="group" aria-label="Graph zoom controls"><button className="btn-ghost" onClick={()=>setGraphZoom((z)=>Math.max(.65,+(z-.15).toFixed(2)))} aria-label="Zoom out graph">−</button><span className="self-center text-xs tabular-nums text-mute">{Math.round(graphZoom*100)}%</span><button className="btn-ghost" onClick={()=>setGraphZoom((z)=>Math.min(1.8,+(z+.15).toFixed(2)))} aria-label="Zoom in graph">+</button><button className="btn-ghost" onClick={()=>{setGraphZoom(1);setSelectedGraphNode('');}}>Fit graph</button></div>}</div>
-      {graphView==='graph'&&graphEdges.length>0&&<div className="card overflow-auto p-3" aria-label="Interactive question relationship graph"><svg role="img" aria-label="Knowledge graph connecting syllabus concepts to related concepts and existing questions" viewBox={`0 0 1220 ${Math.max(180,graphEdges.length*118+24)}`} style={{width:'100%',minWidth:'820px',height:'auto',transform:`scale(${graphZoom})`,transformOrigin:'top left'}}>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex gap-2" role="group" aria-label="Graph presentation"><button className={graphView==='graph'?'btn-primary':'btn-ghost'} onClick={()=>setGraphView('graph')}>Relationship graph</button><button className={graphView==='list'?'btn-primary':'btn-ghost'} onClick={()=>setGraphView('list')}>Accessible list</button></div>{graphView==='graph'&&<div className="flex gap-2" role="group" aria-label="Graph zoom controls"><button className="btn-ghost" onClick={()=>setGraphZoom((z)=>Math.max(.65,+(z-.15).toFixed(2)))} aria-label="Zoom out graph">−</button><span className="self-center text-xs tabular-nums text-mute">{Math.round(graphZoom*100)}%</span><button className="btn-ghost" onClick={()=>setGraphZoom((z)=>Math.min(1.8,+(z+.15).toFixed(2)))} aria-label="Zoom in graph">+</button><button className="btn-ghost" onClick={()=>{setGraphZoom(1);setSelectedGraphNode('');graphViewportRef.current?.scrollTo({left:0,top:0,behavior:'smooth'});}}>Fit graph</button></div>}</div>
+      {graphView==='graph'&&graphEdges.length>0&&<div ref={graphViewportRef} onPointerDown={startGraphPan} onPointerMove={moveGraphPan} onPointerUp={stopGraphPan} onPointerCancel={stopGraphPan} onLostPointerCapture={stopGraphPan} className="card max-h-[72vh] overflow-auto p-3 cursor-grab active:cursor-grabbing" aria-label="Interactive question relationship graph"><svg role="img" aria-label="Knowledge graph connecting syllabus concepts to related concepts and existing questions" viewBox={`0 0 1220 ${Math.max(180,graphEdges.length*118+24)}`} style={{width:'100%',minWidth:'820px',height:'auto',transform:`scale(${graphZoom})`,transformOrigin:'top left'}}>
         {graphEdges.map((edge,index)=>{const y=18+index*118;const question=findRelationshipQuestions(edge)[0];const active=selectedGraphNode===edge.a||selectedGraphNode===edge.b;const muted=!!selectedGraphNode&&!active;const label=(value)=>value.length>37?value.slice(0,34)+'…':value;return <g key={`${edge.a}-${edge.b}`} opacity={muted ? 0.28 : 1}>
           <path d={`M330 ${y+35} H430 M760 ${y+35} H850`} stroke={active?'#22c5d9':'currentColor'} strokeOpacity={active?1:.35} strokeWidth={active?3:1.8} fill="none"/>
           <g role="button" tabIndex="0" aria-label={`Select concept ${edge.a}`} onClick={()=>setSelectedGraphNode(edge.a)} onKeyDown={(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setSelectedGraphNode(edge.a);}}} style={{cursor:'pointer'}}><rect x="12" y={y} width="318" height="70" rx="13" fill={selectedGraphNode===edge.a?'rgba(34,197,217,.2)':'var(--panel, #10243b)'} stroke={selectedGraphNode===edge.a?'#22c5d9':'currentColor'} strokeOpacity=".5"/><text x="28" y={y+19} fill="#22c5d9" fontSize="10" fontWeight="700">MODULE {edge.module} · CONCEPT</text><text x="28" y={y+43} fill="currentColor" fontSize="13" fontWeight="650">{label(edge.a)}</text></g>
@@ -432,6 +463,7 @@ export default function LearningMemorySystem() {
           <text x="12" y={y+91} fill="currentColor" opacity=".65" fontSize="10">{edge.reason.length>150?edge.reason.slice(0,147)+'…':edge.reason}</text>
         </g>;})}
       </svg></div>}
+      {graphView==='graph'&&selectedGraphEdge&&<aside className="card p-4" aria-live="polite"><p className="eyebrow">Selected relationship · Module {selectedGraphEdge.module}</p><h3 className="mt-1 font-semibold">{selectedGraphEdge.a} ↔ {selectedGraphEdge.b}</h3><p className="mt-2 text-sm leading-6 text-mute">{selectedGraphEdge.reason}</p><div className="mt-3 flex flex-wrap gap-2">{selectedGraphQuestions.map((question)=><a key={question.graphNodeId} href={'#'+question.graphRoute} className="rounded-lg border border-line px-3 py-2 text-xs font-semibold text-brand hover:bg-sunk">{question.graphCode} · {question.graphTitle}</a>)}</div>{!selectedGraphQuestions.length&&<p className="mt-2 text-xs text-mute">No directly matched question record is registered for this relationship. The graph does not substitute an unrelated module question.</p>}</aside>}
       {graphView==='list'&&<div className="grid gap-3 md:grid-cols-2">{graphEdges.map((edge,index)=><article key={edge.a+edge.b} className={selectedRelationship===index?'card border-brand p-4':'card p-4'}><div className="flex items-center justify-between gap-2"><span className="eyebrow">Module {edge.module} · {edge.type.replaceAll('-',' ')}</span><button className="text-xs text-brand" onClick={()=>setSelectedRelationship(index)} aria-pressed={selectedRelationship===index}>Highlight</button></div><div className="mt-3 flex items-center gap-2"><span className="rounded-lg bg-sunk p-2 text-sm font-semibold">{edge.a}</span><ArrowRight size={16} className="shrink-0 text-brand"/><span className="rounded-lg bg-sunk p-2 text-sm font-semibold">{edge.b}</span></div><p className="mt-3 text-sm leading-6 text-mute">{edge.reason}</p><div className="mt-3 flex flex-wrap gap-2">{findRelationshipQuestions(edge).map((question)=><a key={question.id} href={'#'+question.graphRoute} className="text-xs font-semibold text-brand hover:underline">{question.graphCode} · {question.graphTitle}</a>)}</div></article>)}</div>}
       {!graphEdges.length&&<div className="card p-8 text-center text-sm text-mute">No verified relationships match these filters.</div>}
       {graphView==='graph'&&<p className="text-xs text-mute">Select a concept to highlight its connection. Question nodes open the existing answer page. Switch to Accessible list for the full keyboard and screen-reader friendly relationship details.</p>}
@@ -472,8 +504,9 @@ export default function LearningMemorySystem() {
         {memoryMode==='remember'&&<div className="mt-5 space-y-3">{outline.map((section,index)=><article key={section.title} className="rounded-xl bg-sunk p-3"><h4 className="font-semibold">{index+1}. {section.title}</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{section.points.map((point,i)=><li key={i}>{point}</li>)}</ul>{section.diagrams.length>0&&<p className="mt-2 text-xs font-semibold text-brand">Diagrams: {section.diagrams.map((id)=>DIAGRAMS[id]?.title||id).join(' · ')}</p>}</article>)}</div>}
         {memoryMode==='recall'&&<div className="mt-5"><p className="text-sm text-mute">Without opening the original answer, reproduce its headings, essential terms, lists and diagram names below.</p><textarea value={recallText} onChange={(e)=>setRecallText(e.target.value)} rows={9} placeholder="Write your recalled answer outline here…" className="mt-3 w-full rounded-xl border border-line bg-sunk p-3 text-sm"/><div className="mt-3 flex flex-wrap gap-2"><button className="btn-primary" onClick={()=>setRevealed(true)} disabled={!recallText.trim()}>Reveal verified outline</button><button className="btn-ghost" onClick={()=>{setRecallText('');setRevealed(false);}}>Clear attempt</button></div>{revealed&&<div className="mt-4 rounded-xl border border-line p-3"><h4 className="font-semibold">Verified memory outline</h4>{outline.map((section)=><p key={section.title} className="mt-2 text-sm"><b>{section.title}</b> — {section.points.slice(0,3).join(' ')}</p>)}<div className="mt-4 flex flex-wrap gap-2"><button className="btn-primary" onClick={()=>assessment('remembered')}><Check size={15}/>Remembered completely</button><button className="btn-ghost" onClick={()=>assessment('partial')}>Remembered partially</button><button className="btn-ghost" onClick={()=>assessment('review')}>Need more revision</button></div></div>}</div>}
         <div className="mt-5 border-t border-line pt-3">
+          <p className="mb-2 text-xs text-mute" role="status">{memoryStorageStatus}</p>
           <p className="text-xs text-mute">Status: {progress.status||'Not studied'} · Last studied: {progress.lastStudied||'—'} · Next revision: {progress.nextReview||'—'} · Attempts: {progress.attempts||0} · Difficulty: {progress.difficulty||'standard'}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-mute">Set next revision:</span>{[[0,'Today'],[1,'Tomorrow'],[3,'3 days'],[7,'7 days'],[14,'14 days']].map(([days,label])=><button key={days} type="button" className="btn-ghost" onClick={()=>scheduleRevision(days)}>{label}</button>)}</div>
+          <div className="mt-3 flex flex-wrap items-center gap-2"><label className="text-xs font-semibold text-mute">Difficulty <select aria-label="Set answer difficulty" value={progress.difficulty||'standard'} onChange={(event)=>setMemory((current)=>({...current,[answerId]:{...(current[answerId]||{}),difficulty:event.target.value}}))} className="ml-2 rounded-lg border border-line bg-sunk px-2 py-1 text-ink"><option value="easy">Easy</option><option value="standard">Standard</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label><span className="text-xs font-semibold text-mute">Set next revision:</span>{[[0,'Today'],[1,'Tomorrow'],[3,'3 days'],[7,'7 days'],[14,'14 days']].map(([days,label])=><button key={days} type="button" className="btn-ghost" onClick={()=>scheduleRevision(days)}>{label}</button>)}</div>
         </div>
       </div>}
     </section>}

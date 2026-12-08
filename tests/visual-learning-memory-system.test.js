@@ -192,3 +192,28 @@ test('memory progress migrates legacy answer IDs and allows per-answer review sc
   assert.match(page, /Set next revision/);
   assert.ok(page.includes('LEARNING_MEMORY_ANSWERS.some'));
 });
+
+
+test('learning memory uses bounded multi-diagram persistence and visible quota feedback', () => {
+  assert.match(page, /readDrawingRecords/);
+  assert.match(page, /writeDrawingRecord/);
+  assert.match(page, /Device storage is unavailable or full/);
+  assert.match(page, /serializeMemoryWithFallback/);
+  assert.match(page, /memoryStorageStatus/);
+});
+test('relationship and mind-map topic panels expose only curated exact matches', () => {
+  assert.match(page, /topicRelationships/);
+  assert.match(page, /topicRelatedQuestions/);
+  assert.match(page, /selectedGraphQuestions/);
+  assert.match(page, /No question is guessed from the module alone/);
+  assert.match(page, /No directly matched question record is registered/);
+});
+test('graph viewport supports pointer panning and fit-to-screen reset', () => {
+  assert.match(page, /startGraphPan/);
+  assert.match(page, /moveGraphPan/);
+  assert.match(page, /graphViewportRef\.current\?\.scrollTo/);
+});
+test('answer memory offers a manual difficulty override and visible persistence status', () => {
+  assert.match(page, /Set answer difficulty/);
+  assert.match(page, /memoryStorageStatus/);
+});

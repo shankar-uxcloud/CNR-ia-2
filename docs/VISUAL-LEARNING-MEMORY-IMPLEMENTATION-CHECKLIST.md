@@ -1,7 +1,7 @@
 # Visual Learning & Memory System — Execution Checklist
 
-Branch: `feat/visual-learning-memory-system`
-Pull request: #242 (draft)
+Branch: `feat/complete-visual-learning-memory-system`
+Pull request: #249 (draft)
 Base: `main`
 
 Status meanings: NOT STARTED · IN PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED
@@ -54,7 +54,8 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Undo, redo and clear controls.
 - [x] IMPLEMENTED — Local practice save and PNG download.
 - [ ] NOT STARTED — Visual comparison layout between student drawing and reference diagram.
-- [ ] NOT STARTED — Drawing persistence quota/migration tests and multi-device constraints.
+- [x] IMPLEMENTED — Multiple diagram-specific drawing records, legacy single-record migration, bounded retention, and quota failure handling with unit tests.
+- [ ] NOT STARTED — Multi-device synchronization (intentionally local-only; no backend is introduced).
 - [ ] NOT STARTED — Diagram-to-question/answer deep links for every diagram entry.
 - [ ] NOT STARTED — Back-links from all existing answer diagrams into the studio.
 - [ ] NOT STARTED — Fullscreen, print, download and mobile drawing interaction verification.
@@ -67,10 +68,10 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Links to real question IDs from the existing `QUESTIONS` dataset.
 - [ ] NOT STARTED — Actual SVG/canvas knowledge graph with topic, question and answer nodes.
 - [ ] NOT STARTED — Relationship connector rendering and module grouping in graph layout.
-- [ ] NOT STARTED — Graph zoom, pan and fit-to-screen.
+- [x] IMPLEMENTED — Graph zoom, scroll-pan and fit-to-screen controls.
 - [ ] NOT STARTED — Node dragging.
 - [ ] IN PROGRESS — Highlight directly connected nodes (relationship selection currently highlights its list entry only).
-- [ ] NOT STARTED — Topic-node detail panel with exact related diagrams and answers.
+- [x] IMPLEMENTED — Selected relationship detail panel and topic-level curated question links; only exact existing question matches are shown.
 - [ ] NOT STARTED — Question-node selection navigating to a corresponding existing answer.
 - [ ] NOT STARTED — Validation of every graph reference against every answer-bank route.
 - [ ] NOT STARTED — Responsive graph and alternative-list interaction testing.
@@ -87,7 +88,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [ ] IN PROGRESS — Extend support beyond the ten main-bank ten-mark answers to all supported 2-mark, 5-mark, additional and internal-assessment answers.
 - [ ] NOT STARTED — Explicit answers-studied, remembered and requiring-revision aggregate dashboard.
 - [ ] NOT STARTED — Last-studied progress indicators across all supported answer pages.
-- [ ] NOT STARTED — Per-answer difficulty override and sooner-revision scheduling controls.
+- [x] IMPLEMENTED — Per-answer difficulty override and manual today/tomorrow/3/7/14-day revision scheduling.
 - [ ] NOT STARTED — Robust malformed/outdated memory record migration and storage-quota handling.
 - [ ] NOT STARTED — Regression verification for every existing answer mode, citation, bookmark and reading-progress state.
 
@@ -118,7 +119,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Answer memory uses a separate namespaced localStorage key; existing study key is not overwritten.
 - [x] IMPLEMENTED — Drawing practice is saved locally.
 - [ ] IN PROGRESS — Validate malformed/outdated storage handling and quota failures.
-- [ ] NOT STARTED — Bounded storage policy for multiple drawings and recall history.
+- [x] IMPLEMENTED — Drawing retention and recall text/history serialization are bounded; storage failures are surfaced in the UI.
 - [ ] NOT STARTED — Offline route and asset verification for the new page.
 - [ ] NOT STARTED — Lazy-loading and bundle-size impact audit.
 - [ ] NOT STARTED — PWA install/update regression test.
@@ -129,8 +130,8 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Add focused static regression tests in `tests/visual-learning-memory-system.test.js`.
 - [x] VERIFIED — Existing CI run #881 completed successfully on commit `42bda7a`: `npm test` and `npm run build` both passed.
 - [x] VERIFIED — CI run #882 for head commit `21db3c8`: install, `npm test`, and `npm run build` all completed successfully.
-- [ ] NOT STARTED — Runtime tests for topic selection, route deep links, canvas drawing, undo/redo and persistence.
-- [ ] NOT STARTED — Graph interaction and filter tests.
+- [ ] IN PROGRESS — Runtime tests for topic selection, route deep links, canvas drawing, undo/redo and persistence (storage unit coverage added; browser interaction still required).
+- [ ] IN PROGRESS — Graph interaction and filter tests (static and storage coverage added; pointer interaction still requires browser verification).
 - [ ] NOT STARTED — Answer memory persistence and revision scheduling tests.
 - [ ] NOT STARTED — Full responsive/mobile verification.
 - [ ] NOT STARTED — Existing-route, PYQ, 2/5/10-mark, bookmarks, reading progress, themes, PWA and offline regression audit.
@@ -150,3 +151,13 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 **PARTIALLY COMPLETED — ITEMS REMAIN.**
 
 Do not merge or deploy this PR as a completed implementation until all remaining requirements above are addressed and verified.
+
+
+## Follow-up implementation update (2026-12-08)
+
+- Added a tested local drawing-storage adapter with multiple per-diagram saves, legacy single-record migration, bounded retention and quota-safe pruning.
+- Added bounded recall-memory serialization and visible persistence status/error feedback.
+- Added graph viewport panning and a selected-relationship detail panel; existing graph filters and accessible list remain available.
+- Added topic-level relationship/question links only when a curated syllabus edge and matching source question are present. No module-only fallback is used.
+- Added a per-answer difficulty override alongside manual revision scheduling.
+- Browser runtime, screen-reader, reduced-motion, mobile touch and full offline checks remain open and are not marked verified by static CI.
