@@ -224,6 +224,7 @@ function DrawingPad({ diagramId }) {
   const [color, setColor] = useState('#0ea5e9');
   const [size, setSize] = useState(4);
   const [saved, setSaved] = useState(false);
+  const [compare, setCompare] = useState(false);
   const key = 'cnr-diagram-practice-v1';
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -288,12 +289,16 @@ function DrawingPad({ diagramId }) {
       <button type="button" className="btn-ghost" onClick={() => restore(history.current, future.current)} aria-label="Undo drawing"><Undo2 size={15}/>Undo</button>
       <button type="button" className="btn-ghost" onClick={() => restore(future.current, history.current)} aria-label="Redo drawing"><Redo2 size={15}/>Redo</button>
       <button type="button" className="btn-ghost" onClick={clear}><RotateCcw size={15}/>Clear</button>
+      <button type="button" className="btn-ghost" onClick={() => setCompare((value) => !value)} aria-pressed={compare}> {compare ? 'Hide comparison' : 'Compare side-by-side'} </button>
       <button type="button" className="btn-ghost" onClick={save}>Save locally</button>
       <button type="button" className="btn-ghost" onClick={download}><Download size={15}/>Download</button>
     </div>
-    <div className="w-full min-w-0 overflow-hidden rounded-xl">
-      <canvas ref={canvasRef} width="960" height="520" onPointerDown={start} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop}
-        className="block h-auto w-full max-w-full rounded-xl border border-dashed border-line bg-white touch-none" style={{ aspectRatio: '24 / 13' }} aria-label="Blank drawing canvas. Draw the selected reference diagram here."/>
+    <div className={compare ? 'grid min-w-0 gap-3 lg:grid-cols-2' : 'w-full min-w-0'}>
+      {compare && <div className="min-w-0 rounded-xl border border-line bg-sunk p-3"><h4 className="mb-2 text-sm font-semibold">Verified reference</h4><DiagramFrame id={diagramId} caption={DIAGRAMS[diagramId]?.title || diagramId}/></div>}
+      <div className="w-full min-w-0 overflow-hidden rounded-xl"><h4 className="mb-2 text-sm font-semibold">Your practice drawing</h4>
+        <canvas ref={canvasRef} width="960" height="520" onPointerDown={start} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop}
+          className="block h-auto w-full max-w-full rounded-xl border border-dashed border-line bg-white touch-none" style={{ aspectRatio: '24 / 13' }} aria-label="Blank drawing canvas. Draw the selected reference diagram here."/>
+      </div>
     </div>
   </section>;
 }
