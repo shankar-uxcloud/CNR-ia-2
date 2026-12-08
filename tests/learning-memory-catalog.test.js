@@ -31,7 +31,7 @@ test('catalogue IDs are unique and every entry has usable source metadata and an
     for (const section of answer.sections) {
       assert.ok(section.title, answer.id);
       assert.ok(Array.isArray(section.blocks), answer.id);
-      assert.ok(section.blocks.length > 0, answer.id);
+      assert.ok(section.blocks.length > 0 || section.subsections?.length > 0, answer.id);
     }
   }
 });
