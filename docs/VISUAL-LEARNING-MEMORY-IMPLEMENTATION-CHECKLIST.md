@@ -69,9 +69,9 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Interactive SVG graph links curated concept nodes to exact matching existing question records.
 - [ ] NOT STARTED — Relationship connector rendering and module grouping in graph layout.
 - [x] IMPLEMENTED — Graph zoom, scroll-pan and fit-to-screen controls.
-- [ ] IN PROGRESS — Individual graph-node repositioning is not implemented; viewport panning is available.
+- [x] IMPLEMENTED — Individual concept nodes can be dragged within bounded offsets; connectors follow moved nodes and Fit graph resets their positions.
 - [ ] IN PROGRESS — Highlight directly connected nodes (relationship selection currently highlights its list entry only).
-- [x] IMPLEMENTED — Selected relationship detail panel and topic-level curated question links; only exact existing question matches are shown.
+- [x] IMPLEMENTED — Selected relationship detail panel links exact matched questions, authored answer records and registered diagrams; topic-level panels use the same curated matches.
 - [ ] NOT STARTED — Question-node selection navigating to a corresponding existing answer.
 - [ ] NOT STARTED — Validation of every graph reference against every answer-bank route.
 - [ ] NOT STARTED — Responsive graph and alternative-list interaction testing.

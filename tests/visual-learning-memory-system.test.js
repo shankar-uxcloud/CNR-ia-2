@@ -234,3 +234,17 @@ test('every existing answer diagram can open its matching Diagram Learning Studi
   assert.match(page, /new URLSearchParams\(window\.location\.hash\.split\('\?'\)\[1\]/);
   assert.match(page, /DIAGRAM_ENTRIES\.some\(\(item\) => item\.id === requested\)/);
 });
+
+test('relationship graph nodes can be dragged and their connectors follow them', () => {
+  assert.match(page, /startGraphNodeDrag/);
+  assert.match(page, /moveGraphNodeDrag/);
+  assert.match(page, /Drag to reposition/);
+  assert.match(page, /aOffset\.dx/);
+  assert.match(page, /bOffset\.dy/);
+});
+test('selected graph concepts connect to matching answer records and registered diagrams', () => {
+  assert.match(page, /selectedGraphAnswers/);
+  assert.match(page, /selectedGraphDiagrams/);
+  assert.match(page, /learning-memory\?answer=\$\{encodeURIComponent\(answer\.id\)\}/);
+  assert.match(page, /topicRelatedDiagrams/);
+});
