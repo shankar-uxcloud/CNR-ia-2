@@ -96,7 +96,8 @@ test('relationship explorer renders an interactive SVG concept-to-question graph
   assert.match(page, /Fit graph/);
   assert.match(page, /RELATED QUESTION/);
   assert.match(page, /graphView==='list'/);
-  assert.match(page, /href={`#\/q\/\$\{question\.id\}`}/);
+  assert.match(page, /findRelationshipQuestions\(edge\)/);
+  assert.match(page, /question\.graphRoute/);
 });
 
 test('complete question library preserves all source collections and original sequence', () => {
