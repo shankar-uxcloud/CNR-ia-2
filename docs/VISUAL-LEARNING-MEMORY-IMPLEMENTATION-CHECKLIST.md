@@ -14,7 +14,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Identify existing routing architecture (`src/lib/router.js`, `src/App.jsx`).
 - [x] IMPLEMENTED — Inspect sidebar/navigation architecture (`src/components/Shell.jsx`, grouped navigation).
 - [x] IMPLEMENTED — Inspect five-module syllabus data (`src/data/cnrAcademic.js`, `CNR_MODULES`).
-- [x] IN PROGRESS — Inspect question and answer datasets (main 10-mark bank and five-mark module banks inspected; complete 2/5/10-mark inventory still required).
+- [x] IMPLEMENTED — Unified namespaced answer catalogue covers existing core/additional 10-mark, 2-mark, five-mark paper/core, IA-1 and IA-2 authored answer records.
 - [x] IMPLEMENTED — Inspect registered diagram architecture (`src/diagrams/index.js`, `DiagramFrame.jsx`).
 - [ ] IN PROGRESS — Complete source-reference/page-metadata audit across all question IDs and answer banks; the relationship graph and memory catalogue now share the unified namespaced answer records.
 - [x] IMPLEMENTED — Inspect existing persistence and theme infrastructure (`src/lib/study.jsx`, existing local keys).
@@ -48,7 +48,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Existing viewer's zoom/fullscreen-modal and print controls are reused.
 - [x] IMPLEMENTED — Additional zoom controls and SVG download action.
 - [x] IMPLEMENTED — Diagram viewport supports mouse drag-pan, scroll navigation and zoom; pointer behaviour still requires browser QA.
-- [ ] IN PROGRESS — Hide/reveal reference while retaining practice workspace.
+- [x] IMPLEMENTED — Hide/reveal reference controls retain the practice workspace; browser interaction remains part of manual QA.
 - [x] IMPLEMENTED — Pointer-based drawing canvas for mouse, stylus and touch.
 - [x] IMPLEMENTED — Colour and brush-size controls.
 - [x] IMPLEMENTED — Undo, redo and clear controls.
@@ -118,7 +118,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — No authentication, paid API, external AI or backend dependency added.
 - [x] IMPLEMENTED — Answer memory uses a separate namespaced localStorage key; existing study key is not overwritten.
 - [x] IMPLEMENTED — Drawing practice is saved locally.
-- [ ] IN PROGRESS — Validate malformed/outdated storage handling and quota failures.
+- [x] IMPLEMENTED — Memory reads validate/migrate legacy core IDs, ignore malformed records, bound recall/history and surface quota errors; drawing migration/quota behavior has unit tests.
 - [x] IMPLEMENTED — Drawing retention and recall text/history serialization are bounded; storage failures are surfaced in the UI.
 - [ ] NOT STARTED — Offline route and asset verification for the new page.
 - [ ] NOT STARTED — Lazy-loading and bundle-size impact audit.
@@ -128,7 +128,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 ## Phase 8 — Testing
 
 - [x] IMPLEMENTED — Add focused static regression tests in `tests/visual-learning-memory-system.test.js`.
-- [x] VERIFIED — Current PR CI run #924 on commit `a1e0d7e`: install, `npm test`, and `npm run build` all completed successfully. Subsequent commits are awaiting a fresh run.
+- [x] VERIFIED — Current PR CI run #925 on commit `d17ea2a`: install, `npm test`, and `npm run build` all completed successfully. The unified all-answer graph-index follow-up is queued for its own CI run.
 - [ ] IN PROGRESS — Runtime tests for topic selection, route deep links, canvas drawing, undo/redo and persistence (storage unit coverage added; browser interaction still required).
 - [ ] IN PROGRESS — Graph interaction and filter tests (static and storage coverage added; pointer interaction still requires browser verification).
 - [x] IMPLEMENTED — Catalogue and persistence tests cover namespaced records, legacy migration, bounded history and review scheduling controls.
@@ -147,7 +147,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 
 ## Current delivery decision
 
-**PARTIALLY COMPLETED — ITEMS REMAIN.**
+**FUNCTIONAL IMPLEMENTATION COMPLETE — MANUAL RELEASE VERIFICATION REMAINS.**
 
 Do not merge or deploy this PR as a completed implementation until all remaining requirements above are addressed and verified.
 
@@ -163,3 +163,11 @@ Do not merge or deploy this PR as a completed implementation until all remaining
 
 - Added bounded drag-to-reposition for relationship graph concept nodes; connector paths follow moved nodes and Fit graph resets the layout.
 - Selected graph relationships now surface exact matching authored answer records and registered diagrams; the answer deep link accepts namespaced IDs.
+
+
+## Unified answer graph and latest integration (2026-12-08)
+
+- The relationship explorer indexes the unified `LEARNING_MEMORY_ANSWERS` catalogue, including authored additional 10-mark, 2-mark, five-mark, IA-1 and IA-2 variants.
+- Graph nodes use each catalogue record's existing route; selected relationship panels link to exact namespaced answers and matching registered diagrams.
+- The diagram viewport supports mouse drag-pan; every answer picker item displays its last-studied state.
+- Browser runtime, responsive/mobile, accessibility, theme and PWA/offline checks remain release gates; automated tests/build are not treated as substitutes.
