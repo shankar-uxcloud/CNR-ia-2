@@ -161,3 +161,6 @@ Do not merge or deploy this PR as a completed implementation until all remaining
 - Added topic-level relationship/question links only when a curated syllabus edge and matching source question are present. No module-only fallback is used.
 - Added a per-answer difficulty override alongside manual revision scheduling.
 - Browser runtime, screen-reader, reduced-motion, mobile touch and full offline checks remain open and are not marked verified by static CI.
+
+- Added bounded drag-to-reposition for relationship graph concept nodes; connector paths follow moved nodes and Fit graph resets the layout.
+- Selected graph relationships now surface exact matching authored answer records and registered diagrams; the answer deep link accepts namespaced IDs.
