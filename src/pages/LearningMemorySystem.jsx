@@ -110,9 +110,9 @@ const safeRead = () => {
         attempts: Number.isFinite(value.attempts) ? Math.max(0, Math.floor(value.attempts)) : 0,
         studiedAt: Number.isFinite(value.studiedAt) ? value.studiedAt : null,
         lastStudied: typeof value.lastStudied === 'string' ? value.lastStudied.slice(0, 10) : '',
-        nextReview: typeof value.nextReview === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value.nextReview) ? value.nextReview : '',
+        nextReview: typeof value.nextReview === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.nextReview) ? value.nextReview : '',
         recallText: typeof value.recallText === 'string' ? value.recallText.slice(0, 5000) : '',
-        difficulty: ['easy', 'standard', 'hard'].includes(value.difficulty) ? value.difficulty : 'standard',
+        difficulty: ['easy', 'standard', 'medium', 'hard'].includes(value.difficulty) ? value.difficulty : 'standard',
         history: Array.isArray(value.history) ? value.history.filter((entry) => entry && Number.isFinite(entry.at) && ['remembered', 'partial', 'review'].includes(entry.status)).slice(-10) : [],
       };
     }
