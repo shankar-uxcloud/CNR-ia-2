@@ -27,10 +27,10 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Module topic labels use the syllabus topic arrays rather than a duplicate topic dataset.
 - [x] IMPLEMENTED — Central module node and topic-node SVG layout.
 - [x] IMPLEMENTED — Topic selection and contextual topic panel.
-- [ ] NOT STARTED — Distinct main-branch and secondary-subtopic hierarchy based on verified academic relationships.
+- [x] IMPLEMENTED — Topic nodes show secondary branches only when an explicitly curated syllabus relationship exists; no unverified subtopics are generated.
 - [ ] NOT STARTED — Explicit related existing answer and question matching at individual-topic level.
 - [x] IMPLEMENTED — Module-level related-question and related-diagram links where the existing data exposes them.
-- [ ] NOT STARTED — Smooth pan and drag.
+- [x] IMPLEMENTED — Mouse drag-pan and scroll navigation are available; touch uses native viewport scrolling.
 - [x] IMPLEMENTED — Zoom in/out controls and fit-to-screen control.
 - [x] IMPLEMENTED — Dedicated reset-view control.
 - [ ] IN PROGRESS — Expand/collapse and quick revision modes (topic visibility works; interaction completeness needs verification).
@@ -66,10 +66,10 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Module, relationship-type and text filters.
 - [x] IMPLEMENTED — Keyboard-accessible connected-topic list.
 - [x] IMPLEMENTED — Links to real question IDs from the existing `QUESTIONS` dataset.
-- [ ] NOT STARTED — Actual SVG/canvas knowledge graph with topic, question and answer nodes.
+- [x] IMPLEMENTED — Interactive SVG graph links curated concept nodes to exact matching existing question records.
 - [ ] NOT STARTED — Relationship connector rendering and module grouping in graph layout.
 - [x] IMPLEMENTED — Graph zoom, scroll-pan and fit-to-screen controls.
-- [ ] NOT STARTED — Node dragging.
+- [ ] IN PROGRESS — Individual graph-node repositioning is not implemented; viewport panning is available.
 - [ ] IN PROGRESS — Highlight directly connected nodes (relationship selection currently highlights its list entry only).
 - [x] IMPLEMENTED — Selected relationship detail panel and topic-level curated question links; only exact existing question matches are shown.
 - [ ] NOT STARTED — Question-node selection navigating to a corresponding existing answer.

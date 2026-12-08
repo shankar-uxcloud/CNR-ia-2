@@ -217,3 +217,12 @@ test('answer memory offers a manual difficulty override and visible persistence 
   assert.match(page, /Set answer difficulty/);
   assert.match(page, /memoryStorageStatus/);
 });
+
+test('mind-map secondary branches are derived only from curated syllabus relationships', () => {
+  assert.match(page, /secondaryTopics = RELATIONSHIPS\.filter/);
+  assert.match(page, /↳ \{secondaryTopics\.slice\(0,2\)\.join/);
+});
+test('drawing restore tolerates unavailable browser storage', () => {
+  assert.match(page, /let hasSavedDrawing = false/);
+  assert.match(page, /catch \{ \/\* storage can be disabled \*\/ \}/);
+});

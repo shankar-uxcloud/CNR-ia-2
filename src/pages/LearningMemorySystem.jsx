@@ -211,13 +211,14 @@ function SyllabusMap({ module, selected, onSelect, expanded, setExpanded, quick,
         const x = col === 0 ? 42 : 542;
         const y = 170 + row * 112;
         const active = selected === topic;
+        const secondaryTopics = RELATIONSHIPS.filter((edge) => edge.module === module.number && [edge.a, edge.b].some((label) => label.toLowerCase() === topic.toLowerCase())).map((edge) => edge.a.toLowerCase() === topic.toLowerCase() ? edge.b : edge.a);
         return <g key={topic} role="button" tabIndex="0" aria-label={`Explore ${topic}`} onClick={() => onSelect(topic)}
           onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(topic); } }}>
           <path d={`M${col === 0 ? 250 : 750} ${145 + row * 0} V${y + 36} H${x + 205}`} fill="none" stroke={active ? '#22c5d9' : 'currentColor'} strokeOpacity=".35" strokeWidth="1.5"/>
           <rect x={x} y={y} width="416" height="72" rx="13" fill={active ? 'rgba(34,197,217,.16)' : 'var(--panel, #10243b)'} stroke={active ? '#22c5d9' : 'currentColor'} strokeOpacity={active ? 1 : .22} strokeWidth={active ? 2.5 : 1.2}/>
           <circle cx={x + 25} cy={y + 36} r="13" fill={active ? '#22c5d9' : '#64748b'}/>
           <text x={x + 25} y={y + 40} textAnchor="middle" fill="white" fontSize="11" fontWeight="700">{index + 1}</text>
-          <foreignObject x={x + 48} y={y + 8} width="354" height="58"><div xmlns="http://www.w3.org/1999/xhtml" style={{display:'flex',alignItems:'center',height:'100%',fontSize:'14px',fontWeight:650,color:'var(--ink, currentColor)'}}>{topic}</div></foreignObject>
+          <foreignObject x={x + 48} y={y + 6} width="354" height="62"><div xmlns="http://www.w3.org/1999/xhtml" style={{display:'flex',flexDirection:'column',justifyContent:'center',height:'100%',fontSize:'13px',fontWeight:650,color:'var(--ink, currentColor)',lineHeight:1.25}}><span>{topic}</span>{secondaryTopics.length>0&&<span style={{fontSize:'10px',fontWeight:500,opacity:.72,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth:'340px'}}>↳ {secondaryTopics.slice(0,2).join(' · ')}</span>}</div></foreignObject>
         </g>;
       })}
     </svg>
@@ -252,7 +253,9 @@ function DrawingPad({ diagramId }) {
     } catch { /* malformed practice data is ignored */ }
     history.current = [];
     future.current = [];
-    setSaved(Boolean(readDrawingRecords(window.localStorage)[diagramId]?.image));
+    let hasSavedDrawing = false;
+    try { hasSavedDrawing = Boolean(readDrawingRecords(window.localStorage)[diagramId]?.image); } catch { /* storage can be disabled */ }
+    setSaved(hasSavedDrawing);
     setSaveError('');
   }, [diagramId]);
   const point = (event) => {
@@ -363,7 +366,7 @@ export default function LearningMemorySystem() {
   const graphEdges = RELATIONSHIPS.filter((edge) => (graphModule === 'all' || String(edge.module) === graphModule) && (relationshipType === 'all' || edge.type === relationshipType) && (!graphSearch || `${edge.a} ${edge.b} ${edge.reason}`.toLowerCase().includes(graphSearch.toLowerCase())));
   const selectedGraphEdge = graphEdges.find((edge) => selectedGraphNode === edge.a || selectedGraphNode === edge.b);
   const selectedGraphQuestions = selectedGraphEdge ? findRelationshipQuestions(selectedGraphEdge) : [];
-  const topicRelationships = RELATIONSHIPS.filter((edge) => edge.module === moduleNo && [edge.a, edge.b].some((label) => label.toLowerCase() === (topic || '').toLowerCase() || label.toLowerCase().includes((topic || '').toLowerCase()) || (topic || '').toLowerCase().includes(label.toLowerCase())));
+  const topicRelationships = RELATIONSHIPS.filter((edge) => Boolean(topic) && edge.module === moduleNo && [edge.a, edge.b].some((label) => label.toLowerCase() === topic.toLowerCase() || label.toLowerCase().includes(topic.toLowerCase()) || topic.toLowerCase().includes(label.toLowerCase())));
   const topicRelatedQuestions = [...new Map(topicRelationships.flatMap(findRelationshipQuestions).map((question) => [question.graphNodeId, question])).values()];
   const progress = memory[answerId] || {};
   const queue = Object.entries(memory).filter(([id, item]) => item?.nextReview && item.nextReview <= dateKey() && LEARNING_MEMORY_ANSWERS.some((answer) => answer.id === id)).map(([id, item]) => ({ question: LEARNING_MEMORY_ANSWERS.find((answer) => answer.id === id), ...item })).filter((item) => item.question);
