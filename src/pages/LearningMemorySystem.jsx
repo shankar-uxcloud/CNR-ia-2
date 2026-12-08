@@ -98,7 +98,25 @@ const RELATIONSHIPS = [
 const safeRead = () => {
   try {
     const parsed = JSON.parse(localStorage.getItem(MEMORY_KEY) || '{}');
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const known = new Set(LEARNING_MEMORY_ANSWERS.map((answer) => answer.id));
+    const migrated = {};
+    for (const [storedId, value] of Object.entries(parsed)) {
+      const id = known.has(storedId) ? storedId : known.has(`core10:${storedId}`) ? `core10:${storedId}` : null;
+      if (!id || !value || typeof value !== 'object' || Array.isArray(value)) continue;
+      const status = ['remembered', 'partial', 'review'].includes(value.status) ? value.status : undefined;
+      migrated[id] = {
+        status,
+        attempts: Number.isFinite(value.attempts) ? Math.max(0, Math.floor(value.attempts)) : 0,
+        studiedAt: Number.isFinite(value.studiedAt) ? value.studiedAt : null,
+        lastStudied: typeof value.lastStudied === 'string' ? value.lastStudied.slice(0, 10) : '',
+        nextReview: typeof value.nextReview === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value.nextReview) ? value.nextReview : '',
+        recallText: typeof value.recallText === 'string' ? value.recallText.slice(0, 5000) : '',
+        difficulty: ['easy', 'standard', 'hard'].includes(value.difficulty) ? value.difficulty : 'standard',
+        history: Array.isArray(value.history) ? value.history.filter((entry) => entry && Number.isFinite(entry.at) && ['remembered', 'partial', 'review'].includes(entry.status)).slice(-10) : [],
+      };
+    }
+    return migrated;
   } catch { return {}; }
 };
 const dateKey = (date = new Date()) => {
@@ -312,6 +330,12 @@ export default function LearningMemorySystem() {
   const relatedQuestions = QUESTIONS.filter((question) => question.module === moduleNo);
   const relatedDiagrams = DIAGRAM_ENTRIES.filter((item) => item.module === moduleNo);
   const selectModule = (number) => { setModuleNo(number); setExpanded(false); setQuick(false); };
+  const scheduleRevision = (days) => {
+    setMemory((current) => {
+      const previous = current[answerId] || {};
+      return { ...current, [answerId]: { ...previous, nextReview: addDays(dateKey(), days), difficulty: days === 0 ? 'hard' : days === 1 ? 'medium' : days >= 7 ? 'easy' : 'standard' } };
+    });
+  };
   const assessment = (status) => {
     const now = Date.now();
     const old = memory[answerId] || {};
@@ -405,7 +429,10 @@ export default function LearningMemorySystem() {
         {memoryMode==='understand'&&<div className="reading mt-5 space-y-4">{activeQuestion.sections.map((section)=><section key={section.id}><h4 className="mb-2 text-base font-bold">{section.title}</h4><Blocks blocks={section.blocks||[]}/>{(section.subsections||[]).map((sub)=><div key={sub.title} className="mt-4 border-l-2 border-brand/30 pl-4"><h5 className="mb-2 font-semibold">{sub.title}</h5><Blocks blocks={sub.blocks||[]}/></div>)}</section>)}<p className="border-t border-line pt-3 text-xs text-mute">Source: {activeQuestion.sourceLabel} · <a className="text-brand" href={'#'+activeQuestion.route}>Open original collection</a></p></div>}
         {memoryMode==='remember'&&<div className="mt-5 space-y-3">{outline.map((section,index)=><article key={section.title} className="rounded-xl bg-sunk p-3"><h4 className="font-semibold">{index+1}. {section.title}</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{section.points.map((point,i)=><li key={i}>{point}</li>)}</ul>{section.diagrams.length>0&&<p className="mt-2 text-xs font-semibold text-brand">Diagrams: {section.diagrams.map((id)=>DIAGRAMS[id]?.title||id).join(' · ')}</p>}</article>)}</div>}
         {memoryMode==='recall'&&<div className="mt-5"><p className="text-sm text-mute">Without opening the original answer, reproduce its headings, essential terms, lists and diagram names below.</p><textarea value={recallText} onChange={(e)=>setRecallText(e.target.value)} rows={9} placeholder="Write your recalled answer outline here…" className="mt-3 w-full rounded-xl border border-line bg-sunk p-3 text-sm"/><div className="mt-3 flex flex-wrap gap-2"><button className="btn-primary" onClick={()=>setRevealed(true)} disabled={!recallText.trim()}>Reveal verified outline</button><button className="btn-ghost" onClick={()=>{setRecallText('');setRevealed(false);}}>Clear attempt</button></div>{revealed&&<div className="mt-4 rounded-xl border border-line p-3"><h4 className="font-semibold">Verified memory outline</h4>{outline.map((section)=><p key={section.title} className="mt-2 text-sm"><b>{section.title}</b> — {section.points.slice(0,3).join(' ')}</p>)}<div className="mt-4 flex flex-wrap gap-2"><button className="btn-primary" onClick={()=>assessment('remembered')}><Check size={15}/>Remembered completely</button><button className="btn-ghost" onClick={()=>assessment('partial')}>Remembered partially</button><button className="btn-ghost" onClick={()=>assessment('review')}>Need more revision</button></div></div>}</div>}
-        <div className="mt-5 border-t border-line pt-3 text-xs text-mute">Status: {progress.status||'Not studied'} · Last studied: {progress.lastStudied||'—'} · Next revision: {progress.nextReview||'—'} · Attempts: {progress.attempts||0}</div>
+        <div className="mt-5 border-t border-line pt-3">
+          <p className="text-xs text-mute">Status: {progress.status||'Not studied'} · Last studied: {progress.lastStudied||'—'} · Next revision: {progress.nextReview||'—'} · Attempts: {progress.attempts||0} · Difficulty: {progress.difficulty||'standard'}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-mute">Set next revision:</span>{[[0,'Today'],[1,'Tomorrow'],[3,'3 days'],[7,'7 days'],[14,'14 days']].map(([days,label])=><button key={days} type="button" className="btn-ghost" onClick={()=>scheduleRevision(days)}>{label}</button>)}</div>
+        </div>
       </div>}
     </section>}
 
