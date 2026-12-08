@@ -49,7 +49,8 @@ test('diagram studio reuses registered diagram assets and existing diagram viewe
 
 test('drawing practice supports pointer input, undo, redo, local save and download', () => {
   for (const feature of ['onPointerDown={start}','onPointerMove={move}','Undo','Redo','Save locally','Download','toDataURL']) assert.ok(page.includes(feature), feature);
-  assert.match(page, /cnr-diagram-practice-v1/);
+  assert.match(page, /readDrawingRecords/);
+  assert.match(page, /writeDrawingRecord/);
 });
 
 test('relationship explorer uses explicitly justified syllabus connections and real question IDs', () => {
@@ -63,7 +64,8 @@ test('relationship explorer uses explicitly justified syllabus connections and r
 });
 
 test('answer memory reads existing answer sections without replacing their source content', () => {
-  assert.match(page, /activeQuestion\.answer\.sections/);
+  assert.match(page, /LEARNING_MEMORY_ANSWERS/);
+  assert.match(page, /activeQuestion\.sections/);
   assert.match(page, /<Blocks blocks=/);
   assert.match(page, /Remembered completely/);
   assert.match(page, /Remembered partially/);
@@ -95,7 +97,8 @@ test('relationship explorer renders an interactive SVG concept-to-question graph
   assert.match(page, /Fit graph/);
   assert.match(page, /RELATED QUESTION/);
   assert.match(page, /graphView==='list'/);
-  assert.match(page, /href={`#\/q\/\$\{question\.id\}`}/);
+  assert.match(page, /findRelationshipQuestions\(edge\)/);
+  assert.match(page, /question\.graphRoute/);
 });
 
 test('complete question library preserves all source collections and original sequence', () => {
@@ -160,7 +163,7 @@ test('diagram viewer and drawing practice stay bounded by their responsive cards
   assert.match(page, /aspectRatio: '24 \/ 13'/);
   assert.match(page, /getBoundingClientRect\(\)/);
   assert.match(page, /canvasRef\.current\.width \/ rect\.width/);
-  assert.match(page, /localStorage\.setItem\(key/);
+  assert.match(page, /writeDrawingRecord\(window\.localStorage/);
 });
 
 test('mind map zoom state is declared and referenced consistently', () => {
@@ -168,4 +171,99 @@ test('mind map zoom state is declared and referenced consistently', () => {
   assert.match(page, /zoom=\{mapZoom\}/);
   assert.match(page, /setMapZoom\(\.75\)/);
   assert.equal((page.match(/const \[mapZoom, setMapZoom\] = useState\(1\)/g) || []).length, 1);
+});
+
+test('mind map supports mouse panning and persists per-topic revision completion', () => {
+  assert.ok(page.includes('const startPan = (event)'));
+  assert.ok(page.includes('const movePan = (event)'));
+  assert.match(page, /cnr-learning-topic-progress-v1/);
+  assert.match(page, /Mark topic as revised/);
+  assert.match(page, /completedTopics/);
+});
+
+test('diagram practice provides a side-by-side reference comparison', () => {
+  assert.match(page, /Compare side-by-side/);
+  assert.match(page, /Verified reference/);
+  assert.match(page, /Your practice drawing/);
+});
+
+test('memory progress migrates legacy answer IDs and allows per-answer review scheduling', () => {
+  assert.match(page, /core10:/);
+  assert.match(page, /scheduleRevision/);
+  assert.match(page, /Set next revision/);
+  assert.ok(page.includes('LEARNING_MEMORY_ANSWERS.some'));
+});
+
+
+test('learning memory uses bounded multi-diagram persistence and visible quota feedback', () => {
+  assert.match(page, /readDrawingRecords/);
+  assert.match(page, /writeDrawingRecord/);
+  assert.match(page, /Device storage is unavailable or full/);
+  assert.match(page, /serializeMemoryWithFallback/);
+  assert.match(page, /memoryStorageStatus/);
+});
+test('relationship and mind-map topic panels expose only curated exact matches', () => {
+  assert.match(page, /topicRelationships/);
+  assert.match(page, /topicRelatedQuestions/);
+  assert.match(page, /selectedGraphQuestions/);
+  assert.match(page, /no question is guessed from the module alone/i);
+  assert.match(page, /No directly matched question record is registered/);
+});
+test('graph viewport supports pointer panning and fit-to-screen reset', () => {
+  assert.match(page, /startGraphPan/);
+  assert.match(page, /moveGraphPan/);
+  assert.match(page, /graphViewportRef\.current\?\.scrollTo/);
+});
+test('answer memory offers a manual difficulty override and visible persistence status', () => {
+  assert.match(page, /Set answer difficulty/);
+  assert.match(page, /memoryStorageStatus/);
+});
+
+test('mind-map secondary branches are derived only from curated syllabus relationships', () => {
+  assert.match(page, /secondaryTopics = RELATIONSHIPS\.filter/);
+  assert.match(page, /↳ \{secondaryTopics\.slice\(0,2\)\.join/);
+});
+test('drawing restore tolerates unavailable browser storage', () => {
+  assert.match(page, /let hasSavedDrawing = false/);
+  assert.match(page, /catch \{ \/\* storage can be disabled \*\/ \}/);
+});
+
+test('every existing answer diagram can open its matching Diagram Learning Studio entry', () => {
+  const diagramFrame = read('src/components/DiagramFrame.jsx');
+  assert.match(diagramFrame, /learning-memory\?diagram=\$\{encodeURIComponent\(id\)\}/);
+  assert.match(page, /new URLSearchParams\(window\.location\.hash\.split\('\?'\)\[1\]/);
+  assert.match(page, /DIAGRAM_ENTRIES\.some\(\(item\) => item\.id === requested\)/);
+});
+
+test('relationship graph nodes can be dragged and their connectors follow them', () => {
+  assert.match(page, /startGraphNodeDrag/);
+  assert.match(page, /moveGraphNodeDrag/);
+  assert.match(page, /Drag to reposition/);
+  assert.match(page, /aOffset\.dx/);
+  assert.match(page, /bOffset\.dy/);
+});
+test('selected graph concepts connect to matching answer records and registered diagrams', () => {
+  assert.match(page, /selectedGraphAnswers/);
+  assert.match(page, /selectedGraphDiagrams/);
+  assert.match(page, /learning-memory\?answer=\$\{encodeURIComponent\(answer\.id\)\}/);
+  assert.match(page, /topicRelatedDiagrams/);
+});
+
+test('diagram viewport supports pointer drag-pan', () => {
+  assert.match(page, /startDiagramPan/);
+  assert.match(page, /moveDiagramPan/);
+  assert.match(page, /diagramViewportRef/);
+  assert.match(page, /Diagram pan and zoom viewport/);
+});
+test('answer memory picker shows last-studied status for each answer record', () => {
+  assert.match(page, /Last studied \$\{memory\[answer\.id\]\.lastStudied\}/);
+  assert.match(page, /Not studied yet/);
+});
+
+test('relationship explorer indexes all authored answer formats through the unified memory catalogue', () => {
+  assert.match(page, /RELATIONSHIP_QUESTION_NODES = LEARNING_MEMORY_ANSWERS\.map/);
+  assert.match(page, /graphRoute: item\.route/);
+  assert.match(page, /graphSourceId/);
+  assert.match(page, /item\.sections\.flatMap/);
+  assert.match(page, /selectedGraphAnswers/);
 });
