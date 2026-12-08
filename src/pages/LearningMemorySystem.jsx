@@ -335,7 +335,10 @@ export default function LearningMemorySystem() {
   const [mapZoom, setMapZoom] = useState(1);
   const [diagramQuery, setDiagramQuery] = useState('');
   const [diagramModule, setDiagramModule] = useState('all');
-  const [diagramId, setDiagramId] = useState('');
+  const [diagramId, setDiagramId] = useState(() => {
+    const requested = new URLSearchParams(window.location.hash.split('?')[1] || '').get('diagram');
+    return DIAGRAM_ENTRIES.some((item) => item.id === requested) ? requested : '';
+  });
   const [referenceVisible, setReferenceVisible] = useState(true);
   const [diagramZoom, setDiagramZoom] = useState(1);
   const [graphModule, setGraphModule] = useState('all');

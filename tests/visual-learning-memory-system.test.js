@@ -227,3 +227,10 @@ test('drawing restore tolerates unavailable browser storage', () => {
   assert.match(page, /let hasSavedDrawing = false/);
   assert.match(page, /catch \{ \/\* storage can be disabled \*\/ \}/);
 });
+
+test('every existing answer diagram can open its matching Diagram Learning Studio entry', () => {
+  const diagramFrame = read('src/components/DiagramFrame.jsx');
+  assert.match(diagramFrame, /learning-memory\?diagram=\$\{encodeURIComponent\(id\)\}/);
+  assert.match(page, /new URLSearchParams\(window\.location\.hash\.split\('\?'\)\[1\]/);
+  assert.match(page, /DIAGRAM_ENTRIES\.some\(\(item\) => item\.id === requested\)/);
+});

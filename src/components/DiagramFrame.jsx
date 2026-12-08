@@ -65,6 +65,7 @@ export default function DiagramFrame({ id, caption }) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5 no-print-border">
         <div className="flex min-w-0 items-center gap-2 text-xs font-semibold uppercase tracking-wide text-mute"><Shapes size={14} aria-hidden="true" /><span className="truncate">Diagram · {d.title}</span></div>
         <div className="no-print flex shrink-0 items-center gap-1.5">
+          <a href={`#/learning-memory?diagram=${encodeURIComponent(id)}`} className="inline-flex items-center rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium text-brand hover:bg-sunk">Practice in Studio</a>
           <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Print page with ${d.title} diagram`}><Printer size={14} aria-hidden="true" /><span className="hidden sm:inline">Print</span></button>
           <button type="button" ref={trigger} onClick={() => setZoom(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs font-medium hover:bg-sunk" aria-label={`Enlarge ${d.title} diagram`}><Maximize2 size={14} aria-hidden="true" />Enlarge</button>
         </div>

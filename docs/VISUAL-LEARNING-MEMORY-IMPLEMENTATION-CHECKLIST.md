@@ -56,8 +56,8 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Optional side-by-side layout compares the learner canvas with the existing registered reference diagram.
 - [x] IMPLEMENTED — Multiple diagram-specific drawing records, legacy single-record migration, bounded retention, and quota failure handling with unit tests.
 - [ ] NOT STARTED — Multi-device synchronization (intentionally local-only; no backend is introduced).
-- [ ] NOT STARTED — Diagram-to-question/answer deep links for every diagram entry.
-- [ ] NOT STARTED — Back-links from all existing answer diagrams into the studio.
+- [x] IMPLEMENTED — Every registered diagram exposes a direct Practice in Studio link; the studio opens the requested registered diagram and retains existing question/answer references where supplied.
+- [x] IMPLEMENTED — Shared DiagramFrame adds a back-link from every existing answer diagram into its matching studio entry.
 - [ ] NOT STARTED — Fullscreen, print, download and mobile drawing interaction verification.
 
 ## Phase 3 — Question Relationship Explorer
