@@ -47,13 +47,13 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [ ] IN PROGRESS — Source document and page-number display only where exact source metadata exists.
 - [x] IMPLEMENTED — Existing viewer's zoom/fullscreen-modal and print controls are reused.
 - [x] IMPLEMENTED — Additional zoom controls and SVG download action.
-- [ ] NOT STARTED — Diagram viewport pan/drag and control-level verification.
+- [ ] IN PROGRESS — Diagram viewport pan/drag and control-level verification (zoom/scroll are present; direct pointer-drag behaviour still needs browser QA).
 - [ ] IN PROGRESS — Hide/reveal reference while retaining practice workspace.
 - [x] IMPLEMENTED — Pointer-based drawing canvas for mouse, stylus and touch.
 - [x] IMPLEMENTED — Colour and brush-size controls.
 - [x] IMPLEMENTED — Undo, redo and clear controls.
 - [x] IMPLEMENTED — Local practice save and PNG download.
-- [ ] NOT STARTED — Visual comparison layout between student drawing and reference diagram.
+- [x] IMPLEMENTED — Optional side-by-side layout compares the learner canvas with the existing registered reference diagram.
 - [x] IMPLEMENTED — Multiple diagram-specific drawing records, legacy single-record migration, bounded retention, and quota failure handling with unit tests.
 - [ ] NOT STARTED — Multi-device synchronization (intentionally local-only; no backend is introduced).
 - [ ] NOT STARTED — Diagram-to-question/answer deep links for every diagram entry.

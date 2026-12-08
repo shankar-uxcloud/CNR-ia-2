@@ -49,7 +49,8 @@ test('diagram studio reuses registered diagram assets and existing diagram viewe
 
 test('drawing practice supports pointer input, undo, redo, local save and download', () => {
   for (const feature of ['onPointerDown={start}','onPointerMove={move}','Undo','Redo','Save locally','Download','toDataURL']) assert.ok(page.includes(feature), feature);
-  assert.match(page, /cnr-diagram-practice-v1/);
+  assert.match(page, /readDrawingRecords/);
+  assert.match(page, /writeDrawingRecord/);
 });
 
 test('relationship explorer uses explicitly justified syllabus connections and real question IDs', () => {
@@ -162,7 +163,7 @@ test('diagram viewer and drawing practice stay bounded by their responsive cards
   assert.match(page, /aspectRatio: '24 \/ 13'/);
   assert.match(page, /getBoundingClientRect\(\)/);
   assert.match(page, /canvasRef\.current\.width \/ rect\.width/);
-  assert.match(page, /localStorage\.setItem\(key/);
+  assert.match(page, /writeDrawingRecord\(window\.localStorage/);
 });
 
 test('mind map zoom state is declared and referenced consistently', () => {
@@ -205,7 +206,7 @@ test('relationship and mind-map topic panels expose only curated exact matches',
   assert.match(page, /topicRelationships/);
   assert.match(page, /topicRelatedQuestions/);
   assert.match(page, /selectedGraphQuestions/);
-  assert.match(page, /No question is guessed from the module alone/);
+  assert.match(page, /no question is guessed from the module alone/i);
   assert.match(page, /No directly matched question record is registered/);
 });
 test('graph viewport supports pointer panning and fit-to-screen reset', () => {
