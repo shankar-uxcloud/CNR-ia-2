@@ -63,7 +63,8 @@ test('relationship explorer uses explicitly justified syllabus connections and r
 });
 
 test('answer memory reads existing answer sections without replacing their source content', () => {
-  assert.match(page, /activeQuestion\.answer\.sections/);
+  assert.match(page, /LEARNING_MEMORY_ANSWERS/);
+  assert.match(page, /activeQuestion\.sections/);
   assert.match(page, /<Blocks blocks=/);
   assert.match(page, /Remembered completely/);
   assert.match(page, /Remembered partially/);
@@ -168,4 +169,25 @@ test('mind map zoom state is declared and referenced consistently', () => {
   assert.match(page, /zoom=\{mapZoom\}/);
   assert.match(page, /setMapZoom\(\.75\)/);
   assert.equal((page.match(/const \[mapZoom, setMapZoom\] = useState\(1\)/g) || []).length, 1);
+});
+
+test('mind map supports mouse panning and persists per-topic revision completion', () => {
+  assert.match(page, /const startPan = \\(event\\)/);
+  assert.match(page, /const movePan = \\(event\\)/);
+  assert.match(page, /cnr-learning-topic-progress-v1/);
+  assert.match(page, /Mark topic as revised/);
+  assert.match(page, /completedTopics/);
+});
+
+test('diagram practice provides a side-by-side reference comparison', () => {
+  assert.match(page, /Compare side-by-side/);
+  assert.match(page, /Verified reference/);
+  assert.match(page, /Your practice drawing/);
+});
+
+test('memory progress migrates legacy answer IDs and allows per-answer review scheduling', () => {
+  assert.match(page, /core10:/);
+  assert.match(page, /scheduleRevision/);
+  assert.match(page, /Set next revision/);
+  assert.match(page, /LEARNING_MEMORY_ANSWERS\\.some/);
 });
