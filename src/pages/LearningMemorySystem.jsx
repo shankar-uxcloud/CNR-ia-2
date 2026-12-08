@@ -79,11 +79,15 @@ const QUESTION_LIBRARY_GROUPS = [
   },
 ];
 
-const RELATIONSHIP_QUESTION_NODES = [
-  ...QUESTIONS.map((item) => ({ ...item, graphNodeId: `core:${item.id}`, graphCode: item.code, graphTitle: item.title, graphRoute: `/q/${item.id}`, searchText: `${item.title} ${item.question} ${(item.answer?.keywords || []).join(' ')}` })),
-  ...FIVE_MARK_PAPER_BANK.map((item) => ({ ...item, graphNodeId: `paper:${item.id}`, graphCode: item.sourceQuestionId || item.id, graphTitle: item.topicTags?.join(' · ') || item.id, graphRoute: '/five-mark-answers', searchText: `${item.question || ''} ${(item.topicTags || []).join(' ')}` })),
-  ...FIVE_MARK_BANK.map((item) => ({ ...item, graphNodeId: `five:${item.id}`, graphCode: item.id.toUpperCase(), graphTitle: item.topicTags?.join(' · ') || item.id, graphRoute: '/five-mark-answers', searchText: `${item.question || ''} ${(item.topicTags || []).join(' ')}` })),
-];
+const RELATIONSHIP_QUESTION_NODES = LEARNING_MEMORY_ANSWERS.map((item) => ({
+  ...item,
+  graphNodeId: `memory:${item.id}`,
+  graphSourceId: item.id.replace(/^(core10|additional10|five-paper|five-core|two|ia1|ia2):/, ''),
+  graphCode: item.sourceId,
+  graphTitle: item.title,
+  graphRoute: item.route,
+  searchText: `${item.sourceId} ${item.title} ${item.question} ${item.sections.flatMap((section) => collectBlocks([section]).map(blockText)).join(' ')}`,
+}));
 const findRelationshipQuestions = (edge) => {
   const phrases = [edge.a, edge.b].map((value) => value.toLowerCase()).filter((value) => value.length > 3);
   return RELATIONSHIP_QUESTION_NODES.filter((item) => item.module === edge.module && phrases.some((phrase) => (item.searchText || '').toLowerCase().includes(phrase)));
@@ -377,10 +381,10 @@ export default function LearningMemorySystem() {
   const selectedGraphEdge = graphEdges.find((edge) => selectedGraphNode === edge.a || selectedGraphNode === edge.b);
   const selectedGraphQuestions = selectedGraphEdge ? findRelationshipQuestions(selectedGraphEdge) : [];
   const selectedGraphAnswers = LEARNING_MEMORY_ANSWERS.filter((answer) => selectedGraphQuestions.some((question) => answer.sourceId === question.graphCode || answer.question === question.question));
-  const selectedGraphDiagrams = DIAGRAM_ENTRIES.filter((diagram) => selectedGraphQuestions.some((question) => question.id === diagram.questionId || question.id === diagram.answerId || question.graphNodeId === `paper:${diagram.answerId}` || question.graphNodeId === `five:${diagram.answerId}`));
+  const selectedGraphDiagrams = DIAGRAM_ENTRIES.filter((diagram) => selectedGraphQuestions.some((question) => question.graphSourceId === diagram.questionId || question.graphSourceId === diagram.answerId || question.id === diagram.questionId || question.id === diagram.answerId));
   const topicRelationships = RELATIONSHIPS.filter((edge) => Boolean(topic) && edge.module === moduleNo && [edge.a, edge.b].some((label) => label.toLowerCase() === topic.toLowerCase() || label.toLowerCase().includes(topic.toLowerCase()) || topic.toLowerCase().includes(label.toLowerCase())));
   const topicRelatedQuestions = [...new Map(topicRelationships.flatMap(findRelationshipQuestions).map((question) => [question.graphNodeId, question])).values()];
-  const topicRelatedDiagrams = DIAGRAM_ENTRIES.filter((diagram) => topicRelatedQuestions.some((question) => question.id === diagram.questionId || question.id === diagram.answerId || question.graphNodeId === `paper:${diagram.answerId}` || question.graphNodeId === `five:${diagram.answerId}`));
+  const topicRelatedDiagrams = DIAGRAM_ENTRIES.filter((diagram) => topicRelatedQuestions.some((question) => question.graphSourceId === diagram.questionId || question.graphSourceId === diagram.answerId || question.id === diagram.questionId || question.id === diagram.answerId));
   const progress = memory[answerId] || {};
   const queue = Object.entries(memory).filter(([id, item]) => item?.nextReview && item.nextReview <= dateKey() && LEARNING_MEMORY_ANSWERS.some((answer) => answer.id === id)).map(([id, item]) => ({ question: LEARNING_MEMORY_ANSWERS.find((answer) => answer.id === id), ...item })).filter((item) => item.question);
   const studiedCount = LEARNING_MEMORY_ANSWERS.filter((answer) => memory[answer.id]?.attempts > 0).length;

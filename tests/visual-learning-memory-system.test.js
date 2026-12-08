@@ -259,3 +259,11 @@ test('answer memory picker shows last-studied status for each answer record', ()
   assert.match(page, /Last studied \$\{memory\[answer\.id\]\.lastStudied\}/);
   assert.match(page, /Not studied yet/);
 });
+
+test('relationship explorer indexes all authored answer formats through the unified memory catalogue', () => {
+  assert.match(page, /RELATIONSHIP_QUESTION_NODES = LEARNING_MEMORY_ANSWERS\.map/);
+  assert.match(page, /graphRoute: item\.route/);
+  assert.match(page, /graphSourceId/);
+  assert.match(page, /item\.sections\.flatMap/);
+  assert.match(page, /selectedGraphAnswers/);
+});

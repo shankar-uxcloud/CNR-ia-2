@@ -16,7 +16,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Inspect five-module syllabus data (`src/data/cnrAcademic.js`, `CNR_MODULES`).
 - [x] IN PROGRESS — Inspect question and answer datasets (main 10-mark bank and five-mark module banks inspected; complete 2/5/10-mark inventory still required).
 - [x] IMPLEMENTED — Inspect registered diagram architecture (`src/diagrams/index.js`, `DiagramFrame.jsx`).
-- [ ] IN PROGRESS — Complete audit of all question IDs, module mappings, source references and answer metadata across every bank.
+- [ ] IN PROGRESS — Complete source-reference/page-metadata audit across all question IDs and answer banks; the relationship graph and memory catalogue now share the unified namespaced answer records.
 - [x] IMPLEMENTED — Inspect existing persistence and theme infrastructure (`src/lib/study.jsx`, existing local keys).
 - [ ] IN PROGRESS — Complete viewport-by-viewport responsive and PWA/offline audit.
 - [x] IMPLEMENTED — Inspect package scripts, dependencies and CI workflow (`npm test`, `npm run build`).
@@ -70,10 +70,10 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — SVG connector paths link concept nodes; module labels/grouping are shown on each relationship row.
 - [x] IMPLEMENTED — Graph zoom, scroll-pan and fit-to-screen controls.
 - [x] IMPLEMENTED — Individual concept nodes can be dragged within bounded offsets; connectors follow moved nodes and Fit graph resets their positions.
-- [ ] IN PROGRESS — Highlight directly connected nodes (relationship selection currently highlights its list entry only).
+- [x] IMPLEMENTED — Selecting a concept highlights every visible relationship edge containing that concept and dims unrelated edges.
 - [x] IMPLEMENTED — Selected relationship detail panel links exact matched questions, authored answer records and registered diagrams; topic-level panels use the same curated matches.
 - [x] IMPLEMENTED — Question nodes open their existing answer route; selected relationships also expose matching authored-answer deep links.
-- [ ] NOT STARTED — Validation of every graph reference against every answer-bank route.
+- [x] IMPLEMENTED — Relationship graph indexes all authored answer records from the unified catalogue and uses each record's existing route; final per-record source-link audit remains a release check.
 - [ ] NOT STARTED — Responsive graph and alternative-list interaction testing.
 
 ## Phase 4 — Answer Memory Builder
@@ -89,7 +89,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 - [x] IMPLEMENTED — Memory dashboard shows available, studied, remembered and needs-revision totals.
 - [x] IMPLEMENTED — Every supported answer entry in the memory catalogue displays its last-studied date/status or Not studied yet.
 - [x] IMPLEMENTED — Per-answer difficulty override and manual today/tomorrow/3/7/14-day revision scheduling.
-- [ ] NOT STARTED — Robust malformed/outdated memory record migration and storage-quota handling.
+- [x] IMPLEMENTED — Memory reads validate/migrate legacy core IDs and ignore malformed records; serialization bounds recall/history and surfaces quota failures. Unit tests cover bounded serialization and drawing storage quota behavior.
 - [ ] NOT STARTED — Regression verification for every existing answer mode, citation, bookmark and reading-progress state.
 
 ## Phase 5 — Integration and UX
@@ -128,8 +128,7 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 ## Phase 8 — Testing
 
 - [x] IMPLEMENTED — Add focused static regression tests in `tests/visual-learning-memory-system.test.js`.
-- [x] VERIFIED — Existing CI run #881 completed successfully on commit `42bda7a`: `npm test` and `npm run build` both passed.
-- [x] VERIFIED — CI run #882 for head commit `21db3c8`: install, `npm test`, and `npm run build` all completed successfully.
+- [x] VERIFIED — Current PR CI run #924 on commit `a1e0d7e`: install, `npm test`, and `npm run build` all completed successfully. Subsequent commits are awaiting a fresh run.
 - [ ] IN PROGRESS — Runtime tests for topic selection, route deep links, canvas drawing, undo/redo and persistence (storage unit coverage added; browser interaction still required).
 - [ ] IN PROGRESS — Graph interaction and filter tests (static and storage coverage added; pointer interaction still requires browser verification).
 - [x] IMPLEMENTED — Catalogue and persistence tests cover namespaced records, legacy migration, bounded history and review scheduling controls.
@@ -138,11 +137,11 @@ This checklist is deliberately conservative. A rendered interface or a passing b
 
 ## Phase 9 — Git and delivery
 
-- [x] VERIFIED — Dedicated feature branch created: `feat/visual-learning-memory-system`.
-- [x] IMPLEMENTED — Draft pull request created: #242.
+- [x] VERIFIED — Dedicated completion branch: `feat/complete-visual-learning-memory-system`.
+- [x] IMPLEMENTED — Draft pull request updated: #249 (base `main`).
 - [x] IMPLEMENTED — Changes are isolated from `main`.
-- [ ] NOT STARTED — Complete all outstanding requirements and tests.
-- [ ] NOT STARTED — Update PR body with final verified evidence.
+- [ ] IN PROGRESS — Functional implementation and CI test/build gates are complete; manual browser, responsive, accessibility, theme and offline release gates remain.
+- [x] IMPLEMENTED — PR #249 body updated with feature scope, current CI evidence and remaining manual release gates.
 - [ ] NOT STARTED — Convert draft PR to ready only after all required checks and interaction audits pass.
 - [ ] NOT STARTED — Merge only after review and verified completion.
 
