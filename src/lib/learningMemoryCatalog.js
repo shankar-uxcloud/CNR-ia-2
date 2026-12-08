@@ -6,7 +6,7 @@ import { IA1_QUESTIONS } from '../data/internals/ia1.js';
 import { IA2_QUESTIONS, IA2_ANSWER_BANKS } from '../data/internals/ia2/index.js';
 import { ADDITIONAL_TEN_MARK_QUESTIONS } from '../data/additionalTenMarkQuestions.js';
 
-const paragraphs = (value) => String(value || '').split(/\\n\\s*\\n/).map((text, index) => ({
+const paragraphs = (value) => String(value || '').split(/\n\s*\n/).map((text, index) => ({
   id: `paragraph-${index + 1}`,
   title: index === 0 ? 'Answer' : `Continuation ${index + 1}`,
   blocks: [{ type: 'p', text: text.trim() }],
