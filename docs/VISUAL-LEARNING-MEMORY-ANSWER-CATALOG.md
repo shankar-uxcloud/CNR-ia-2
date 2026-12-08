@@ -23,6 +23,10 @@ The Answer Memory Builder reads the existing answer datasets through `src/lib/le
 - Per-answer next-review dates can be adjusted without changing the source answer.
 - Mind-map topic completion is stored separately under `cnr-learning-topic-progress-v1`.
 
+## Relationship explorer matching
+
+The relationship graph searches existing core and five-mark question text and topic tags for the exact syllabus concept phrases on each edge. It shows only matching source records; it does not substitute an arbitrary question from the same module. Graph node keys are namespaced separately from memory record IDs.
+
 ## Academic integrity
 
 The catalogue preserves source question wording, module assignment, original marks and authored answer blocks. A display adapter may wrap plain-text IA-1 paragraphs in paragraph blocks, but does not paraphrase or generate missing content. Missing answer content remains absent rather than being invented.
