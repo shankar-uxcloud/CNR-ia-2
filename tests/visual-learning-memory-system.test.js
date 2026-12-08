@@ -172,8 +172,8 @@ test('mind map zoom state is declared and referenced consistently', () => {
 });
 
 test('mind map supports mouse panning and persists per-topic revision completion', () => {
-  assert.match(page, /const startPan = \\(event\\)/);
-  assert.match(page, /const movePan = \\(event\\)/);
+  assert.ok(page.includes('const startPan = (event)'));
+  assert.ok(page.includes('const movePan = (event)'));
   assert.match(page, /cnr-learning-topic-progress-v1/);
   assert.match(page, /Mark topic as revised/);
   assert.match(page, /completedTopics/);
@@ -189,5 +189,5 @@ test('memory progress migrates legacy answer IDs and allows per-answer review sc
   assert.match(page, /core10:/);
   assert.match(page, /scheduleRevision/);
   assert.match(page, /Set next revision/);
-  assert.match(page, /LEARNING_MEMORY_ANSWERS\\.some/);
+  assert.ok(page.includes('LEARNING_MEMORY_ANSWERS.some'));
 });
